@@ -11,6 +11,7 @@ TODO:
    - Ethan W. EXW358@student.bham.ac.uk
    - Bob S. example@student.bham.ac.uk
    - Shize Deng sxd371@student.bham.ac.uk
+   - Alex B. agb194@student.bham.ac.uk
    - <!-- this is a comment: delete this (and Alice and Bob), add your name and email  -->
 
 2. Modify [gdpr-policy.component.html](src/main/webapp/app/gdpr-policy/gdpr-policy.component.html) to add your team number (replace X) and team members to the contact section.
