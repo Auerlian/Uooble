@@ -14,6 +14,7 @@ TODO:
    - Xiangyu K xxk410@student.bham.ac.uk
    - Yu L yxl1963@student.bham.ac.uk
    - James Lapslie jxl1774@student.bham.ac.uk
+   - Yuchen Zhu yxz1514@student.bham.ac.uk
 
 2. Modify [gdpr-policy.component.html](src/main/webapp/app/gdpr-policy/gdpr-policy.component.html) to add your team number (replace X) and team members to the contact section.
 
