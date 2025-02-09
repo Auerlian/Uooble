@@ -1,0 +1,18 @@
+entity UserPreferences {
+  userId Long required // 用户ID
+  preferredCategories String required
+  eventPreference String required
+  availableDays String required
+  selectionFactors String
+  createdAt Instant required
+  lastUpdatedAt Instant
+}
+entity Tag {
+  label String required
+  createdAt Instant required
+  lastUpdatedAt Instant
+}
+relationship ManyToMany {
+  UserPreferences{tags(label)} to Tag{userPreferences}
+}
+
