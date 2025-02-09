@@ -1,0 +1,8 @@
+entity SearchEngine {
+  id Long required, // 实体唯一标识
+  name String required, //执行用户
+  query String required, // 用户输入的搜索关键词
+  searchTime Instant required, // 搜索时间
+  MatchedSociety TextBlob, //搜索匹配的社团
+  MatchedEvents TextBlob // 搜索匹配的活动 ID 列表
+}
