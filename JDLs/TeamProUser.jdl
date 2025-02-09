@@ -1,0 +1,27 @@
+//please avoid to name as 'User', because there is already class owning this name
+entity TeamProUser {
+  userid String required unique,
+  username String required unique,
+  email String required unique,
+  password String required,
+  avatarUrl String,
+  creationtime String,
+  activated Boolean required,
+  //normal,admin,developer
+  //this authority only stands for global management
+  authority UserAuthorityType required
+}
+entity SocietyUser{
+  userid String required unique,
+  societyid String required unique,
+  joiningtime String,
+  membership Boolean,
+  //normal,admin,owner
+  societyrank UserSocietyAuthorityType required
+}
+enum UserAuthorityType{
+  NORMAL,ADMIN,DEVELOPER
+}
+enum UserSocietyAuthorityType{
+  NORMAL,ADMIN,OWNER
+}
