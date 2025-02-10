@@ -3,7 +3,7 @@ entity Accessibility {
 	darkMode Boolean required
     highContrast Boolean required
     reducedMotion Boolean required
-    landingPage Page required
+    landingPage LandingPage required
     language Language required
     fontSize FontSize required
 }
@@ -18,7 +18,7 @@ enum Language{
     FRENCH,
     CHINESE
 }
-enum Page{
+enum LandingPage{
     HOME,
     SOCIETIES,
     QUIZ,
