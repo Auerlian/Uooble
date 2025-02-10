@@ -1,9 +1,9 @@
 entity Accessibility {
-	iD Integer required unique
+	accessibilityID Integer required unique
 	darkMode Boolean required
     highContrast Boolean required
     reducedMotion Boolean required
-    landingPage String required
+    landingPage Page required
     language Language required
     fontSize FontSize required
 }
@@ -12,9 +12,16 @@ enum FontSize{
     DEFAULT,
     LARGE
 }
-enum Language {
+enum Language{
     ENGLISH,
     SPANISH,
     FRENCH,
     CHINESE
+}
+enum Page{
+    HOME,
+    SOCIETIES,
+    QUIZ,
+    ADMIN,
+    ANALYTICS
 }
