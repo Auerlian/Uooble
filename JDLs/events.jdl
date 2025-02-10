@@ -1,11 +1,12 @@
 
 entity Event {
-eventID Integer
-societyID Integer
-title String
+eventID Integer required
+societyID Integer required
+title String required
 description String
-location String
-date Instant
+location String required
+date Instant required
+duration Integer required
 ticketPrice BigDecimal
 eventPoster ImageBlob
 }
