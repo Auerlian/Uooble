@@ -1,0 +1,20 @@
+entity Accessibility {
+	iD Integer required unique
+	darkMode Boolean required
+    highContrast Boolean required
+    reducedMotion Boolean required
+    landingPage String required
+    language Language required
+    fontSize FontSize required
+}
+enum FontSize{
+	SMALL,
+    DEFAULT,
+    LARGE
+}
+enum Language {
+    ENGLISH,
+    SPANISH,
+    FRENCH,
+    CHINESE
+}
