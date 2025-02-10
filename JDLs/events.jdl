@@ -1,0 +1,19 @@
+
+entity Event {
+eventID Integer
+societyID Integer
+title String
+description String
+location String
+date Instant
+ticketPrice BigDecimal
+eventPoster ImageBlob
+}
+
+entity Society {
+societyID Integer
+}
+
+relationship OneToMany {
+  Society to Event
+}
