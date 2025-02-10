@@ -1,0 +1,29 @@
+entity Session {
+  sessionID Integer required unique
+  userID Integer required
+  pageID Integer required
+  startTime Instant required
+  endTime Instant required
+}
+
+entity Page {
+  pageID Integer required unique
+  societyID Integer required
+  pageURL String required
+}
+
+relationship ManyToOne {
+  Session{user(userID)} to User,
+  Session{society(societyID)} to Society,
+  Session{page(pageID)} to Page
+}
+
+relationship ManyToOne {
+  Page{society(societyID)} to Society
+}
+
+entity User {
+}
+
+entity Society {
+}
