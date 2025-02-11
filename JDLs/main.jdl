@@ -1,1 +1,145 @@
-// Insert your entities here!
+entity Society {
+	societyID Integer required  //added Ensured consistent naming
+    title String required
+	tagline String
+    description TextBlob
+    email String required unique
+    logo String
+    website String
+    active Boolean default True
+    ratingAverage Float
+    category SocietyCategory
+    keywords String //TextBlob？ to allow multiple keywords
+}
+
+enum SocietyCategory {
+    ACADEMIC, SPORTS, HOBBY, POLITICAL, CAREER, IDENTITY, OTHER
+}
+
+entity SocialMediaProfile {
+	societyID Integer required //added  A social media profile must belong to a society
+    type SocialMediaPlatform required
+    url String required
+}
+
+enum SocialMediaPlatform {
+    DISCORD, INSTAGRAM, FACEBOOK, TWITTER, WHATSAPP, YOUTUBE, OTHER
+}
+
+entity SocietyFeedback {
+    societyID Integer required  // added（related to Society）
+    comment TextBlob
+    rating Integer required// float？ for better calculations
+    createdDate Instant
+}
+entity Event {
+	eventID Integer required
+	societyID Integer required
+    title String required
+    description String
+    location String required
+    date Instant required
+    duration Integer required
+    ticketPrice BigDecimal
+    eventPoster ImageBlob
+}
+entity Session {
+    sessionID Integer required unique
+    userID String required
+    pageID Integer required
+    startTime Instant required
+    endTime Instant required
+  }
+
+entity Page {
+    pageID Integer required unique
+    societyID Integer required
+    pageURL String required
+}
+entity TeamProUser {
+  userID String required
+  username String required unique
+  email String required unique
+  password String required
+  avatarUrl String
+  creationtime String
+  activated Boolean required
+  //normal,admin,developer
+  //this authority only stands for global managements
+  authority UserAuthorityType required
+}
+entity SocietyUser{
+  userID String required
+  societyID String required unique
+  joiningTime String
+  membership Boolean
+  //normal,admin,owner
+  societyrank UserSocietyAuthorityType required
+}
+enum UserAuthorityType{
+  NORMAL,ADMIN,DEVELOPER
+}
+enum UserSocietyAuthorityType{
+  NORMAL,ADMIN,OWNER
+}
+entity Accessibility {
+	accessibilityID Integer required unique
+    userID String required // added
+	darkMode Boolean required
+    highContrast Boolean required
+    reducedMotion Boolean required
+    landingPage LandingPage required
+    language Language required
+    fontSize FontSize required
+}
+enum FontSize{
+	SMALL,
+    DEFAULT,
+    LARGE
+}
+enum Language{
+    ENGLISH,
+    SPANISH,
+    FRENCH,
+    CHINESE
+}
+enum LandingPage{
+    HOME,
+    SOCIETIES,
+    QUIZ,
+    ADMIN,
+    ANALYTICS
+}
+entity UserPreferences {
+  userID String required 
+  preferredCategories String required
+  eventPreference String required
+  availableDays String required
+  selectionFactors String
+  createdAt Instant required
+  lastUpdatedAt Instant
+}
+entity Tag {
+  label String required
+  createdAt Instant required
+  lastUpdatedAt Instant
+}
+entity SearchEngine {
+  searchID Long required
+  userID String required
+  query TextBlob required
+  searchTime Instant required
+  matchedSociety TextBlob
+  matchedEvents TextBlob 
+}
+entity Admin {
+    adminID Long required
+    adminName String required
+    role UserRole required
+    email String required unique
+    createdAt Instant required
+}
+
+enum UserRole {
+    STUDENT, ADMIN, SUPER_ADMIN
+}
