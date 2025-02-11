@@ -1,6 +1,6 @@
 
 entity Event {
-eventID Integer required
+eventID Integer required unique
 societyID Integer required
 title String required
 description String
@@ -12,7 +12,7 @@ eventPoster ImageBlob
 }
 
 entity Society {
-societyID Integer
+societyID Integer required unique
 }
 
 relationship OneToMany {
