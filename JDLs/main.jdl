@@ -9,7 +9,7 @@ entity Society {
     active Boolean default True
     ratingAverage Float
     category SocietyCategory
-    keywords String //TextBlob？ to allow multiple keywords
+    keywords TextBlob //TextBlob？ to allow multiple keywords
 }
 
 enum SocietyCategory {
@@ -29,7 +29,7 @@ enum SocialMediaPlatform {
 entity SocietyFeedback {
     societyID Integer required  // added（related to Society）
     comment TextBlob
-    rating Integer required// float？ for better calculations
+    rating Float required// float？ for better calculations
     createdDate Instant
 }
 entity Event {
