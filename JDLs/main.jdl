@@ -6,6 +6,7 @@ entity Society {
   email String required unique
   logo ImageBlob
   societyPicture ImageBlob
+  searchInfo String
   website String
   active Boolean default True
   ratingAverage Float
