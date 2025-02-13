@@ -1,5 +1,5 @@
 entity Society {
-	societyID Integer required  //added Ensured consistent naming
+  societyID Integer required         // Ensured consistent naming
   title String required
   tagline String
   description TextBlob
@@ -9,7 +9,7 @@ entity Society {
   active Boolean default True
   ratingAverage Float
   category SocietyCategory
-  keywords TextBlob //TextBlob？ to allow multiple keywords
+  keywords TextBlob                   // TextBlob to allow multiple keywords
 }
 
 enum SocietyCategory {
@@ -17,7 +17,7 @@ enum SocietyCategory {
 }
 
 entity SocialMediaProfile {
-	societyID Integer required //added  A social media profile must belong to a society
+  societyID Integer required          // A social media profile must belong to a society
   type SocialMediaPlatform required
   url String required
 }
@@ -27,15 +27,15 @@ enum SocialMediaPlatform {
 }
 
 entity SocietyFeedback {
-  societyID Integer required  // added（related to Society）
+  societyID Integer required          // Related to Society
   comment TextBlob
-  rating Float required// float？ for better calculations
+  rating Float required               // Float for better calculations
   createdDate Instant
 }
 
 entity Event {
-	eventID Integer required
-	societyID Integer required
+  eventID Integer required
+  societyID Integer required
   title String required
   description String
   location String required
@@ -67,32 +67,30 @@ entity TeamProUser {
   avatarUrl String
   creationtime String
   activated Boolean required
-  //normal,admin,developer
-  //this authority only stands for global managements
+  // normal, admin, developer (this authority only stands for global management)
   authority UserAuthorityType required
 }
 
-entity SocietyUser{
+entity SocietyMembership {
   userID String required
-  societyID String required unique
+  societyID Integer required         // Changed to Integer to match Society.societyID; no unique constraint here
   joiningTime String
   membership Boolean
-  //normal,admin,owner
+  // normal, admin, owner
   societyrank UserSocietyAuthorityType required
 }
 
-enum UserAuthorityType{
-  NORMAL,ADMIN,DEVELOPER
+enum UserAuthorityType {
+  NORMAL, ADMIN, DEVELOPER
 }
 
-enum UserSocietyAuthorityType{
-  NORMAL,ADMIN,OWNER
+enum UserSocietyAuthorityType {
+  NORMAL, ADMIN, OWNER
 }
 
 entity Accessibility {
-	accessibilityID Integer required unique
-  userID String required // added
-	darkMode Boolean required
+  userID String required unique
+  darkMode Boolean required
   highContrast Boolean required
   reducedMotion Boolean required
   landingPage LandingPage required
@@ -100,25 +98,16 @@ entity Accessibility {
   fontSize FontSize required
 }
 
-enum FontSize{
-	SMALL,
-  DEFAULT,
-  LARGE
+enum FontSize {
+  SMALL, DEFAULT, LARGE
 }
 
-enum Language{
-  ENGLISH,
-  SPANISH,
-  FRENCH,
-  CHINESE
+enum Language {
+  ENGLISH, SPANISH, FRENCH, CHINESE
 }
 
-enum LandingPage{
-  HOME,
-  SOCIETIES,
-  QUIZ,
-  ADMIN,
-  ANALYTICS
+enum LandingPage {
+  HOME, SOCIETIES, QUIZ, ADMIN, ANALYTICS
 }
 
 entity UserPreferences {
@@ -156,4 +145,59 @@ entity Admin {
 
 enum UserRole {
   STUDENT, ADMIN, SUPER_ADMIN
+}
+
+// Relationships
+
+relationship OneToMany {
+  Society{socialMediaProfiles} to SocialMediaProfile{society}
+}
+
+relationship OneToMany {
+  Society{feedbacks} to SocietyFeedback{society}
+}
+
+relationship OneToMany {
+  Society{events} to Event{society}
+}
+
+relationship OneToMany {
+  Society{pages} to Page{society}
+}
+
+relationship OneToMany {
+  Society{memberships} to SocietyMembership{society}
+}
+
+relationship OneToOne {
+  TeamProUser{accessibility} to Accessibility{user}
+}
+
+relationship OneToOne {
+  TeamProUser{preferences} to UserPreferences{user}
+}
+
+relationship OneToMany {
+  TeamProUser{sessions} to Session{user}
+}
+
+relationship OneToMany {
+  TeamProUser{searches} to SearchEngine{user}
+}
+
+relationship ManyToOne {
+  Session{page} to Page
+}
+
+relationship ManyToMany {
+  Society{tags} to Tag{societies}
+}
+
+relationship OneToMany {
+  TeamProUser{memberships} to SocietyMembership{user}
+}
+
+// New Relationship: Link Admin to TeamProUser so that an admin is associated with a specific user.
+relationship OneToOne {
+  Admin{teamProUser} to TeamProUser
 }
