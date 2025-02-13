@@ -1,14 +1,16 @@
 entity Society {
-    title String required,
-	tagline String,
-    description TextBlob,
-    email String required unique,
-    logo String,
-    website String,
-    active Boolean default True,
-    ratingAverage Float,
-    category SocietyCategory,
-    keywords String
+  societyID Integer required         // Ensured consistent naming
+  title String required
+  tagline String
+  description TextBlob
+  email String required unique
+  logo ImageBlob
+  societyPicture ImageBlob
+  website String
+  active Boolean default True
+  ratingAverage Float
+  category SocietyCategory
+  keywords TextBlob                   // TextBlob to allow multiple keywords
 }
 
 enum SocietyCategory {

@@ -4,14 +4,14 @@ entity Society {
   tagline String
   description TextBlob
   email String required unique
-  logo String
+  logo ImageBlob
+  societyPicture ImageBlob
   website String
   active Boolean default True
   ratingAverage Float
   category SocietyCategory
   keywords TextBlob                   // TextBlob to allow multiple keywords
 }
-
 enum SocietyCategory {
   ACADEMIC, SPORTS, HOBBY, POLITICAL, CAREER, IDENTITY, OTHER
 }
@@ -111,7 +111,7 @@ enum LandingPage {
 }
 
 entity UserPreferences {
-  userID String required 
+  userID String required
   preferredCategories String required
   eventPreference String required
   availableDays String required
@@ -132,7 +132,7 @@ entity SearchEngine {
   query TextBlob required
   searchTime Instant required
   matchedSociety TextBlob
-  matchedEvents TextBlob 
+  matchedEvents TextBlob
 }
 
 entity Admin {
