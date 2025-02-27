@@ -48,7 +48,6 @@ entity Event {
 entity Session {
   sessionID Integer required unique
   userID String required
-  pageID Integer required
   startTime Instant required
   endTime Instant required
 }
