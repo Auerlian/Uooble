@@ -18,7 +18,6 @@ enum SocietyCategory {
 }
 
 entity SocialMediaProfile {
-  societyID Integer required          // A social media profile must belong to a society
   type SocialMediaPlatform required
   url String required
 }
