@@ -1,0 +1,179 @@
+<div>
+  <h2 id="page-heading" data-cy="TeamProUserHeading">
+    <span>Team Pro Users</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-team-pro-user"
+        [routerLink]="['/team-pro-user/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span>Create a new Team Pro User</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  @if (teamProUsers?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>No Team Pro Users found</span>
+    </div>
+  }
+
+  @if (teamProUsers && teamProUsers.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span>ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userID">
+              <div class="d-flex">
+                <span>User ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="username">
+              <div class="d-flex">
+                <span>Username</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span>Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="password">
+              <div class="d-flex">
+                <span>Password</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="avatar">
+              <div class="d-flex">
+                <span>Avatar</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creationtime">
+              <div class="d-flex">
+                <span>Creationtime</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activated">
+              <div class="d-flex">
+                <span>Activated</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="authority">
+              <div class="d-flex">
+                <span>Authority</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preferences.id">
+              <div class="d-flex">
+                <span>Preferences</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="accessibility.id">
+              <div class="d-flex">
+                <span>Accessibility</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (teamProUser of teamProUsers; track trackId(teamProUser)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/team-pro-user', teamProUser.id, 'view']">{{ teamProUser.id }}</a>
+              </td>
+              <td>{{ teamProUser.userID }}</td>
+              <td>{{ teamProUser.username }}</td>
+              <td>{{ teamProUser.email }}</td>
+              <td>{{ teamProUser.password }}</td>
+              <td>
+                @if (teamProUser.avatar) {
+                  <a (click)="openFile(teamProUser.avatar, teamProUser.avatarContentType)">
+                    <img
+                      [src]="'data:' + teamProUser.avatarContentType + ';base64,' + teamProUser.avatar"
+                      style="max-height: 30px"
+                      alt="teamProUser"
+                    />
+                  </a>
+                  <span>{{ teamProUser.avatarContentType }}, {{ byteSize(teamProUser.avatar) }}</span>
+                }
+              </td>
+              <td>{{ teamProUser.creationtime | formatMediumDatetime }}</td>
+              <td>{{ teamProUser.activated }}</td>
+              <td>{{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[teamProUser.authority ?? 'null'] }}</td>
+              <td>
+                @if (teamProUser.preferences) {
+                  <div>
+                    <a [routerLink]="['/user-preferences', teamProUser.preferences.id, 'view']">{{ teamProUser.preferences.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (teamProUser.accessibility) {
+                  <div>
+                    <a [routerLink]="['/accessibility', teamProUser.accessibility.id, 'view']">{{ teamProUser.accessibility.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/team-pro-user', teamProUser.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline">View</span>
+                  </a>
+
+                  <a [routerLink]="['/team-pro-user', teamProUser.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(teamProUser)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

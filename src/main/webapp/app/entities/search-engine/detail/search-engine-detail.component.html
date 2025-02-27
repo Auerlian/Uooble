@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (searchEngine(); as searchEngineRef) {
+      <div>
+        <h2 data-cy="searchEngineDetailsHeading"><span>Search Engine</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ searchEngineRef.id }}</span>
+          </dd>
+          <dt><span>Query</span></dt>
+          <dd>
+            <span>{{ searchEngineRef.query }}</span>
+          </dd>
+          <dt><span>Search Time</span></dt>
+          <dd>
+            <span>{{ searchEngineRef.searchTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Matched Society</span></dt>
+          <dd>
+            <span>{{ searchEngineRef.matchedSociety }}</span>
+          </dd>
+          <dt><span>Matched Events</span></dt>
+          <dd>
+            <span>{{ searchEngineRef.matchedEvents }}</span>
+          </dd>
+          <dt><span>User</span></dt>
+          <dd>
+            @if (searchEngine()!.user) {
+              <div>
+                <a [routerLink]="['/team-pro-user', searchEngine()!.user?.id, 'view']">{{ searchEngineRef.user?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/search-engine', searchEngineRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

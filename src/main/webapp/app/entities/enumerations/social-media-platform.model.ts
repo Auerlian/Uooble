@@ -1,0 +1,15 @@
+export enum SocialMediaPlatform {
+  DISCORD = 'DISCORD',
+
+  INSTAGRAM = 'INSTAGRAM',
+
+  FACEBOOK = 'FACEBOOK',
+
+  TWITTER = 'TWITTER',
+
+  WHATSAPP = 'WHATSAPP',
+
+  YOUTUBE = 'YOUTUBE',
+
+  OTHER = 'OTHER',
+}

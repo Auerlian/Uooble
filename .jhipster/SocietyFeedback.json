@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112003"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "comment",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "rating",
+      "fieldType": "Float",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "SocietyFeedback",
+  "relationships": [
+    {
+      "otherEntityName": "society",
+      "otherEntityRelationshipName": "feedbacks",
+      "relationshipName": "society",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

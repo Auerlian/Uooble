@@ -1,0 +1,105 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112001"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "tagline",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "logo",
+      "fieldType": "ImageBlob"
+    },
+    {
+      "fieldName": "societyPicture",
+      "fieldType": "ImageBlob"
+    },
+    {
+      "fieldName": "searchInfo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "website",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "ratingAverage",
+      "fieldType": "Float"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "SocietyCategory",
+      "fieldValues": "ACADEMIC,SPORTS,HOBBY,POLITICAL,CAREER,IDENTITY,OTHER"
+    },
+    {
+      "fieldName": "keywords",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "Society",
+  "relationships": [
+    {
+      "otherEntityName": "socialMediaProfile",
+      "otherEntityRelationshipName": "society",
+      "relationshipName": "socialMediaProfiles",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "societyFeedback",
+      "otherEntityRelationshipName": "society",
+      "relationshipName": "feedbacks",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "society",
+      "relationshipName": "events",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "page",
+      "otherEntityRelationshipName": "society",
+      "relationshipName": "pages",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "societyMembership",
+      "otherEntityRelationshipName": "society",
+      "relationshipName": "memberships",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "tag",
+      "otherEntityRelationshipName": "societies",
+      "relationshipName": "tags",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

@@ -1,0 +1,147 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-user-preferences-heading" data-cy="UserPreferencesCreateUpdateHeading">Create or edit a User Preferences</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let preferredCategoriesRef = editForm.get('preferredCategories')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_preferredCategories">Preferred Categories</label>
+          <input
+            type="text"
+            class="form-control"
+            name="preferredCategories"
+            id="field_preferredCategories"
+            data-cy="preferredCategories"
+            formControlName="preferredCategories"
+          />
+          @if (preferredCategoriesRef.invalid && (preferredCategoriesRef.dirty || preferredCategoriesRef.touched)) {
+            <div>
+              @if (editForm.get('preferredCategories')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let eventPreferenceRef = editForm.get('eventPreference')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_eventPreference">Event Preference</label>
+          <input
+            type="text"
+            class="form-control"
+            name="eventPreference"
+            id="field_eventPreference"
+            data-cy="eventPreference"
+            formControlName="eventPreference"
+          />
+          @if (eventPreferenceRef.invalid && (eventPreferenceRef.dirty || eventPreferenceRef.touched)) {
+            <div>
+              @if (editForm.get('eventPreference')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let availableDaysRef = editForm.get('availableDays')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_availableDays">Available Days</label>
+          <input
+            type="text"
+            class="form-control"
+            name="availableDays"
+            id="field_availableDays"
+            data-cy="availableDays"
+            formControlName="availableDays"
+          />
+          @if (availableDaysRef.invalid && (availableDaysRef.dirty || availableDaysRef.touched)) {
+            <div>
+              @if (editForm.get('availableDays')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_selectionFactors">Selection Factors</label>
+          <input
+            type="text"
+            class="form-control"
+            name="selectionFactors"
+            id="field_selectionFactors"
+            data-cy="selectionFactors"
+            formControlName="selectionFactors"
+          />
+        </div>
+
+        @let createdAtRef = editForm.get('createdAt')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_createdAt">Created At</label>
+          <div class="d-flex">
+            <input
+              id="field_createdAt"
+              data-cy="createdAt"
+              type="datetime-local"
+              class="form-control"
+              name="createdAt"
+              formControlName="createdAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (createdAtRef.invalid && (createdAtRef.dirty || createdAtRef.touched)) {
+            <div>
+              @if (editForm.get('createdAt')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('createdAt')?.errors?.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lastUpdatedAt">Last Updated At</label>
+          <div class="d-flex">
+            <input
+              id="field_lastUpdatedAt"
+              data-cy="lastUpdatedAt"
+              type="datetime-local"
+              class="form-control"
+              name="lastUpdatedAt"
+              formControlName="lastUpdatedAt"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
