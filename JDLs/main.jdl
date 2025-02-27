@@ -1,5 +1,4 @@
 entity Society {
-  societyID Integer required         // Ensured consistent naming
   title String required
   tagline String
   description TextBlob
@@ -8,7 +7,7 @@ entity Society {
   societyPicture ImageBlob
   searchInfo String
   website String
-  active Boolean default True
+  active Boolean
   ratingAverage Float
   category SocietyCategory
   keywords TextBlob                   // TextBlob to allow multiple keywords
@@ -18,7 +17,6 @@ enum SocietyCategory {
 }
 
 entity SocialMediaProfile {
-  societyID Integer required          // A social media profile must belong to a society
   type SocialMediaPlatform required
   url String required
 }
@@ -28,15 +26,12 @@ enum SocialMediaPlatform {
 }
 
 entity SocietyFeedback {
-  societyID Integer required          // Related to Society
   comment TextBlob
   rating Float required               // Float for better calculations
   createdDate Instant
 }
 
 entity Event {
-  eventID Integer required
-  societyID Integer required
   title String required
   description String
   location String required
@@ -47,16 +42,11 @@ entity Event {
 }
 
 entity Session {
-  sessionID Integer required unique
-  userID String required
-  pageID Integer required
   startTime Instant required
   endTime Instant required
 }
 
 entity Page {
-  pageID Integer required unique
-  societyID Integer required
   pageURL String required
 }
 
@@ -65,17 +55,15 @@ entity TeamProUser {
   username String required unique
   email String required unique
   password String required
-  avatarUrl String
-  creationtime String
+  avatar ImageBlob
+  creationtime Instant
   activated Boolean required
   // normal, admin, developer (this authority only stands for global management)
   authority UserAuthorityType required
 }
 
 entity SocietyMembership {
-  userID String required
-  societyID Integer required         // Changed to Integer to match Society.societyID; no unique constraint here
-  joiningTime String
+  joiningTime Instant
   membership Boolean
   // normal, admin, owner
   societyrank UserSocietyAuthorityType required
@@ -90,7 +78,6 @@ enum UserSocietyAuthorityType {
 }
 
 entity Accessibility {
-  userID String required unique
   darkMode Boolean required
   highContrast Boolean required
   reducedMotion Boolean required
@@ -112,7 +99,6 @@ enum LandingPage {
 }
 
 entity UserPreferences {
-  userID String required
   preferredCategories String required
   eventPreference String required
   availableDays String required
@@ -128,8 +114,6 @@ entity Tag {
 }
 
 entity SearchEngine {
-  searchID Long required
-  userID String required
   query TextBlob required
   searchTime Instant required
   matchedSociety TextBlob
@@ -137,7 +121,6 @@ entity SearchEngine {
 }
 
 entity Admin {
-  adminID Long required
   adminName String required
   role UserRole required
   email String required unique
@@ -170,7 +153,7 @@ relationship OneToMany {
   Society{memberships} to SocietyMembership{society}
 }
 
-relationship OneToOne {
+relationship ManyToOne {
   TeamProUser{accessibility} to Accessibility{user}
 }
 
