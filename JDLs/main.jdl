@@ -70,7 +70,6 @@ entity TeamProUser {
 
 entity SocietyMembership {
   userID String required
-  societyID Integer required         // Changed to Integer to match Society.societyID; no unique constraint here
   joiningTime String
   membership Boolean
   // normal, admin, owner
