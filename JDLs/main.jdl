@@ -52,7 +52,6 @@ entity Session {
 
 entity Page {
   pageID Integer required unique
-  societyID Integer required
   pageURL String required
 }
 
