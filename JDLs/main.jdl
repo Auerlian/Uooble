@@ -8,7 +8,7 @@ entity Society {
   societyPicture ImageBlob
   searchInfo String
   website String
-  active Boolean default True
+  active Boolean
   ratingAverage Float
   category SocietyCategory
   keywords TextBlob                   // TextBlob to allow multiple keywords
