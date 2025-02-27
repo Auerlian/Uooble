@@ -1,5 +1,4 @@
 entity Society {
-  societyID Integer required         // Ensured consistent naming
   title String required
   tagline String
   description TextBlob
@@ -33,7 +32,6 @@ entity SocietyFeedback {
 }
 
 entity Event {
-  eventID Integer required
   title String required
   description String
   location String required
@@ -44,13 +42,11 @@ entity Event {
 }
 
 entity Session {
-  sessionID Integer required unique
   startTime Instant required
   endTime Instant required
 }
 
 entity Page {
-  pageID Integer required unique
   pageURL String required
 }
 
@@ -82,7 +78,6 @@ enum UserSocietyAuthorityType {
 }
 
 entity Accessibility {
-  userID String required unique
   darkMode Boolean required
   highContrast Boolean required
   reducedMotion Boolean required
@@ -104,7 +99,6 @@ enum LandingPage {
 }
 
 entity UserPreferences {
-  userID String required
   preferredCategories String required
   eventPreference String required
   availableDays String required
@@ -120,7 +114,6 @@ entity Tag {
 }
 
 entity SearchEngine {
-  searchID Long required
   query TextBlob required
   searchTime Instant required
   matchedSociety TextBlob
@@ -128,7 +121,6 @@ entity SearchEngine {
 }
 
 entity Admin {
-  adminID Long required
   adminName String required
   role UserRole required
   email String required unique
