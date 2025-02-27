@@ -55,7 +55,7 @@ entity TeamProUser {
   username String required unique
   email String required unique
   password String required
-  avatarUrl String
+  avatar ImageBlob
   creationtime String
   activated Boolean required
   // normal, admin, developer (this authority only stands for global management)
