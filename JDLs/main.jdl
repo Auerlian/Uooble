@@ -63,7 +63,7 @@ entity TeamProUser {
 }
 
 entity SocietyMembership {
-  joiningTime String
+  joiningTime Instant
   membership Boolean
   // normal, admin, owner
   societyrank UserSocietyAuthorityType required
