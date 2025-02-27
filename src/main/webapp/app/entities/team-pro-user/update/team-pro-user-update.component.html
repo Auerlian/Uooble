@@ -1,0 +1,203 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-team-pro-user-heading" data-cy="TeamProUserCreateUpdateHeading">Create or edit a Team Pro User</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let userIDRef = editForm.get('userID')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_userID">User ID</label>
+          <input type="text" class="form-control" name="userID" id="field_userID" data-cy="userID" formControlName="userID" />
+          @if (userIDRef.invalid && (userIDRef.dirty || userIDRef.touched)) {
+            <div>
+              @if (editForm.get('userID')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let usernameRef = editForm.get('username')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_username">Username</label>
+          <input type="text" class="form-control" name="username" id="field_username" data-cy="username" formControlName="username" />
+          @if (usernameRef.invalid && (usernameRef.dirty || usernameRef.touched)) {
+            <div>
+              @if (editForm.get('username')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let emailRef = editForm.get('email')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+          @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+            <div>
+              @if (editForm.get('email')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let passwordRef = editForm.get('password')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_password">Password</label>
+          <input type="text" class="form-control" name="password" id="field_password" data-cy="password" formControlName="password" />
+          @if (passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)) {
+            <div>
+              @if (editForm.get('password')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let avatarRef = editForm.get('avatar')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_avatar">Avatar</label>
+          <div>
+            @if (avatarRef.value) {
+              <img
+                [src]="'data:' + editForm.get('avatarContentType')!.value + ';base64,' + avatarRef.value"
+                style="max-height: 100px"
+                alt="teamProUser"
+              />
+            }
+            @if (avatarRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('avatarContentType')!.value }}, {{ byteSize(avatarRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('avatar', 'avatarContentType', 'file_avatar')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input type="file" id="file_avatar" data-cy="avatar" (change)="setFileData($event, 'avatar', true)" accept="image/*" />
+          </div>
+          <input type="hidden" class="form-control" name="avatar" id="field_avatar" data-cy="avatar" formControlName="avatar" />
+          <input
+            type="hidden"
+            class="form-control"
+            name="avatarContentType"
+            id="field_avatarContentType"
+            formControlName="avatarContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_creationtime">Creationtime</label>
+          <div class="d-flex">
+            <input
+              id="field_creationtime"
+              data-cy="creationtime"
+              type="datetime-local"
+              class="form-control"
+              name="creationtime"
+              formControlName="creationtime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let activatedRef = editForm.get('activated')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_activated">Activated</label>
+          <input type="checkbox" class="form-check" name="activated" id="field_activated" data-cy="activated" formControlName="activated" />
+          @if (activatedRef.invalid && (activatedRef.dirty || activatedRef.touched)) {
+            <div>
+              @if (editForm.get('activated')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let authorityRef = editForm.get('authority')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_authority">Authority</label>
+          <select class="form-control" name="authority" formControlName="authority" id="field_authority" data-cy="authority">
+            <option [ngValue]="null"></option>
+            @for (userAuthorityType of userAuthorityTypeValues; track $index) {
+              <option [value]="userAuthorityType">
+                {{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[userAuthorityType] }}
+              </option>
+            }
+          </select>
+          @if (authorityRef.invalid && (authorityRef.dirty || authorityRef.touched)) {
+            <div>
+              @if (editForm.get('authority')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_preferences">Preferences</label>
+          <select
+            class="form-control"
+            id="field_preferences"
+            data-cy="preferences"
+            name="preferences"
+            formControlName="preferences"
+            [compareWith]="compareUserPreferences"
+          >
+            <option [ngValue]="null"></option>
+            @for (userPreferencesOption of preferencesCollection; track $index) {
+              <option [ngValue]="userPreferencesOption">{{ userPreferencesOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_accessibility">Accessibility</label>
+          <select
+            class="form-control"
+            id="field_accessibility"
+            data-cy="accessibility"
+            name="accessibility"
+            formControlName="accessibility"
+            [compareWith]="compareAccessibility"
+          >
+            <option [ngValue]="null"></option>
+            @for (accessibilityOption of accessibilitiesSharedCollection; track $index) {
+              <option [ngValue]="accessibilityOption">{{ accessibilityOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

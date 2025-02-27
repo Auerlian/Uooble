@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (teamProUser(); as teamProUserRef) {
+      <div>
+        <h2 data-cy="teamProUserDetailsHeading"><span>Team Pro User</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.id }}</span>
+          </dd>
+          <dt><span>User ID</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.userID }}</span>
+          </dd>
+          <dt><span>Username</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.username }}</span>
+          </dd>
+          <dt><span>Email</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.email }}</span>
+          </dd>
+          <dt><span>Password</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.password }}</span>
+          </dd>
+          <dt><span>Avatar</span></dt>
+          <dd>
+            @if (teamProUserRef.avatar) {
+              <div>
+                <a (click)="openFile(teamProUserRef.avatar ?? '', teamProUserRef.avatarContentType)">
+                  <img
+                    [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
+                    style="max-width: 100%"
+                    alt="teamProUser"
+                  />
+                </a>
+                {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span>Creationtime</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.creationtime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Activated</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.activated }}</span>
+          </dd>
+          <dt><span>Authority</span></dt>
+          <dd>
+            <span>{{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[teamProUserRef.authority ?? 'null'] }}</span>
+          </dd>
+          <dt><span>Preferences</span></dt>
+          <dd>
+            @if (teamProUser()!.preferences) {
+              <div>
+                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span>Accessibility</span></dt>
+          <dd>
+            @if (teamProUser()!.accessibility) {
+              <div>
+                <a [routerLink]="['/accessibility', teamProUser()!.accessibility?.id, 'view']">{{ teamProUserRef.accessibility?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/team-pro-user', teamProUserRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

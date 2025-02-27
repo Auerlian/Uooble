@@ -1,0 +1,210 @@
+package bham.team.web.rest;
+
+import bham.team.domain.TeamProUser;
+import bham.team.repository.TeamProUserRepository;
+import bham.team.web.rest.errors.BadRequestAlertException;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.StreamSupport;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.*;
+import tech.jhipster.web.util.HeaderUtil;
+import tech.jhipster.web.util.ResponseUtil;
+
+/**
+ * REST controller for managing {@link bham.team.domain.TeamProUser}.
+ */
+@RestController
+@RequestMapping("/api/team-pro-users")
+@Transactional
+public class TeamProUserResource {
+
+    private static final Logger LOG = LoggerFactory.getLogger(TeamProUserResource.class);
+
+    private static final String ENTITY_NAME = "teamProUser";
+
+    @Value("${jhipster.clientApp.name}")
+    private String applicationName;
+
+    private final TeamProUserRepository teamProUserRepository;
+
+    public TeamProUserResource(TeamProUserRepository teamProUserRepository) {
+        this.teamProUserRepository = teamProUserRepository;
+    }
+
+    /**
+     * {@code POST  /team-pro-users} : Create a new teamProUser.
+     *
+     * @param teamProUser the teamProUser to create.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new teamProUser, or with status {@code 400 (Bad Request)} if the teamProUser has already an ID.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PostMapping("")
+    public ResponseEntity<TeamProUser> createTeamProUser(@Valid @RequestBody TeamProUser teamProUser) throws URISyntaxException {
+        LOG.debug("REST request to save TeamProUser : {}", teamProUser);
+        if (teamProUser.getId() != null) {
+            throw new BadRequestAlertException("A new teamProUser cannot already have an ID", ENTITY_NAME, "idexists");
+        }
+        teamProUser = teamProUserRepository.save(teamProUser);
+        return ResponseEntity.created(new URI("/api/team-pro-users/" + teamProUser.getId()))
+            .headers(HeaderUtil.createEntityCreationAlert(applicationName, false, ENTITY_NAME, teamProUser.getId().toString()))
+            .body(teamProUser);
+    }
+
+    /**
+     * {@code PUT  /team-pro-users/:id} : Updates an existing teamProUser.
+     *
+     * @param id the id of the teamProUser to save.
+     * @param teamProUser the teamProUser to update.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated teamProUser,
+     * or with status {@code 400 (Bad Request)} if the teamProUser is not valid,
+     * or with status {@code 500 (Internal Server Error)} if the teamProUser couldn't be updated.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PutMapping("/{id}")
+    public ResponseEntity<TeamProUser> updateTeamProUser(
+        @PathVariable(value = "id", required = false) final Long id,
+        @Valid @RequestBody TeamProUser teamProUser
+    ) throws URISyntaxException {
+        LOG.debug("REST request to update TeamProUser : {}, {}", id, teamProUser);
+        if (teamProUser.getId() == null) {
+            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+        }
+        if (!Objects.equals(id, teamProUser.getId())) {
+            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
+        }
+
+        if (!teamProUserRepository.existsById(id)) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        teamProUser = teamProUserRepository.save(teamProUser);
+        return ResponseEntity.ok()
+            .headers(HeaderUtil.createEntityUpdateAlert(applicationName, false, ENTITY_NAME, teamProUser.getId().toString()))
+            .body(teamProUser);
+    }
+
+    /**
+     * {@code PATCH  /team-pro-users/:id} : Partial updates given fields of an existing teamProUser, field will ignore if it is null
+     *
+     * @param id the id of the teamProUser to save.
+     * @param teamProUser the teamProUser to update.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated teamProUser,
+     * or with status {@code 400 (Bad Request)} if the teamProUser is not valid,
+     * or with status {@code 404 (Not Found)} if the teamProUser is not found,
+     * or with status {@code 500 (Internal Server Error)} if the teamProUser couldn't be updated.
+     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     */
+    @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    public ResponseEntity<TeamProUser> partialUpdateTeamProUser(
+        @PathVariable(value = "id", required = false) final Long id,
+        @NotNull @RequestBody TeamProUser teamProUser
+    ) throws URISyntaxException {
+        LOG.debug("REST request to partial update TeamProUser partially : {}, {}", id, teamProUser);
+        if (teamProUser.getId() == null) {
+            throw new BadRequestAlertException("Invalid id", ENTITY_NAME, "idnull");
+        }
+        if (!Objects.equals(id, teamProUser.getId())) {
+            throw new BadRequestAlertException("Invalid ID", ENTITY_NAME, "idinvalid");
+        }
+
+        if (!teamProUserRepository.existsById(id)) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        Optional<TeamProUser> result = teamProUserRepository
+            .findById(teamProUser.getId())
+            .map(existingTeamProUser -> {
+                if (teamProUser.getUserID() != null) {
+                    existingTeamProUser.setUserID(teamProUser.getUserID());
+                }
+                if (teamProUser.getUsername() != null) {
+                    existingTeamProUser.setUsername(teamProUser.getUsername());
+                }
+                if (teamProUser.getEmail() != null) {
+                    existingTeamProUser.setEmail(teamProUser.getEmail());
+                }
+                if (teamProUser.getPassword() != null) {
+                    existingTeamProUser.setPassword(teamProUser.getPassword());
+                }
+                if (teamProUser.getAvatar() != null) {
+                    existingTeamProUser.setAvatar(teamProUser.getAvatar());
+                }
+                if (teamProUser.getAvatarContentType() != null) {
+                    existingTeamProUser.setAvatarContentType(teamProUser.getAvatarContentType());
+                }
+                if (teamProUser.getCreationtime() != null) {
+                    existingTeamProUser.setCreationtime(teamProUser.getCreationtime());
+                }
+                if (teamProUser.getActivated() != null) {
+                    existingTeamProUser.setActivated(teamProUser.getActivated());
+                }
+                if (teamProUser.getAuthority() != null) {
+                    existingTeamProUser.setAuthority(teamProUser.getAuthority());
+                }
+
+                return existingTeamProUser;
+            })
+            .map(teamProUserRepository::save);
+
+        return ResponseUtil.wrapOrNotFound(
+            result,
+            HeaderUtil.createEntityUpdateAlert(applicationName, false, ENTITY_NAME, teamProUser.getId().toString())
+        );
+    }
+
+    /**
+     * {@code GET  /team-pro-users} : get all the teamProUsers.
+     *
+     * @param filter the filter of the request.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of teamProUsers in body.
+     */
+    @GetMapping("")
+    public List<TeamProUser> getAllTeamProUsers(@RequestParam(name = "filter", required = false) String filter) {
+        if ("admin-is-null".equals(filter)) {
+            LOG.debug("REST request to get all TeamProUsers where admin is null");
+            return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
+                .filter(teamProUser -> teamProUser.getAdmin() == null)
+                .toList();
+        }
+        LOG.debug("REST request to get all TeamProUsers");
+        return teamProUserRepository.findAll();
+    }
+
+    /**
+     * {@code GET  /team-pro-users/:id} : get the "id" teamProUser.
+     *
+     * @param id the id of the teamProUser to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the teamProUser, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<TeamProUser> getTeamProUser(@PathVariable("id") Long id) {
+        LOG.debug("REST request to get TeamProUser : {}", id);
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findById(id);
+        return ResponseUtil.wrapOrNotFound(teamProUser);
+    }
+
+    /**
+     * {@code DELETE  /team-pro-users/:id} : delete the "id" teamProUser.
+     *
+     * @param id the id of the teamProUser to delete.
+     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
+     */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteTeamProUser(@PathVariable("id") Long id) {
+        LOG.debug("REST request to delete TeamProUser : {}", id);
+        teamProUserRepository.deleteById(id);
+        return ResponseEntity.noContent()
+            .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
+            .build();
+    }
+}

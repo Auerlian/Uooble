@@ -1,0 +1,105 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-search-engine-heading" data-cy="SearchEngineCreateUpdateHeading">Create or edit a Search Engine</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let queryRef = editForm.get('query')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_query">Query</label>
+          <textarea class="form-control" name="query" id="field_query" data-cy="query" formControlName="query"></textarea>
+          @if (queryRef.invalid && (queryRef.dirty || queryRef.touched)) {
+            <div>
+              @if (editForm.get('query')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let searchTimeRef = editForm.get('searchTime')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_searchTime">Search Time</label>
+          <div class="d-flex">
+            <input
+              id="field_searchTime"
+              data-cy="searchTime"
+              type="datetime-local"
+              class="form-control"
+              name="searchTime"
+              formControlName="searchTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (searchTimeRef.invalid && (searchTimeRef.dirty || searchTimeRef.touched)) {
+            <div>
+              @if (editForm.get('searchTime')?.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('searchTime')?.errors?.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_matchedSociety">Matched Society</label>
+          <textarea
+            class="form-control"
+            name="matchedSociety"
+            id="field_matchedSociety"
+            data-cy="matchedSociety"
+            formControlName="matchedSociety"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_matchedEvents">Matched Events</label>
+          <textarea
+            class="form-control"
+            name="matchedEvents"
+            id="field_matchedEvents"
+            data-cy="matchedEvents"
+            formControlName="matchedEvents"
+          ></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_user">User</label>
+          <select class="form-control" id="field_user" data-cy="user" name="user" formControlName="user" [compareWith]="compareTeamProUser">
+            <option [ngValue]="null"></option>
+            @for (teamProUserOption of teamProUsersSharedCollection; track $index) {
+              <option [ngValue]="teamProUserOption">{{ teamProUserOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

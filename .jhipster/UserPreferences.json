@@ -1,0 +1,47 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112010"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "preferredCategories",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "eventPreference",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "availableDays",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "selectionFactors",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "lastUpdatedAt",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "UserPreferences",
+  "relationships": [
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "preferences",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

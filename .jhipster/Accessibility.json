@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112009"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "darkMode",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "highContrast",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "reducedMotion",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "landingPage",
+      "fieldType": "LandingPage",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HOME,SOCIETIES,QUIZ,ADMIN,ANALYTICS"
+    },
+    {
+      "fieldName": "language",
+      "fieldType": "Language",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ENGLISH,SPANISH,FRENCH,CHINESE"
+    },
+    {
+      "fieldName": "fontSize",
+      "fieldType": "FontSize",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "SMALL,DEFAULT,LARGE"
+    }
+  ],
+  "name": "Accessibility",
+  "relationships": [
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "accessibility",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no"
+}

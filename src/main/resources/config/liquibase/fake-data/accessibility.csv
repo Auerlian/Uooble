@@ -1,0 +1,11 @@
+id;dark_mode;high_contrast;reduced_motion;landing_page;language;font_size
+1;true;false;true;HOME;ENGLISH;LARGE
+2;true;true;false;ANALYTICS;SPANISH;SMALL
+3;false;true;true;HOME;ENGLISH;LARGE
+4;false;false;true;ANALYTICS;SPANISH;SMALL
+5;true;true;true;ANALYTICS;SPANISH;LARGE
+6;false;true;false;ADMIN;FRENCH;SMALL
+7;true;false;true;ANALYTICS;ENGLISH;DEFAULT
+8;false;true;true;QUIZ;SPANISH;LARGE
+9;true;false;false;ADMIN;SPANISH;LARGE
+10;true;true;false;QUIZ;FRENCH;DEFAULT

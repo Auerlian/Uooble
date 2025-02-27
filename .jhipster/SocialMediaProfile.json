@@ -1,0 +1,30 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112002"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "type",
+      "fieldType": "SocialMediaPlatform",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DISCORD,INSTAGRAM,FACEBOOK,TWITTER,WHATSAPP,YOUTUBE,OTHER"
+    },
+    {
+      "fieldName": "url",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "SocialMediaProfile",
+  "relationships": [
+    {
+      "otherEntityName": "society",
+      "otherEntityRelationshipName": "socialMediaProfiles",
+      "relationshipName": "society",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

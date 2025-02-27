@@ -17,7 +17,30 @@
     <property name="datetimeType" value="datetime" dbms="postgresql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112001_added_entity_Society.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112002_added_entity_SocialMediaProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112003_added_entity_SocietyFeedback.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112004_added_entity_Event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112005_added_entity_Session.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112006_added_entity_Page.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112007_added_entity_TeamProUser.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112008_added_entity_SocietyMembership.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112009_added_entity_Accessibility.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112010_added_entity_UserPreferences.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112011_added_entity_Tag.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112012_added_entity_SearchEngine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112013_added_entity_Admin.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20250227112001_added_entity_constraints_Society.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112002_added_entity_constraints_SocialMediaProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112003_added_entity_constraints_SocietyFeedback.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112004_added_entity_constraints_Event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112005_added_entity_constraints_Session.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112006_added_entity_constraints_Page.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112007_added_entity_constraints_TeamProUser.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112008_added_entity_constraints_SocietyMembership.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112012_added_entity_constraints_SearchEngine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250227112013_added_entity_constraints_Admin.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

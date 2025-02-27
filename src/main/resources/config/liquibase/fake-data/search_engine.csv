@@ -1,0 +1,11 @@
+id;query;search_time;matched_society;matched_events
+1;../fake-data/blob/hipster.txt;2025-02-27T00:18:30;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+2;../fake-data/blob/hipster.txt;2025-02-26T11:46:45;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+3;../fake-data/blob/hipster.txt;2025-02-27T10:34:21;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+4;../fake-data/blob/hipster.txt;2025-02-26T23:11:04;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+5;../fake-data/blob/hipster.txt;2025-02-26T14:18:37;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+6;../fake-data/blob/hipster.txt;2025-02-27T07:29:36;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+7;../fake-data/blob/hipster.txt;2025-02-26T23:47:05;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+8;../fake-data/blob/hipster.txt;2025-02-27T00:22:20;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+9;../fake-data/blob/hipster.txt;2025-02-27T03:33:40;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt
+10;../fake-data/blob/hipster.txt;2025-02-27T01:44:03;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt

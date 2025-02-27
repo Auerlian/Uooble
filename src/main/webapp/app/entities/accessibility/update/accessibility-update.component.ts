@@ -1,0 +1,83 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { HttpResponse } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
+import { finalize } from 'rxjs/operators';
+
+import SharedModule from 'app/shared/shared.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
+import { LandingPage } from 'app/entities/enumerations/landing-page.model';
+import { Language } from 'app/entities/enumerations/language.model';
+import { FontSize } from 'app/entities/enumerations/font-size.model';
+import { AccessibilityService } from '../service/accessibility.service';
+import { IAccessibility } from '../accessibility.model';
+import { AccessibilityFormGroup, AccessibilityFormService } from './accessibility-form.service';
+
+@Component({
+  standalone: true,
+  selector: 'jhi-accessibility-update',
+  templateUrl: './accessibility-update.component.html',
+  imports: [SharedModule, FormsModule, ReactiveFormsModule],
+})
+export class AccessibilityUpdateComponent implements OnInit {
+  isSaving = false;
+  accessibility: IAccessibility | null = null;
+  landingPageValues = Object.keys(LandingPage);
+  languageValues = Object.keys(Language);
+  fontSizeValues = Object.keys(FontSize);
+
+  protected accessibilityService = inject(AccessibilityService);
+  protected accessibilityFormService = inject(AccessibilityFormService);
+  protected activatedRoute = inject(ActivatedRoute);
+
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  editForm: AccessibilityFormGroup = this.accessibilityFormService.createAccessibilityFormGroup();
+
+  ngOnInit(): void {
+    this.activatedRoute.data.subscribe(({ accessibility }) => {
+      this.accessibility = accessibility;
+      if (accessibility) {
+        this.updateForm(accessibility);
+      }
+    });
+  }
+
+  previousState(): void {
+    window.history.back();
+  }
+
+  save(): void {
+    this.isSaving = true;
+    const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
+    if (accessibility.id !== null) {
+      this.subscribeToSaveResponse(this.accessibilityService.update(accessibility));
+    } else {
+      this.subscribeToSaveResponse(this.accessibilityService.create(accessibility));
+    }
+  }
+
+  protected subscribeToSaveResponse(result: Observable<HttpResponse<IAccessibility>>): void {
+    result.pipe(finalize(() => this.onSaveFinalize())).subscribe({
+      next: () => this.onSaveSuccess(),
+      error: () => this.onSaveError(),
+    });
+  }
+
+  protected onSaveSuccess(): void {
+    this.previousState();
+  }
+
+  protected onSaveError(): void {
+    // Api for inheritance.
+  }
+
+  protected onSaveFinalize(): void {
+    this.isSaving = false;
+  }
+
+  protected updateForm(accessibility: IAccessibility): void {
+    this.accessibility = accessibility;
+    this.accessibilityFormService.resetForm(this.editForm, accessibility);
+  }
+}

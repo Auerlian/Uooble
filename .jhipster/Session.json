@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112005"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "startTime",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "endTime",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Session",
+  "relationships": [
+    {
+      "otherEntityName": "page",
+      "relationshipName": "page",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "sessions",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

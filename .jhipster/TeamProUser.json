@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112007"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "userID",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "username",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "password",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "avatar",
+      "fieldType": "ImageBlob"
+    },
+    {
+      "fieldName": "creationtime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "activated",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "authority",
+      "fieldType": "UserAuthorityType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NORMAL,ADMIN,DEVELOPER"
+    }
+  ],
+  "name": "TeamProUser",
+  "relationships": [
+    {
+      "otherEntityName": "userPreferences",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "preferences",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "session",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "sessions",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "searchEngine",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "searches",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "societyMembership",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "memberships",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "accessibility",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "accessibility",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

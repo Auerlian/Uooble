@@ -1,0 +1,116 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (society(); as societyRef) {
+      <div>
+        <h2 data-cy="societyDetailsHeading"><span>Society</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ societyRef.id }}</span>
+          </dd>
+          <dt><span>Title</span></dt>
+          <dd>
+            <span>{{ societyRef.title }}</span>
+          </dd>
+          <dt><span>Tagline</span></dt>
+          <dd>
+            <span>{{ societyRef.tagline }}</span>
+          </dd>
+          <dt><span>Description</span></dt>
+          <dd>
+            <span>{{ societyRef.description }}</span>
+          </dd>
+          <dt><span>Email</span></dt>
+          <dd>
+            <span>{{ societyRef.email }}</span>
+          </dd>
+          <dt><span>Logo</span></dt>
+          <dd>
+            @if (societyRef.logo) {
+              <div>
+                <a (click)="openFile(societyRef.logo ?? '', societyRef.logoContentType)">
+                  <img [src]="'data:' + societyRef.logoContentType + ';base64,' + societyRef.logo" style="max-width: 100%" alt="society" />
+                </a>
+                {{ societyRef.logoContentType }}, {{ byteSize(societyRef.logo ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span>Society Picture</span></dt>
+          <dd>
+            @if (societyRef.societyPicture) {
+              <div>
+                <a (click)="openFile(societyRef.societyPicture ?? '', societyRef.societyPictureContentType)">
+                  <img
+                    [src]="'data:' + societyRef.societyPictureContentType + ';base64,' + societyRef.societyPicture"
+                    style="max-width: 100%"
+                    alt="society"
+                  />
+                </a>
+                {{ societyRef.societyPictureContentType }}, {{ byteSize(societyRef.societyPicture ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span>Search Info</span></dt>
+          <dd>
+            <span>{{ societyRef.searchInfo }}</span>
+          </dd>
+          <dt><span>Website</span></dt>
+          <dd>
+            <span>{{ societyRef.website }}</span>
+          </dd>
+          <dt><span>Active</span></dt>
+          <dd>
+            <span>{{ societyRef.active }}</span>
+          </dd>
+          <dt><span>Rating Average</span></dt>
+          <dd>
+            <span>{{ societyRef.ratingAverage }}</span>
+          </dd>
+          <dt><span>Category</span></dt>
+          <dd>
+            <span>{{
+              {
+                null: '',
+                ACADEMIC: 'ACADEMIC',
+                SPORTS: 'SPORTS',
+                HOBBY: 'HOBBY',
+                POLITICAL: 'POLITICAL',
+                CAREER: 'CAREER',
+                IDENTITY: 'IDENTITY',
+                OTHER: 'OTHER',
+              }[societyRef.category ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span>Keywords</span></dt>
+          <dd>
+            <span>{{ societyRef.keywords }}</span>
+          </dd>
+          <dt><span>Tags</span></dt>
+          <dd>
+            @for (tags of societyRef.tags; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/society', societyRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

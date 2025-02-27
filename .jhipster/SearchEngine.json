@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112012"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "query",
+      "fieldType": "TextBlob",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "searchTime",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "matchedSociety",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "matchedEvents",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "SearchEngine",
+  "relationships": [
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "searches",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}
