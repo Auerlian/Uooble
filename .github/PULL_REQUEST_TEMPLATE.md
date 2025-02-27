@@ -22,6 +22,7 @@
 - [ ] Frontend (UI/UX, components, styles)
 - [ ] Backend (APIs, database, services)
 - [ ] JDL (JHipster Domain Language)
+- [ ] Other: <!-- Insert here -->
 
 ## 📌 What type of PR is this? (Check all applicable)
 
@@ -32,6 +33,7 @@
 - [ ] 📝 Documentation Update (README, docs, comments)
 - [ ] ✅ Adding Tests (Unit, integration, e2e tests)
 - [ ] 🔄 CI/CD Update (GitHub Actions, pipelines, deployments)
+- [ ] Other: <!-- Insert here -->
 
 ## 📖 Description
 
