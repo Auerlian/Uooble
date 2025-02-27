@@ -27,7 +27,6 @@ enum SocialMediaPlatform {
 }
 
 entity SocietyFeedback {
-  societyID Integer required          // Related to Society
   comment TextBlob
   rating Float required               // Float for better calculations
   createdDate Instant
