@@ -34,7 +34,6 @@ entity SocietyFeedback {
 
 entity Event {
   eventID Integer required
-  societyID Integer required
   title String required
   description String
   location String required
