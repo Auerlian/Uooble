@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (userPreferences(); as userPreferencesRef) {
+      <div>
+        <h2 data-cy="userPreferencesDetailsHeading"><span>User Preferences</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.id }}</span>
+          </dd>
+          <dt><span>User Id</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.userId }}</span>
+          </dd>
+          <dt><span>Preferred Categories</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.preferredCategories }}</span>
+          </dd>
+          <dt><span>Event Preference</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.eventPreference }}</span>
+          </dd>
+          <dt><span>Available Days</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.availableDays }}</span>
+          </dd>
+          <dt><span>Selection Factors</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.selectionFactors }}</span>
+          </dd>
+          <dt><span>Created At</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Last Updated At</span></dt>
+          <dd>
+            <span>{{ userPreferencesRef.lastUpdatedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Tags</span></dt>
+          <dd>
+            @for (tags of userPreferencesRef.tags; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.label }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/user-preferences', userPreferencesRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
