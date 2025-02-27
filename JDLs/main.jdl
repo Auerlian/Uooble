@@ -125,7 +125,6 @@ entity Tag {
 
 entity SearchEngine {
   searchID Long required
-  userID String required
   query TextBlob required
   searchTime Instant required
   matchedSociety TextBlob
