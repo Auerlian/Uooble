@@ -1,5 +1,5 @@
-import { Component, input } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, input, inject } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
@@ -15,7 +15,13 @@ import { IAccessibility } from '../accessibility.model';
 export class AccessibilityDetailComponent {
   accessibility = input<IAccessibility | null>(null);
 
+  private readonly router = inject(Router);
+
   previousState(): void {
     window.history.back();
+  }
+
+  gohome(): void {
+    this.router.navigate(['/']);
   }
 }
