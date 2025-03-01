@@ -2,8 +2,8 @@
 .switch {
   position: relative;
   display: inline-block;
-  width: 34px;
-  height: 20px;
+  width: 68px;
+  height: 34px;
 }
 
 .switch input {
@@ -27,8 +27,8 @@
 .slider:before {
   position: absolute;
   content: '';
-  height: 14px;
-  width: 14px;
+  height: 28px;
+  width: 28px;
   left: 3px;
   bottom: 3px;
   background-color: white;
@@ -41,7 +41,21 @@ input:checked + .slider {
 }
 
 input:checked + .slider:before {
-  transform: translateX(14px);
+  transform: translateX(34px);
 }
-
 // END CSS for Sliders
+// CSS for Navtrail
+.navtrail {
+  font-weight: bold;
+  font-size: xx-large;
+}
+// END CSS for Navtrail
+// CSS for Rounded Box
+.shadow-box {
+  background-color: #fff; /* Background color of the square */
+  border-radius: 15px; /* Rounded edges */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Drop shadow */
+  padding: 20px; /* Optional padding inside the box */
+  margin: 20px auto; /* Center the box horizontally */
+}
+// END CSS for Rounded Box
