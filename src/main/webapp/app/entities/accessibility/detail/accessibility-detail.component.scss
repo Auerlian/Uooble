@@ -64,4 +64,9 @@ dt {
 }
 dd {
   margin-top: auto;
+  border-bottom: none !important;
+}
+dl {
+  width: fit-content;
+  margin: 0 auto;
 }
