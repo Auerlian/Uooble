@@ -17,15 +17,24 @@
           </dd>
           <dt><span>Dark Mode</span></dt>
           <dd>
-            <span>{{ accessibilityRef.darkMode }}</span>
+            <label class="switch">
+              <input type="checkbox" [checked]="accessibilityRef.darkMode" disabled />
+              <span class="slider round"></span>
+            </label>
           </dd>
           <dt><span>High Contrast</span></dt>
           <dd>
-            <span>{{ accessibilityRef.highContrast }}</span>
+            <label class="switch">
+              <input type="checkbox" [checked]="accessibilityRef.highContrast" disabled />
+              <span class="slider round"></span>
+            </label>
           </dd>
           <dt><span>Reduced Motion</span></dt>
           <dd>
-            <span>{{ accessibilityRef.reducedMotion }}</span>
+            <label class="switch">
+              <input type="checkbox" [checked]="accessibilityRef.reducedMotion" disabled />
+              <span class="slider round"></span>
+            </label>
           </dd>
           <dt><span>Landing Page</span></dt>
           <dd>

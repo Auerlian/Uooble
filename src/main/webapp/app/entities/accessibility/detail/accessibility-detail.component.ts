@@ -9,6 +9,7 @@ import { IAccessibility } from '../accessibility.model';
   standalone: true,
   selector: 'jhi-accessibility-detail',
   templateUrl: './accessibility-detail.component.html',
+  styleUrl: './accessibility-detail.component.scss',
   imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe],
 })
 export class AccessibilityDetailComponent {
