@@ -336,7 +336,7 @@ class AdminResourceIT {
         Admin partialUpdatedAdmin = new Admin();
         partialUpdatedAdmin.setId(admin.getId());
 
-        partialUpdatedAdmin.createdAt(UPDATED_CREATED_AT);
+        partialUpdatedAdmin.role(UPDATED_ROLE).createdAt(UPDATED_CREATED_AT);
 
         restAdminMockMvc
             .perform(

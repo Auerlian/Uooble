@@ -71,10 +71,10 @@ describe('TeamProUser Management Update Component', () => {
 
     it('Should call preferences query and add missing value', () => {
       const teamProUser: ITeamProUser = { id: 456 };
-      const preferences: IUserPreferences = { id: 9074 };
+      const preferences: IUserPreferences = { id: 13141 };
       teamProUser.preferences = preferences;
 
-      const preferencesCollection: IUserPreferences[] = [{ id: 25672 }];
+      const preferencesCollection: IUserPreferences[] = [{ id: 25993 }];
       jest.spyOn(userPreferencesService, 'query').mockReturnValue(of(new HttpResponse({ body: preferencesCollection })));
       const expectedCollection: IUserPreferences[] = [preferences, ...preferencesCollection];
       jest.spyOn(userPreferencesService, 'addUserPreferencesToCollectionIfMissing').mockReturnValue(expectedCollection);

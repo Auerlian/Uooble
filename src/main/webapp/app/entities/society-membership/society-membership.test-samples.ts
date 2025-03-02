@@ -3,25 +3,24 @@ import dayjs from 'dayjs/esm';
 import { ISocietyMembership, NewSocietyMembership } from './society-membership.model';
 
 export const sampleWithRequiredData: ISocietyMembership = {
-  id: 807,
-  societyrank: 'OWNER',
-};
-
-export const sampleWithPartialData: ISocietyMembership = {
-  id: 3284,
-  joiningTime: dayjs('2025-02-27T10:03'),
-  societyrank: 'NORMAL',
-};
-
-export const sampleWithFullData: ISocietyMembership = {
-  id: 13775,
-  joiningTime: dayjs('2025-02-26T12:37'),
-  membership: false,
+  id: 25630,
   societyrank: 'ADMIN',
 };
 
-export const sampleWithNewData: NewSocietyMembership = {
+export const sampleWithPartialData: ISocietyMembership = {
+  id: 30651,
   societyrank: 'OWNER',
+};
+
+export const sampleWithFullData: ISocietyMembership = {
+  id: 13161,
+  joiningTime: dayjs('2025-02-27T11:01'),
+  membership: false,
+  societyrank: 'NORMAL',
+};
+
+export const sampleWithNewData: NewSocietyMembership = {
+  societyrank: 'ADMIN',
   id: null,
 };
 

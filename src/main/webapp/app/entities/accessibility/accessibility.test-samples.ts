@@ -1,42 +1,42 @@
 import { IAccessibility, NewAccessibility } from './accessibility.model';
 
 export const sampleWithRequiredData: IAccessibility = {
-  id: 25409,
+  id: 18718,
   darkMode: true,
   highContrast: true,
   reducedMotion: true,
-  landingPage: 'QUIZ',
-  language: 'CHINESE',
-  fontSize: 'LARGE',
+  landingPage: 'ANALYTICS',
+  language: 'ENGLISH',
+  fontSize: 'SMALL',
 };
 
 export const sampleWithPartialData: IAccessibility = {
-  id: 11191,
+  id: 6542,
   darkMode: false,
   highContrast: false,
   reducedMotion: false,
   landingPage: 'ANALYTICS',
-  language: 'SPANISH',
+  language: 'ENGLISH',
   fontSize: 'LARGE',
 };
 
 export const sampleWithFullData: IAccessibility = {
-  id: 27089,
+  id: 28085,
   darkMode: true,
-  highContrast: true,
-  reducedMotion: true,
-  landingPage: 'ADMIN',
-  language: 'FRENCH',
+  highContrast: false,
+  reducedMotion: false,
+  landingPage: 'ANALYTICS',
+  language: 'CHINESE',
   fontSize: 'LARGE',
 };
 
 export const sampleWithNewData: NewAccessibility = {
-  darkMode: false,
-  highContrast: true,
+  darkMode: true,
+  highContrast: false,
   reducedMotion: false,
-  landingPage: 'HOME',
-  language: 'SPANISH',
-  fontSize: 'LARGE',
+  landingPage: 'ANALYTICS',
+  language: 'CHINESE',
+  fontSize: 'SMALL',
   id: null,
 };
 

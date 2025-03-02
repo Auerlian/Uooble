@@ -296,7 +296,7 @@ class TagResourceIT {
         Tag partialUpdatedTag = new Tag();
         partialUpdatedTag.setId(tag.getId());
 
-        partialUpdatedTag.label(UPDATED_LABEL);
+        partialUpdatedTag.lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
 
         restTagMockMvc
             .perform(

@@ -53,10 +53,10 @@ describe('SocietyMembership Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const society: ISociety = { id: 5357 };
+      const society: ISociety = { id: 7646 };
       societyMembership.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 25044 }];
+      const societyCollection: ISociety[] = [{ id: 26314 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -75,10 +75,10 @@ describe('SocietyMembership Management Update Component', () => {
 
     it('Should call TeamProUser query and add missing value', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const user: ITeamProUser = { id: 28358 };
+      const user: ITeamProUser = { id: 30097 };
       societyMembership.user = user;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 30742 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 22315 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const additionalTeamProUsers = [user];
       const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
@@ -97,9 +97,9 @@ describe('SocietyMembership Management Update Component', () => {
 
     it('Should update editForm', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const society: ISociety = { id: 24931 };
+      const society: ISociety = { id: 4541 };
       societyMembership.society = society;
-      const user: ITeamProUser = { id: 2607 };
+      const user: ITeamProUser = { id: 8840 };
       societyMembership.user = user;
 
       activatedRoute.data = of({ societyMembership });

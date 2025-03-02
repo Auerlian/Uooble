@@ -71,6 +71,11 @@ const routes: Routes = [
     data: { pageTitle: 'Admins' },
     loadChildren: () => import('./admin/admin.routes'),
   },
+  {
+    path: 'analytics',
+    data: { pageTitle: 'Analytics' },
+    loadChildren: () => import('./analytics/analytics.routes'),
+  },
   /* jhipster-needle-add-entity-route - JHipster will add entity modules routes here */
 ];
 

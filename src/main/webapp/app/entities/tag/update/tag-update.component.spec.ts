@@ -49,10 +49,10 @@ describe('Tag Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const tag: ITag = { id: 456 };
-      const societies: ISociety[] = [{ id: 20737 }];
+      const societies: ISociety[] = [{ id: 18393 }];
       tag.societies = societies;
 
-      const societyCollection: ISociety[] = [{ id: 16698 }];
+      const societyCollection: ISociety[] = [{ id: 29595 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [...societies];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -71,7 +71,7 @@ describe('Tag Management Update Component', () => {
 
     it('Should update editForm', () => {
       const tag: ITag = { id: 456 };
-      const societies: ISociety = { id: 2927 };
+      const societies: ISociety = { id: 21034 };
       tag.societies = [societies];
 
       activatedRoute.data = of({ tag });
