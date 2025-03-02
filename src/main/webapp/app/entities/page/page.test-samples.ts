@@ -1,23 +1,22 @@
 import { IPage, NewPage } from './page.model';
 
 export const sampleWithRequiredData: IPage = {
-  id: 10060,
-  pageURL: 'through vicinity',
+  id: 453,
+  pageURL: 'how incidentally round',
 };
 
 export const sampleWithPartialData: IPage = {
-  id: 25098,
-  pageURL: 'than unearth indeed',
+  id: 26402,
+  pageURL: 'creaking mmm guilty',
 };
 
 export const sampleWithFullData: IPage = {
-  id: 348,
-  pageURL: 'though',
-  title: 'delightfully now fondly',
+  id: 31103,
+  pageURL: 'fooey',
 };
 
 export const sampleWithNewData: NewPage = {
-  pageURL: 'fooey whereas',
+  pageURL: 'safeguard after wring',
   id: null,
 };
 
