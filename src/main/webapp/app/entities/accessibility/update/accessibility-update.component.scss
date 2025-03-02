@@ -76,3 +76,14 @@ select {
 .mb-3 .form-label {
   margin-right: 20px; // Adjust the spacing as needed
 }
+
+// CSS for Rounded Box
+.shadow-box {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px auto;
+}
+
+// END CSS for Rounded Box
