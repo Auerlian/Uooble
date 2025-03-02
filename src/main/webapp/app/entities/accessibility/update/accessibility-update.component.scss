@@ -71,6 +71,7 @@ select {
 .mb-3 {
   display: flex;
   align-items: center;
+  width: max-content;
 }
 
 .mb-3 .form-label {
@@ -87,3 +88,7 @@ select {
 }
 
 // END CSS for Rounded Box
+.form-wrapper {
+  width: max-content;
+  margin: 0 auto;
+}
