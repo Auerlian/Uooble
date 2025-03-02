@@ -16,7 +16,10 @@
         @let darkModeRef = editForm.get('darkMode')!;
         <div class="mb-3">
           <label class="form-label" for="field_darkMode">Dark Mode</label>
-          <input type="checkbox" class="form-check" name="darkMode" id="field_darkMode" data-cy="darkMode" formControlName="darkMode" />
+          <label class="switch">
+            <input type="checkbox" name="darkMode" id="field_darkMode" data-cy="darkMode" formControlName="darkMode" />
+            <span class="slider round"></span>
+          </label>
           @if (darkModeRef.invalid && (darkModeRef.dirty || darkModeRef.touched)) {
             <div>
               @if (editForm.get('darkMode')?.errors?.required) {
@@ -29,14 +32,10 @@
         @let highContrastRef = editForm.get('highContrast')!;
         <div class="mb-3">
           <label class="form-label" for="field_highContrast">High Contrast</label>
-          <input
-            type="checkbox"
-            class="form-check"
-            name="highContrast"
-            id="field_highContrast"
-            data-cy="highContrast"
-            formControlName="highContrast"
-          />
+          <label class="switch">
+            <input type="checkbox" name="highContrast" id="field_highContrast" data-cy="highContrast" formControlName="highContrast" />
+            <span class="slider round"></span>
+          </label>
           @if (highContrastRef.invalid && (highContrastRef.dirty || highContrastRef.touched)) {
             <div>
               @if (editForm.get('highContrast')?.errors?.required) {
@@ -49,14 +48,10 @@
         @let reducedMotionRef = editForm.get('reducedMotion')!;
         <div class="mb-3">
           <label class="form-label" for="field_reducedMotion">Reduced Motion</label>
-          <input
-            type="checkbox"
-            class="form-check"
-            name="reducedMotion"
-            id="field_reducedMotion"
-            data-cy="reducedMotion"
-            formControlName="reducedMotion"
-          />
+          <label class="switch">
+            <input type="checkbox" name="reducedMotion" id="field_reducedMotion" data-cy="reducedMotion" formControlName="reducedMotion" />
+            <span class="slider round"></span>
+          </label>
           @if (reducedMotionRef.invalid && (reducedMotionRef.dirty || reducedMotionRef.touched)) {
             <div>
               @if (editForm.get('reducedMotion')?.errors?.required) {

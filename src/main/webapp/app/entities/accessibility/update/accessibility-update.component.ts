@@ -18,6 +18,7 @@ import { AccessibilityFormGroup, AccessibilityFormService } from './accessibilit
   standalone: true,
   selector: 'jhi-accessibility-update',
   templateUrl: './accessibility-update.component.html',
+  styleUrl: './accessibility-update.component.scss',
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
 export class AccessibilityUpdateComponent implements OnInit {
