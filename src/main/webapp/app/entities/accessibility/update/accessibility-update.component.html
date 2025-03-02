@@ -1,5 +1,8 @@
 <div class="d-flex justify-content-center">
   <div class="col-8">
+    <div>
+      <span class="navtrail"><a (click)="gohome()">Home</a> > Settings</span>
+    </div>
     <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
       <div class="shadow-box">
         <h2 id="jhi-accessibility-heading" data-cy="AccessibilityCreateUpdateHeading">Create or edit a Accessibility</h2>

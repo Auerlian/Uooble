@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
@@ -32,8 +32,14 @@ export class AccessibilityUpdateComponent implements OnInit {
   protected accessibilityFormService = inject(AccessibilityFormService);
   protected activatedRoute = inject(ActivatedRoute);
 
+  private readonly router = inject(Router);
+
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: AccessibilityFormGroup = this.accessibilityFormService.createAccessibilityFormGroup();
+
+  gohome(): void {
+    this.router.navigate(['/']);
+  }
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ accessibility }) => {
