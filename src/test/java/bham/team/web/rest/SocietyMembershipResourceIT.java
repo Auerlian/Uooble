@@ -287,7 +287,7 @@ class SocietyMembershipResourceIT {
         SocietyMembership partialUpdatedSocietyMembership = new SocietyMembership();
         partialUpdatedSocietyMembership.setId(societyMembership.getId());
 
-        partialUpdatedSocietyMembership.joiningTime(UPDATED_JOINING_TIME).membership(UPDATED_MEMBERSHIP);
+        partialUpdatedSocietyMembership.joiningTime(UPDATED_JOINING_TIME).membership(UPDATED_MEMBERSHIP).societyrank(UPDATED_SOCIETYRANK);
 
         restSocietyMembershipMockMvc
             .perform(

@@ -49,10 +49,10 @@ describe('Page Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const page: IPage = { id: 456 };
-      const society: ISociety = { id: 22608 };
+      const society: ISociety = { id: 13529 };
       page.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 30678 }];
+      const societyCollection: ISociety[] = [{ id: 11891 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -71,7 +71,7 @@ describe('Page Management Update Component', () => {
 
     it('Should update editForm', () => {
       const page: IPage = { id: 456 };
-      const society: ISociety = { id: 8296 };
+      const society: ISociety = { id: 32345 };
       page.society = society;
 
       activatedRoute.data = of({ page });

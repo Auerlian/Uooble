@@ -3,37 +3,38 @@ import dayjs from 'dayjs/esm';
 import { IUserPreferences, NewUserPreferences } from './user-preferences.model';
 
 export const sampleWithRequiredData: IUserPreferences = {
-  id: 30410,
-  preferredCategories: 'internalise how squid',
-  eventPreference: 'furthermore runny',
-  availableDays: 'questioningly offset absent',
-  createdAt: dayjs('2025-02-27T04:38'),
+  id: 14625,
+  preferredCategories: 'beloved requirement but',
+  eventPreference: 'geez',
+  availableDays: 'how lazy',
+  createdAt: dayjs('2025-02-26T17:08'),
 };
 
 export const sampleWithPartialData: IUserPreferences = {
-  id: 31869,
-  preferredCategories: 'jot reiterate',
-  eventPreference: 'ouch',
-  availableDays: 'including even gray',
-  selectionFactors: 'teriyaki',
-  createdAt: dayjs('2025-02-27T06:32'),
+  id: 24273,
+  preferredCategories: 'book highlight',
+  eventPreference: 'down rear',
+  availableDays: 'congregate',
+  selectionFactors: 'ferociously violin',
+  createdAt: dayjs('2025-02-26T19:05'),
+  lastUpdatedAt: dayjs('2025-02-27T05:01'),
 };
 
 export const sampleWithFullData: IUserPreferences = {
-  id: 9932,
-  preferredCategories: 'apud browse',
-  eventPreference: 'drain astride often',
-  availableDays: 'though',
-  selectionFactors: 'eek majority',
-  createdAt: dayjs('2025-02-26T15:42'),
-  lastUpdatedAt: dayjs('2025-02-27T09:36'),
+  id: 26870,
+  preferredCategories: 'whoever',
+  eventPreference: 'aboard tomorrow perspire',
+  availableDays: 'robust after',
+  selectionFactors: 'freight',
+  createdAt: dayjs('2025-02-27T01:18'),
+  lastUpdatedAt: dayjs('2025-02-27T04:19'),
 };
 
 export const sampleWithNewData: NewUserPreferences = {
-  preferredCategories: 'patiently carp',
-  eventPreference: 'inasmuch joshingly',
-  availableDays: 'knuckle reckless cantaloupe',
-  createdAt: dayjs('2025-02-26T13:36'),
+  preferredCategories: 'bitterly kookily with',
+  eventPreference: 'dulcimer cheerfully instantly',
+  availableDays: 'smoggy supposing milky',
+  createdAt: dayjs('2025-02-26T12:51'),
   id: null,
 };
 
