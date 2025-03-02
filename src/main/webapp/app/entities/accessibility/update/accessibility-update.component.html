@@ -68,7 +68,7 @@
             <option [ngValue]="null"></option>
             @for (landingPage of landingPageValues; track $index) {
               <option [value]="landingPage">
-                {{ { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[landingPage] }}
+                {{ { HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[landingPage] }}
               </option>
             }
           </select>
