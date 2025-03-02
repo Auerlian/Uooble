@@ -3,9 +3,9 @@ import dayjs from 'dayjs/esm';
 import { ISession, NewSession } from './session.model';
 
 export const sampleWithRequiredData: ISession = {
-  id: 3135,
-  startTime: dayjs('2025-02-26T22:46'),
-  endTime: dayjs('2025-02-27T05:19'),
+  id: 12498,
+  startTime: dayjs('2025-02-26T14:21'),
+  endTime: dayjs('2025-02-27T01:26'),
 };
 
 export const sampleWithPartialData: ISession = {

@@ -87,9 +87,33 @@ describe('TeamProUser Management Update Component', () => {
       expect(comp.preferencesCollection).toEqual(expectedCollection);
     });
 
+    it('Should call Accessibility query and add missing value', () => {
+      const teamProUser: ITeamProUser = { id: 456 };
+      const accessibility: IAccessibility = { id: 8584 };
+      teamProUser.accessibility = accessibility;
+
+      const accessibilityCollection: IAccessibility[] = [{ id: 15212 }];
+      jest.spyOn(accessibilityService, 'query').mockReturnValue(of(new HttpResponse({ body: accessibilityCollection })));
+      const additionalAccessibilities = [accessibility];
+      const expectedCollection: IAccessibility[] = [...additionalAccessibilities, ...accessibilityCollection];
+      jest.spyOn(accessibilityService, 'addAccessibilityToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ teamProUser });
+      comp.ngOnInit();
+
+      expect(accessibilityService.query).toHaveBeenCalled();
+      expect(accessibilityService.addAccessibilityToCollectionIfMissing).toHaveBeenCalledWith(
+        accessibilityCollection,
+        ...additionalAccessibilities.map(expect.objectContaining),
+      );
+      expect(comp.accessibilitiesSharedCollection).toEqual(expectedCollection);
+    });
+
     it('Should update editForm', () => {
       const teamProUser: ITeamProUser = { id: 456 };
-      const accessibility: IAccessibility = { id: 18412 };
+      const preferences: IUserPreferences = { id: 17567 };
+      teamProUser.preferences = preferences;
+      const accessibility: IAccessibility = { id: 15986 };
       teamProUser.accessibility = accessibility;
       const preferences: IUserPreferences = { id: 12802 };
       teamProUser.preferences = preferences;

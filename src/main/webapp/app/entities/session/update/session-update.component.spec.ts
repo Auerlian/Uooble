@@ -97,7 +97,7 @@ describe('Session Management Update Component', () => {
 
     it('Should update editForm', () => {
       const session: ISession = { id: 456 };
-      const page: IPage = { id: 16474 };
+      const page: IPage = { id: 15446 };
       session.page = page;
       const user: ITeamProUser = { id: 16100 };
       session.user = user;
