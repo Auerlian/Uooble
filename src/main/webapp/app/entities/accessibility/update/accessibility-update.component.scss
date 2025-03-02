@@ -4,7 +4,6 @@
   display: inline-block;
   width: 60px;
   height: 34px;
-  left: 20px;
   top: 50%;
   transform: translateY(-20%);
 }
@@ -62,4 +61,18 @@ input:checked + .slider:before {
 .form-label {
   font-weight: bold;
   font-size: 24px;
+}
+
+select {
+  width: fit-content;
+  padding-right: 15px;
+}
+
+.mb-3 {
+  display: flex;
+  align-items: center;
+}
+
+.mb-3 .form-label {
+  margin-right: 20px; // Adjust the spacing as needed
 }
