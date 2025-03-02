@@ -6,11 +6,16 @@ import AnalyticsResolve from './route/analytics-routing-resolve.service';
 
 const analyticsRoute: Routes = [
   {
-    path: '',
+    path: 'old',
     loadComponent: () => import('./list/analytics.component').then(m => m.AnalyticsComponent),
     data: {
       defaultSort: `id,${ASC}`,
     },
+    canActivate: [UserRouteAccessService],
+  },
+  {
+    path: '',
+    loadComponent: () => import('./page/analytics-page.component').then(m => m.AnalyticsPageComponent),
     canActivate: [UserRouteAccessService],
   },
   {
