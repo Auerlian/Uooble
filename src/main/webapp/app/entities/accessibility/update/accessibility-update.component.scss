@@ -21,6 +21,7 @@
   bottom: 0;
   background-color: #ccc;
   transition: 0.4s;
+  border-radius: 34px;
 }
 
 .slider:before {
@@ -32,6 +33,7 @@
   bottom: 3px;
   background-color: white;
   transition: 0.4s;
+  border-radius: 50%;
 }
 
 input:checked + .slider {
@@ -66,16 +68,6 @@ select {
   min-width: 100px;
 }
 
-.mb-3 {
-  display: flex;
-  align-items: center;
-  width: max-content;
-}
-
-.mb-3 .form-label {
-  margin-right: 10px; // Adjust the spacing as needed
-}
-
 // CSS for Rounded Box
 .shadow-box {
   background-color: #fff;
@@ -108,4 +100,30 @@ select {
 .form-control {
   max-width: 60px;
   max-height: 30px;
+}
+
+dt {
+  font-size: 24px;
+  padding-bottom: 0px !important;
+  padding-top: 0px !important;
+  margin-bottom: 10px !important;
+  margin-top: 10px !important;
+}
+
+dd {
+  margin-bottom: 10px !important;
+  margin-top: 10px !important;
+  padding-bottom: 0px !important;
+  padding-top: 0px !important;
+  border-bottom: none !important;
+  width: fit-content;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+dl {
+  width: fit-content;
+  margin: 0 auto;
 }

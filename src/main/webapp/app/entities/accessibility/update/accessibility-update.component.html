@@ -9,21 +9,22 @@
         <hr />
         <div class="form-wrapper">
           <jhi-alert-error></jhi-alert-error>
+          <dl class="row-md jh-entity-details">
+            @if (editForm.controls.id.value !== null) {
+              <dt><span>ID</span></dt>
+              <dd>
+                <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+              </dd>
+            }
 
-          @if (editForm.controls.id.value !== null) {
-            <div class="mb-3">
-              <label class="form-label" for="field_id">ID</label>
-              <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
-            </div>
-          }
-
-          @let darkModeRef = editForm.get('darkMode')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_darkMode">Dark Mode</label>
-            <label class="switch">
-              <input type="checkbox" name="darkMode" id="field_darkMode" data-cy="darkMode" formControlName="darkMode" />
-              <span class="slider round"></span>
-            </label>
+            @let darkModeRef = editForm.get('darkMode')!;
+            <dt><span>Dark Mode</span></dt>
+            <dd>
+              <label class="switch">
+                <input type="checkbox" name="darkMode" id="field_darkMode" data-cy="darkMode" formControlName="darkMode" />
+                <span class="slider round"></span>
+              </label>
+            </dd>
             @if (darkModeRef.invalid && (darkModeRef.dirty || darkModeRef.touched)) {
               <div>
                 @if (editForm.get('darkMode')?.errors?.required) {
@@ -31,15 +32,15 @@
                 }
               </div>
             }
-          </div>
 
-          @let highContrastRef = editForm.get('highContrast')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_highContrast">High Contrast</label>
-            <label class="switch">
-              <input type="checkbox" name="highContrast" id="field_highContrast" data-cy="highContrast" formControlName="highContrast" />
-              <span class="slider round"></span>
-            </label>
+            @let highContrastRef = editForm.get('highContrast')!;
+            <dt><span>High Contrast</span></dt>
+            <dd>
+              <label class="switch">
+                <input type="checkbox" name="highContrast" id="field_highContrast" data-cy="highContrast" formControlName="highContrast" />
+                <span class="slider round"></span>
+              </label>
+            </dd>
             @if (highContrastRef.invalid && (highContrastRef.dirty || highContrastRef.touched)) {
               <div>
                 @if (editForm.get('highContrast')?.errors?.required) {
@@ -47,21 +48,21 @@
                 }
               </div>
             }
-          </div>
 
-          @let reducedMotionRef = editForm.get('reducedMotion')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_reducedMotion">Reduced Motion</label>
-            <label class="switch">
-              <input
-                type="checkbox"
-                name="reducedMotion"
-                id="field_reducedMotion"
-                data-cy="reducedMotion"
-                formControlName="reducedMotion"
-              />
-              <span class="slider round"></span>
-            </label>
+            @let reducedMotionRef = editForm.get('reducedMotion')!;
+            <dt><span>Reduced Motion</span></dt>
+            <dd>
+              <label class="switch">
+                <input
+                  type="checkbox"
+                  name="reducedMotion"
+                  id="field_reducedMotion"
+                  data-cy="reducedMotion"
+                  formControlName="reducedMotion"
+                />
+                <span class="slider round"></span>
+              </label>
+            </dd>
             @if (reducedMotionRef.invalid && (reducedMotionRef.dirty || reducedMotionRef.touched)) {
               <div>
                 @if (editForm.get('reducedMotion')?.errors?.required) {
@@ -69,21 +70,21 @@
                 }
               </div>
             }
-          </div>
 
-          @let landingPageRef = editForm.get('landingPage')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_landingPage">Landing Page</label>
-            <select class="form-control" name="landingPage" formControlName="landingPage" id="field_landingPage" data-cy="landingPage">
-              <option [ngValue]="null"></option>
-              @for (landingPage of landingPageValues; track $index) {
-                <option [value]="landingPage">
-                  {{
-                    { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[landingPage]
-                  }}
-                </option>
-              }
-            </select>
+            @let landingPageRef = editForm.get('landingPage')!;
+            <dt><span>Landing Page</span></dt>
+            <dd>
+              <select class="form-control" name="landingPage" formControlName="landingPage" id="field_landingPage" data-cy="landingPage">
+                <option [ngValue]="null"></option>
+                @for (landingPage of landingPageValues; track $index) {
+                  <option [value]="landingPage">
+                    {{
+                      { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[landingPage]
+                    }}
+                  </option>
+                }
+              </select>
+            </dd>
             @if (landingPageRef.invalid && (landingPageRef.dirty || landingPageRef.touched)) {
               <div>
                 @if (editForm.get('landingPage')?.errors?.required) {
@@ -91,19 +92,19 @@
                 }
               </div>
             }
-          </div>
 
-          @let languageRef = editForm.get('language')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_language">Language</label>
-            <select class="form-control" name="language" formControlName="language" id="field_language" data-cy="language">
-              <option [ngValue]="null"></option>
-              @for (language of languageValues; track $index) {
-                <option [value]="language">
-                  {{ { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[language] }}
-                </option>
-              }
-            </select>
+            @let languageRef = editForm.get('language')!;
+            <dt><span>Language</span></dt>
+            <dd>
+              <select class="form-control" name="language" formControlName="language" id="field_language" data-cy="language">
+                <option [ngValue]="null"></option>
+                @for (language of languageValues; track $index) {
+                  <option [value]="language">
+                    {{ { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[language] }}
+                  </option>
+                }
+              </select>
+            </dd>
             @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
               <div>
                 @if (editForm.get('language')?.errors?.required) {
@@ -111,17 +112,17 @@
                 }
               </div>
             }
-          </div>
 
-          @let fontSizeRef = editForm.get('fontSize')!;
-          <div class="mb-3">
-            <label class="form-label" for="field_fontSize">Font Size</label>
-            <select class="form-control" name="fontSize" formControlName="fontSize" id="field_fontSize" data-cy="fontSize">
-              <option [ngValue]="null"></option>
-              @for (fontSize of fontSizeValues; track $index) {
-                <option [value]="fontSize">{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[fontSize] }}</option>
-              }
-            </select>
+            @let fontSizeRef = editForm.get('fontSize')!;
+            <dt><span>Font Size</span></dt>
+            <dd>
+              <select class="form-control" name="fontSize" formControlName="fontSize" id="field_fontSize" data-cy="fontSize">
+                <option [ngValue]="null"></option>
+                @for (fontSize of fontSizeValues; track $index) {
+                  <option [value]="fontSize">{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[fontSize] }}</option>
+                }
+              </select>
+            </dd>
             @if (fontSizeRef.invalid && (fontSizeRef.dirty || fontSizeRef.touched)) {
               <div>
                 @if (editForm.get('fontSize')?.errors?.required) {
@@ -129,7 +130,7 @@
                 }
               </div>
             }
-          </div>
+          </dl>
         </div>
 
         <div>
