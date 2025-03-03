@@ -14,6 +14,7 @@ import { IAccessibility } from '../accessibility.model';
 })
 export class AccessibilityDetailComponent {
   accessibility = input<IAccessibility | null>(null);
+  activeTab = 'accessibility'; // default active tab
 
   private readonly router = inject(Router);
 
@@ -23,5 +24,9 @@ export class AccessibilityDetailComponent {
 
   gohome(): void {
     this.router.navigate(['/']);
+  }
+
+  setActiveTab(tab: string): void {
+    this.activeTab = tab;
   }
 }
