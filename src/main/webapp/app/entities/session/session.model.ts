@@ -6,6 +6,9 @@ export interface ISession {
   id: number;
   startTime?: dayjs.Dayjs | null;
   endTime?: dayjs.Dayjs | null;
+  browser?: string | null;
+  ipAddress?: string | null;
+  deviceType?: string | null;
   page?: IPage | null;
   user?: ITeamProUser | null;
 }

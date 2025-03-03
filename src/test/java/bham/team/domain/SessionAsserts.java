@@ -48,7 +48,10 @@ public class SessionAsserts {
         assertThat(expected)
             .as("Verify Session relevant properties")
             .satisfies(e -> assertThat(e.getStartTime()).as("check startTime").isEqualTo(actual.getStartTime()))
-            .satisfies(e -> assertThat(e.getEndTime()).as("check endTime").isEqualTo(actual.getEndTime()));
+            .satisfies(e -> assertThat(e.getEndTime()).as("check endTime").isEqualTo(actual.getEndTime()))
+            .satisfies(e -> assertThat(e.getBrowser()).as("check browser").isEqualTo(actual.getBrowser()))
+            .satisfies(e -> assertThat(e.getIpAddress()).as("check ipAddress").isEqualTo(actual.getIpAddress()))
+            .satisfies(e -> assertThat(e.getDeviceType()).as("check deviceType").isEqualTo(actual.getDeviceType()));
     }
 
     /**

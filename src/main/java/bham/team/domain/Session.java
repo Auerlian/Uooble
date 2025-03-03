@@ -33,6 +33,15 @@ public class Session implements Serializable {
     @Column(name = "end_time", nullable = false)
     private Instant endTime;
 
+    @Column(name = "browser")
+    private String browser;
+
+    @Column(name = "ip_address")
+    private String ipAddress;
+
+    @Column(name = "device_type")
+    private String deviceType;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
     private Page page;
@@ -80,6 +89,45 @@ public class Session implements Serializable {
 
     public void setEndTime(Instant endTime) {
         this.endTime = endTime;
+    }
+
+    public String getBrowser() {
+        return this.browser;
+    }
+
+    public Session browser(String browser) {
+        this.setBrowser(browser);
+        return this;
+    }
+
+    public void setBrowser(String browser) {
+        this.browser = browser;
+    }
+
+    public String getIpAddress() {
+        return this.ipAddress;
+    }
+
+    public Session ipAddress(String ipAddress) {
+        this.setIpAddress(ipAddress);
+        return this;
+    }
+
+    public void setIpAddress(String ipAddress) {
+        this.ipAddress = ipAddress;
+    }
+
+    public String getDeviceType() {
+        return this.deviceType;
+    }
+
+    public Session deviceType(String deviceType) {
+        this.setDeviceType(deviceType);
+        return this;
+    }
+
+    public void setDeviceType(String deviceType) {
+        this.deviceType = deviceType;
     }
 
     public Page getPage() {
@@ -134,6 +182,9 @@ public class Session implements Serializable {
             "id=" + getId() +
             ", startTime='" + getStartTime() + "'" +
             ", endTime='" + getEndTime() + "'" +
+            ", browser='" + getBrowser() + "'" +
+            ", ipAddress='" + getIpAddress() + "'" +
+            ", deviceType='" + getDeviceType() + "'" +
             "}";
     }
 }
