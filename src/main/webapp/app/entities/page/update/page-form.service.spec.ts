@@ -21,6 +21,7 @@ describe('Page Form Service', () => {
           expect.objectContaining({
             id: expect.any(Object),
             pageURL: expect.any(Object),
+            title: expect.any(Object),
             society: expect.any(Object),
           }),
         );
@@ -33,6 +34,7 @@ describe('Page Form Service', () => {
           expect.objectContaining({
             id: expect.any(Object),
             pageURL: expect.any(Object),
+            title: expect.any(Object),
             society: expect.any(Object),
           }),
         );

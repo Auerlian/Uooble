@@ -34,6 +34,9 @@ type SessionFormGroupContent = {
   id: FormControl<SessionFormRawValue['id'] | NewSession['id']>;
   startTime: FormControl<SessionFormRawValue['startTime']>;
   endTime: FormControl<SessionFormRawValue['endTime']>;
+  browser: FormControl<SessionFormRawValue['browser']>;
+  ipAddress: FormControl<SessionFormRawValue['ipAddress']>;
+  deviceType: FormControl<SessionFormRawValue['deviceType']>;
   page: FormControl<SessionFormRawValue['page']>;
   user: FormControl<SessionFormRawValue['user']>;
 };
@@ -61,6 +64,9 @@ export class SessionFormService {
       endTime: new FormControl(sessionRawValue.endTime, {
         validators: [Validators.required],
       }),
+      browser: new FormControl(sessionRawValue.browser),
+      ipAddress: new FormControl(sessionRawValue.ipAddress),
+      deviceType: new FormControl(sessionRawValue.deviceType),
       page: new FormControl(sessionRawValue.page),
       user: new FormControl(sessionRawValue.user),
     });

@@ -124,6 +124,9 @@ public class PageResource {
                 if (page.getPageURL() != null) {
                     existingPage.setPageURL(page.getPageURL());
                 }
+                if (page.getTitle() != null) {
+                    existingPage.setTitle(page.getTitle());
+                }
 
                 return existingPage;
             })

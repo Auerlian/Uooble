@@ -23,6 +23,18 @@
           <dd>
             <span>{{ sessionRef.endTime | formatMediumDatetime }}</span>
           </dd>
+          <dt><span>Browser</span></dt>
+          <dd>
+            <span>{{ sessionRef.browser }}</span>
+          </dd>
+          <dt><span>Ip Address</span></dt>
+          <dd>
+            <span>{{ sessionRef.ipAddress }}</span>
+          </dd>
+          <dt><span>Device Type</span></dt>
+          <dd>
+            <span>{{ sessionRef.deviceType }}</span>
+          </dd>
           <dt><span>Page</span></dt>
           <dd>
             @if (session()!.page) {

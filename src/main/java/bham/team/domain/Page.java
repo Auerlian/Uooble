@@ -28,6 +28,9 @@ public class Page implements Serializable {
     @Column(name = "page_url", nullable = false)
     private String pageURL;
 
+    @Column(name = "title")
+    private String title;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
     private Society society;
@@ -58,6 +61,19 @@ public class Page implements Serializable {
 
     public void setPageURL(String pageURL) {
         this.pageURL = pageURL;
+    }
+
+    public String getTitle() {
+        return this.title;
+    }
+
+    public Page title(String title) {
+        this.setTitle(title);
+        return this;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public Society getSociety() {
@@ -98,6 +114,7 @@ public class Page implements Serializable {
         return "Page{" +
             "id=" + getId() +
             ", pageURL='" + getPageURL() + "'" +
+            ", title='" + getTitle() + "'" +
             "}";
     }
 }

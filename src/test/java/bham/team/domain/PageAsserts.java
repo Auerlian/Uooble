@@ -47,7 +47,8 @@ public class PageAsserts {
     public static void assertPageUpdatableFieldsEquals(Page expected, Page actual) {
         assertThat(expected)
             .as("Verify Page relevant properties")
-            .satisfies(e -> assertThat(e.getPageURL()).as("check pageURL").isEqualTo(actual.getPageURL()));
+            .satisfies(e -> assertThat(e.getPageURL()).as("check pageURL").isEqualTo(actual.getPageURL()))
+            .satisfies(e -> assertThat(e.getTitle()).as("check title").isEqualTo(actual.getTitle()));
     }
 
     /**

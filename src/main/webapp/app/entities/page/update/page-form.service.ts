@@ -19,6 +19,7 @@ type PageFormDefaults = Pick<NewPage, 'id'>;
 type PageFormGroupContent = {
   id: FormControl<IPage['id'] | NewPage['id']>;
   pageURL: FormControl<IPage['pageURL']>;
+  title: FormControl<IPage['title']>;
   society: FormControl<IPage['society']>;
 };
 
@@ -42,6 +43,7 @@ export class PageFormService {
       pageURL: new FormControl(pageRawValue.pageURL, {
         validators: [Validators.required],
       }),
+      title: new FormControl(pageRawValue.title),
       society: new FormControl(pageRawValue.society),
     });
   }

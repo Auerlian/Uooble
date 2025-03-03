@@ -66,6 +66,28 @@
         </div>
 
         <div class="mb-3">
+          <label class="form-label" for="field_browser">Browser</label>
+          <input type="text" class="form-control" name="browser" id="field_browser" data-cy="browser" formControlName="browser" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ipAddress">Ip Address</label>
+          <input type="text" class="form-control" name="ipAddress" id="field_ipAddress" data-cy="ipAddress" formControlName="ipAddress" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_deviceType">Device Type</label>
+          <input
+            type="text"
+            class="form-control"
+            name="deviceType"
+            id="field_deviceType"
+            data-cy="deviceType"
+            formControlName="deviceType"
+          />
+        </div>
+
+        <div class="mb-3">
           <label class="form-label" for="field_page">Page</label>
           <select class="form-control" id="field_page" data-cy="page" name="page" formControlName="page" [compareWith]="comparePage">
             <option [ngValue]="null"></option>
