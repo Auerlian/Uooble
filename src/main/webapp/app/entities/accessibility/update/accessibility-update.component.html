@@ -100,14 +100,13 @@
                     </option>
                   }
                 </select>
-              </dd>
-              @if (landingPageRef.invalid && (landingPageRef.dirty || landingPageRef.touched)) {
-                <div>
+
+                @if (landingPageRef.invalid && (landingPageRef.dirty || landingPageRef.touched)) {
                   @if (editForm.get('landingPage')?.errors?.required) {
                     <small class="form-text text-danger">This field is required.</small>
                   }
-                </div>
-              }
+                }
+              </dd>
 
               @let languageRef = editForm.get('language')!;
               <dt><span>Language</span></dt>
@@ -120,14 +119,13 @@
                     </option>
                   }
                 </select>
-              </dd>
-              @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
-                <div>
+
+                @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
                   @if (editForm.get('language')?.errors?.required) {
                     <small class="form-text text-danger">This field is required.</small>
                   }
-                </div>
-              }
+                }
+              </dd>
 
               @let fontSizeRef = editForm.get('fontSize')!;
               <dt><span>Font Size</span></dt>
@@ -138,14 +136,13 @@
                     <option [value]="fontSize">{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[fontSize] }}</option>
                   }
                 </select>
-              </dd>
-              @if (fontSizeRef.invalid && (fontSizeRef.dirty || fontSizeRef.touched)) {
-                <div>
+
+                @if (fontSizeRef.invalid && (fontSizeRef.dirty || fontSizeRef.touched)) {
                   @if (editForm.get('fontSize')?.errors?.required) {
                     <small class="form-text text-danger">This field is required.</small>
                   }
-                </div>
-              }
+                }
+              </dd>
             </dl>
           </div>
 

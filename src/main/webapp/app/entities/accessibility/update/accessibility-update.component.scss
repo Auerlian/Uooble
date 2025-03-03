@@ -83,6 +83,7 @@ select {
   margin-left: auto;
   margin-right: auto;
   margin-top: 29px;
+  margin-bottom: 20px;
 }
 
 .form-wrapper .mb-3 {
@@ -111,6 +112,7 @@ dt {
 }
 
 dd {
+  position: relative;
   margin-bottom: 10px !important;
   margin-top: 10px !important;
   padding-bottom: 0px !important;
@@ -146,5 +148,18 @@ dl {
 @media (min-width: 768px) {
   .gdpr-wrapper {
     width: 80%;
+  }
+}
+
+.text-danger {
+  position: absolute;
+  right: 0px;
+  white-space: nowrap;
+  bottom: -20px;
+}
+@media (min-width: 768px) {
+  .text-danger {
+    right: -150px;
+    bottom: 0px;
   }
 }
