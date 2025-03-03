@@ -43,30 +43,56 @@ input:checked + .slider {
 input:checked + .slider:before {
   transform: translateX(34px);
 }
+
 // END CSS for Sliders
 // CSS for Navtrail
 .navtrail {
   font-weight: bold;
   font-size: xx-large;
 }
+
 // END CSS for Navtrail
 // CSS for Rounded Box
 .shadow-box {
-  background-color: #fff; /* Background color of the square */
-  border-radius: 15px; /* Rounded edges */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Drop shadow */
-  padding: 20px; /* Optional padding inside the box */
-  margin: 20px auto; /* Center the box horizontally */
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px auto;
 }
+
 // END CSS for Rounded Box
 dt {
   font-size: 24px;
 }
+
 dd {
   margin-top: auto;
   border-bottom: none !important;
 }
+
 dl {
   width: fit-content;
   margin: 0 auto;
+}
+
+.col-8 {
+  width: 90%;
+}
+
+.gdpr-wrapper {
+  width: 100%;
+  height: 70vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 768px) {
+  .gdpr-wrapper {
+    width: 80%;
+  }
 }
