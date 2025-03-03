@@ -10,6 +10,7 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -155,10 +156,17 @@ public class AccessibilityResource {
     /**
      * {@code GET  /accessibilities} : get all the accessibilities.
      *
+     * @param filter the filter of the request.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of accessibilities in body.
      */
     @GetMapping("")
-    public List<Accessibility> getAllAccessibilities() {
+    public List<Accessibility> getAllAccessibilities(@RequestParam(name = "filter", required = false) String filter) {
+        if ("user-is-null".equals(filter)) {
+            LOG.debug("REST request to get all Accessibilitys where user is null");
+            return StreamSupport.stream(accessibilityRepository.findAll().spliterator(), false)
+                .filter(accessibility -> accessibility.getUser() == null)
+                .toList();
+        }
         LOG.debug("REST request to get all Accessibilities");
         return accessibilityRepository.findAll();
     }

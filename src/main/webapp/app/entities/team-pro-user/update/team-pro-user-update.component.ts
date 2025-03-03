@@ -10,10 +10,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AlertError } from 'app/shared/alert/alert-error.model';
 import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
-import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
-import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { IAccessibility } from 'app/entities/accessibility/accessibility.model';
 import { AccessibilityService } from 'app/entities/accessibility/service/accessibility.service';
+import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
+import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { UserAuthorityType } from 'app/entities/enumerations/user-authority-type.model';
 import { TeamProUserService } from '../service/team-pro-user.service';
 import { ITeamProUser } from '../team-pro-user.model';
@@ -30,26 +30,26 @@ export class TeamProUserUpdateComponent implements OnInit {
   teamProUser: ITeamProUser | null = null;
   userAuthorityTypeValues = Object.keys(UserAuthorityType);
 
+  accessibilitiesCollection: IAccessibility[] = [];
   preferencesCollection: IUserPreferences[] = [];
-  accessibilitiesSharedCollection: IAccessibility[] = [];
 
   protected dataUtils = inject(DataUtils);
   protected eventManager = inject(EventManager);
   protected teamProUserService = inject(TeamProUserService);
   protected teamProUserFormService = inject(TeamProUserFormService);
-  protected userPreferencesService = inject(UserPreferencesService);
   protected accessibilityService = inject(AccessibilityService);
+  protected userPreferencesService = inject(UserPreferencesService);
   protected elementRef = inject(ElementRef);
   protected activatedRoute = inject(ActivatedRoute);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: TeamProUserFormGroup = this.teamProUserFormService.createTeamProUserFormGroup();
 
-  compareUserPreferences = (o1: IUserPreferences | null, o2: IUserPreferences | null): boolean =>
-    this.userPreferencesService.compareUserPreferences(o1, o2);
-
   compareAccessibility = (o1: IAccessibility | null, o2: IAccessibility | null): boolean =>
     this.accessibilityService.compareAccessibility(o1, o2);
+
+  compareUserPreferences = (o1: IUserPreferences | null, o2: IUserPreferences | null): boolean =>
+    this.userPreferencesService.compareUserPreferences(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ teamProUser }) => {
@@ -124,17 +124,27 @@ export class TeamProUserUpdateComponent implements OnInit {
     this.teamProUser = teamProUser;
     this.teamProUserFormService.resetForm(this.editForm, teamProUser);
 
+    this.accessibilitiesCollection = this.accessibilityService.addAccessibilityToCollectionIfMissing<IAccessibility>(
+      this.accessibilitiesCollection,
+      teamProUser.accessibility,
+    );
     this.preferencesCollection = this.userPreferencesService.addUserPreferencesToCollectionIfMissing<IUserPreferences>(
       this.preferencesCollection,
       teamProUser.preferences,
     );
-    this.accessibilitiesSharedCollection = this.accessibilityService.addAccessibilityToCollectionIfMissing<IAccessibility>(
-      this.accessibilitiesSharedCollection,
-      teamProUser.accessibility,
-    );
   }
 
   protected loadRelationshipsOptions(): void {
+    this.accessibilityService
+      .query({ filter: 'user-is-null' })
+      .pipe(map((res: HttpResponse<IAccessibility[]>) => res.body ?? []))
+      .pipe(
+        map((accessibilities: IAccessibility[]) =>
+          this.accessibilityService.addAccessibilityToCollectionIfMissing<IAccessibility>(accessibilities, this.teamProUser?.accessibility),
+        ),
+      )
+      .subscribe((accessibilities: IAccessibility[]) => (this.accessibilitiesCollection = accessibilities));
+
     this.userPreferencesService
       .query({ filter: 'user-is-null' })
       .pipe(map((res: HttpResponse<IUserPreferences[]>) => res.body ?? []))
@@ -147,15 +157,5 @@ export class TeamProUserUpdateComponent implements OnInit {
         ),
       )
       .subscribe((userPreferences: IUserPreferences[]) => (this.preferencesCollection = userPreferences));
-
-    this.accessibilityService
-      .query()
-      .pipe(map((res: HttpResponse<IAccessibility[]>) => res.body ?? []))
-      .pipe(
-        map((accessibilities: IAccessibility[]) =>
-          this.accessibilityService.addAccessibilityToCollectionIfMissing<IAccessibility>(accessibilities, this.teamProUser?.accessibility),
-        ),
-      )
-      .subscribe((accessibilities: IAccessibility[]) => (this.accessibilitiesSharedCollection = accessibilities));
   }
 }

@@ -47,6 +47,13 @@
   "name": "TeamProUser",
   "relationships": [
     {
+      "otherEntityName": "accessibility",
+      "otherEntityRelationshipName": "user",
+      "relationshipName": "accessibility",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
       "otherEntityName": "userPreferences",
       "otherEntityRelationshipName": "user",
       "relationshipName": "preferences",
@@ -73,13 +80,6 @@
       "relationshipName": "memberships",
       "relationshipSide": "left",
       "relationshipType": "one-to-many"
-    },
-    {
-      "otherEntityName": "accessibility",
-      "otherEntityRelationshipName": "user",
-      "relationshipName": "accessibility",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-one"
     }
   ],
   "searchEngine": "no"

@@ -58,19 +58,19 @@
           <dd>
             <span>{{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[teamProUserRef.authority ?? 'null'] }}</span>
           </dd>
-          <dt><span>Preferences</span></dt>
-          <dd>
-            @if (teamProUser()!.preferences) {
-              <div>
-                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
-              </div>
-            }
-          </dd>
           <dt><span>Accessibility</span></dt>
           <dd>
             @if (teamProUser()!.accessibility) {
               <div>
                 <a [routerLink]="['/accessibility', teamProUser()!.accessibility?.id, 'view']">{{ teamProUserRef.accessibility?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span>Preferences</span></dt>
+          <dd>
+            @if (teamProUser()!.preferences) {
+              <div>
+                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
               </div>
             }
           </dd>

@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
-import java.util.HashSet;
-import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -56,10 +54,9 @@ public class Accessibility implements Serializable {
     @Column(name = "font_size", nullable = false)
     private FontSize fontSize;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "accessibility")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "preferences", "sessions", "searches", "memberships", "accessibility", "admin" }, allowSetters = true)
-    private Set<TeamProUser> users = new HashSet<>();
+    @JsonIgnoreProperties(value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin" }, allowSetters = true)
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "accessibility")
+    private TeamProUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -154,34 +151,22 @@ public class Accessibility implements Serializable {
         this.fontSize = fontSize;
     }
 
-    public Set<TeamProUser> getUsers() {
-        return this.users;
+    public TeamProUser getUser() {
+        return this.user;
     }
 
-    public void setUsers(Set<TeamProUser> teamProUsers) {
-        if (this.users != null) {
-            this.users.forEach(i -> i.setAccessibility(null));
+    public void setUser(TeamProUser teamProUser) {
+        if (this.user != null) {
+            this.user.setAccessibility(null);
         }
-        if (teamProUsers != null) {
-            teamProUsers.forEach(i -> i.setAccessibility(this));
+        if (teamProUser != null) {
+            teamProUser.setAccessibility(this);
         }
-        this.users = teamProUsers;
+        this.user = teamProUser;
     }
 
-    public Accessibility users(Set<TeamProUser> teamProUsers) {
-        this.setUsers(teamProUsers);
-        return this;
-    }
-
-    public Accessibility addUser(TeamProUser teamProUser) {
-        this.users.add(teamProUser);
-        teamProUser.setAccessibility(this);
-        return this;
-    }
-
-    public Accessibility removeUser(TeamProUser teamProUser) {
-        this.users.remove(teamProUser);
-        teamProUser.setAccessibility(null);
+    public Accessibility user(TeamProUser teamProUser) {
+        this.setUser(teamProUser);
         return this;
     }
 

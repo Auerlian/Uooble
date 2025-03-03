@@ -67,7 +67,7 @@ public class TeamProUserAsserts {
     public static void assertTeamProUserUpdatableRelationshipsEquals(TeamProUser expected, TeamProUser actual) {
         assertThat(expected)
             .as("Verify TeamProUser relationships")
-            .satisfies(e -> assertThat(e.getPreferences()).as("check preferences").isEqualTo(actual.getPreferences()))
-            .satisfies(e -> assertThat(e.getAccessibility()).as("check accessibility").isEqualTo(actual.getAccessibility()));
+            .satisfies(e -> assertThat(e.getAccessibility()).as("check accessibility").isEqualTo(actual.getAccessibility()))
+            .satisfies(e -> assertThat(e.getPreferences()).as("check preferences").isEqualTo(actual.getPreferences()));
     }
 }
