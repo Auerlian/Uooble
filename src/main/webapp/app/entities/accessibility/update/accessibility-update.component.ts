@@ -61,6 +61,19 @@ export class AccessibilityUpdateComponent implements OnInit {
     window.history.back();
   }
 
+  isFormChanged(): boolean {
+    const currentAccessibility = this.accessibilityFormService.getAccessibility(this.editForm);
+    return JSON.stringify(this.omitUsers(this.accessibility)) !== JSON.stringify(this.omitUsers(currentAccessibility));
+  }
+
+  omitUsers(obj: any): any {
+    if (!obj) {
+      return null;
+    }
+    const { users, ...rest } = obj;
+    return rest;
+  }
+
   save(): void {
     this.isSaving = true;
     const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
@@ -93,5 +106,11 @@ export class AccessibilityUpdateComponent implements OnInit {
   protected updateForm(accessibility: IAccessibility): void {
     this.accessibility = accessibility;
     this.accessibilityFormService.resetForm(this.editForm, accessibility);
+  }
+
+  protected resetFormChanges(): void {
+    if (this.accessibility !== null) {
+      this.accessibilityFormService.resetForm(this.editForm, this.accessibility);
+    }
   }
 }

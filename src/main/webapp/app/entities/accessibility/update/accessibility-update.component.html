@@ -147,8 +147,14 @@
           </div>
 
           <div>
-            <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
-              <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+            <button
+              type="button"
+              id="cancel-save"
+              data-cy="entityCreateCancelButton"
+              class="btn btn-secondary"
+              (click)="resetFormChanges()"
+            >
+              <fa-icon icon="ban"></fa-icon>&nbsp;<span>Reset</span>
             </button>
 
             <button
@@ -168,6 +174,11 @@
             <jhi-gdpr-policy></jhi-gdpr-policy>
           </div>
         </div>
+        @if (this.editForm.dirty) {
+          <div class="alert alert-warning" *ngIf="isFormChanged()">
+            <strong>Warning!</strong> The accessibility settings have changed. Please save your changes.
+          </div>
+        }
       </div>
     </form>
   </div>
