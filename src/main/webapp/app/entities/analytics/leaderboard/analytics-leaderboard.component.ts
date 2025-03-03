@@ -19,10 +19,10 @@ export class AnalyticsLeaderboardComponent {
   // Five societies data
   societies: Society[] = [
     { name: 'CSS', views: 456 },
-    { name: 'HTML', views: 123 },
-    { name: 'JavaScript', views: 78 },
-    { name: 'Angular', views: 300 },
-    { name: 'Node', views: 250 },
+    { name: 'Football', views: 300 },
+    { name: 'Video Games', views: 128 },
+    { name: 'Tennis', views: 78 },
+    { name: 'Other', views: 250 },
   ];
 
   // For the podium, use the top three societies (assume they are sorted already)
