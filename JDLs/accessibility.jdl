@@ -1,11 +1,10 @@
 entity Accessibility {
-	accessibilityID Integer required unique
-	darkMode Boolean required
-    highContrast Boolean required
-    reducedMotion Boolean required
-    landingPage LandingPage required
-    language Language required
-    fontSize FontSize required
+  darkMode Boolean required
+  highContrast Boolean required
+  reducedMotion Boolean required
+  landingPage LandingPage required
+  language Language required
+  fontSize FontSize required
 }
 enum FontSize{
 	SMALL,
@@ -24,4 +23,7 @@ enum LandingPage{
     QUIZ,
     ADMIN,
     ANALYTICS
+}
+relationship OneToOne {
+  TeamProUser{accessibility} to Accessibility{user}
 }
