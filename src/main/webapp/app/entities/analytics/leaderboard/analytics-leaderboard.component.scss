@@ -83,3 +83,9 @@ td {
   text-align: left;
   border-bottom: 1px solid #ddd;
 }
+
+.separator {
+  border: none;
+  border-top: 2px solid #ccc; /* Adjust the thickness and color as needed */
+  margin: 2rem 0; /* Vertical spacing above and below the line */
+}
