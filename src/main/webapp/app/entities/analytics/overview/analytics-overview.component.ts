@@ -1,93 +1,89 @@
 import { Component } from '@angular/core';
-import { NgApexchartsModule } from 'ng-apexcharts';
-import { ApexAxisChartSeries, ApexChart, ApexXAxis, ApexTitleSubtitle, ApexPlotOptions, ApexStroke, ApexTooltip } from 'ng-apexcharts';
-
-export type ChartOptions = {
-  series: ApexAxisChartSeries;
-  chart: ApexChart;
-  xaxis: ApexXAxis;
-  title: ApexTitleSubtitle;
-  plotOptions: ApexPlotOptions;
-};
-
-export type DistributionChartOptions = {
-  series: ApexAxisChartSeries;
-  chart: ApexChart;
-  xaxis: ApexXAxis;
-  title: ApexTitleSubtitle;
-  stroke: ApexStroke;
-  tooltip: ApexTooltip;
-};
+import * as Highcharts from 'highcharts';
+import { HighchartsChartModule } from 'highcharts-angular';
 
 @Component({
   standalone: true,
   selector: 'jhi-analytics-overview',
   templateUrl: './analytics-overview.component.html',
   styleUrls: ['./analytics-overview.component.scss'],
-  imports: [NgApexchartsModule],
+  imports: [HighchartsChartModule],
 })
 export class AnalyticsOverviewComponent {
-  public averageTime = 5; // sample value
+  // Highcharts reference for the wrapper
+  Highcharts: typeof Highcharts = Highcharts;
+
+  // Average time text data
+  public averageTime = 5;
   public timeUnit = 'Minutes';
 
-  public distributionChartOptions: DistributionChartOptions = {
-    series: [
-      {
-        name: 'No. People',
-        data: [5, 15, 20, 35, 40, 30, 25, 15, 10],
-      },
-    ],
+  // Bar chart (page views) configuration using Highcharts
+  public selectedTab: 'Days' | 'Weeks' | 'Months' = 'Days';
+  public chartOptionsBar: Highcharts.Options = {
     chart: {
-      type: 'line',
+      type: 'column',
       height: 350,
-      zoom: {
-        enabled: false,
+      backgroundColor: 'transparent',
+    },
+    title: {
+      text: 'XXX Society Page Views',
+      style: {
+        fontSize: '32px',
+        fontWeight: 'bold',
       },
     },
-    stroke: {
-      curve: 'smooth',
+    xAxis: {
+      categories: [],
+    },
+    yAxis: {
+      title: {
+        text: 'Page Views',
+      },
+    },
+    series: [{ name: 'Page Views', type: 'column', data: [] }],
+  };
+
+  // Line chart (distribution) configuration using Highcharts
+  public chartOptionsLine: Highcharts.Options = {
+    chart: {
+      type: 'spline',
+      height: 350,
+      backgroundColor: 'transparent',
     },
     title: {
       text: 'Time Spent Distribution',
     },
-    xaxis: {
+    xAxis: {
       categories: ['0-1', '1-2', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9'],
     },
+    yAxis: {
+      title: {
+        text: 'No. People',
+      },
+    },
+    legend: {
+      enabled: false,
+    },
+    series: [{ name: 'No. People', type: 'spline', data: [5, 15, 20, 35, 40, 30, 25, 15, 10] }],
     tooltip: {
       enabled: true,
     },
-  };
-
-  // Bar Chart
-
-  public selectedTab: 'Days' | 'Weeks' | 'Months' = 'Days';
-
-  public chartOptions: ChartOptions = {
-    series: [
-      {
-        name: 'Page Views',
-        data: [],
-      },
-    ],
-    chart: {
-      type: 'bar',
-      height: 350,
-    },
     plotOptions: {
-      bar: {
-        horizontal: false,
-        columnWidth: '55%',
+      spline: {
+        marker: {
+          enabled: true,
+        },
+        lineWidth: 2,
+        states: {
+          hover: {
+            lineWidth: 3,
+          },
+        },
       },
-    },
-    title: {
-      text: 'XXX Society Page Views',
-    },
-    xaxis: {
-      categories: [],
     },
   };
 
-  // Sample data for each time frame
+  // Sample data for each time frame for the bar chart
   private dataByTimeFrame = {
     Days: {
       series: [10, 20, 30, 40, 50, 60, 70],
@@ -104,18 +100,21 @@ export class AnalyticsOverviewComponent {
   };
 
   constructor() {
-    // Initialize chart with default time frame (Days)
+    // Initialize bar chart with default data (Days)
     this.updateChartData();
   }
 
-  // Call this method when a new tab is selected
+  // Update bar chart data based on selected tab
   updateChartData(): void {
     const { series, categories } = this.dataByTimeFrame[this.selectedTab];
-    this.chartOptions.series = [{ name: 'Page Views', data: series }];
-    this.chartOptions.xaxis = { categories };
+    this.chartOptionsBar = {
+      ...this.chartOptionsBar,
+      xAxis: { categories },
+      series: [{ name: 'Page Views', type: 'column', data: series }],
+    };
   }
 
-  // Called when user clicks a tab
+  // Handle tab change event
   onTabChange(tab: 'Days' | 'Weeks' | 'Months'): void {
     this.selectedTab = tab;
     this.updateChartData();
