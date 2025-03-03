@@ -69,18 +69,6 @@
     <!--    </a>-->
   </div>
 
-  @if (account(); as accountRef) {
-    <div class="fixed-text">
-      <a class="alert-link" routerLink="/account/password">{{ accountRef.login }}</a
-      >.
-      <a class="alert-link" routerLink="/account/settings">Settings</a>
-    </div>
-  } @else {
-    <div class="fixed-text">
-      <a class="alert-link" routerLink="/account/settings">Settings</a>
-      <a class="alert-link" (click)="login()">Sign in</a>
-    </div>
-  }
   <div class="centered-text">
     <span class="letter" style="color: #1e90ff">U</span>
     <span class="letter" style="color: #ff4500">o</span>

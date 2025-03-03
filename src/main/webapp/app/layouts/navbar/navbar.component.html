@@ -26,13 +26,14 @@
     <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a class="nav-link" routerLink="/" (click)="collapseNavbar()">
+          <a class="nav-link" style="color: black" routerLink="/" (click)="collapseNavbar()">
             <span>
               <fa-icon icon="wrench"></fa-icon>
               <span>Settings</span>
             </span>
           </a>
         </li>
+
         <!-- jhipster-needle-add-element-to-menu - JHipster will add new menu items here -->
         <!--        @if (account() !== null) {-->
         <!--          <li-->
@@ -86,7 +87,14 @@
             [routerLinkActiveOptions]="{ exact: true }"
           >
             @let accountRef = account();
-            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="account-menu" data-cy="accountMenu">
+            <a
+              class="nav-link dropdown-toggle"
+              style="color: black"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="account-menu"
+              data-cy="accountMenu"
+            >
               @if (!accountRef?.imageUrl) {
                 <span>
                   <fa-icon icon="user"></fa-icon>
@@ -100,19 +108,40 @@
             </a>
             <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
               <li>
-                <a class="dropdown-item" routerLink="/home" routerLinkActive="active" (click)="collapseNavbar()" data-cy="passwordItem">
+                <a
+                  class="dropdown-item"
+                  style="color: black"
+                  routerLink="/home"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="passwordItem"
+                >
                   <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
                   <span>Accessibility</span>
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" routerLink="/home" routerLinkActive="active" (click)="collapseNavbar()" data-cy="passwordItem">
+                <a
+                  class="dropdown-item"
+                  style="color: black"
+                  routerLink="/home"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="passwordItem"
+                >
                   <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
                   <span>Admin</span>
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" routerLink="/home" routerLinkActive="active" (click)="collapseNavbar()" data-cy="passwordItem">
+                <a
+                  class="dropdown-item"
+                  style="color: black"
+                  routerLink="/home"
+                  routerLinkActive="active"
+                  (click)="collapseNavbar()"
+                  data-cy="passwordItem"
+                >
                   <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
                   <span>Analytics</span>
                 </a>
@@ -130,7 +159,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
+                <a class="dropdown-item" style="color: black" (click)="logout()" id="logout" data-cy="logout">
                   <fa-icon icon="sign-out-alt" [fixedWidth]="true"></fa-icon>
                   <span>Sign out</span>
                 </a>
@@ -139,7 +168,7 @@
           </li>
         } @else {
           <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-            <a class="nav-link" routerLink="/" (click)="login()" id="login" data-cy="login">
+            <a class="nav-link" style="color: black" routerLink="/" (click)="login()" id="login" data-cy="login">
               <span>
                 <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
                 <span>Sign in</span>
