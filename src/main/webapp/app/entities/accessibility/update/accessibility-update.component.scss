@@ -62,8 +62,8 @@ input:checked + .slider:before {
 }
 
 select {
-  width: fit-content;
-  padding-right: 15px;
+  width: max-content;
+  min-width: 100px;
 }
 
 .mb-3 {
@@ -88,7 +88,9 @@ select {
 // END CSS for Rounded Box
 .form-wrapper {
   width: max-content;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 29px;
 }
 
 .form-wrapper .mb-3 {
@@ -105,4 +107,5 @@ select {
 
 .form-control {
   max-width: 60px;
+  max-height: 30px;
 }
