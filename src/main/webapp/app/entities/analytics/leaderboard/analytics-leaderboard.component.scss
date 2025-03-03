@@ -16,6 +16,7 @@
 }
 
 .podium-item {
+  position: relative; // Make container relative for absolute positioning
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -23,23 +24,37 @@
   padding: 20px;
 }
 
+.profile-pic {
+  position: absolute;
+  top: -30px; /* For a 90px-tall image, this makes 1/3 overlap */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid black;
+}
+
+/* 1st Place */
 .podium-1 {
-  height: 200px;
+  height: 250px;
   color: white;
   background-color: #3e1bf5;
   border-top-left-radius: 30px;
   border-top-right-radius: 30px;
 }
 
+/* 2nd Place */
 .podium-2 {
-  height: 150px;
+  height: 200px;
   background-color: #85d0fa;
   border-top-left-radius: 30px;
   border-bottom-left-radius: 30px;
 }
 
+/* 3rd Place */
 .podium-3 {
-  height: 130px;
+  height: 180px;
   background-color: #dee0e3;
   border-top-right-radius: 30px;
   border-bottom-right-radius: 30px;
