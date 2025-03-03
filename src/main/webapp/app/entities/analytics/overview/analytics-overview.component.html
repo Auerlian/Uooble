@@ -1,10 +1,11 @@
+<!-- Tab Bar & Bar Chart -->
 <div class="tab-bar" style="margin-bottom: 1rem">
   <button (click)="onTabChange('Days')" [class.active]="selectedTab === 'Days'">Days</button>
   <button (click)="onTabChange('Weeks')" [class.active]="selectedTab === 'Weeks'">Weeks</button>
   <button (click)="onTabChange('Months')" [class.active]="selectedTab === 'Months'">Months</button>
 </div>
 
-<div id="chart">
+<div id="barChart">
   <apx-chart
     [series]="chartOptions.series"
     [chart]="chartOptions.chart"
@@ -13,4 +14,27 @@
     [plotOptions]="chartOptions.plotOptions"
   >
   </apx-chart>
+</div>
+
+<!-- Split area for text and distribution chart -->
+<div class="split-container">
+  <!-- Left Side: Text -->
+  <div class="text-container">
+    <h2>Users stay for an average of</h2>
+    <h1>{{ averageTime }}</h1>
+    <h2>{{ timeUnit }}</h2>
+  </div>
+
+  <!-- Right Side: Distribution Line Chart -->
+  <div class="chart-container">
+    <apx-chart
+      [series]="distributionChartOptions.series"
+      [chart]="distributionChartOptions.chart"
+      [xaxis]="distributionChartOptions.xaxis"
+      [title]="distributionChartOptions.title"
+      [stroke]="distributionChartOptions.stroke"
+      [tooltip]="distributionChartOptions.tooltip"
+    >
+    </apx-chart>
+  </div>
 </div>
