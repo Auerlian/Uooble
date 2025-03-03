@@ -1,0 +1,39 @@
+.podium-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.podium-1 {
+  height: 200px;
+  color: white;
+  background-color: #3e1bf5;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+}
+
+.podium-2 {
+  height: 150px;
+  background-color: #85d0fa;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+
+.podium-3 {
+  height: 130px;
+  background-color: #dee0e3;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
