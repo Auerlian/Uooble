@@ -28,8 +28,8 @@ describe('TeamProUser Form Service', () => {
             creationtime: expect.any(Object),
             activated: expect.any(Object),
             authority: expect.any(Object),
-            preferences: expect.any(Object),
             accessibility: expect.any(Object),
+            preferences: expect.any(Object),
           }),
         );
       });
@@ -48,8 +48,8 @@ describe('TeamProUser Form Service', () => {
             creationtime: expect.any(Object),
             activated: expect.any(Object),
             authority: expect.any(Object),
-            preferences: expect.any(Object),
             accessibility: expect.any(Object),
+            preferences: expect.any(Object),
           }),
         );
       });

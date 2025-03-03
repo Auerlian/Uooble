@@ -10,18 +10,18 @@
     -->
     <changeSet id="20250227112007-2" author="jhipster">
 
-        <addForeignKeyConstraint baseColumnNames="preferences_id"
-                                 baseTableName="team_pro_user"
-                                 constraintName="fk_team_pro_user__preferences_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="user_preferences"
-                                 />
-
         <addForeignKeyConstraint baseColumnNames="accessibility_id"
                                  baseTableName="team_pro_user"
                                  constraintName="fk_team_pro_user__accessibility_id"
                                  referencedColumnNames="id"
                                  referencedTableName="accessibility"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="preferences_id"
+                                 baseTableName="team_pro_user"
+                                 constraintName="fk_team_pro_user__preferences_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_preferences"
                                  />
     </changeSet>
 </databaseChangeLog>

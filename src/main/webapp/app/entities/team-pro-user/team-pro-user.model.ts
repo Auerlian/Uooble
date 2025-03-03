@@ -1,6 +1,6 @@
 import dayjs from 'dayjs/esm';
-import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { IAccessibility } from 'app/entities/accessibility/accessibility.model';
+import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { UserAuthorityType } from 'app/entities/enumerations/user-authority-type.model';
 
 export interface ITeamProUser {
@@ -14,8 +14,8 @@ export interface ITeamProUser {
   creationtime?: dayjs.Dayjs | null;
   activated?: boolean | null;
   authority?: keyof typeof UserAuthorityType | null;
-  preferences?: IUserPreferences | null;
   accessibility?: IAccessibility | null;
+  preferences?: IUserPreferences | null;
 }
 
 export type NewTeamProUser = Omit<ITeamProUser, 'id'> & { id: null };
