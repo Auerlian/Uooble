@@ -153,7 +153,7 @@ relationship OneToMany {
   Society{memberships} to SocietyMembership{society}
 }
 
-relationship ManyToOne {
+relationship OneToOne {
   TeamProUser{accessibility} to Accessibility{user}
 }
 
