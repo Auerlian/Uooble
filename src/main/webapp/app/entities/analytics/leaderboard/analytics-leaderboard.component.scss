@@ -65,6 +65,12 @@
   margin-top: 2rem;
 }
 
+@media (max-width: 800px) {
+  .split-container {
+    flex-direction: column;
+  }
+}
+
 .table-container,
 .pie-chart-container {
   flex: 1;
