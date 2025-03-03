@@ -8,7 +8,7 @@
       class="profile-pic"
     />
     <h4>2nd Place</h4>
-    <p>{{ podium2.society }}</p>
+    <p>{{ podium2.name }}</p>
     <p>{{ podium2.views }} Views</p>
   </div>
   <div class="podium-item podium-1">
@@ -18,7 +18,7 @@
       class="profile-pic"
     />
     <h4>1st Place</h4>
-    <p>{{ podium1.society }}</p>
+    <p>{{ podium1.name }}</p>
     <p>{{ podium1.views }} Views</p>
   </div>
   <div class="podium-item podium-3">
@@ -28,7 +28,7 @@
       class="profile-pic"
     />
     <h4>3rd Place</h4>
-    <p>{{ podium3.society }}</p>
+    <p>{{ podium3.name }}</p>
     <p>{{ podium3.views }} Views</p>
   </div>
 </div>
@@ -45,17 +45,9 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>{{ podium1.society }}</td>
-          <td>{{ podium1.views }}</td>
-        </tr>
-        <tr>
-          <td>{{ podium2.society }}</td>
-          <td>{{ podium2.views }}</td>
-        </tr>
-        <tr>
-          <td>{{ podium3.society }}</td>
-          <td>{{ podium3.views }}</td>
+        <tr *ngFor="let society of societies">
+          <td>{{ society.name }}</td>
+          <td>{{ society.views }}</td>
         </tr>
       </tbody>
     </table>
