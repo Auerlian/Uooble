@@ -66,6 +66,11 @@ public class TeamProUser implements Serializable {
     @JsonIgnoreProperties(value = { "user" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(unique = true)
+    private Accessibility accessibility;
+
+    @JsonIgnoreProperties(value = { "user" }, allowSetters = true)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(unique = true)
     private UserPreferences preferences;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user")
@@ -82,10 +87,6 @@ public class TeamProUser implements Serializable {
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "society", "user" }, allowSetters = true)
     private Set<SocietyMembership> memberships = new HashSet<>();
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "users" }, allowSetters = true)
-    private Accessibility accessibility;
 
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
@@ -223,6 +224,19 @@ public class TeamProUser implements Serializable {
         this.authority = authority;
     }
 
+    public Accessibility getAccessibility() {
+        return this.accessibility;
+    }
+
+    public void setAccessibility(Accessibility accessibility) {
+        this.accessibility = accessibility;
+    }
+
+    public TeamProUser accessibility(Accessibility accessibility) {
+        this.setAccessibility(accessibility);
+        return this;
+    }
+
     public UserPreferences getPreferences() {
         return this.preferences;
     }
@@ -326,19 +340,6 @@ public class TeamProUser implements Serializable {
     public TeamProUser removeMemberships(SocietyMembership societyMembership) {
         this.memberships.remove(societyMembership);
         societyMembership.setUser(null);
-        return this;
-    }
-
-    public Accessibility getAccessibility() {
-        return this.accessibility;
-    }
-
-    public void setAccessibility(Accessibility accessibility) {
-        this.accessibility = accessibility;
-    }
-
-    public TeamProUser accessibility(Accessibility accessibility) {
-        this.setAccessibility(accessibility);
         return this;
     }
 

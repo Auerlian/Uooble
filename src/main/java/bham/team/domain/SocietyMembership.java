@@ -42,7 +42,7 @@ public class SocietyMembership implements Serializable {
     private Society society;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "preferences", "sessions", "searches", "memberships", "accessibility", "admin" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin" }, allowSetters = true)
     private TeamProUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

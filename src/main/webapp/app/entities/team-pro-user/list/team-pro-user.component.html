@@ -98,15 +98,15 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
-            <th scope="col" jhiSortBy="preferences.id">
-              <div class="d-flex">
-                <span>Preferences</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
             <th scope="col" jhiSortBy="accessibility.id">
               <div class="d-flex">
                 <span>Accessibility</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preferences.id">
+              <div class="d-flex">
+                <span>Preferences</span>
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
@@ -139,16 +139,16 @@
               <td>{{ teamProUser.activated }}</td>
               <td>{{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[teamProUser.authority ?? 'null'] }}</td>
               <td>
-                @if (teamProUser.preferences) {
+                @if (teamProUser.accessibility) {
                   <div>
-                    <a [routerLink]="['/user-preferences', teamProUser.preferences.id, 'view']">{{ teamProUser.preferences.id }}</a>
+                    <a [routerLink]="['/accessibility', teamProUser.accessibility.id, 'view']">{{ teamProUser.accessibility.id }}</a>
                   </div>
                 }
               </td>
               <td>
-                @if (teamProUser.accessibility) {
+                @if (teamProUser.preferences) {
                   <div>
-                    <a [routerLink]="['/accessibility', teamProUser.accessibility.id, 'view']">{{ teamProUser.accessibility.id }}</a>
+                    <a [routerLink]="['/user-preferences', teamProUser.preferences.id, 'view']">{{ teamProUser.preferences.id }}</a>
                   </div>
                 }
               </td>

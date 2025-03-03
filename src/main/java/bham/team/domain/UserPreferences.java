@@ -47,7 +47,7 @@ public class UserPreferences implements Serializable {
     @Column(name = "last_updated_at")
     private Instant lastUpdatedAt;
 
-    @JsonIgnoreProperties(value = { "preferences", "sessions", "searches", "memberships", "accessibility", "admin" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "preferences")
     private TeamProUser user;
 

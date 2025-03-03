@@ -149,6 +149,23 @@
         </div>
 
         <div class="mb-3">
+          <label class="form-label" for="field_accessibility">Accessibility</label>
+          <select
+            class="form-control"
+            id="field_accessibility"
+            data-cy="accessibility"
+            name="accessibility"
+            formControlName="accessibility"
+            [compareWith]="compareAccessibility"
+          >
+            <option [ngValue]="null"></option>
+            @for (accessibilityOption of accessibilitiesCollection; track $index) {
+              <option [ngValue]="accessibilityOption">{{ accessibilityOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
           <label class="form-label" for="field_preferences">Preferences</label>
           <select
             class="form-control"
@@ -161,23 +178,6 @@
             <option [ngValue]="null"></option>
             @for (userPreferencesOption of preferencesCollection; track $index) {
               <option [ngValue]="userPreferencesOption">{{ userPreferencesOption.id }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_accessibility">Accessibility</label>
-          <select
-            class="form-control"
-            id="field_accessibility"
-            data-cy="accessibility"
-            name="accessibility"
-            formControlName="accessibility"
-            [compareWith]="compareAccessibility"
-          >
-            <option [ngValue]="null"></option>
-            @for (accessibilityOption of accessibilitiesSharedCollection; track $index) {
-              <option [ngValue]="accessibilityOption">{{ accessibilityOption.id }}</option>
             }
           </select>
         </div>

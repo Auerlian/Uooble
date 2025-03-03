@@ -31,6 +31,18 @@ class TeamProUserTest {
     }
 
     @Test
+    void accessibilityTest() {
+        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
+        Accessibility accessibilityBack = getAccessibilityRandomSampleGenerator();
+
+        teamProUser.setAccessibility(accessibilityBack);
+        assertThat(teamProUser.getAccessibility()).isEqualTo(accessibilityBack);
+
+        teamProUser.accessibility(null);
+        assertThat(teamProUser.getAccessibility()).isNull();
+    }
+
+    @Test
     void preferencesTest() {
         TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
         UserPreferences userPreferencesBack = getUserPreferencesRandomSampleGenerator();
@@ -106,18 +118,6 @@ class TeamProUserTest {
         teamProUser.setMemberships(new HashSet<>());
         assertThat(teamProUser.getMemberships()).doesNotContain(societyMembershipBack);
         assertThat(societyMembershipBack.getUser()).isNull();
-    }
-
-    @Test
-    void accessibilityTest() {
-        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
-        Accessibility accessibilityBack = getAccessibilityRandomSampleGenerator();
-
-        teamProUser.setAccessibility(accessibilityBack);
-        assertThat(teamProUser.getAccessibility()).isEqualTo(accessibilityBack);
-
-        teamProUser.accessibility(null);
-        assertThat(teamProUser.getAccessibility()).isNull();
     }
 
     @Test

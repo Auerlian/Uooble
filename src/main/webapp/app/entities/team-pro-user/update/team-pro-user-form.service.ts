@@ -40,8 +40,8 @@ type TeamProUserFormGroupContent = {
   creationtime: FormControl<TeamProUserFormRawValue['creationtime']>;
   activated: FormControl<TeamProUserFormRawValue['activated']>;
   authority: FormControl<TeamProUserFormRawValue['authority']>;
-  preferences: FormControl<TeamProUserFormRawValue['preferences']>;
   accessibility: FormControl<TeamProUserFormRawValue['accessibility']>;
+  preferences: FormControl<TeamProUserFormRawValue['preferences']>;
 };
 
 export type TeamProUserFormGroup = FormGroup<TeamProUserFormGroupContent>;
@@ -82,8 +82,8 @@ export class TeamProUserFormService {
       authority: new FormControl(teamProUserRawValue.authority, {
         validators: [Validators.required],
       }),
-      preferences: new FormControl(teamProUserRawValue.preferences),
       accessibility: new FormControl(teamProUserRawValue.accessibility),
+      preferences: new FormControl(teamProUserRawValue.preferences),
     });
   }
 

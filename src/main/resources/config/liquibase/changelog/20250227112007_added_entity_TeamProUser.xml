@@ -41,11 +41,11 @@
             <column name="authority" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
+            <column name="accessibility_id" type="bigint">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_team_pro_user__accessibility_id" />
+            </column>
             <column name="preferences_id" type="bigint">
                 <constraints nullable="true" unique="true" uniqueConstraintName="ux_team_pro_user__preferences_id" />
-            </column>
-            <column name="accessibility_id" type="bigint">
-                <constraints nullable="true" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
