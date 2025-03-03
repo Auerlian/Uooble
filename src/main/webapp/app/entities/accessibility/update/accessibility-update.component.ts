@@ -14,12 +14,14 @@ import { AccessibilityService } from '../service/accessibility.service';
 import { IAccessibility } from '../accessibility.model';
 import { AccessibilityFormGroup, AccessibilityFormService } from './accessibility-form.service';
 
+import GdprPolicyComponent from 'app/gdpr-policy/gdpr-policy.component';
+
 @Component({
   standalone: true,
   selector: 'jhi-accessibility-update',
   templateUrl: './accessibility-update.component.html',
   styleUrl: './accessibility-update.component.scss',
-  imports: [SharedModule, FormsModule, ReactiveFormsModule],
+  imports: [SharedModule, FormsModule, ReactiveFormsModule, GdprPolicyComponent],
 })
 export class AccessibilityUpdateComponent implements OnInit {
   isSaving = false;
@@ -27,6 +29,7 @@ export class AccessibilityUpdateComponent implements OnInit {
   landingPageValues = Object.keys(LandingPage);
   languageValues = Object.keys(Language);
   fontSizeValues = Object.keys(FontSize);
+  activeTab = 'accessibility'; // default active tab
 
   protected accessibilityService = inject(AccessibilityService);
   protected accessibilityFormService = inject(AccessibilityFormService);
@@ -39,6 +42,10 @@ export class AccessibilityUpdateComponent implements OnInit {
 
   gohome(): void {
     this.router.navigate(['/']);
+  }
+
+  setActiveTab(tab: string): void {
+    this.activeTab = tab;
   }
 
   ngOnInit(): void {
