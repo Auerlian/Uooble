@@ -26,7 +26,7 @@ export class AnalyticsOverviewComponent {
       backgroundColor: 'transparent',
     },
     title: {
-      text: 'XXX Society Page Views',
+      text: 'CSS Society Page Views',
       style: {
         fontSize: '32px',
         fontWeight: 'bold',
