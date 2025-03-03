@@ -53,10 +53,10 @@ describe('Session Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Page query and add missing value', () => {
       const session: ISession = { id: 456 };
-      const page: IPage = { id: 176 };
+      const page: IPage = { id: 19383 };
       session.page = page;
 
-      const pageCollection: IPage[] = [{ id: 19383 }];
+      const pageCollection: IPage[] = [{ id: 23821 }];
       jest.spyOn(pageService, 'query').mockReturnValue(of(new HttpResponse({ body: pageCollection })));
       const additionalPages = [page];
       const expectedCollection: IPage[] = [...additionalPages, ...pageCollection];
@@ -97,7 +97,7 @@ describe('Session Management Update Component', () => {
 
     it('Should update editForm', () => {
       const session: ISession = { id: 456 };
-      const page: IPage = { id: 23821 };
+      const page: IPage = { id: 16474 };
       session.page = page;
       const user: ITeamProUser = { id: 29090 };
       session.user = user;

@@ -44,10 +44,14 @@ entity Event {
 entity Session {
   startTime Instant required
   endTime Instant required
+  browser String
+  ipAddress String
+  deviceType String
 }
 
 entity Page {
   pageURL String required
+  title String,
 }
 
 entity TeamProUser {

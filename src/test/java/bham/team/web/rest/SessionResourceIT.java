@@ -40,6 +40,15 @@ class SessionResourceIT {
     private static final Instant DEFAULT_END_TIME = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_END_TIME = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
+    private static final String DEFAULT_BROWSER = "AAAAAAAAAA";
+    private static final String UPDATED_BROWSER = "BBBBBBBBBB";
+
+    private static final String DEFAULT_IP_ADDRESS = "AAAAAAAAAA";
+    private static final String UPDATED_IP_ADDRESS = "BBBBBBBBBB";
+
+    private static final String DEFAULT_DEVICE_TYPE = "AAAAAAAAAA";
+    private static final String UPDATED_DEVICE_TYPE = "BBBBBBBBBB";
+
     private static final String ENTITY_API_URL = "/api/sessions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -69,7 +78,12 @@ class SessionResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Session createEntity() {
-        return new Session().startTime(DEFAULT_START_TIME).endTime(DEFAULT_END_TIME);
+        return new Session()
+            .startTime(DEFAULT_START_TIME)
+            .endTime(DEFAULT_END_TIME)
+            .browser(DEFAULT_BROWSER)
+            .ipAddress(DEFAULT_IP_ADDRESS)
+            .deviceType(DEFAULT_DEVICE_TYPE);
     }
 
     /**
@@ -79,7 +93,12 @@ class SessionResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Session createUpdatedEntity() {
-        return new Session().startTime(UPDATED_START_TIME).endTime(UPDATED_END_TIME);
+        return new Session()
+            .startTime(UPDATED_START_TIME)
+            .endTime(UPDATED_END_TIME)
+            .browser(UPDATED_BROWSER)
+            .ipAddress(UPDATED_IP_ADDRESS)
+            .deviceType(UPDATED_DEVICE_TYPE);
     }
 
     @BeforeEach
@@ -179,7 +198,10 @@ class SessionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(session.getId().intValue())))
             .andExpect(jsonPath("$.[*].startTime").value(hasItem(DEFAULT_START_TIME.toString())))
-            .andExpect(jsonPath("$.[*].endTime").value(hasItem(DEFAULT_END_TIME.toString())));
+            .andExpect(jsonPath("$.[*].endTime").value(hasItem(DEFAULT_END_TIME.toString())))
+            .andExpect(jsonPath("$.[*].browser").value(hasItem(DEFAULT_BROWSER)))
+            .andExpect(jsonPath("$.[*].ipAddress").value(hasItem(DEFAULT_IP_ADDRESS)))
+            .andExpect(jsonPath("$.[*].deviceType").value(hasItem(DEFAULT_DEVICE_TYPE)));
     }
 
     @Test
@@ -195,7 +217,10 @@ class SessionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(session.getId().intValue()))
             .andExpect(jsonPath("$.startTime").value(DEFAULT_START_TIME.toString()))
-            .andExpect(jsonPath("$.endTime").value(DEFAULT_END_TIME.toString()));
+            .andExpect(jsonPath("$.endTime").value(DEFAULT_END_TIME.toString()))
+            .andExpect(jsonPath("$.browser").value(DEFAULT_BROWSER))
+            .andExpect(jsonPath("$.ipAddress").value(DEFAULT_IP_ADDRESS))
+            .andExpect(jsonPath("$.deviceType").value(DEFAULT_DEVICE_TYPE));
     }
 
     @Test
@@ -217,7 +242,12 @@ class SessionResourceIT {
         Session updatedSession = sessionRepository.findById(session.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedSession are not directly saved in db
         em.detach(updatedSession);
-        updatedSession.startTime(UPDATED_START_TIME).endTime(UPDATED_END_TIME);
+        updatedSession
+            .startTime(UPDATED_START_TIME)
+            .endTime(UPDATED_END_TIME)
+            .browser(UPDATED_BROWSER)
+            .ipAddress(UPDATED_IP_ADDRESS)
+            .deviceType(UPDATED_DEVICE_TYPE);
 
         restSessionMockMvc
             .perform(
@@ -293,7 +323,7 @@ class SessionResourceIT {
         Session partialUpdatedSession = new Session();
         partialUpdatedSession.setId(session.getId());
 
-        partialUpdatedSession.endTime(UPDATED_END_TIME);
+        partialUpdatedSession.endTime(UPDATED_END_TIME).browser(UPDATED_BROWSER).ipAddress(UPDATED_IP_ADDRESS);
 
         restSessionMockMvc
             .perform(
@@ -321,7 +351,12 @@ class SessionResourceIT {
         Session partialUpdatedSession = new Session();
         partialUpdatedSession.setId(session.getId());
 
-        partialUpdatedSession.startTime(UPDATED_START_TIME).endTime(UPDATED_END_TIME);
+        partialUpdatedSession
+            .startTime(UPDATED_START_TIME)
+            .endTime(UPDATED_END_TIME)
+            .browser(UPDATED_BROWSER)
+            .ipAddress(UPDATED_IP_ADDRESS)
+            .deviceType(UPDATED_DEVICE_TYPE);
 
         restSessionMockMvc
             .perform(

@@ -129,6 +129,15 @@ public class SessionResource {
                 if (session.getEndTime() != null) {
                     existingSession.setEndTime(session.getEndTime());
                 }
+                if (session.getBrowser() != null) {
+                    existingSession.setBrowser(session.getBrowser());
+                }
+                if (session.getIpAddress() != null) {
+                    existingSession.setIpAddress(session.getIpAddress());
+                }
+                if (session.getDeviceType() != null) {
+                    existingSession.setDeviceType(session.getDeviceType());
+                }
 
                 return existingSession;
             })

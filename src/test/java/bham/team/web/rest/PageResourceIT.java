@@ -35,6 +35,9 @@ class PageResourceIT {
     private static final String DEFAULT_PAGE_URL = "AAAAAAAAAA";
     private static final String UPDATED_PAGE_URL = "BBBBBBBBBB";
 
+    private static final String DEFAULT_TITLE = "AAAAAAAAAA";
+    private static final String UPDATED_TITLE = "BBBBBBBBBB";
+
     private static final String ENTITY_API_URL = "/api/pages";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -64,7 +67,7 @@ class PageResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Page createEntity() {
-        return new Page().pageURL(DEFAULT_PAGE_URL);
+        return new Page().pageURL(DEFAULT_PAGE_URL).title(DEFAULT_TITLE);
     }
 
     /**
@@ -74,7 +77,7 @@ class PageResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Page createUpdatedEntity() {
-        return new Page().pageURL(UPDATED_PAGE_URL);
+        return new Page().pageURL(UPDATED_PAGE_URL).title(UPDATED_TITLE);
     }
 
     @BeforeEach
@@ -157,7 +160,8 @@ class PageResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(page.getId().intValue())))
-            .andExpect(jsonPath("$.[*].pageURL").value(hasItem(DEFAULT_PAGE_URL)));
+            .andExpect(jsonPath("$.[*].pageURL").value(hasItem(DEFAULT_PAGE_URL)))
+            .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)));
     }
 
     @Test
@@ -172,7 +176,8 @@ class PageResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(page.getId().intValue()))
-            .andExpect(jsonPath("$.pageURL").value(DEFAULT_PAGE_URL));
+            .andExpect(jsonPath("$.pageURL").value(DEFAULT_PAGE_URL))
+            .andExpect(jsonPath("$.title").value(DEFAULT_TITLE));
     }
 
     @Test
@@ -194,7 +199,7 @@ class PageResourceIT {
         Page updatedPage = pageRepository.findById(page.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedPage are not directly saved in db
         em.detach(updatedPage);
-        updatedPage.pageURL(UPDATED_PAGE_URL);
+        updatedPage.pageURL(UPDATED_PAGE_URL).title(UPDATED_TITLE);
 
         restPageMockMvc
             .perform(
@@ -270,7 +275,7 @@ class PageResourceIT {
         Page partialUpdatedPage = new Page();
         partialUpdatedPage.setId(page.getId());
 
-        partialUpdatedPage.pageURL(UPDATED_PAGE_URL);
+        partialUpdatedPage.pageURL(UPDATED_PAGE_URL).title(UPDATED_TITLE);
 
         restPageMockMvc
             .perform(
@@ -298,7 +303,7 @@ class PageResourceIT {
         Page partialUpdatedPage = new Page();
         partialUpdatedPage.setId(page.getId());
 
-        partialUpdatedPage.pageURL(UPDATED_PAGE_URL);
+        partialUpdatedPage.pageURL(UPDATED_PAGE_URL).title(UPDATED_TITLE);
 
         restPageMockMvc
             .perform(
