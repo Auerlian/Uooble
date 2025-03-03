@@ -16,7 +16,7 @@
 }
 
 .podium-item {
-  position: relative; // Make container relative for absolute positioning
+  position: relative; // For absolute positioning of profile pics
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -26,7 +26,7 @@
 
 .profile-pic {
   position: absolute;
-  top: -60px; /* For a 90px-tall image, this makes 1/3 overlap */
+  top: -60px; /* Adjust overlap as desired */
   left: 50%;
   transform: translateX(-50%);
   width: 90px;
@@ -35,7 +35,7 @@
   border: 3px solid black;
 }
 
-/* 1st Place */
+/* Podium specific styles */
 .podium-1 {
   height: 250px;
   color: white;
@@ -44,7 +44,6 @@
   border-top-right-radius: 30px;
 }
 
-/* 2nd Place */
 .podium-2 {
   height: 200px;
   background-color: #85d0fa;
@@ -52,10 +51,34 @@
   border-bottom-left-radius: 30px;
 }
 
-/* 3rd Place */
 .podium-3 {
   height: 180px;
   background-color: #dee0e3;
   border-top-right-radius: 30px;
   border-bottom-right-radius: 30px;
+}
+
+/* Split container for table and pie chart */
+.split-container {
+  display: flex;
+  margin-top: 2rem;
+}
+
+.table-container,
+.pie-chart-container {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Simple table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
 }
