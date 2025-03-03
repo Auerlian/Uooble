@@ -7,12 +7,46 @@ entity UserPreferences {
   createdAt Instant required
   lastUpdatedAt Instant
 }
+
 entity Tag {
   label String required
   createdAt Instant required
   lastUpdatedAt Instant
 }
-relationship ManyToMany {
-  UserPreferences{tags(label)} to Tag{userPreferences}
+
+entity Event {
+  eventID Integer required unique
+  title String required
+  description String
+  location String required
+  date Instant required
+  duration Integer required
+  ticketPrice BigDecimal
+  eventPoster ImageBlob
+  createdAt Instant required
+  lastUpdatedAt Instant
 }
 
+entity Society {
+  societyID Integer required unique
+  name String required
+  description String
+  createdAt Instant required
+  lastUpdatedAt Instant
+}
+
+relationship ManyToMany {
+  UserPreferences{tags} to Tag{userPreferences}
+}
+
+relationship ManyToMany {
+  UserPreferences{events} to Event{users}
+}
+
+relationship OneToMany {
+  Society{events} to Event{society}
+}
+
+relationship ManyToMany {
+  Event{tags} to Tag{events}
+}
