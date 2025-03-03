@@ -3,6 +3,7 @@ import { Router, RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
+import GdprPolicyComponent from 'app/gdpr-policy/gdpr-policy.component';
 import { IAccessibility } from '../accessibility.model';
 
 @Component({
@@ -10,7 +11,7 @@ import { IAccessibility } from '../accessibility.model';
   selector: 'jhi-accessibility-detail',
   templateUrl: './accessibility-detail.component.html',
   styleUrl: './accessibility-detail.component.scss',
-  imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe],
+  imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe, GdprPolicyComponent],
 })
 export class AccessibilityDetailComponent {
   accessibility = input<IAccessibility | null>(null);

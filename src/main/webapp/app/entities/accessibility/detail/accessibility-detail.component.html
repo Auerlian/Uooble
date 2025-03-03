@@ -6,26 +6,20 @@
         <div>
           <span class="navtrail"><a (click)="gohome()">Home</a> > Settings</span>
         </div>
-        <!--  Div for Tab Navigation  -->
-        <ul class="nav nav-tabs">
-          <li class="nav-item">
-            <a class="nav-link" [class.active]="activeTab === 'accessibility'" (click)="setActiveTab('accessibility')">Accessibility</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" [class.active]="activeTab === 'gdpr'" (click)="setActiveTab('gdpr')">GDPR</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" [class.active]="activeTab === 'privacy'" (click)="setActiveTab('privacy')">Privacy Policy</a>
-          </li>
-        </ul>
-        <div class="tab-content" id="myTabContent">
-          <div *ngIf="activeTab === 'accessibility'">
-            <!--  Div for Accessibility Management  -->
-            <div class="shadow-box">
-              <h2 data-cy="accessibilityDetailsHeading"><span>Accessibility</span></h2>
 
-              <hr />
-
+        <!--  Div for Accessibility Management  -->
+        <div class="shadow-box">
+          <!--  Div for Tab Navigation  -->
+          <ul class="nav nav-tabs">
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'accessibility'" (click)="setActiveTab('accessibility')">Accessibility</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'privacy'" (click)="setActiveTab('privacy')">Privacy Policy</a>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <div *ngIf="activeTab === 'accessibility'">
               <jhi-alert-error></jhi-alert-error>
 
               <jhi-alert></jhi-alert>
@@ -87,18 +81,20 @@
               </button>
             </div>
           </div>
-          <div *ngIf="activeTab === 'gdpr'">
-            <!-- Content for GDPR tab -->
-            <div class="shadow-box">
-              <h2>GDPR</h2>
-              <p>GDPR content goes here...</p>
-            </div>
-          </div>
           <div *ngIf="activeTab === 'privacy'">
             <!-- Content for Privacy Policy tab -->
-            <div class="shadow-box">
-              <h2>Privacy Policy</h2>
-              <p>Privacy Policy content goes here...</p>
+            <div
+              style="
+                width: 100%;
+                height: 70vh;
+                overflow: auto;
+                border: 1px solid #ccc;
+                padding: 10px;
+                border-radius: 10px;
+                margin-top: 10px;
+              "
+            >
+              <jhi-gdpr-policy></jhi-gdpr-policy>
             </div>
           </div>
         </div>
