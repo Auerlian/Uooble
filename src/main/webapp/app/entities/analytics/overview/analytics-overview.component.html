@@ -6,14 +6,11 @@
 </div>
 
 <div id="barChart">
-  <apx-chart
-    [series]="chartOptions.series"
-    [chart]="chartOptions.chart"
-    [xaxis]="chartOptions.xaxis"
-    [title]="chartOptions.title"
-    [plotOptions]="chartOptions.plotOptions"
-  >
-  </apx-chart>
+  <highcharts-chart
+    [Highcharts]="Highcharts"
+    [options]="chartOptionsBar"
+    style="width: 100%; height: 350px; display: block"
+  ></highcharts-chart>
 </div>
 
 <!-- Split area for text and distribution chart -->
@@ -27,14 +24,10 @@
 
   <!-- Right Side: Distribution Line Chart -->
   <div class="chart-container">
-    <apx-chart
-      [series]="distributionChartOptions.series"
-      [chart]="distributionChartOptions.chart"
-      [xaxis]="distributionChartOptions.xaxis"
-      [title]="distributionChartOptions.title"
-      [stroke]="distributionChartOptions.stroke"
-      [tooltip]="distributionChartOptions.tooltip"
-    >
-    </apx-chart>
+    <highcharts-chart
+      [Highcharts]="Highcharts"
+      [options]="chartOptionsLine"
+      style="width: 100%; height: 350px; display: block"
+    ></highcharts-chart>
   </div>
 </div>
