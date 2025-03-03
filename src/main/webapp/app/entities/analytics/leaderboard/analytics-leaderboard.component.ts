@@ -1,31 +1,46 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import * as Highcharts from 'highcharts';
 import { HighchartsChartModule } from 'highcharts-angular';
+
+export interface Society {
+  name: string;
+  views: number;
+}
 
 @Component({
   standalone: true,
   selector: 'jhi-analytics-leaderboard',
   templateUrl: './analytics-leaderboard.component.html',
   styleUrls: ['./analytics-leaderboard.component.scss'],
-  imports: [HighchartsChartModule],
+  imports: [CommonModule, HighchartsChartModule],
 })
 export class AnalyticsLeaderboardComponent {
-  // Podium data
-  podium1 = { society: 'CSS', views: 456 };
-  podium2 = { society: 'HTML', views: 123 };
-  podium3 = { society: 'JS', views: 78 };
+  // Five societies data
+  societies: Society[] = [
+    { name: 'CSS', views: 456 },
+    { name: 'HTML', views: 123 },
+    { name: 'JavaScript', views: 78 },
+    { name: 'Angular', views: 300 },
+    { name: 'Node', views: 250 },
+  ];
+
+  // For the podium, use the top three societies (assume they are sorted already)
+  podium1 = this.societies[0];
+  podium2 = this.societies[1];
+  podium3 = this.societies[2];
 
   // Highcharts reference for the pie chart
   Highcharts: typeof Highcharts = Highcharts;
 
-  // Pie chart configuration: a transparent-background pie chart that shows society distribution
+  // Pie chart configuration for Top 5 Societies Distribution
   pieChartOptions: Highcharts.Options = {
     chart: {
       type: 'pie',
       backgroundColor: 'transparent',
     },
     title: {
-      text: 'Society Distribution',
+      text: 'Top 5 Societies Distribution',
     },
     tooltip: {
       pointFormat: '{series.name}: <b>{point.y}</b>',
@@ -44,11 +59,10 @@ export class AnalyticsLeaderboardComponent {
       {
         type: 'pie',
         name: 'Views',
-        data: [
-          { name: this.podium1.society, y: this.podium1.views },
-          { name: this.podium2.society, y: this.podium2.views },
-          { name: this.podium3.society, y: this.podium3.views },
-        ],
+        data: this.societies.map(society => ({
+          name: society.name,
+          y: society.views,
+        })),
       },
     ],
   };
