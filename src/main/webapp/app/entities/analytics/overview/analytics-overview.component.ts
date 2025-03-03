@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { NgApexchartsModule } from 'ng-apexcharts';
-import { ApexAxisChartSeries, ApexChart, ApexXAxis, ApexTitleSubtitle, ApexPlotOptions } from 'ng-apexcharts';
+import { ApexAxisChartSeries, ApexChart, ApexXAxis, ApexTitleSubtitle, ApexPlotOptions, ApexStroke, ApexTooltip } from 'ng-apexcharts';
 
 export type ChartOptions = {
   series: ApexAxisChartSeries;
@@ -8,6 +8,15 @@ export type ChartOptions = {
   xaxis: ApexXAxis;
   title: ApexTitleSubtitle;
   plotOptions: ApexPlotOptions;
+};
+
+export type DistributionChartOptions = {
+  series: ApexAxisChartSeries;
+  chart: ApexChart;
+  xaxis: ApexXAxis;
+  title: ApexTitleSubtitle;
+  stroke: ApexStroke;
+  tooltip: ApexTooltip;
 };
 
 @Component({
@@ -18,14 +27,45 @@ export type ChartOptions = {
   imports: [NgApexchartsModule],
 })
 export class AnalyticsOverviewComponent {
-  // Holds the currently selected time frame tab
+  public averageTime = 5; // sample value
+  public timeUnit = 'Minutes';
+
+  public distributionChartOptions: DistributionChartOptions = {
+    series: [
+      {
+        name: 'No. People',
+        data: [5, 15, 20, 35, 40, 30, 25, 15, 10],
+      },
+    ],
+    chart: {
+      type: 'line',
+      height: 350,
+      zoom: {
+        enabled: false,
+      },
+    },
+    stroke: {
+      curve: 'smooth',
+    },
+    title: {
+      text: 'Time Spent Distribution',
+    },
+    xaxis: {
+      categories: ['0-1', '1-2', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9'],
+    },
+    tooltip: {
+      enabled: true,
+    },
+  };
+
+  // Bar Chart
+
   public selectedTab: 'Days' | 'Weeks' | 'Months' = 'Days';
 
-  // Define chart options; we'll update the series and x-axis categories based on the selected tab
   public chartOptions: ChartOptions = {
     series: [
       {
-        name: 'Sales',
+        name: 'Page Views',
         data: [],
       },
     ],
@@ -40,7 +80,7 @@ export class AnalyticsOverviewComponent {
       },
     },
     title: {
-      text: 'Sales Data',
+      text: 'XXX Society Page Views',
     },
     xaxis: {
       categories: [],
@@ -55,7 +95,7 @@ export class AnalyticsOverviewComponent {
     },
     Weeks: {
       series: [100, 200, 150, 300],
-      categories: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      categories: ['W/C 10/02/2025', 'W/C 17/02/2025', 'W/C 24/02/2025', 'W/C 03/03/2025'],
     },
     Months: {
       series: [400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500],
@@ -71,7 +111,7 @@ export class AnalyticsOverviewComponent {
   // Call this method when a new tab is selected
   updateChartData(): void {
     const { series, categories } = this.dataByTimeFrame[this.selectedTab];
-    this.chartOptions.series = [{ name: 'Sales', data: series }];
+    this.chartOptions.series = [{ name: 'Page Views', data: series }];
     this.chartOptions.xaxis = { categories };
   }
 
