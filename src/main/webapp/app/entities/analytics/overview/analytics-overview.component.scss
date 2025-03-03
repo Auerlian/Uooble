@@ -21,6 +21,12 @@ button.active {
   margin-top: 2rem;
 }
 
+@media (max-width: 750px) {
+  .split-container {
+    flex-direction: column;
+  }
+}
+
 .text-container,
 .chart-container {
   flex: 1;
