@@ -70,7 +70,7 @@ export class AccessibilityUpdateComponent implements OnInit {
     if (!obj) {
       return null;
     }
-    const { users, ...rest } = obj;
+    const { user, ...rest } = obj;
     return rest;
   }
 
