@@ -13,21 +13,21 @@ export const sampleWithPartialData: ISession = {
   startTime: dayjs('2025-02-27T10:12'),
   endTime: dayjs('2025-02-27T03:50'),
   browser: 'granular geez',
-  deviceType: 'acknowledge ouch card',
+  deviceType: 'OTHER',
 };
 
 export const sampleWithFullData: ISession = {
-  id: 1343,
-  startTime: dayjs('2025-02-26T16:35'),
-  endTime: dayjs('2025-02-27T03:29'),
-  browser: 'phew phew',
-  ipAddress: 'gadzooks drat searchingly',
-  deviceType: 'release nudge',
+  id: 27069,
+  startTime: dayjs('2025-02-27T02:35'),
+  endTime: dayjs('2025-02-26T20:44'),
+  browser: 'near',
+  ipAddress: 'flimsy hungrily',
+  deviceType: 'MOBILE',
 };
 
 export const sampleWithNewData: NewSession = {
-  startTime: dayjs('2025-02-26T18:38'),
-  endTime: dayjs('2025-02-26T12:12'),
+  startTime: dayjs('2025-02-26T23:21'),
+  endTime: dayjs('2025-02-26T16:49'),
   id: null,
 };
 

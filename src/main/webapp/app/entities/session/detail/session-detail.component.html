@@ -33,7 +33,9 @@
           </dd>
           <dt><span>Device Type</span></dt>
           <dd>
-            <span>{{ sessionRef.deviceType }}</span>
+            <span>{{
+              { null: '', MOBILE: 'MOBILE', DESKTOP: 'DESKTOP', TABLET: 'TABLET', OTHER: 'OTHER' }[sessionRef.deviceType ?? 'null']
+            }}</span>
           </dd>
           <dt><span>Page</span></dt>
           <dd>

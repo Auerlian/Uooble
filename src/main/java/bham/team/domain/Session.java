@@ -1,5 +1,6 @@
 package bham.team.domain;
 
+import bham.team.domain.enumeration.DeviceType;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -39,8 +40,9 @@ public class Session implements Serializable {
     @Column(name = "ip_address")
     private String ipAddress;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "device_type")
-    private String deviceType;
+    private DeviceType deviceType;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
@@ -117,16 +119,16 @@ public class Session implements Serializable {
         this.ipAddress = ipAddress;
     }
 
-    public String getDeviceType() {
+    public DeviceType getDeviceType() {
         return this.deviceType;
     }
 
-    public Session deviceType(String deviceType) {
+    public Session deviceType(DeviceType deviceType) {
         this.setDeviceType(deviceType);
         return this;
     }
 
-    public void setDeviceType(String deviceType) {
+    public void setDeviceType(DeviceType deviceType) {
         this.deviceType = deviceType;
     }
 
