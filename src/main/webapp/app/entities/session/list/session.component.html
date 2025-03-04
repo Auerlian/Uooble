@@ -102,7 +102,9 @@
               <td>{{ session.endTime | formatMediumDatetime }}</td>
               <td>{{ session.browser }}</td>
               <td>{{ session.ipAddress }}</td>
-              <td>{{ session.deviceType }}</td>
+              <td>
+                {{ { null: '', MOBILE: 'MOBILE', DESKTOP: 'DESKTOP', TABLET: 'TABLET', OTHER: 'OTHER' }[session.deviceType ?? 'null'] }}
+              </td>
               <td>
                 @if (session.page) {
                   <div>

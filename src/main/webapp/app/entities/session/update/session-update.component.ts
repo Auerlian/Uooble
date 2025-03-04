@@ -11,6 +11,7 @@ import { IPage } from 'app/entities/page/page.model';
 import { PageService } from 'app/entities/page/service/page.service';
 import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
 import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
+import { DeviceType } from 'app/entities/enumerations/device-type.model';
 import { SessionService } from '../service/session.service';
 import { ISession } from '../session.model';
 import { SessionFormGroup, SessionFormService } from './session-form.service';
@@ -24,6 +25,7 @@ import { SessionFormGroup, SessionFormService } from './session-form.service';
 export class SessionUpdateComponent implements OnInit {
   isSaving = false;
   session: ISession | null = null;
+  deviceTypeValues = Object.keys(DeviceType);
 
   pagesSharedCollection: IPage[] = [];
   teamProUsersSharedCollection: ITeamProUser[] = [];

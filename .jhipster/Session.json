@@ -24,7 +24,8 @@
     },
     {
       "fieldName": "deviceType",
-      "fieldType": "String"
+      "fieldType": "DeviceType",
+      "fieldValues": "MOBILE,DESKTOP,TABLET,OTHER"
     }
   ],
   "name": "Session",
