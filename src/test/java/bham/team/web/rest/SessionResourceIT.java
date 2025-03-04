@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import bham.team.IntegrationTest;
 import bham.team.domain.Session;
+import bham.team.domain.enumeration.DeviceType;
 import bham.team.repository.SessionRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.persistence.EntityManager;
@@ -46,8 +47,8 @@ class SessionResourceIT {
     private static final String DEFAULT_IP_ADDRESS = "AAAAAAAAAA";
     private static final String UPDATED_IP_ADDRESS = "BBBBBBBBBB";
 
-    private static final String DEFAULT_DEVICE_TYPE = "AAAAAAAAAA";
-    private static final String UPDATED_DEVICE_TYPE = "BBBBBBBBBB";
+    private static final DeviceType DEFAULT_DEVICE_TYPE = DeviceType.MOBILE;
+    private static final DeviceType UPDATED_DEVICE_TYPE = DeviceType.DESKTOP;
 
     private static final String ENTITY_API_URL = "/api/sessions";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -201,7 +202,7 @@ class SessionResourceIT {
             .andExpect(jsonPath("$.[*].endTime").value(hasItem(DEFAULT_END_TIME.toString())))
             .andExpect(jsonPath("$.[*].browser").value(hasItem(DEFAULT_BROWSER)))
             .andExpect(jsonPath("$.[*].ipAddress").value(hasItem(DEFAULT_IP_ADDRESS)))
-            .andExpect(jsonPath("$.[*].deviceType").value(hasItem(DEFAULT_DEVICE_TYPE)));
+            .andExpect(jsonPath("$.[*].deviceType").value(hasItem(DEFAULT_DEVICE_TYPE.toString())));
     }
 
     @Test
@@ -220,7 +221,7 @@ class SessionResourceIT {
             .andExpect(jsonPath("$.endTime").value(DEFAULT_END_TIME.toString()))
             .andExpect(jsonPath("$.browser").value(DEFAULT_BROWSER))
             .andExpect(jsonPath("$.ipAddress").value(DEFAULT_IP_ADDRESS))
-            .andExpect(jsonPath("$.deviceType").value(DEFAULT_DEVICE_TYPE));
+            .andExpect(jsonPath("$.deviceType").value(DEFAULT_DEVICE_TYPE.toString()));
     }
 
     @Test
