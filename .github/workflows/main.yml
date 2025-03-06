@@ -32,7 +32,7 @@ jobs:
       group: deployment
     #runs-on: self-hosted means you need to set up self-hosted runners to run this job
     #see https://docs.github.com/en/actions/hosting-your-own-runners/managing-self-hosted-runners/about-self-hosted-runners
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
