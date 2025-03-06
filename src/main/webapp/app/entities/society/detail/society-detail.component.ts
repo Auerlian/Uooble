@@ -10,11 +10,11 @@ import { ISociety } from '../society.model';
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe],
+  imports: [SharedModule, RouterModule],
 })
 export class SocietyDetailComponent {
   society = input<ISociety | null>(null);
-
+  societyRef: any;
   protected dataUtils = inject(DataUtils);
 
   byteSize(base64String: string): string {
@@ -27,5 +27,41 @@ export class SocietyDetailComponent {
 
   previousState(): void {
     window.history.back();
+  }
+
+  /**
+   * Returns an icon URL based on the social media platform.
+   * Adjust the returned paths to match your asset locations.
+   */
+  getIcon(platform: string): string {
+    switch (platform.toUpperCase()) {
+      case 'DISCORD':
+        return 'assets/icons/discord.png';
+      case 'INSTAGRAM':
+        return 'assets/icons/instagram.png';
+      case 'FACEBOOK':
+        return 'assets/icons/facebook.png';
+      case 'TWITTER':
+        return 'assets/icons/twitter.png';
+      case 'WHATSAPP':
+        return 'assets/icons/whatsapp.png';
+      case 'YOUTUBE':
+        return 'assets/icons/youtube.png';
+      default:
+        return 'assets/icons/other.png';
+    }
+  }
+
+  /**
+   * Calculates and returns the average rating.
+   * Expects an array of feedback objects with a 'rating' property.
+   */
+  getAverageRating(feedbacks: any[] | undefined): number {
+    if (!feedbacks || feedbacks.length === 0) {
+      return 0;
+    }
+    const sum = feedbacks.reduce((acc: number, curr: { rating: number }) => acc + curr.rating, 0);
+    const avg = sum / feedbacks.length;
+    return Math.round(avg * 10) / 10;
   }
 }
