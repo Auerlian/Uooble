@@ -1,0 +1,117 @@
+// CSS for Sliders
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 68px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 28px;
+  width: 28px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(34px);
+}
+
+// END CSS for Sliders
+// CSS for Navtrail
+.navtrail {
+  font-weight: bold;
+  font-size: xx-large;
+}
+
+// END CSS for Navtrail
+// CSS for Rounded Box
+.shadow-box {
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px auto;
+}
+
+// END CSS for Rounded Box
+dt {
+  font-size: 24px;
+  padding-bottom: 0px !important;
+  padding-top: 0px !important;
+  margin-bottom: 10px !important;
+  margin-top: 10px !important;
+}
+
+dd {
+  margin-bottom: 10px !important;
+  margin-top: 10px !important;
+  padding-bottom: 0px !important;
+  padding-top: 0px !important;
+  border-bottom: none !important;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+dl {
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.col-8 {
+  width: 90%;
+}
+
+.gdpr-wrapper {
+  width: 100%;
+  height: 70vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 768px) {
+  .gdpr-wrapper {
+    width: 80%;
+    height: 70vh;
+    overflow: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

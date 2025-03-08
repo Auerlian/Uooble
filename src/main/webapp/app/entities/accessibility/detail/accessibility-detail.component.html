@@ -2,60 +2,91 @@
   <div class="col-8">
     @if (accessibility(); as accessibilityRef) {
       <div>
-        <h2 data-cy="accessibilityDetailsHeading"><span>Accessibility</span></h2>
+        <!--  Div for Navigation Trail  -->
+        <div>
+          <span class="navtrail"><a (click)="gohome()">Home</a> > Settings</span>
+        </div>
 
-        <hr />
+        <!--  Div for Accessibility Management  -->
+        <div class="shadow-box">
+          <!--  Div for Tab Navigation  -->
+          <ul class="nav nav-tabs">
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'accessibility'" (click)="setActiveTab('accessibility')">Accessibility</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" [class.active]="activeTab === 'privacy'" (click)="setActiveTab('privacy')">Privacy Policy</a>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent">
+            <jhi-alert-error></jhi-alert-error>
 
-        <jhi-alert-error></jhi-alert-error>
+            <jhi-alert></jhi-alert>
+            <div *ngIf="activeTab === 'accessibility'">
+              <dl class="row-md jh-entity-details">
+                <dt><span>ID</span></dt>
+                <dd>
+                  <span>{{ accessibilityRef.id }}</span>
+                </dd>
+                <dt><span>Dark Mode</span></dt>
+                <dd>
+                  <label class="switch">
+                    <input type="checkbox" [checked]="accessibilityRef.darkMode" disabled />
+                    <span class="slider round"></span>
+                  </label>
+                </dd>
+                <dt><span>High Contrast</span></dt>
+                <dd>
+                  <label class="switch">
+                    <input type="checkbox" [checked]="accessibilityRef.highContrast" disabled />
+                    <span class="slider round"></span>
+                  </label>
+                </dd>
+                <dt><span>Reduced Motion</span></dt>
+                <dd>
+                  <label class="switch">
+                    <input type="checkbox" [checked]="accessibilityRef.reducedMotion" disabled />
+                    <span class="slider round"></span>
+                  </label>
+                </dd>
+                <dt><span>Landing Page</span></dt>
+                <dd>
+                  <span>{{
+                    { null: '', HOME: 'Home', SOCIETIES: 'Societies', QUIZ: 'Quiz', ADMIN: 'Admin', ANALYTICS: 'Analytics' }[
+                      accessibilityRef.landingPage ?? 'null'
+                    ]
+                  }}</span>
+                </dd>
+                <dt><span>Language</span></dt>
+                <dd>
+                  <span>{{
+                    { null: '', ENGLISH: 'English', SPANISH: 'Spanish', FRENCH: 'French', CHINESE: 'Chinese' }[
+                      accessibilityRef.language ?? 'null'
+                    ]
+                  }}</span>
+                </dd>
+                <dt><span>Font Size</span></dt>
+                <dd>
+                  <span>{{ { null: '', SMALL: 'Small', DEFAULT: 'Default', LARGE: 'Large' }[accessibilityRef.fontSize ?? 'null'] }}</span>
+                </dd>
+              </dl>
 
-        <jhi-alert></jhi-alert>
+              <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+                <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+              </button>
 
-        <dl class="row-md jh-entity-details">
-          <dt><span>ID</span></dt>
-          <dd>
-            <span>{{ accessibilityRef.id }}</span>
-          </dd>
-          <dt><span>Dark Mode</span></dt>
-          <dd>
-            <span>{{ accessibilityRef.darkMode }}</span>
-          </dd>
-          <dt><span>High Contrast</span></dt>
-          <dd>
-            <span>{{ accessibilityRef.highContrast }}</span>
-          </dd>
-          <dt><span>Reduced Motion</span></dt>
-          <dd>
-            <span>{{ accessibilityRef.reducedMotion }}</span>
-          </dd>
-          <dt><span>Landing Page</span></dt>
-          <dd>
-            <span>{{
-              { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[
-                accessibilityRef.landingPage ?? 'null'
-              ]
-            }}</span>
-          </dd>
-          <dt><span>Language</span></dt>
-          <dd>
-            <span>{{
-              { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[
-                accessibilityRef.language ?? 'null'
-              ]
-            }}</span>
-          </dd>
-          <dt><span>Font Size</span></dt>
-          <dd>
-            <span>{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[accessibilityRef.fontSize ?? 'null'] }}</span>
-          </dd>
-        </dl>
-
-        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
-          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
-        </button>
-
-        <button type="button" [routerLink]="['/accessibility', accessibilityRef.id, 'edit']" class="btn btn-primary">
-          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
-        </button>
+              <button type="button" [routerLink]="['/accessibility', accessibilityRef.id, 'edit']" class="btn btn-primary">
+                <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+              </button>
+            </div>
+          </div>
+          <div *ngIf="activeTab === 'privacy'">
+            <!-- Content for Privacy Policy tab -->
+            <div class="gdpr-wrapper">
+              <jhi-gdpr-policy></jhi-gdpr-policy>
+            </div>
+          </div>
+        </div>
       </div>
     }
   </div>

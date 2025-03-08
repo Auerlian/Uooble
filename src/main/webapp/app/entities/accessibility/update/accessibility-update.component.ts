@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
@@ -14,11 +14,14 @@ import { AccessibilityService } from '../service/accessibility.service';
 import { IAccessibility } from '../accessibility.model';
 import { AccessibilityFormGroup, AccessibilityFormService } from './accessibility-form.service';
 
+import GdprPolicyComponent from 'app/gdpr-policy/gdpr-policy.component';
+
 @Component({
   standalone: true,
   selector: 'jhi-accessibility-update',
   templateUrl: './accessibility-update.component.html',
-  imports: [SharedModule, FormsModule, ReactiveFormsModule],
+  styleUrl: './accessibility-update.component.scss',
+  imports: [SharedModule, FormsModule, ReactiveFormsModule, GdprPolicyComponent],
 })
 export class AccessibilityUpdateComponent implements OnInit {
   isSaving = false;
@@ -26,13 +29,24 @@ export class AccessibilityUpdateComponent implements OnInit {
   landingPageValues = Object.keys(LandingPage);
   languageValues = Object.keys(Language);
   fontSizeValues = Object.keys(FontSize);
+  activeTab = 'accessibility'; // default active tab
 
   protected accessibilityService = inject(AccessibilityService);
   protected accessibilityFormService = inject(AccessibilityFormService);
   protected activatedRoute = inject(ActivatedRoute);
 
+  private readonly router = inject(Router);
+
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: AccessibilityFormGroup = this.accessibilityFormService.createAccessibilityFormGroup();
+
+  gohome(): void {
+    this.router.navigate(['/']);
+  }
+
+  setActiveTab(tab: string): void {
+    this.activeTab = tab;
+  }
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ accessibility }) => {
@@ -45,6 +59,19 @@ export class AccessibilityUpdateComponent implements OnInit {
 
   previousState(): void {
     window.history.back();
+  }
+
+  isFormChanged(): boolean {
+    const currentAccessibility = this.accessibilityFormService.getAccessibility(this.editForm);
+    return JSON.stringify(this.omitUsers(this.accessibility)) !== JSON.stringify(this.omitUsers(currentAccessibility));
+  }
+
+  omitUsers(obj: any): any {
+    if (!obj) {
+      return null;
+    }
+    const { user, ...rest } = obj;
+    return rest;
   }
 
   save(): void {
@@ -79,5 +106,11 @@ export class AccessibilityUpdateComponent implements OnInit {
   protected updateForm(accessibility: IAccessibility): void {
     this.accessibility = accessibility;
     this.accessibilityFormService.resetForm(this.editForm, accessibility);
+  }
+
+  protected resetFormChanges(): void {
+    if (this.accessibility !== null) {
+      this.accessibilityFormService.resetForm(this.editForm, this.accessibility);
+    }
   }
 }
