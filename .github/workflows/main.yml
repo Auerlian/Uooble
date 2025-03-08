@@ -5,7 +5,7 @@ jobs:
     name: Run Tests
     if: github.event_name == 'pull_request'
     concurrency: # Ensures only one deploy job runs at a time
-    group: deployment
+      group: deployment
     runs-on: testing-publish-runner
     steps:
       - name: Checkout repository
