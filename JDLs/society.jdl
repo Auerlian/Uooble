@@ -1,50 +1,76 @@
 entity Society {
-  societyID Integer required         // Ensured consistent naming
-  title String required
-  tagline String
-  description TextBlob
-  email String required unique
-  logo ImageBlob
-  societyPicture ImageBlob
-  searchInfo String
-  website String
-  active Boolean default True
-  ratingAverage Float
-  category SocietyCategory
-  keywords TextBlob                   // TextBlob to allow multiple keywords
+  societyID Integer required,
+  title String required,
+  tagline String,
+  description TextBlob,
+  email String required unique,
+  logo ImageBlob,
+  societyPicture ImageBlob,
+  searchInfo String,
+  website String,
+  active Boolean required default True,
+  ratingAverage Float,
+  category SocietyCategory,
+  keywords TextBlob
 }
 
 enum SocietyCategory {
-    ACADEMIC, SPORTS, HOBBY, POLITICAL, CAREER, IDENTITY, OTHER
+  ACADEMIC, SPORTS, HOBBY, POLITICAL, CAREER, IDENTITY, OTHER
 }
 
 entity SocialMediaProfile {
-    type SocialMediaPlatform required,
-    url String required
+  type SocialMediaPlatform required,
+  url String required
 }
 
 enum SocialMediaPlatform {
-    DISCORD, INSTAGRAM, FACEBOOK, TWITTER, WHATSAPP, YOUTUBE, OTHER
+  DISCORD, INSTAGRAM, FACEBOOK, TWITTER, WHATSAPP, YOUTUBE, OTHER
 }
 
 entity SocietyFeedback {
-    comment TextBlob,
-    rating Integer required,
-    createdDate Instant
+  comment TextBlob,
+  rating Float required,
+  createdDate Instant,
+  createdBy String,
+  hide Boolean default False,
+}
+
+entity Event {
+  title String required
+}
+
+entity Page {
+  pageURL String required
+}
+
+entity SocietyMembership {
+  membership Boolean
+}
+
+entity Tag {
+  label String required
 }
 
 relationship OneToMany {
-    Society{socialMediaProfiles} to SocialMediaProfile{society}
+  Society{socialMediaProfiles} to SocialMediaProfile{society}
 }
 
 relationship OneToMany {
-    Society{feedbacks} to SocietyFeedback{society}
+  Society{feedbacks} to SocietyFeedback{society}
 }
 
-relationship ManyToOne {
-    SocietyFeedback{user(login)} to User
+relationship OneToMany {
+  Society{events} to Event{society}
 }
 
-relationship ManyToOne {
-    Society{founder(login)} to User
+relationship OneToMany {
+  Society{pages} to Page{society}
+}
+
+relationship ManyToMany {
+  Society{memberships} to SocietyMembership{society}
+}
+
+relationship ManyToMany {
+  Society{tags} to Tag{societies}
 }

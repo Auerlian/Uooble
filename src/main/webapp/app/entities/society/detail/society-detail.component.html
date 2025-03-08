@@ -1,116 +1,140 @@
-<div class="d-flex justify-content-center">
-  <div class="col-8">
-    @if (society(); as societyRef) {
-      <div>
-        <h2 data-cy="societyDetailsHeading"><span>Society</span></h2>
-
-        <hr />
-
-        <jhi-alert-error></jhi-alert-error>
-
-        <jhi-alert></jhi-alert>
-
-        <dl class="row-md jh-entity-details">
-          <dt><span>ID</span></dt>
-          <dd>
-            <span>{{ societyRef.id }}</span>
-          </dd>
-          <dt><span>Title</span></dt>
-          <dd>
-            <span>{{ societyRef.title }}</span>
-          </dd>
-          <dt><span>Tagline</span></dt>
-          <dd>
-            <span>{{ societyRef.tagline }}</span>
-          </dd>
-          <dt><span>Description</span></dt>
-          <dd>
-            <span>{{ societyRef.description }}</span>
-          </dd>
-          <dt><span>Email</span></dt>
-          <dd>
-            <span>{{ societyRef.email }}</span>
-          </dd>
-          <dt><span>Logo</span></dt>
-          <dd>
-            @if (societyRef.logo) {
-              <div>
-                <a (click)="openFile(societyRef.logo ?? '', societyRef.logoContentType)">
-                  <img [src]="'data:' + societyRef.logoContentType + ';base64,' + societyRef.logo" style="max-width: 100%" alt="society" />
-                </a>
-                {{ societyRef.logoContentType }}, {{ byteSize(societyRef.logo ?? '') }}
-              </div>
-            }
-          </dd>
-          <dt><span>Society Picture</span></dt>
-          <dd>
-            @if (societyRef.societyPicture) {
-              <div>
-                <a (click)="openFile(societyRef.societyPicture ?? '', societyRef.societyPictureContentType)">
-                  <img
-                    [src]="'data:' + societyRef.societyPictureContentType + ';base64,' + societyRef.societyPicture"
-                    style="max-width: 100%"
-                    alt="society"
-                  />
-                </a>
-                {{ societyRef.societyPictureContentType }}, {{ byteSize(societyRef.societyPicture ?? '') }}
-              </div>
-            }
-          </dd>
-          <dt><span>Search Info</span></dt>
-          <dd>
-            <span>{{ societyRef.searchInfo }}</span>
-          </dd>
-          <dt><span>Website</span></dt>
-          <dd>
-            <span>{{ societyRef.website }}</span>
-          </dd>
-          <dt><span>Active</span></dt>
-          <dd>
-            <span>{{ societyRef.active }}</span>
-          </dd>
-          <dt><span>Rating Average</span></dt>
-          <dd>
-            <span>{{ societyRef.ratingAverage }}</span>
-          </dd>
-          <dt><span>Category</span></dt>
-          <dd>
-            <span>{{
-              {
-                null: '',
-                ACADEMIC: 'ACADEMIC',
-                SPORTS: 'SPORTS',
-                HOBBY: 'HOBBY',
-                POLITICAL: 'POLITICAL',
-                CAREER: 'CAREER',
-                IDENTITY: 'IDENTITY',
-                OTHER: 'OTHER',
-              }[societyRef.category ?? 'null']
-            }}</span>
-          </dd>
-          <dt><span>Keywords</span></dt>
-          <dd>
-            <span>{{ societyRef.keywords }}</span>
-          </dd>
-          <dt><span>Tags</span></dt>
-          <dd>
-            @for (tags of societyRef.tags; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
-          </dd>
-        </dl>
-
-        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
-          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
-        </button>
-
-        <button type="button" [routerLink]="['/society', societyRef.id, 'edit']" class="btn btn-primary">
-          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
-        </button>
+<div *ngIf="societyRef as society" class="society-page">
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <!-- Dynamically load society logo if available -->
+      <img
+        *ngIf="society.logo"
+        [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+        alt="Society Logo"
+        class="society-logo"
+      />
+    </div>
+    <div class="header-center">
+      <!-- Breadcrumb using routerLink for navigation -->
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a> &gt; <a routerLink="/societies">Societies</a> &gt;
+        <span>{{ society.title }}</span>
+      </nav>
+    </div>
+    <div class="header-right">
+      <!-- Membership buttons (adjust logic as needed) -->
+      <div id="no-membership" class="no-membership">
+        <button id="membership-btn" class="membership-btn">Get Membership</button>
       </div>
-    }
-  </div>
+      <div id="has-membership" class="membership hidden">
+        <button id="membership-time" class="membership-btn">You've been a member for 15 weeks!</button>
+        <button id="cancel-btn" class="cancel-btn">Get Membership</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation -->
+  <nav class="main-nav">
+    <ul>
+      <li><a href="javascript:void(0)" id="nav-info">Society Info</a></li>
+      <li><a href="javascript:void(0)" id="nav-calendar">Calendar</a></li>
+      <li><a href="javascript:void(0)" id="nav-reviews">Reviews</a></li>
+      <li><a class="member-tabs">Events</a></li>
+      <li><a class="member-tabs">Admin</a></li>
+      <li><a class="member-tabs">Analytics</a></li>
+      <li><a class="member-tabs">Me in Society</a></li>
+    </ul>
+  </nav>
+
+  <!-- Society Info Section -->
+  <section id="info-section" class="flex-section">
+    <div class="content-left">
+      <h1>{{ society.title }}</h1>
+      <h2>{{ society.tagline }}</h2>
+      <p>{{ society.description }}</p>
+      <p><strong>Email:</strong> {{ society.email }}</p>
+      <p *ngIf="society.website">
+        <strong>Website:</strong>
+        <a [href]="society.website" target="_blank">{{ society.website }}</a>
+      </p>
+      <!-- Additional Membership Information -->
+      <h2>Membership</h2>
+      <p>
+        <strong>Standard</strong> – Get this one if you're a registered student. <br /><br />
+        <strong>External</strong> – Get this one if you're an alumnus or member of staff. <br /><br />
+        You can find a detailed explanation of memberships
+        <a href="https://cssbham.com/membership" target="_blank">here</a>. <br /><br />
+        Got membership? Get the green role on Discord! Type <code>/makemember [your_student_ID]</code>
+        in any channel and you'll become green!
+        <br /><br />
+        Photography: We will often take photographs at our events. Please note that by joining CSS as a member, you are giving CSS
+        permission to take photographs of you. If you would not like to appear in any photographs, please let a committee member know, or
+        send us an email.
+      </p>
+    </div>
+    <div class="content-right">
+      <h2>Connect with us</h2>
+      <ul class="social-links">
+        <!-- Loop through social media profiles if available -->
+        <li *ngFor="let profile of society.socialMediaProfiles">
+          <a [href]="profile.url" target="_blank">
+            <!-- Assume getIcon() returns the correct icon URL based on the platform -->
+            <img [src]="getIcon(profile.type)" alt="{{ profile.type }} icon" />
+            <span>{{ profile.type }}</span>
+          </a>
+        </li>
+        <!-- Fallback static links (optional) -->
+        <li *ngIf="!society.socialMediaProfiles || society.socialMediaProfiles.length === 0">
+          <a href="https://cssbham.com" target="_blank">
+            <img src="assets/img/logo.png" alt="Website" />
+            <span>Website</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Calendar Section -->
+  <section id="calendar-section" class="hidden">
+    <nav class="calendar-views">
+      <a href="javascript:void(0)" id="view-day">Day</a>
+      <a href="javascript:void(0)" id="view-week">Week</a>
+      <a href="javascript:void(0)" id="view-month" class="active">Month</a>
+    </nav>
+    <div id="calendar"></div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews-section" class="hidden reviews-section">
+    <div class="reviews-header">
+      <h1>
+        <span id="total-reviews">{{ society.societyFeedbacks?.length || 0 }}</span> Ratings
+      </h1>
+      <div class="average-rating-display">
+        <!-- You might calculate the average rating in your component -->
+        <span id="avg-score">{{ getAverageRating(society.societyFeedbacks) }}</span>
+        <div id="avg-stars" class="stars"></div>
+      </div>
+    </div>
+    <div class="all-reviews">
+      <div class="review-form-container">
+        <textarea id="review-text" class="review-textarea" placeholder="Write a short review of the society..."></textarea>
+        <div class="rating-box">
+          <span class="rating-label">Rating</span>
+          <div id="star-rating">
+            <span class="star" data-value="1">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="5">&#9733;</span>
+          </div>
+          <button id="submit-review" class="submit-button">Save Feedback</button>
+        </div>
+      </div>
+      <div id="reviews-list" class="reviews-list">
+        <!-- Render each review dynamically -->
+        <div *ngFor="let review of society.societyFeedbacks" class="review">
+          <p>
+            {{ review.comment }} - <strong>{{ review.rating }}</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
