@@ -3,44 +3,45 @@ import dayjs from 'dayjs/esm';
 import { ITeamProUser, NewTeamProUser } from './team-pro-user.model';
 
 export const sampleWithRequiredData: ITeamProUser = {
-  id: 16238,
-  userID: 'than regarding',
-  username: 'elderly angrily',
-  email: 'Jed.Kiehn@yahoo.com',
-  password: 'mill failing',
+  id: 3776,
+  userID: 'woefully extremely tricky',
+  username: 'boss',
+  email: 'Leif_Lubowitz@hotmail.com',
+  password: 'psst',
   activated: true,
-  authority: 'ADMIN',
-};
-
-export const sampleWithPartialData: ITeamProUser = {
-  id: 21394,
-  userID: 'precedent helpfully',
-  username: 'through before gee',
-  email: 'Athena_Oberbrunner81@gmail.com',
-  password: 'overconfidently',
-  creationtime: dayjs('2025-02-27T01:48'),
-  activated: false,
   authority: 'DEVELOPER',
 };
 
-export const sampleWithFullData: ITeamProUser = {
-  id: 24399,
-  userID: 'jubilant bustling seemingly',
-  username: 'book woot',
-  email: 'Amani_Davis57@hotmail.com',
-  password: 'yowza',
+export const sampleWithPartialData: ITeamProUser = {
+  id: 22013,
+  userID: 'potentially recklessly yuck',
+  username: 'loudly why shout',
+  email: 'Allison.Christiansen@yahoo.com',
+  password: 'roughly forenenst upbeat',
   avatar: '../fake-data/blob/hipster.png',
   avatarContentType: 'unknown',
-  creationtime: dayjs('2025-02-26T12:51'),
   activated: false,
   authority: 'ADMIN',
 };
 
+export const sampleWithFullData: ITeamProUser = {
+  id: 32036,
+  userID: 'fuss optimistically ha',
+  username: 'tall',
+  email: 'Reinhold_Kuhn51@yahoo.com',
+  password: 'or pastel',
+  avatar: '../fake-data/blob/hipster.png',
+  avatarContentType: 'unknown',
+  creationtime: dayjs('2025-02-27T02:53'),
+  activated: false,
+  authority: 'NORMAL',
+};
+
 export const sampleWithNewData: NewTeamProUser = {
-  userID: 'yahoo as',
-  username: 'woot positively yearn',
-  email: 'Riley_Huel79@hotmail.com',
-  password: 'toady under so',
+  userID: 'pecan',
+  username: 'guilt',
+  email: 'Constantin5@hotmail.com',
+  password: 'who amidst roadway',
   activated: true,
   authority: 'DEVELOPER',
   id: null,

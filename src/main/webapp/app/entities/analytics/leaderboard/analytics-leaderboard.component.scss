@@ -1,0 +1,97 @@
+.title {
+  font-weight: bold;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.podium-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  margin-top: 100px;
+  margin-bottom: 20px;
+}
+
+.podium-item {
+  position: relative; // For absolute positioning of profile pics
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.profile-pic {
+  position: absolute;
+  top: -60px; /* Adjust overlap as desired */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid black;
+}
+
+/* Podium specific styles */
+.podium-1 {
+  height: 250px;
+  color: white;
+  background-color: #3e1bf5;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+}
+
+.podium-2 {
+  height: 200px;
+  background-color: #85d0fa;
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+
+.podium-3 {
+  height: 180px;
+  background-color: #dee0e3;
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+
+/* Split container for table and pie chart */
+.split-container {
+  display: flex;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 800px) {
+  .split-container {
+    flex-direction: column;
+  }
+}
+
+.table-container,
+.pie-chart-container {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* Simple table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.separator {
+  border: none;
+  border-top: 2px solid #ccc; /* Adjust the thickness and color as needed */
+  margin: 2rem 0; /* Vertical spacing above and below the line */
+}

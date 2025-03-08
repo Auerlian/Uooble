@@ -425,10 +425,11 @@ class TeamProUserResourceIT {
         partialUpdatedTeamProUser.setId(teamProUser.getId());
 
         partialUpdatedTeamProUser
-            .username(UPDATED_USERNAME)
-            .email(UPDATED_EMAIL)
-            .password(UPDATED_PASSWORD)
-            .creationtime(UPDATED_CREATIONTIME);
+            .avatar(UPDATED_AVATAR)
+            .avatarContentType(UPDATED_AVATAR_CONTENT_TYPE)
+            .creationtime(UPDATED_CREATIONTIME)
+            .activated(UPDATED_ACTIVATED)
+            .authority(UPDATED_AUTHORITY);
 
         restTeamProUserMockMvc
             .perform(

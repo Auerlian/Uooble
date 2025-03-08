@@ -1,0 +1,41 @@
+.tabs {
+  /* Draw a subtle line under the entire tab area (optional) */
+  margin-bottom: 20px;
+  display: flex;
+
+  button {
+    background: none; /* Remove default button background */
+    border: none; /* Remove default button border */
+    padding: 5px 10px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #666; /* Inactive tab text color */
+    cursor: pointer;
+    position: relative;
+    border-bottom: 2px solid transparent; /* Base for underline effect */
+
+    &:hover {
+      color: #333; /* Darken on hover */
+    }
+
+    &.active {
+      color: #007bff; /* Active tab text color */
+      border-bottom-color: #007bff; /* Underline in blue */
+    }
+  }
+}
+
+/* Tab content container */
+.tab-content {
+  /* You can remove the background/border if you want a cleaner look */
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background: #f9f9f9;
+
+  /* If you prefer no background or border:
+     border: none;
+     background: none;
+  */
+}

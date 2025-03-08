@@ -3,40 +3,38 @@ import dayjs from 'dayjs/esm';
 import { IEvent, NewEvent } from './event.model';
 
 export const sampleWithRequiredData: IEvent = {
-  id: 29541,
-  title: 'psst',
-  location: 'stormy allocation',
-  date: dayjs('2025-02-26T21:35'),
-  duration: 9200,
+  id: 23843,
+  title: 'minister nor',
+  location: 'beard furiously spirit',
+  date: dayjs('2025-02-27T03:06'),
+  duration: 12998,
 };
 
 export const sampleWithPartialData: IEvent = {
-  id: 18769,
-  title: 'gray',
-  description: 'wherever because',
-  location: 'uh-huh implode by',
-  date: dayjs('2025-02-27T01:08'),
-  duration: 5161,
-  ticketPrice: 3132.35,
+  id: 32337,
+  title: 'cautiously finally',
+  location: 'able married repeatedly',
+  date: dayjs('2025-02-26T11:31'),
+  duration: 32443,
 };
 
 export const sampleWithFullData: IEvent = {
-  id: 5589,
-  title: 'truly until beneath',
-  description: 'lend',
-  location: 'before underneath who',
-  date: dayjs('2025-02-27T09:14'),
-  duration: 3213,
-  ticketPrice: 14760.81,
+  id: 26847,
+  title: 'yuck if hm',
+  description: 'down loftily untrue',
+  location: 'rundown',
+  date: dayjs('2025-02-26T17:42'),
+  duration: 4368,
+  ticketPrice: 7576.05,
   eventPoster: '../fake-data/blob/hipster.png',
   eventPosterContentType: 'unknown',
 };
 
 export const sampleWithNewData: NewEvent = {
-  title: 'first misfire gratefully',
-  location: 'or upon',
-  date: dayjs('2025-02-26T17:21'),
-  duration: 20688,
+  title: 'save packaging',
+  location: 'geez qua pip',
+  date: dayjs('2025-02-27T00:36'),
+  duration: 477,
   id: null,
 };
 

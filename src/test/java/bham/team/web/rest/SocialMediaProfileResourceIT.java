@@ -299,8 +299,6 @@ class SocialMediaProfileResourceIT {
         SocialMediaProfile partialUpdatedSocialMediaProfile = new SocialMediaProfile();
         partialUpdatedSocialMediaProfile.setId(socialMediaProfile.getId());
 
-        partialUpdatedSocialMediaProfile.type(UPDATED_TYPE).url(UPDATED_URL);
-
         restSocialMediaProfileMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedSocialMediaProfile.getId())

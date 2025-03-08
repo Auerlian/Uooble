@@ -1,0 +1,11 @@
+<!-- Tabs -->
+<div class="tabs">
+  <button (click)="setTab('overview')" [class.active]="activeTab === 'overview'">Overview</button>
+  <button (click)="setTab('leaderboard')" [class.active]="activeTab === 'leaderboard'">Leaderboard</button>
+</div>
+
+<!-- Tab Content -->
+<div class="tab-content">
+  <jhi-analytics-overview *ngIf="activeTab === 'overview'"></jhi-analytics-overview>
+  <jhi-analytics-leaderboard *ngIf="activeTab === 'leaderboard'"></jhi-analytics-leaderboard>
+</div>
