@@ -286,8 +286,6 @@ class SocietyFeedbackResourceIT {
         SocietyFeedback partialUpdatedSocietyFeedback = new SocietyFeedback();
         partialUpdatedSocietyFeedback.setId(societyFeedback.getId());
 
-        partialUpdatedSocietyFeedback.comment(UPDATED_COMMENT).rating(UPDATED_RATING);
-
         restSocietyFeedbackMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedSocietyFeedback.getId())

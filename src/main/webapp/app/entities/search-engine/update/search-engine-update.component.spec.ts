@@ -49,10 +49,10 @@ describe('SearchEngine Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call TeamProUser query and add missing value', () => {
       const searchEngine: ISearchEngine = { id: 456 };
-      const user: ITeamProUser = { id: 21685 };
+      const user: ITeamProUser = { id: 5339 };
       searchEngine.user = user;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 19267 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 6056 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const additionalTeamProUsers = [user];
       const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
@@ -71,7 +71,7 @@ describe('SearchEngine Management Update Component', () => {
 
     it('Should update editForm', () => {
       const searchEngine: ISearchEngine = { id: 456 };
-      const user: ITeamProUser = { id: 23783 };
+      const user: ITeamProUser = { id: 601 };
       searchEngine.user = user;
 
       activatedRoute.data = of({ searchEngine });

@@ -49,10 +49,10 @@ describe('Event Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const event: IEvent = { id: 456 };
-      const society: ISociety = { id: 30186 };
+      const society: ISociety = { id: 27286 };
       event.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 31161 }];
+      const societyCollection: ISociety[] = [{ id: 12858 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -71,7 +71,7 @@ describe('Event Management Update Component', () => {
 
     it('Should update editForm', () => {
       const event: IEvent = { id: 456 };
-      const society: ISociety = { id: 11516 };
+      const society: ISociety = { id: 6588 };
       event.society = society;
 
       activatedRoute.data = of({ event });

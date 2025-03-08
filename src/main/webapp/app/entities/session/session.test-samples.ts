@@ -3,9 +3,9 @@ import dayjs from 'dayjs/esm';
 import { ISession, NewSession } from './session.model';
 
 export const sampleWithRequiredData: ISession = {
-  id: 3135,
-  startTime: dayjs('2025-02-26T22:46'),
-  endTime: dayjs('2025-02-27T05:19'),
+  id: 12498,
+  startTime: dayjs('2025-02-26T14:21'),
+  endTime: dayjs('2025-02-27T01:26'),
 };
 
 export const sampleWithPartialData: ISession = {
@@ -17,17 +17,14 @@ export const sampleWithPartialData: ISession = {
 };
 
 export const sampleWithFullData: ISession = {
-  id: 27069,
-  startTime: dayjs('2025-02-27T02:35'),
-  endTime: dayjs('2025-02-26T20:44'),
-  browser: 'near',
-  ipAddress: 'flimsy hungrily',
-  deviceType: 'MOBILE',
+  id: 22409,
+  startTime: dayjs('2025-02-27T02:38'),
+  endTime: dayjs('2025-02-27T04:01'),
 };
 
 export const sampleWithNewData: NewSession = {
-  startTime: dayjs('2025-02-26T23:21'),
-  endTime: dayjs('2025-02-26T16:49'),
+  startTime: dayjs('2025-02-26T12:36'),
+  endTime: dayjs('2025-02-27T01:13'),
   id: null,
 };
 
