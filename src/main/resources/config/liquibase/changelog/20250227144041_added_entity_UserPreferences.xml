@@ -53,6 +53,17 @@
         </createTable>
 
         <addPrimaryKey columnNames="user_preferences_id, tags_id" tableName="rel_user_preferences__tags"/>
+
+        <createTable tableName="rel_user_preferences__events">
+            <column name="events_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_preferences_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="user_preferences_id, events_id" tableName="rel_user_preferences__events"/>
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->

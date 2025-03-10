@@ -54,6 +54,13 @@ public class CacheConfiguration {
             createCache(cm, bham.team.domain.UserPreferences.class.getName() + ".tags");
             createCache(cm, bham.team.domain.Tag.class.getName());
             createCache(cm, bham.team.domain.Tag.class.getName() + ".userPreferences");
+            createCache(cm, bham.team.domain.UserPreferences.class.getName() + ".events");
+            createCache(cm, bham.team.domain.Tag.class.getName() + ".events");
+            createCache(cm, bham.team.domain.Event.class.getName());
+            createCache(cm, bham.team.domain.Event.class.getName() + ".tags");
+            createCache(cm, bham.team.domain.Event.class.getName() + ".users");
+            createCache(cm, bham.team.domain.Society.class.getName());
+            createCache(cm, bham.team.domain.Society.class.getName() + ".events");
             // jhipster-needle-ehcache-add-entry
         };
     }

@@ -28,6 +28,7 @@ describe('UserPreferences Form Service', () => {
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
             tags: expect.any(Object),
+            events: expect.any(Object),
           }),
         );
       });
@@ -46,6 +47,7 @@ describe('UserPreferences Form Service', () => {
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
             tags: expect.any(Object),
+            events: expect.any(Object),
           }),
         );
       });

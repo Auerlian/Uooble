@@ -27,6 +27,13 @@
       "relationshipName": "userPreferences",
       "relationshipSide": "right",
       "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "tags",
+      "relationshipName": "events",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
     }
   ],
   "searchEngine": "no"

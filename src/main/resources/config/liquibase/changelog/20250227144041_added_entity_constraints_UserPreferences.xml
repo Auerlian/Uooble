@@ -23,5 +23,19 @@
                                  referencedColumnNames="id"
                                  referencedTableName="tag"
                                  />
+
+        <addForeignKeyConstraint baseColumnNames="user_preferences_id"
+                                 baseTableName="rel_user_preferences__events"
+                                 constraintName="fk_rel_user_preferences__events__user_preferences_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_preferences"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="events_id"
+                                 baseTableName="rel_user_preferences__events"
+                                 constraintName="fk_rel_user_preferences__events__events_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="event"
+                                 />
     </changeSet>
 </databaseChangeLog>

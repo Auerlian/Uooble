@@ -40,8 +40,13 @@ public class Tag implements Serializable {
 
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "tags" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "tags", "events" }, allowSetters = true)
     private Set<UserPreferences> userPreferences = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "tags", "society", "users" }, allowSetters = true)
+    private Set<Event> events = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -125,6 +130,37 @@ public class Tag implements Serializable {
     public Tag removeUserPreferences(UserPreferences userPreferences) {
         this.userPreferences.remove(userPreferences);
         userPreferences.getTags().remove(this);
+        return this;
+    }
+
+    public Set<Event> getEvents() {
+        return this.events;
+    }
+
+    public void setEvents(Set<Event> events) {
+        if (this.events != null) {
+            this.events.forEach(i -> i.removeTags(this));
+        }
+        if (events != null) {
+            events.forEach(i -> i.addTags(this));
+        }
+        this.events = events;
+    }
+
+    public Tag events(Set<Event> events) {
+        this.setEvents(events);
+        return this;
+    }
+
+    public Tag addEvents(Event event) {
+        this.events.add(event);
+        event.getTags().add(this);
+        return this;
+    }
+
+    public Tag removeEvents(Event event) {
+        this.events.remove(event);
+        event.getTags().remove(this);
         return this;
     }
 

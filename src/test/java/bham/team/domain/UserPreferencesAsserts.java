@@ -67,6 +67,7 @@ public class UserPreferencesAsserts {
     public static void assertUserPreferencesUpdatableRelationshipsEquals(UserPreferences expected, UserPreferences actual) {
         assertThat(expected)
             .as("Verify UserPreferences relationships")
-            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()));
+            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()))
+            .satisfies(e -> assertThat(e.getEvents()).as("check events").isEqualTo(actual.getEvents()));
     }
 }

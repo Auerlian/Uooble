@@ -60,8 +60,18 @@ public class UserPreferences implements Serializable {
         inverseJoinColumns = @JoinColumn(name = "tags_id")
     )
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "userPreferences" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "userPreferences", "events" }, allowSetters = true)
     private Set<Tag> tags = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "rel_user_preferences__events",
+        joinColumns = @JoinColumn(name = "user_preferences_id"),
+        inverseJoinColumns = @JoinColumn(name = "events_id")
+    )
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(value = { "tags", "society", "users" }, allowSetters = true)
+    private Set<Event> events = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -189,6 +199,29 @@ public class UserPreferences implements Serializable {
 
     public UserPreferences removeTags(Tag tag) {
         this.tags.remove(tag);
+        return this;
+    }
+
+    public Set<Event> getEvents() {
+        return this.events;
+    }
+
+    public void setEvents(Set<Event> events) {
+        this.events = events;
+    }
+
+    public UserPreferences events(Set<Event> events) {
+        this.setEvents(events);
+        return this;
+    }
+
+    public UserPreferences addEvents(Event event) {
+        this.events.add(event);
+        return this;
+    }
+
+    public UserPreferences removeEvents(Event event) {
+        this.events.remove(event);
         return this;
     }
 

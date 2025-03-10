@@ -419,7 +419,10 @@ class UserPreferencesResourceIT {
         UserPreferences partialUpdatedUserPreferences = new UserPreferences();
         partialUpdatedUserPreferences.setId(userPreferences.getId());
 
-        partialUpdatedUserPreferences.preferredCategories(UPDATED_PREFERRED_CATEGORIES);
+        partialUpdatedUserPreferences
+            .eventPreference(UPDATED_EVENT_PREFERENCE)
+            .availableDays(UPDATED_AVAILABLE_DAYS)
+            .createdAt(UPDATED_CREATED_AT);
 
         restUserPreferencesMockMvc
             .perform(

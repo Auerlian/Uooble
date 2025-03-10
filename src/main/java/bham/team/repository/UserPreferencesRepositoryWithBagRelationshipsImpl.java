@@ -24,7 +24,7 @@ public class UserPreferencesRepositoryWithBagRelationshipsImpl implements UserPr
 
     @Override
     public Optional<UserPreferences> fetchBagRelationships(Optional<UserPreferences> userPreferences) {
-        return userPreferences.map(this::fetchTags);
+        return userPreferences.map(this::fetchTags).map(this::fetchEvents);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class UserPreferencesRepositoryWithBagRelationshipsImpl implements UserPr
 
     @Override
     public List<UserPreferences> fetchBagRelationships(List<UserPreferences> userPreferences) {
-        return Optional.of(userPreferences).map(this::fetchTags).orElse(Collections.emptyList());
+        return Optional.of(userPreferences).map(this::fetchTags).map(this::fetchEvents).orElse(Collections.emptyList());
     }
 
     UserPreferences fetchTags(UserPreferences result) {
@@ -57,6 +57,30 @@ public class UserPreferencesRepositoryWithBagRelationshipsImpl implements UserPr
         List<UserPreferences> result = entityManager
             .createQuery(
                 "select userPreferences from UserPreferences userPreferences left join fetch userPreferences.tags where userPreferences in :userPreferences",
+                UserPreferences.class
+            )
+            .setParameter(USERPREFERENCES_PARAMETER, userPreferences)
+            .getResultList();
+        Collections.sort(result, (o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));
+        return result;
+    }
+
+    UserPreferences fetchEvents(UserPreferences result) {
+        return entityManager
+            .createQuery(
+                "select userPreferences from UserPreferences userPreferences left join fetch userPreferences.events where userPreferences.id = :id",
+                UserPreferences.class
+            )
+            .setParameter(ID_PARAMETER, result.getId())
+            .getSingleResult();
+    }
+
+    List<UserPreferences> fetchEvents(List<UserPreferences> userPreferences) {
+        HashMap<Object, Integer> order = new HashMap<>();
+        IntStream.range(0, userPreferences.size()).forEach(index -> order.put(userPreferences.get(index).getId(), index));
+        List<UserPreferences> result = entityManager
+            .createQuery(
+                "select userPreferences from UserPreferences userPreferences left join fetch userPreferences.events where userPreferences in :userPreferences",
                 UserPreferences.class
             )
             .setParameter(USERPREFERENCES_PARAMETER, userPreferences)

@@ -69,6 +69,12 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
+            <th scope="col" jhiSortBy="events.id">
+              <div class="d-flex">
+                <span>Events</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -87,6 +93,14 @@
                     <a class="form-control-static" [routerLink]="['/user-preferences', userPreferences.id, 'view']">{{
                       userPreferences.id
                     }}</a
+                    >{{ last ? '' : ', ' }}
+                  </span>
+                }
+              </td>
+              <td>
+                @for (events of tag.events; track $index; let last = $last) {
+                  <span>
+                    <a class="form-control-static" [routerLink]="['/event', events.id, 'view']">{{ events.id }}</a
                     >{{ last ? '' : ', ' }}
                   </span>
                 }

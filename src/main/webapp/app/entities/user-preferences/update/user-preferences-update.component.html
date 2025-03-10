@@ -152,7 +152,24 @@
             [compareWith]="compareTag"
           >
             @for (tagOption of tagsSharedCollection; track $index) {
-              <option [ngValue]="tagOption">{{ tagOption.label }}</option>
+              <option [ngValue]="tagOption">{{ tagOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_events">Events</label>
+          <select
+            class="form-control"
+            id="field_events"
+            data-cy="events"
+            multiple
+            name="events"
+            formControlName="events"
+            [compareWith]="compareEvent"
+          >
+            @for (eventOption of eventsSharedCollection; track $index) {
+              <option [ngValue]="eventOption">{{ eventOption.id }}</option>
             }
           </select>
         </div>

@@ -9,8 +9,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
-import { ITag } from '../tag.model';
+import { IEvent } from 'app/entities/event/event.model';
+import { EventService } from 'app/entities/event/service/event.service';
 import { TagService } from '../service/tag.service';
+import { ITag } from '../tag.model';
 import { TagFormGroup, TagFormService } from './tag-form.service';
 
 @Component({
@@ -24,10 +26,12 @@ export class TagUpdateComponent implements OnInit {
   tag: ITag | null = null;
 
   userPreferencesSharedCollection: IUserPreferences[] = [];
+  eventsSharedCollection: IEvent[] = [];
 
   protected tagService = inject(TagService);
   protected tagFormService = inject(TagFormService);
   protected userPreferencesService = inject(UserPreferencesService);
+  protected eventService = inject(EventService);
   protected activatedRoute = inject(ActivatedRoute);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
@@ -35,6 +39,8 @@ export class TagUpdateComponent implements OnInit {
 
   compareUserPreferences = (o1: IUserPreferences | null, o2: IUserPreferences | null): boolean =>
     this.userPreferencesService.compareUserPreferences(o1, o2);
+
+  compareEvent = (o1: IEvent | null, o2: IEvent | null): boolean => this.eventService.compareEvent(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ tag }) => {
@@ -88,6 +94,10 @@ export class TagUpdateComponent implements OnInit {
       this.userPreferencesSharedCollection,
       ...(tag.userPreferences ?? []),
     );
+    this.eventsSharedCollection = this.eventService.addEventToCollectionIfMissing<IEvent>(
+      this.eventsSharedCollection,
+      ...(tag.events ?? []),
+    );
   }
 
   protected loadRelationshipsOptions(): void {
@@ -103,5 +113,11 @@ export class TagUpdateComponent implements OnInit {
         ),
       )
       .subscribe((userPreferences: IUserPreferences[]) => (this.userPreferencesSharedCollection = userPreferences));
+
+    this.eventService
+      .query()
+      .pipe(map((res: HttpResponse<IEvent[]>) => res.body ?? []))
+      .pipe(map((events: IEvent[]) => this.eventService.addEventToCollectionIfMissing<IEvent>(events, ...(this.tag?.events ?? []))))
+      .subscribe((events: IEvent[]) => (this.eventsSharedCollection = events));
   }
 }

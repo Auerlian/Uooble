@@ -61,6 +61,7 @@ public class TagAsserts {
     public static void assertTagUpdatableRelationshipsEquals(Tag expected, Tag actual) {
         assertThat(expected)
             .as("Verify Tag relationships")
-            .satisfies(e -> assertThat(e.getUserPreferences()).as("check userPreferences").isEqualTo(actual.getUserPreferences()));
+            .satisfies(e -> assertThat(e.getUserPreferences()).as("check userPreferences").isEqualTo(actual.getUserPreferences()))
+            .satisfies(e -> assertThat(e.getEvents()).as("check events").isEqualTo(actual.getEvents()));
     }
 }

@@ -36,6 +36,15 @@
               </span>
             }
           </dd>
+          <dt><span>Events</span></dt>
+          <dd>
+            @for (events of tagRef.events; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/event', events.id, 'view']">{{ events?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
         </dl>
 
         <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">

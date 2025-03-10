@@ -6,8 +6,10 @@ import { Subject, from, of } from 'rxjs';
 
 import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
-import { TagService } from '../service/tag.service';
+import { IEvent } from 'app/entities/event/event.model';
+import { EventService } from 'app/entities/event/service/event.service';
 import { ITag } from '../tag.model';
+import { TagService } from '../service/tag.service';
 import { TagFormService } from './tag-form.service';
 
 import { TagUpdateComponent } from './tag-update.component';
@@ -19,6 +21,7 @@ describe('Tag Management Update Component', () => {
   let tagFormService: TagFormService;
   let tagService: TagService;
   let userPreferencesService: UserPreferencesService;
+  let eventService: EventService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -42,6 +45,7 @@ describe('Tag Management Update Component', () => {
     tagFormService = TestBed.inject(TagFormService);
     tagService = TestBed.inject(TagService);
     userPreferencesService = TestBed.inject(UserPreferencesService);
+    eventService = TestBed.inject(EventService);
 
     comp = fixture.componentInstance;
   });
@@ -49,10 +53,10 @@ describe('Tag Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call UserPreferences query and add missing value', () => {
       const tag: ITag = { id: 456 };
-      const userPreferences: IUserPreferences[] = [{ id: 13355 }];
+      const userPreferences: IUserPreferences[] = [{ id: 5919 }];
       tag.userPreferences = userPreferences;
 
-      const userPreferencesCollection: IUserPreferences[] = [{ id: 29824 }];
+      const userPreferencesCollection: IUserPreferences[] = [{ id: 26881 }];
       jest.spyOn(userPreferencesService, 'query').mockReturnValue(of(new HttpResponse({ body: userPreferencesCollection })));
       const additionalUserPreferences = [...userPreferences];
       const expectedCollection: IUserPreferences[] = [...additionalUserPreferences, ...userPreferencesCollection];
@@ -69,15 +73,40 @@ describe('Tag Management Update Component', () => {
       expect(comp.userPreferencesSharedCollection).toEqual(expectedCollection);
     });
 
+    it('Should call Event query and add missing value', () => {
+      const tag: ITag = { id: 456 };
+      const events: IEvent[] = [{ id: 19631 }];
+      tag.events = events;
+
+      const eventCollection: IEvent[] = [{ id: 26263 }];
+      jest.spyOn(eventService, 'query').mockReturnValue(of(new HttpResponse({ body: eventCollection })));
+      const additionalEvents = [...events];
+      const expectedCollection: IEvent[] = [...additionalEvents, ...eventCollection];
+      jest.spyOn(eventService, 'addEventToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ tag });
+      comp.ngOnInit();
+
+      expect(eventService.query).toHaveBeenCalled();
+      expect(eventService.addEventToCollectionIfMissing).toHaveBeenCalledWith(
+        eventCollection,
+        ...additionalEvents.map(expect.objectContaining),
+      );
+      expect(comp.eventsSharedCollection).toEqual(expectedCollection);
+    });
+
     it('Should update editForm', () => {
       const tag: ITag = { id: 456 };
-      const userPreferences: IUserPreferences = { id: 4458 };
+      const userPreferences: IUserPreferences = { id: 31935 };
       tag.userPreferences = [userPreferences];
+      const events: IEvent = { id: 30514 };
+      tag.events = [events];
 
       activatedRoute.data = of({ tag });
       comp.ngOnInit();
 
       expect(comp.userPreferencesSharedCollection).toContain(userPreferences);
+      expect(comp.eventsSharedCollection).toContain(events);
       expect(comp.tag).toEqual(tag);
     });
   });
@@ -158,6 +187,16 @@ describe('Tag Management Update Component', () => {
         jest.spyOn(userPreferencesService, 'compareUserPreferences');
         comp.compareUserPreferences(entity, entity2);
         expect(userPreferencesService.compareUserPreferences).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
+    describe('compareEvent', () => {
+      it('Should forward to eventService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(eventService, 'compareEvent');
+        comp.compareEvent(entity, entity2);
+        expect(eventService.compareEvent).toHaveBeenCalledWith(entity, entity2);
       });
     });
   });

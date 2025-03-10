@@ -47,7 +47,16 @@
           <dd>
             @for (tags of userPreferencesRef.tags; track $index; let last = $last) {
               <span>
-                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.label }}</a
+                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span>Events</span></dt>
+          <dd>
+            @for (events of userPreferencesRef.events; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/event', events.id, 'view']">{{ events?.id }}</a
                 >{{ last ? '' : ', ' }}
               </span>
             }

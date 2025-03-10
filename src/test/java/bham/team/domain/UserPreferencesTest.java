@@ -1,5 +1,6 @@
 package bham.team.domain;
 
+import static bham.team.domain.EventTestSamples.*;
 import static bham.team.domain.TagTestSamples.*;
 import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -41,5 +42,23 @@ class UserPreferencesTest {
 
         userPreferences.setTags(new HashSet<>());
         assertThat(userPreferences.getTags()).doesNotContain(tagBack);
+    }
+
+    @Test
+    void eventsTest() {
+        UserPreferences userPreferences = getUserPreferencesRandomSampleGenerator();
+        Event eventBack = getEventRandomSampleGenerator();
+
+        userPreferences.addEvents(eventBack);
+        assertThat(userPreferences.getEvents()).containsOnly(eventBack);
+
+        userPreferences.removeEvents(eventBack);
+        assertThat(userPreferences.getEvents()).doesNotContain(eventBack);
+
+        userPreferences.events(new HashSet<>(Set.of(eventBack)));
+        assertThat(userPreferences.getEvents()).containsOnly(eventBack);
+
+        userPreferences.setEvents(new HashSet<>());
+        assertThat(userPreferences.getEvents()).doesNotContain(eventBack);
     }
 }

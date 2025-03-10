@@ -41,10 +41,16 @@
   "name": "UserPreferences",
   "relationships": [
     {
-      "otherEntityField": "label",
       "otherEntityName": "tag",
       "otherEntityRelationshipName": "userPreferences",
       "relationshipName": "tags",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "event",
+      "otherEntityRelationshipName": "users",
+      "relationshipName": "events",
       "relationshipSide": "left",
       "relationshipType": "many-to-many"
     }
