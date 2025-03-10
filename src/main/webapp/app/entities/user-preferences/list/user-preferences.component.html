@@ -15,32 +15,6 @@
         font-family: Arial, sans-serif;
         background-color: #f5f5f5;
       }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-
-      .header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: #fff;
-        padding: 20px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      }
-
-      .centered-text {
-        font-size: 32px;
-        font-weight: bold;
-        display: flex;
-      }
-
-      .letter {
-        font-size: 36px;
-      }
-
       .search input {
         padding: 10px;
         border-radius: 5px;
@@ -183,49 +157,28 @@
     </style>
   </head>
   <body>
-    <div class="container">
-      <header class="header">
-        <div class="centered-text">
-          <span class="letter" style="color: #1e90ff">U</span>
-          <span class="letter" style="color: #ff4500">o</span>
-          <span class="letter" style="color: orange">o</span>
-          <span class="letter" style="color: #1e90ff">b</span>
-          <span class="letter" style="color: #32cd32">l</span>
-          <span class="letter" style="color: red">e</span>
-        </div>
-        <div class="search">
-          <input type="text" placeholder="Search..." />
-          <button class="search-button" [routerLink]="'/search-engine'">🔍</button>
-        </div>
-        <div class="settings-signin">
-          <button class="settings-btn">Settings</button>
-          <button class="signin-btn">Sign In</button>
-        </div>
-      </header>
+    <div class="quiz-container">
+      <div class="question-list">
+        <h3>Question List</h3>
+        <button class="btn active">Social Club</button>
+        <button class="btn">Events</button>
+        <button class="btn">Interests</button>
+        <button class="btn">Meeting type</button>
+        <button class="btn">Availability</button>
+        <button class="btn">Factors</button>
+      </div>
 
-      <div class="quiz-container">
-        <div class="question-list">
-          <h3>Question List</h3>
-          <button class="btn active">Social Club</button>
-          <button class="btn">Events</button>
-          <button class="btn">Interests</button>
-          <button class="btn">Meeting type</button>
-          <button class="btn">Availability</button>
-          <button class="btn">Factors</button>
+      <div class="question">
+        <h2>Social Club</h2>
+        <div class="options">
+          <button class="option-btn">Sports</button>
+          <button class="option-btn">Entertainment</button>
+          <button class="option-btn">Technology</button>
+          <button class="option-btn">Academia</button>
+          <button class="option-btn">Arts</button>
+          <button class="option-btn">International</button>
         </div>
-
-        <div class="question">
-          <h2>Social Club</h2>
-          <div class="options">
-            <button class="option-btn">Sports</button>
-            <button class="option-btn">Entertainment</button>
-            <button class="option-btn">Technology</button>
-            <button class="option-btn">Academia</button>
-            <button class="option-btn">Arts</button>
-            <button class="option-btn">International</button>
-          </div>
-          <button class="next-btn">Next</button>
-        </div>
+        <button class="next-btn">Next</button>
       </div>
     </div>
   </body>
