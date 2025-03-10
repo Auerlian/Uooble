@@ -1,123 +1,222 @@
+<!--<div>-->
+<!--  <h2 id="page-heading" data-cy="SearchEngineHeading">-->
+<!--    <a class="nav-link" routerLink="/" >-->
+<!--  <span>-->
+<!--    <fa-icon icon="home"></fa-icon>-->
+<!--    <span>Home</span>-->
+<!--  </span>-->
+<!--    </a>-->
+
+<!--    <div class="d-flex justify-content-end">-->
+<!--      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">-->
+<!--        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>-->
+<!--        <span>Refresh list</span>-->
+<!--      </button>-->
+
+<!--      <button-->
+<!--        id="jh-create-entity"-->
+<!--        data-cy="entityCreateButton"-->
+<!--        class="btn btn-primary jh-create-entity create-search-engine"-->
+<!--        [routerLink]="['/search-engine/new']"-->
+<!--      >-->
+<!--        <fa-icon icon="plus"></fa-icon>-->
+<!--        <span>Create a new Search Engine</span>-->
+<!--      </button>-->
+<!--    </div>-->
+<!--  </h2>-->
+
+<!--  <jhi-alert-error></jhi-alert-error>-->
+
+<!--  <jhi-alert></jhi-alert>-->
+
+<!--  @if (searchEngines?.length === 0) {-->
+<!--    <div class="alert alert-warning" id="no-result">-->
+<!--      <span>No Search Engines found</span>-->
+<!--    </div>-->
+<!--  }-->
+
+<!--  @if (searchEngines && searchEngines.length > 0) {-->
+<!--    <div class="table-responsive table-entities" id="entities">-->
+<!--      <table class="table table-striped" aria-describedby="page-heading">-->
+<!--        <thead>-->
+<!--          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">-->
+<!--            <th scope="col" jhiSortBy="id">-->
+<!--              <div class="d-flex">-->
+<!--                <span>ID</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="searchID">-->
+<!--              <div class="d-flex">-->
+<!--                <span>Search ID</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="query">-->
+<!--              <div class="d-flex">-->
+<!--                <span>Query</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="searchTime">-->
+<!--              <div class="d-flex">-->
+<!--                <span>Search Time</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="matchedSociety">-->
+<!--              <div class="d-flex">-->
+<!--                <span>Matched Society</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="matchedEvents">-->
+<!--              <div class="d-flex">-->
+<!--                <span>Matched Events</span>-->
+
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col" jhiSortBy="user.id">-->
+<!--              <div class="d-flex">-->
+<!--                <span>User</span>-->
+<!--                <fa-icon class="p-1" icon="sort"></fa-icon>-->
+<!--              </div>-->
+<!--            </th>-->
+<!--            <th scope="col"></th>-->
+<!--          </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--          @for (searchEngine of searchEngines; track trackId(searchEngine)) {-->
+<!--            <tr data-cy="entityTable">-->
+<!--              <td>-->
+<!--                <a [routerLink]="['/search-engine', searchEngine.id, 'view']">{{ searchEngine.id }}</a>-->
+<!--              </td>-->
+<!--              <td>{{ searchEngine.searchID }}</td>-->
+<!--              <td>{{ searchEngine.query }}</td>-->
+<!--              <td>{{ searchEngine.searchTime | formatMediumDatetime }}</td>-->
+<!--              <td>{{ searchEngine.matchedSociety }}</td>-->
+<!--              <td>{{ searchEngine.matchedEvents }}</td>-->
+<!--              <td>-->
+<!--                @if (searchEngine.user) {-->
+<!--                  <div>-->
+<!--                    <a [routerLink]="['/team-pro-user', searchEngine.user.id, 'view']">{{ searchEngine.user.id }}</a>-->
+<!--                  </div>-->
+<!--                }-->
+<!--              </td>-->
+<!--              <td class="text-end">-->
+<!--                <div class="btn-group">-->
+<!--                  <a [routerLink]="['/search-engine', searchEngine.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">-->
+<!--                    <fa-icon icon="eye"></fa-icon>-->
+<!--                    <span class="d-none d-md-inline">View</span>-->
+<!--                  </a>-->
+
+<!--                  <a [routerLink]="['/search-engine', searchEngine.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">-->
+<!--                    <fa-icon icon="pencil-alt"></fa-icon>-->
+<!--                    <span class="d-none d-md-inline">Edit</span>-->
+<!--                  </a>-->
+
+<!--                  <button type="submit" (click)="delete(searchEngine)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">-->
+<!--                    <fa-icon icon="times"></fa-icon>-->
+<!--                    <span class="d-none d-md-inline">Delete</span>-->
+<!--                  </button>-->
+<!--                </div>-->
+<!--              </td>-->
+<!--            </tr>-->
+<!--          }-->
+<!--        </tbody>-->
+<!--      </table>-->
+<!--    </div>-->
+<!--  }-->
+<!--</div>-->
+
 <div>
   <h2 id="page-heading" data-cy="SearchEngineHeading">
-    <span>Search Engines</span>
-
-    <div class="d-flex justify-content-end">
-      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        <span>Refresh list</span>
-      </button>
-
-      <button
-        id="jh-create-entity"
-        data-cy="entityCreateButton"
-        class="btn btn-primary jh-create-entity create-search-engine"
-        [routerLink]="['/search-engine/new']"
-      >
-        <fa-icon icon="plus"></fa-icon>
-        <span>Create a new Search Engine</span>
-      </button>
-    </div>
+    <a class="nav-link" routerLink="/">
+      <span>
+        <fa-icon icon="home"></fa-icon>
+        <span>Home</span>
+      </span>
+    </a>
+    <span class="separator"> &gt; </span>
+    <span class="page-title">Matched Societies & Events</span>
   </h2>
+  <hr class="divider" />
 
   <jhi-alert-error></jhi-alert-error>
-
   <jhi-alert></jhi-alert>
 
-  @if (searchEngines?.length === 0) {
-    <div class="alert alert-warning" id="no-result">
-      <span>No Search Engines found</span>
-    </div>
-  }
-
   @if (searchEngines && searchEngines.length > 0) {
-    <div class="table-responsive table-entities" id="entities">
-      <table class="table table-striped" aria-describedby="page-heading">
-        <thead>
-          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
-            <th scope="col" jhiSortBy="id">
-              <div class="d-flex">
-                <span>ID</span>
+    <h3 class="section-title">Matched Societies</h3>
+    <div class="society-container">
+      @for (searchEngine of searchEngines; track trackId(searchEngine)) {
+        <div class="minicard society-card" title="{{ searchEngine.matchedSociety }}">
+          <span class="society-text">{{ searchEngine.matchedSociety }}</span>
+        </div>
+      }
+    </div>
 
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="query">
-              <div class="d-flex">
-                <span>Query</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="searchTime">
-              <div class="d-flex">
-                <span>Search Time</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="matchedSociety">
-              <div class="d-flex">
-                <span>Matched Society</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="matchedEvents">
-              <div class="d-flex">
-                <span>Matched Events</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="user.id">
-              <div class="d-flex">
-                <span>User</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (searchEngine of searchEngines; track trackId(searchEngine)) {
-            <tr data-cy="entityTable">
-              <td>
-                <a [routerLink]="['/search-engine', searchEngine.id, 'view']">{{ searchEngine.id }}</a>
-              </td>
-              <td>{{ searchEngine.query }}</td>
-              <td>{{ searchEngine.searchTime | formatMediumDatetime }}</td>
-              <td>{{ searchEngine.matchedSociety }}</td>
-              <td>{{ searchEngine.matchedEvents }}</td>
-              <td>
-                @if (searchEngine.user) {
-                  <div>
-                    <a [routerLink]="['/team-pro-user', searchEngine.user.id, 'view']">{{ searchEngine.user.id }}</a>
-                  </div>
-                }
-              </td>
-              <td class="text-end">
-                <div class="btn-group">
-                  <a [routerLink]="['/search-engine', searchEngine.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
-                    <fa-icon icon="eye"></fa-icon>
-                    <span class="d-none d-md-inline">View</span>
-                  </a>
-
-                  <a [routerLink]="['/search-engine', searchEngine.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
-                    <fa-icon icon="pencil-alt"></fa-icon>
-                    <span class="d-none d-md-inline">Edit</span>
-                  </a>
-
-                  <button type="submit" (click)="delete(searchEngine)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
-                    <fa-icon icon="times"></fa-icon>
-                    <span class="d-none d-md-inline">Delete</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+    <h3 class="section-title">Matched Events</h3>
+    <div class="event-container">
+      @for (searchEngine of searchEngines; track trackId(searchEngine)) {
+        <div class="event-card" title="{{ searchEngine.matchedEvents }}">
+          <span class="event-text">{{ searchEngine.matchedEvents }}</span>
+        </div>
+      }
     </div>
   }
 </div>
+
+<style>
+  .separator {
+    margin: 0 10px;
+    font-size: 1.2em;
+    color: #555;
+  }
+  .page-title {
+    font-size: 1.5em;
+    font-weight: bold;
+  }
+  .divider {
+    margin: 10px 0;
+    border-top: 2px solid #ccc;
+  }
+  .section-title {
+    margin-top: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+  }
+  .society-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .minicard.society-card {
+    width: 120px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px;
+  }
+  .event-container {
+    margin-top: 16px;
+  }
+  .event-card {
+    width: 100%;
+    background-color: #d0eaff;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+</style>

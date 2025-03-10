@@ -46,3 +46,46 @@ Logo styles
   background: url('/content/images/logo-jhipster.png') no-repeat center center;
   background-size: contain;
 }
+
+.search-container {
+  position: absolute;
+  top: 10px; /* 适当调整位置 */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  width: 400px;
+  height: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 5px 10px;
+}
+
+.search-bar {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: transparent; /* 让输入框和背景融合 */
+  color: #333 !important; /* 保证文本可见 */
+}
+
+.search-bar::placeholder {
+  color: #aaa; /* 使占位符颜色更柔和 */
+}
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.search-button:hover {
+  transform: scale(1.1);
+}

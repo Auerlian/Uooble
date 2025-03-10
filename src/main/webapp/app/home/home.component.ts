@@ -32,7 +32,6 @@ export default class HomeComponent implements OnInit, OnDestroy {
   login(): void {
     this.router.navigate(['/login']);
   }
-
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

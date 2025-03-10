@@ -1,0 +1,24 @@
+entity TeamProUser {
+  userID String required
+  username String required unique
+  email String required unique
+  password String required
+  avatarUrl String
+  creationtime String
+  activated Boolean required
+  // normal, admin, developer (this authority only stands for global management)
+  authority UserAuthorityType required
+}
+enum UserAuthorityType {
+  NORMAL, ADMIN, DEVELOPER
+}
+entity SearchEngine {
+  searchID Long required
+  query TextBlob required
+  searchTime Instant required
+  matchedSociety TextBlob
+  matchedEvents TextBlob
+}
+relationship OneToMany {
+  TeamProUser{searches} to SearchEngine{user}
+}

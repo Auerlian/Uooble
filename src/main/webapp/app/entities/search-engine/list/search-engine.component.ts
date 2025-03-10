@@ -12,6 +12,7 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { ISearchEngine } from '../search-engine.model';
 import { EntityArrayResponseType, SearchEngineService } from '../service/search-engine.service';
 import { SearchEngineDeleteDialogComponent } from '../delete/search-engine-delete-dialog.component';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   standalone: true,
@@ -32,7 +33,8 @@ export class SearchEngineComponent implements OnInit {
   subscription: Subscription | null = null;
   searchEngines?: ISearchEngine[];
   isLoading = false;
-
+  searchResults: any[] = [];
+  keyword = '';
   sortState = sortStateSignal({});
 
   public readonly router = inject(Router);
@@ -43,6 +45,7 @@ export class SearchEngineComponent implements OnInit {
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
 
+  constructor(private http: HttpClient) {}
   trackId = (item: ISearchEngine): number => this.searchEngineService.getSearchEngineIdentifier(item);
 
   ngOnInit(): void {
@@ -90,6 +93,13 @@ export class SearchEngineComponent implements OnInit {
     this.handleNavigation(event);
   }
 
+  search(): void {
+    if (this.keyword.trim()) {
+      this.http.get(`/api/search-engine/search?keyword=${this.keyword}`).subscribe((data: any) => {
+        this.searchResults = data;
+      });
+    }
+  }
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
     this.sortState.set(this.sortService.parseSortParam(params.get(SORT) ?? data[DEFAULT_SORT_DATA]));
   }
