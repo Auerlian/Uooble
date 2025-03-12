@@ -194,5 +194,5 @@ relationship OneToMany {
 
 // New Relationship: Link Admin to TeamProUser so that an admin is associated with a specific user.
 relationship OneToOne {
-  Admin{teamProUser} to TeamProUser
+  TeamAdmin{teamProUser} to TeamProUser
 }
