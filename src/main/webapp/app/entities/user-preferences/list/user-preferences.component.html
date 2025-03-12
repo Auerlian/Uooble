@@ -1,134 +1,185 @@
-<div>
-  <h2 id="page-heading" data-cy="UserPreferencesHeading">
-    <span>User Preferences</span>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uooble Quiz</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    <div class="d-flex justify-content-end">
-      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        <span>Refresh list</span>
-      </button>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+      }
+      .search input {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        width: 300px;
+      }
 
-      <button
-        id="jh-create-entity"
-        data-cy="entityCreateButton"
-        class="btn btn-primary jh-create-entity create-user-preferences"
-        [routerLink]="['/user-preferences/new']"
-      >
-        <fa-icon icon="plus"></fa-icon>
-        <span>Create a new User Preferences</span>
-      </button>
+      .settings-signin button {
+        padding: 10px 20px;
+        margin-left: 10px;
+        border: none;
+        border-radius: 5px;
+        color: black;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .settings-signin button:hover {
+        background-color: #e14f2b;
+      }
+
+      /* 容器设置，确保内容居中 */
+      .quiz-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        width: 100%;
+        background-color: white;
+      }
+
+      /* Question List 左侧样式 */
+      .question-list {
+        display: flex;
+        flex-direction: column; /* 垂直排列 */
+        align-items: flex-start; /* 按钮左对齐 */
+        justify-content: center;
+        width: 50%; /* 左侧宽度占40% */
+        text-align: left; /* 按钮文字左对齐 */
+        padding: 20px;
+        color: black;
+        box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.1);
+        background-color: white;
+        margin-left: 5%;
+      }
+
+      .question-list h3 {
+        font-size: 30px;
+        font-weight: bold;
+        color: #ff5733; /* 设置字体颜色为红色 */
+        margin-bottom: 25px;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        margin-left: 6%;
+        background-color: white;
+      }
+
+      /* 按钮样式 */
+      .btn {
+        display: block;
+        width: 60%;
+        padding: 12px;
+        margin-bottom: 10px;
+        color: black; /* 按钮文字颜色为黑色 */
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 20px;
+        border: 1px solid #ff5733;
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* 当按钮被选中时的样式 */
+      .btn.active {
+        background-color: #ff5733; /* 设置选中的按钮背景为橙色 */
+        color: black;
+        border: 2px solid #ff5733; /* 选中按钮边框也为橙色 */
+      }
+
+      /* 右侧 Social Club 列表部分样式 */
+      .question {
+        width: 70%; /* 右侧部分宽度占55% */
+        padding: 20px;
+        background-color: white;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+
+      .question h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: black;
+        margin-bottom: 20px;
+        margin-right: 20%;
+        margin-left: 40%;
+      }
+
+      /* 按钮列表 */
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .option-btn {
+        padding: 12px 20px;
+        background-color: transparent;
+        color: black;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 48%;
+        text-align: center;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .option-btn:hover {
+        background-color: #ff5733;
+      }
+
+      /* Next 按钮 */
+      .next-btn {
+        padding: 10px 20px;
+        background-color: #ff5733;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 20px;
+        width: 25%;
+        margin-right: 55%;
+        margin-left: 73%;
+        font-weight: bold;
+        font-size: 19px;
+      }
+
+      .next-btn:hover {
+        background-color: #e14f2b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-container">
+      <div class="question-list">
+        <h3>Question List</h3>
+        <button class="btn active">Social Club</button>
+        <button class="btn">Events</button>
+        <button class="btn">Interests</button>
+        <button class="btn">Meeting type</button>
+        <button class="btn">Availability</button>
+        <button class="btn">Factors</button>
+      </div>
+
+      <div class="question">
+        <h2>Social Club</h2>
+        <div class="options">
+          <button class="option-btn">Sports</button>
+          <button class="option-btn">Entertainment</button>
+          <button class="option-btn">Technology</button>
+          <button class="option-btn">Academia</button>
+          <button class="option-btn">Arts</button>
+          <button class="option-btn">International</button>
+        </div>
+        <button class="next-btn">Next</button>
+      </div>
     </div>
-  </h2>
-
-  <jhi-alert-error></jhi-alert-error>
-
-  <jhi-alert></jhi-alert>
-
-  @if (userPreferences?.length === 0) {
-    <div class="alert alert-warning" id="no-result">
-      <span>No User Preferences found</span>
-    </div>
-  }
-
-  @if (userPreferences && userPreferences.length > 0) {
-    <div class="table-responsive table-entities" id="entities">
-      <table class="table table-striped" aria-describedby="page-heading">
-        <thead>
-          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
-            <th scope="col" jhiSortBy="id">
-              <div class="d-flex">
-                <span>ID</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="preferredCategories">
-              <div class="d-flex">
-                <span>Preferred Categories</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="eventPreference">
-              <div class="d-flex">
-                <span>Event Preference</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="availableDays">
-              <div class="d-flex">
-                <span>Available Days</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="selectionFactors">
-              <div class="d-flex">
-                <span>Selection Factors</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="createdAt">
-              <div class="d-flex">
-                <span>Created At</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="lastUpdatedAt">
-              <div class="d-flex">
-                <span>Last Updated At</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (userPreferences of userPreferences; track trackId(userPreferences)) {
-            <tr data-cy="entityTable">
-              <td>
-                <a [routerLink]="['/user-preferences', userPreferences.id, 'view']">{{ userPreferences.id }}</a>
-              </td>
-              <td>{{ userPreferences.preferredCategories }}</td>
-              <td>{{ userPreferences.eventPreference }}</td>
-              <td>{{ userPreferences.availableDays }}</td>
-              <td>{{ userPreferences.selectionFactors }}</td>
-              <td>{{ userPreferences.createdAt | formatMediumDatetime }}</td>
-              <td>{{ userPreferences.lastUpdatedAt | formatMediumDatetime }}</td>
-              <td class="text-end">
-                <div class="btn-group">
-                  <a
-                    [routerLink]="['/user-preferences', userPreferences.id, 'view']"
-                    class="btn btn-info btn-sm"
-                    data-cy="entityDetailsButton"
-                  >
-                    <fa-icon icon="eye"></fa-icon>
-                    <span class="d-none d-md-inline">View</span>
-                  </a>
-
-                  <a
-                    [routerLink]="['/user-preferences', userPreferences.id, 'edit']"
-                    class="btn btn-primary btn-sm"
-                    data-cy="entityEditButton"
-                  >
-                    <fa-icon icon="pencil-alt"></fa-icon>
-                    <span class="d-none d-md-inline">Edit</span>
-                  </a>
-
-                  <button type="submit" (click)="delete(userPreferences)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
-                    <fa-icon icon="times"></fa-icon>
-                    <span class="d-none d-md-inline">Delete</span>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  }
-</div>
+  </body>
+</html>

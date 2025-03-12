@@ -1,0 +1,11 @@
+entity TeamAdmin {
+  adminID Long required
+  adminName String required
+  role UserRole required
+  email String required unique
+  createdAt Instant required
+}
+
+enum UserRole {
+  STUDENT, ADMIN, SUPER_ADMIN
+}
