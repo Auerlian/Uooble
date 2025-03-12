@@ -1,47 +1,46 @@
 import { ISociety, NewSociety } from './society.model';
 
 export const sampleWithRequiredData: ISociety = {
-  id: 2489,
-  title: 'underneath',
-  email: 'Jannie_Abshire@hotmail.com',
+  id: 25313,
+  title: 'experience knavishly',
+  email: 'Leone.Miller55@hotmail.com',
 };
 
 export const sampleWithPartialData: ISociety = {
-  id: 12420,
-  title: 'devoted yet victoriously',
-  tagline: 'whenever',
-  email: 'Amir_Prosacco@gmail.com',
+  id: 11086,
+  title: 'blissfully pluck tedious',
+  tagline: 'than as partridge',
+  description: '../fake-data/blob/hipster.txt',
+  email: 'Monty40@hotmail.com',
   logo: '../fake-data/blob/hipster.png',
   logoContentType: 'unknown',
   societyPicture: '../fake-data/blob/hipster.png',
   societyPictureContentType: 'unknown',
-  searchInfo: 'excitedly browse',
-  website: 'astride viciously stable',
-  category: 'HOBBY',
-  keywords: '../fake-data/blob/hipster.txt',
+  website: 'alongside however',
+  active: false,
 };
 
 export const sampleWithFullData: ISociety = {
-  id: 21716,
-  title: 'converse lamp down',
-  tagline: 'apropos hmph',
+  id: 14003,
+  title: 'provider geez',
+  tagline: 'geez',
   description: '../fake-data/blob/hipster.txt',
-  email: 'Carlos34@yahoo.com',
+  email: 'June_Carroll@yahoo.com',
   logo: '../fake-data/blob/hipster.png',
   logoContentType: 'unknown',
   societyPicture: '../fake-data/blob/hipster.png',
   societyPictureContentType: 'unknown',
-  searchInfo: 'for mmm',
-  website: 'along iridescence hoick',
+  searchInfo: 'bouncy grizzled etch',
+  website: 'by if off',
   active: true,
-  ratingAverage: 2924.03,
-  category: 'IDENTITY',
+  ratingAverage: 12553.13,
+  category: 'ACADEMIC',
   keywords: '../fake-data/blob/hipster.txt',
 };
 
 export const sampleWithNewData: NewSociety = {
-  title: 'precious',
-  email: 'Dion30@hotmail.com',
+  title: 'though',
+  email: 'Hilda_Hermann@gmail.com',
   id: null,
 };
 

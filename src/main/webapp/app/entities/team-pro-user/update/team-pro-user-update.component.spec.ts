@@ -53,10 +53,10 @@ describe('TeamProUser Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call accessibility query and add missing value', () => {
       const teamProUser: ITeamProUser = { id: 456 };
-      const accessibility: IAccessibility = { id: 22324 };
+      const accessibility: IAccessibility = { id: 25086 };
       teamProUser.accessibility = accessibility;
 
-      const accessibilityCollection: IAccessibility[] = [{ id: 24496 }];
+      const accessibilityCollection: IAccessibility[] = [{ id: 1913 }];
       jest.spyOn(accessibilityService, 'query').mockReturnValue(of(new HttpResponse({ body: accessibilityCollection })));
       const expectedCollection: IAccessibility[] = [accessibility, ...accessibilityCollection];
       jest.spyOn(accessibilityService, 'addAccessibilityToCollectionIfMissing').mockReturnValue(expectedCollection);
@@ -71,10 +71,10 @@ describe('TeamProUser Management Update Component', () => {
 
     it('Should call preferences query and add missing value', () => {
       const teamProUser: ITeamProUser = { id: 456 };
-      const preferences: IUserPreferences = { id: 13141 };
+      const preferences: IUserPreferences = { id: 437 };
       teamProUser.preferences = preferences;
 
-      const preferencesCollection: IUserPreferences[] = [{ id: 25993 }];
+      const preferencesCollection: IUserPreferences[] = [{ id: 5746 }];
       jest.spyOn(userPreferencesService, 'query').mockReturnValue(of(new HttpResponse({ body: preferencesCollection })));
       const expectedCollection: IUserPreferences[] = [preferences, ...preferencesCollection];
       jest.spyOn(userPreferencesService, 'addUserPreferencesToCollectionIfMissing').mockReturnValue(expectedCollection);
@@ -89,9 +89,9 @@ describe('TeamProUser Management Update Component', () => {
 
     it('Should update editForm', () => {
       const teamProUser: ITeamProUser = { id: 456 };
-      const accessibility: IAccessibility = { id: 18412 };
+      const accessibility: IAccessibility = { id: 2356 };
       teamProUser.accessibility = accessibility;
-      const preferences: IUserPreferences = { id: 12802 };
+      const preferences: IUserPreferences = { id: 6849 };
       teamProUser.preferences = preferences;
 
       activatedRoute.data = of({ teamProUser });

@@ -3,25 +3,26 @@ import dayjs from 'dayjs/esm';
 import { ISocietyFeedback, NewSocietyFeedback } from './society-feedback.model';
 
 export const sampleWithRequiredData: ISocietyFeedback = {
-  id: 14236,
-  rating: 30537.27,
+  id: 22099,
+  rating: 27764.17,
 };
 
 export const sampleWithPartialData: ISocietyFeedback = {
-  id: 15911,
+  id: 8196,
   comment: '../fake-data/blob/hipster.txt',
-  rating: 6021.43,
+  rating: 31458.22,
+  createdDate: dayjs('2025-02-26T12:07'),
 };
 
 export const sampleWithFullData: ISocietyFeedback = {
-  id: 834,
+  id: 4981,
   comment: '../fake-data/blob/hipster.txt',
-  rating: 2192.69,
-  createdDate: dayjs('2025-02-27T03:25'),
+  rating: 14645.05,
+  createdDate: dayjs('2025-02-26T16:58'),
 };
 
 export const sampleWithNewData: NewSocietyFeedback = {
-  rating: 14383.83,
+  rating: 15331.3,
   id: null,
 };
 

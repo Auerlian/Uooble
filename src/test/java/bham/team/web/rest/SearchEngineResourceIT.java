@@ -303,7 +303,7 @@ class SearchEngineResourceIT {
         SearchEngine partialUpdatedSearchEngine = new SearchEngine();
         partialUpdatedSearchEngine.setId(searchEngine.getId());
 
-        partialUpdatedSearchEngine.query(UPDATED_QUERY);
+        partialUpdatedSearchEngine.searchTime(UPDATED_SEARCH_TIME).matchedEvents(UPDATED_MATCHED_EVENTS);
 
         restSearchEngineMockMvc
             .perform(

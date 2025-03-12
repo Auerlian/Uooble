@@ -275,6 +275,8 @@ class PageResourceIT {
         Page partialUpdatedPage = new Page();
         partialUpdatedPage.setId(page.getId());
 
+        partialUpdatedPage.title(UPDATED_TITLE);
+
         restPageMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedPage.getId())

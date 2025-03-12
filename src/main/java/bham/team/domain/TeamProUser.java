@@ -90,7 +90,7 @@ public class TeamProUser implements Serializable {
 
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
-    private Admin admin;
+    private TeamAdmin teamAdmin;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -343,22 +343,22 @@ public class TeamProUser implements Serializable {
         return this;
     }
 
-    public Admin getAdmin() {
-        return this.admin;
+    public TeamAdmin getTeamAdmin() {
+        return this.teamAdmin;
     }
 
-    public void setAdmin(Admin admin) {
-        if (this.admin != null) {
-            this.admin.setTeamProUser(null);
+    public void setTeamAdmin(TeamAdmin teamAdmin) {
+        if (this.teamAdmin != null) {
+            this.teamAdmin.setTeamProUser(null);
         }
-        if (admin != null) {
-            admin.setTeamProUser(this);
+        if (teamAdmin != null) {
+            teamAdmin.setTeamProUser(this);
         }
-        this.admin = admin;
+        this.teamAdmin = teamAdmin;
     }
 
-    public TeamProUser admin(Admin admin) {
-        this.setAdmin(admin);
+    public TeamProUser teamAdmin(TeamAdmin teamAdmin) {
+        this.setTeamAdmin(teamAdmin);
         return this;
     }
 

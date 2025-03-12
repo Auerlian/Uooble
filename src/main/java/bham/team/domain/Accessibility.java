@@ -54,7 +54,10 @@ public class Accessibility implements Serializable {
     @Column(name = "font_size", nullable = false)
     private FontSize fontSize;
 
-    @JsonIgnoreProperties(value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        allowSetters = true
+    )
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "accessibility")
     private TeamProUser user;
 

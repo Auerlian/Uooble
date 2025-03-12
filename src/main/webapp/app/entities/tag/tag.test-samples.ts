@@ -3,28 +3,27 @@ import dayjs from 'dayjs/esm';
 import { ITag, NewTag } from './tag.model';
 
 export const sampleWithRequiredData: ITag = {
-  id: 3983,
-  label: 'revoke excepting',
-  createdAt: dayjs('2025-02-26T18:19'),
+  id: 20598,
+  label: 'abscond weird',
+  createdAt: dayjs('2025-02-26T23:14'),
 };
 
 export const sampleWithPartialData: ITag = {
-  id: 2960,
-  label: 'dual inside',
-  createdAt: dayjs('2025-02-26T11:29'),
-  lastUpdatedAt: dayjs('2025-02-26T20:46'),
+  id: 19199,
+  label: 'gosh regarding fairly',
+  createdAt: dayjs('2025-02-26T21:57'),
 };
 
 export const sampleWithFullData: ITag = {
-  id: 15858,
-  label: 'coincide however',
-  createdAt: dayjs('2025-02-26T16:12'),
-  lastUpdatedAt: dayjs('2025-02-27T00:22'),
+  id: 5949,
+  label: 'scrabble cow',
+  createdAt: dayjs('2025-02-27T09:48'),
+  lastUpdatedAt: dayjs('2025-02-27T03:09'),
 };
 
 export const sampleWithNewData: NewTag = {
-  label: 'in oof',
-  createdAt: dayjs('2025-02-26T19:46'),
+  label: 'including mothball round',
+  createdAt: dayjs('2025-02-27T03:35'),
   id: null,
 };
 

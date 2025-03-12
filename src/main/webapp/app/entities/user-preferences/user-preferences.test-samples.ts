@@ -3,38 +3,37 @@ import dayjs from 'dayjs/esm';
 import { IUserPreferences, NewUserPreferences } from './user-preferences.model';
 
 export const sampleWithRequiredData: IUserPreferences = {
-  id: 14625,
-  preferredCategories: 'beloved requirement but',
-  eventPreference: 'geez',
-  availableDays: 'how lazy',
-  createdAt: dayjs('2025-02-26T17:08'),
+  id: 7897,
+  preferredCategories: 'misjudge partial',
+  eventPreference: 'hm querulous qua',
+  availableDays: 'readily clamour',
+  createdAt: dayjs('2025-02-27T08:08'),
 };
 
 export const sampleWithPartialData: IUserPreferences = {
-  id: 24273,
-  preferredCategories: 'book highlight',
-  eventPreference: 'down rear',
-  availableDays: 'congregate',
-  selectionFactors: 'ferociously violin',
-  createdAt: dayjs('2025-02-26T19:05'),
-  lastUpdatedAt: dayjs('2025-02-27T05:01'),
+  id: 30370,
+  preferredCategories: 'gosh finally oh',
+  eventPreference: 'juggernaut psst',
+  availableDays: 'bog cannon',
+  createdAt: dayjs('2025-02-27T10:23'),
+  lastUpdatedAt: dayjs('2025-02-27T02:38'),
 };
 
 export const sampleWithFullData: IUserPreferences = {
-  id: 26870,
-  preferredCategories: 'whoever',
-  eventPreference: 'aboard tomorrow perspire',
-  availableDays: 'robust after',
-  selectionFactors: 'freight',
-  createdAt: dayjs('2025-02-27T01:18'),
-  lastUpdatedAt: dayjs('2025-02-27T04:19'),
+  id: 4659,
+  preferredCategories: 'adjudge meadow before',
+  eventPreference: 'polite naturally lace',
+  availableDays: 'fedora finally before',
+  selectionFactors: 'admonish',
+  createdAt: dayjs('2025-02-26T23:37'),
+  lastUpdatedAt: dayjs('2025-02-27T10:16'),
 };
 
 export const sampleWithNewData: NewUserPreferences = {
-  preferredCategories: 'bitterly kookily with',
-  eventPreference: 'dulcimer cheerfully instantly',
-  availableDays: 'smoggy supposing milky',
-  createdAt: dayjs('2025-02-26T12:51'),
+  preferredCategories: 'once before yum',
+  eventPreference: 'near yahoo almost',
+  availableDays: 'ack aha bewail',
+  createdAt: dayjs('2025-02-27T08:10'),
   id: null,
 };
 

@@ -1,10 +1,10 @@
 package bham.team.domain;
 
 import static bham.team.domain.AccessibilityTestSamples.*;
-import static bham.team.domain.AdminTestSamples.*;
 import static bham.team.domain.SearchEngineTestSamples.*;
 import static bham.team.domain.SessionTestSamples.*;
 import static bham.team.domain.SocietyMembershipTestSamples.*;
+import static bham.team.domain.TeamAdminTestSamples.*;
 import static bham.team.domain.TeamProUserTestSamples.*;
 import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -121,16 +121,16 @@ class TeamProUserTest {
     }
 
     @Test
-    void adminTest() {
+    void teamAdminTest() {
         TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
-        Admin adminBack = getAdminRandomSampleGenerator();
+        TeamAdmin teamAdminBack = getTeamAdminRandomSampleGenerator();
 
-        teamProUser.setAdmin(adminBack);
-        assertThat(teamProUser.getAdmin()).isEqualTo(adminBack);
-        assertThat(adminBack.getTeamProUser()).isEqualTo(teamProUser);
+        teamProUser.setTeamAdmin(teamAdminBack);
+        assertThat(teamProUser.getTeamAdmin()).isEqualTo(teamAdminBack);
+        assertThat(teamAdminBack.getTeamProUser()).isEqualTo(teamProUser);
 
-        teamProUser.admin(null);
-        assertThat(teamProUser.getAdmin()).isNull();
-        assertThat(adminBack.getTeamProUser()).isNull();
+        teamProUser.teamAdmin(null);
+        assertThat(teamProUser.getTeamAdmin()).isNull();
+        assertThat(teamAdminBack.getTeamProUser()).isNull();
     }
 }

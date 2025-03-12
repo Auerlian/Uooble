@@ -421,7 +421,13 @@ class SocietyResourceIT {
         Society partialUpdatedSociety = new Society();
         partialUpdatedSociety.setId(society.getId());
 
-        partialUpdatedSociety.tagline(UPDATED_TAGLINE).email(UPDATED_EMAIL).active(UPDATED_ACTIVE).category(UPDATED_CATEGORY);
+        partialUpdatedSociety
+            .description(UPDATED_DESCRIPTION)
+            .email(UPDATED_EMAIL)
+            .searchInfo(UPDATED_SEARCH_INFO)
+            .website(UPDATED_WEBSITE)
+            .active(UPDATED_ACTIVE)
+            .ratingAverage(UPDATED_RATING_AVERAGE);
 
         restSocietyMockMvc
             .perform(

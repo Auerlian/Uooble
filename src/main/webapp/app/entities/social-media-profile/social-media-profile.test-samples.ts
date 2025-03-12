@@ -1,26 +1,26 @@
 import { ISocialMediaProfile, NewSocialMediaProfile } from './social-media-profile.model';
 
 export const sampleWithRequiredData: ISocialMediaProfile = {
-  id: 3240,
-  type: 'TWITTER',
-  url: 'https://knotty-orchid.net',
+  id: 11681,
+  type: 'INSTAGRAM',
+  url: 'https://light-skyscraper.biz',
 };
 
 export const sampleWithPartialData: ISocialMediaProfile = {
-  id: 14401,
-  type: 'OTHER',
-  url: 'https://beloved-omelet.com',
+  id: 6869,
+  type: 'INSTAGRAM',
+  url: 'https://pale-conversation.biz/',
 };
 
 export const sampleWithFullData: ISocialMediaProfile = {
-  id: 4240,
-  type: 'OTHER',
-  url: 'https://passionate-crest.net',
+  id: 23119,
+  type: 'WHATSAPP',
+  url: 'https://livid-perfection.net/',
 };
 
 export const sampleWithNewData: NewSocialMediaProfile = {
-  type: 'OTHER',
-  url: 'https://drab-fun.org/',
+  type: 'INSTAGRAM',
+  url: 'https://sophisticated-bookend.net/',
   id: null,
 };
 

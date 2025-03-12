@@ -53,10 +53,10 @@ describe('Session Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Page query and add missing value', () => {
       const session: ISession = { id: 456 };
-      const page: IPage = { id: 19383 };
+      const page: IPage = { id: 1015 };
       session.page = page;
 
-      const pageCollection: IPage[] = [{ id: 23821 }];
+      const pageCollection: IPage[] = [{ id: 25326 }];
       jest.spyOn(pageService, 'query').mockReturnValue(of(new HttpResponse({ body: pageCollection })));
       const additionalPages = [page];
       const expectedCollection: IPage[] = [...additionalPages, ...pageCollection];
@@ -75,10 +75,10 @@ describe('Session Management Update Component', () => {
 
     it('Should call TeamProUser query and add missing value', () => {
       const session: ISession = { id: 456 };
-      const user: ITeamProUser = { id: 19952 };
+      const user: ITeamProUser = { id: 32318 };
       session.user = user;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 17057 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 5855 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const additionalTeamProUsers = [user];
       const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
@@ -97,9 +97,9 @@ describe('Session Management Update Component', () => {
 
     it('Should update editForm', () => {
       const session: ISession = { id: 456 };
-      const page: IPage = { id: 15446 };
+      const page: IPage = { id: 7313 };
       session.page = page;
-      const user: ITeamProUser = { id: 16100 };
+      const user: ITeamProUser = { id: 612 };
       session.user = user;
 
       activatedRoute.data = of({ session });

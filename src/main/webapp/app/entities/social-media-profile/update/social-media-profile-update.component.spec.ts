@@ -49,10 +49,10 @@ describe('SocialMediaProfile Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const socialMediaProfile: ISocialMediaProfile = { id: 456 };
-      const society: ISociety = { id: 30972 };
+      const society: ISociety = { id: 13553 };
       socialMediaProfile.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 15639 }];
+      const societyCollection: ISociety[] = [{ id: 25779 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -71,7 +71,7 @@ describe('SocialMediaProfile Management Update Component', () => {
 
     it('Should update editForm', () => {
       const socialMediaProfile: ISocialMediaProfile = { id: 456 };
-      const society: ISociety = { id: 26062 };
+      const society: ISociety = { id: 6262 };
       socialMediaProfile.society = society;
 
       activatedRoute.data = of({ socialMediaProfile });

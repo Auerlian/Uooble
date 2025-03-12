@@ -3,29 +3,28 @@ import dayjs from 'dayjs/esm';
 import { ISearchEngine, NewSearchEngine } from './search-engine.model';
 
 export const sampleWithRequiredData: ISearchEngine = {
-  id: 525,
+  id: 2015,
   query: '../fake-data/blob/hipster.txt',
-  searchTime: dayjs('2025-02-27T09:57'),
+  searchTime: dayjs('2025-02-26T15:05'),
 };
 
 export const sampleWithPartialData: ISearchEngine = {
-  id: 29698,
+  id: 19080,
   query: '../fake-data/blob/hipster.txt',
-  searchTime: dayjs('2025-02-26T17:49'),
-  matchedSociety: '../fake-data/blob/hipster.txt',
+  searchTime: dayjs('2025-02-27T04:21'),
 };
 
 export const sampleWithFullData: ISearchEngine = {
-  id: 17548,
+  id: 17639,
   query: '../fake-data/blob/hipster.txt',
-  searchTime: dayjs('2025-02-27T07:49'),
+  searchTime: dayjs('2025-02-27T09:22'),
   matchedSociety: '../fake-data/blob/hipster.txt',
   matchedEvents: '../fake-data/blob/hipster.txt',
 };
 
 export const sampleWithNewData: NewSearchEngine = {
   query: '../fake-data/blob/hipster.txt',
-  searchTime: dayjs('2025-02-27T00:55'),
+  searchTime: dayjs('2025-02-27T09:49'),
   id: null,
 };
 
