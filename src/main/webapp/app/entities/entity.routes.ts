@@ -67,11 +67,6 @@ const routes: Routes = [
     loadChildren: () => import('./search-engine/search-engine.routes'),
   },
   {
-    path: 'admin',
-    data: { pageTitle: 'Admins' },
-    loadChildren: () => import('./admin/admin.routes'),
-  },
-  {
     path: 'analytics',
     data: { pageTitle: 'Analytics' },
     loadChildren: () => import('./analytics/analytics.routes'),
