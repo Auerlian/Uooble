@@ -1,0 +1,123 @@
+<div>
+  <h2 id="page-heading" data-cy="TeamAdminHeading">
+    <span>Team Admins</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-team-admin"
+        [routerLink]="['/team-admin/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span>Create a new Team Admin</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  @if (teamAdmins?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>No Team Admins found</span>
+    </div>
+  }
+
+  @if (teamAdmins && teamAdmins.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span>ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="adminName">
+              <div class="d-flex">
+                <span>Admin Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="role">
+              <div class="d-flex">
+                <span>Role</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span>Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdAt">
+              <div class="d-flex">
+                <span>Created At</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="teamProUser.id">
+              <div class="d-flex">
+                <span>Team Pro User</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (teamAdmin of teamAdmins; track trackId(teamAdmin)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/team-admin', teamAdmin.id, 'view']">{{ teamAdmin.id }}</a>
+              </td>
+              <td>{{ teamAdmin.adminName }}</td>
+              <td>{{ { null: '', STUDENT: 'STUDENT', ADMIN: 'ADMIN', SUPER_ADMIN: 'SUPER_ADMIN' }[teamAdmin.role ?? 'null'] }}</td>
+              <td>{{ teamAdmin.email }}</td>
+              <td>{{ teamAdmin.createdAt | formatMediumDatetime }}</td>
+              <td>
+                @if (teamAdmin.teamProUser) {
+                  <div>
+                    <a [routerLink]="['/team-pro-user', teamAdmin.teamProUser.id, 'view']">{{ teamAdmin.teamProUser.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/team-admin', teamAdmin.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline">View</span>
+                  </a>
+
+                  <a [routerLink]="['/team-admin', teamAdmin.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(teamAdmin)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20250312193005"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "adminName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "role",
+      "fieldType": "UserRole",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "STUDENT,ADMIN,SUPER_ADMIN"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "TeamAdmin",
+  "relationships": [
+    {
+      "otherEntityName": "teamProUser",
+      "relationshipName": "teamProUser",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

@@ -3,28 +3,31 @@ import dayjs from 'dayjs/esm';
 import { ISession, NewSession } from './session.model';
 
 export const sampleWithRequiredData: ISession = {
-  id: 12498,
-  startTime: dayjs('2025-02-26T14:21'),
-  endTime: dayjs('2025-02-27T01:26'),
+  id: 30270,
+  startTime: dayjs('2025-02-26T15:32'),
+  endTime: dayjs('2025-02-26T13:31'),
 };
 
 export const sampleWithPartialData: ISession = {
-  id: 21987,
-  startTime: dayjs('2025-02-27T10:12'),
-  endTime: dayjs('2025-02-27T03:50'),
-  browser: 'granular geez',
-  deviceType: 'OTHER',
+  id: 22135,
+  startTime: dayjs('2025-02-27T05:49'),
+  endTime: dayjs('2025-02-27T03:02'),
+  browser: 'yowza',
+  deviceType: 'TABLET',
 };
 
 export const sampleWithFullData: ISession = {
-  id: 22409,
-  startTime: dayjs('2025-02-27T02:38'),
-  endTime: dayjs('2025-02-27T04:01'),
+  id: 11408,
+  startTime: dayjs('2025-02-26T14:32'),
+  endTime: dayjs('2025-02-26T18:00'),
+  browser: 'plus generously',
+  ipAddress: 'since gasp goat',
+  deviceType: 'TABLET',
 };
 
 export const sampleWithNewData: NewSession = {
-  startTime: dayjs('2025-02-26T12:36'),
-  endTime: dayjs('2025-02-27T01:13'),
+  startTime: dayjs('2025-02-26T11:27'),
+  endTime: dayjs('2025-02-26T12:13'),
   id: null,
 };
 

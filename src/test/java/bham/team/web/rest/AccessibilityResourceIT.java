@@ -400,12 +400,7 @@ class AccessibilityResourceIT {
         Accessibility partialUpdatedAccessibility = new Accessibility();
         partialUpdatedAccessibility.setId(accessibility.getId());
 
-        partialUpdatedAccessibility
-            .darkMode(UPDATED_DARK_MODE)
-            .highContrast(UPDATED_HIGH_CONTRAST)
-            .reducedMotion(UPDATED_REDUCED_MOTION)
-            .language(UPDATED_LANGUAGE)
-            .fontSize(UPDATED_FONT_SIZE);
+        partialUpdatedAccessibility.darkMode(UPDATED_DARK_MODE).landingPage(UPDATED_LANDING_PAGE);
 
         restAccessibilityMockMvc
             .perform(

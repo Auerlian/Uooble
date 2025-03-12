@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (teamAdmin(); as teamAdminRef) {
+      <div>
+        <h2 data-cy="teamAdminDetailsHeading"><span>Team Admin</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.id }}</span>
+          </dd>
+          <dt><span>Admin Name</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.adminName }}</span>
+          </dd>
+          <dt><span>Role</span></dt>
+          <dd>
+            <span>{{ { null: '', STUDENT: 'STUDENT', ADMIN: 'ADMIN', SUPER_ADMIN: 'SUPER_ADMIN' }[teamAdminRef.role ?? 'null'] }}</span>
+          </dd>
+          <dt><span>Email</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.email }}</span>
+          </dd>
+          <dt><span>Created At</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Team Pro User</span></dt>
+          <dd>
+            @if (teamAdmin()!.teamProUser) {
+              <div>
+                <a [routerLink]="['/team-pro-user', teamAdmin()!.teamProUser?.id, 'view']">{{ teamAdminRef.teamProUser?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/team-admin', teamAdminRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

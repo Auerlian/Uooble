@@ -324,7 +324,7 @@ class SessionResourceIT {
         Session partialUpdatedSession = new Session();
         partialUpdatedSession.setId(session.getId());
 
-        partialUpdatedSession.startTime(UPDATED_START_TIME);
+        partialUpdatedSession.browser(UPDATED_BROWSER).ipAddress(UPDATED_IP_ADDRESS);
 
         restSessionMockMvc
             .perform(

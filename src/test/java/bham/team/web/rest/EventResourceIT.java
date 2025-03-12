@@ -381,7 +381,12 @@ class EventResourceIT {
         Event partialUpdatedEvent = new Event();
         partialUpdatedEvent.setId(event.getId());
 
-        partialUpdatedEvent.title(UPDATED_TITLE).duration(UPDATED_DURATION).ticketPrice(UPDATED_TICKET_PRICE);
+        partialUpdatedEvent
+            .location(UPDATED_LOCATION)
+            .date(UPDATED_DATE)
+            .duration(UPDATED_DURATION)
+            .eventPoster(UPDATED_EVENT_POSTER)
+            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE);
 
         restEventMockMvc
             .perform(

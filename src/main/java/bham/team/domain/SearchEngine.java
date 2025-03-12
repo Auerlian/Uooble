@@ -42,7 +42,10 @@ public class SearchEngine implements Serializable {
     private String matchedEvents;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        allowSetters = true
+    )
     private TeamProUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

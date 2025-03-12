@@ -49,10 +49,10 @@ describe('SocietyFeedback Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const societyFeedback: ISocietyFeedback = { id: 456 };
-      const society: ISociety = { id: 25276 };
+      const society: ISociety = { id: 5384 };
       societyFeedback.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 20036 }];
+      const societyCollection: ISociety[] = [{ id: 11952 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -71,7 +71,7 @@ describe('SocietyFeedback Management Update Component', () => {
 
     it('Should update editForm', () => {
       const societyFeedback: ISocietyFeedback = { id: 456 };
-      const society: ISociety = { id: 27987 };
+      const society: ISociety = { id: 8864 };
       societyFeedback.society = society;
 
       activatedRoute.data = of({ societyFeedback });

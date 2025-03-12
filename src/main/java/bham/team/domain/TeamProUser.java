@@ -88,6 +88,10 @@ public class TeamProUser implements Serializable {
     @JsonIgnoreProperties(value = { "society", "user" }, allowSetters = true)
     private Set<SocietyMembership> memberships = new HashSet<>();
 
+    @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
+    private TeamAdmin teamAdmin;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -336,6 +340,25 @@ public class TeamProUser implements Serializable {
     public TeamProUser removeMemberships(SocietyMembership societyMembership) {
         this.memberships.remove(societyMembership);
         societyMembership.setUser(null);
+        return this;
+    }
+
+    public TeamAdmin getTeamAdmin() {
+        return this.teamAdmin;
+    }
+
+    public void setTeamAdmin(TeamAdmin teamAdmin) {
+        if (this.teamAdmin != null) {
+            this.teamAdmin.setTeamProUser(null);
+        }
+        if (teamAdmin != null) {
+            teamAdmin.setTeamProUser(this);
+        }
+        this.teamAdmin = teamAdmin;
+    }
+
+    public TeamProUser teamAdmin(TeamAdmin teamAdmin) {
+        this.setTeamAdmin(teamAdmin);
         return this;
     }
 

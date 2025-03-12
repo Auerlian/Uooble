@@ -4,6 +4,7 @@ import static bham.team.domain.AccessibilityTestSamples.*;
 import static bham.team.domain.SearchEngineTestSamples.*;
 import static bham.team.domain.SessionTestSamples.*;
 import static bham.team.domain.SocietyMembershipTestSamples.*;
+import static bham.team.domain.TeamAdminTestSamples.*;
 import static bham.team.domain.TeamProUserTestSamples.*;
 import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -117,5 +118,19 @@ class TeamProUserTest {
         teamProUser.setMemberships(new HashSet<>());
         assertThat(teamProUser.getMemberships()).doesNotContain(societyMembershipBack);
         assertThat(societyMembershipBack.getUser()).isNull();
+    }
+
+    @Test
+    void teamAdminTest() {
+        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
+        TeamAdmin teamAdminBack = getTeamAdminRandomSampleGenerator();
+
+        teamProUser.setTeamAdmin(teamAdminBack);
+        assertThat(teamProUser.getTeamAdmin()).isEqualTo(teamAdminBack);
+        assertThat(teamAdminBack.getTeamProUser()).isEqualTo(teamProUser);
+
+        teamProUser.teamAdmin(null);
+        assertThat(teamProUser.getTeamAdmin()).isNull();
+        assertThat(teamAdminBack.getTeamProUser()).isNull();
     }
 }
