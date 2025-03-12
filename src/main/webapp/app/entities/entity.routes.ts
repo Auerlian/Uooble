@@ -2,11 +2,6 @@ import { Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'authority',
-    data: { pageTitle: 'Authorities' },
-    loadChildren: () => import('./admin/authority/authority.routes'),
-  },
-  {
     path: 'society',
     data: { pageTitle: 'Societies' },
     loadChildren: () => import('./society/society.routes'),
