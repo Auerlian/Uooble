@@ -123,20 +123,47 @@ public class SocietyResource {
         Optional<Society> result = societyRepository
             .findById(society.getId())
             .map(existingSociety -> {
-                if (society.getSocietyID() != null) {
-                    existingSociety.setSocietyID(society.getSocietyID());
+                if (society.getTitle() != null) {
+                    existingSociety.setTitle(society.getTitle());
                 }
-                if (society.getName() != null) {
-                    existingSociety.setName(society.getName());
+                if (society.getTagline() != null) {
+                    existingSociety.setTagline(society.getTagline());
                 }
                 if (society.getDescription() != null) {
                     existingSociety.setDescription(society.getDescription());
                 }
-                if (society.getCreatedAt() != null) {
-                    existingSociety.setCreatedAt(society.getCreatedAt());
+                if (society.getEmail() != null) {
+                    existingSociety.setEmail(society.getEmail());
                 }
-                if (society.getLastUpdatedAt() != null) {
-                    existingSociety.setLastUpdatedAt(society.getLastUpdatedAt());
+                if (society.getLogo() != null) {
+                    existingSociety.setLogo(society.getLogo());
+                }
+                if (society.getLogoContentType() != null) {
+                    existingSociety.setLogoContentType(society.getLogoContentType());
+                }
+                if (society.getSocietyPicture() != null) {
+                    existingSociety.setSocietyPicture(society.getSocietyPicture());
+                }
+                if (society.getSocietyPictureContentType() != null) {
+                    existingSociety.setSocietyPictureContentType(society.getSocietyPictureContentType());
+                }
+                if (society.getSearchInfo() != null) {
+                    existingSociety.setSearchInfo(society.getSearchInfo());
+                }
+                if (society.getWebsite() != null) {
+                    existingSociety.setWebsite(society.getWebsite());
+                }
+                if (society.getActive() != null) {
+                    existingSociety.setActive(society.getActive());
+                }
+                if (society.getRatingAverage() != null) {
+                    existingSociety.setRatingAverage(society.getRatingAverage());
+                }
+                if (society.getCategory() != null) {
+                    existingSociety.setCategory(society.getCategory());
+                }
+                if (society.getKeywords() != null) {
+                    existingSociety.setKeywords(society.getKeywords());
                 }
 
                 return existingSociety;
@@ -152,12 +179,17 @@ public class SocietyResource {
     /**
      * {@code GET  /societies} : get all the societies.
      *
+     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of societies in body.
      */
     @GetMapping("")
-    public List<Society> getAllSocieties() {
+    public List<Society> getAllSocieties(@RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload) {
         LOG.debug("REST request to get all Societies");
-        return societyRepository.findAll();
+        if (eagerload) {
+            return societyRepository.findAllWithEagerRelationships();
+        } else {
+            return societyRepository.findAll();
+        }
     }
 
     /**
@@ -169,7 +201,7 @@ public class SocietyResource {
     @GetMapping("/{id}")
     public ResponseEntity<Society> getSociety(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Society : {}", id);
-        Optional<Society> society = societyRepository.findById(id);
+        Optional<Society> society = societyRepository.findOneWithEagerRelationships(id);
         return ResponseUtil.wrapOrNotFound(society);
     }
 

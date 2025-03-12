@@ -1,0 +1,123 @@
+<div>
+  <h2 id="page-heading" data-cy="SocietyFeedbackHeading">
+    <span>Society Feedbacks</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-society-feedback"
+        [routerLink]="['/society-feedback/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span>Create a new Society Feedback</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  @if (societyFeedbacks?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>No Society Feedbacks found</span>
+    </div>
+  }
+
+  @if (societyFeedbacks && societyFeedbacks.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span>ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comment">
+              <div class="d-flex">
+                <span>Comment</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rating">
+              <div class="d-flex">
+                <span>Rating</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdDate">
+              <div class="d-flex">
+                <span>Created Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="society.id">
+              <div class="d-flex">
+                <span>Society</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (societyFeedback of societyFeedbacks; track trackId(societyFeedback)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/society-feedback', societyFeedback.id, 'view']">{{ societyFeedback.id }}</a>
+              </td>
+              <td>{{ societyFeedback.comment }}</td>
+              <td>{{ societyFeedback.rating }}</td>
+              <td>{{ societyFeedback.createdDate | formatMediumDatetime }}</td>
+              <td>
+                @if (societyFeedback.society) {
+                  <div>
+                    <a [routerLink]="['/society', societyFeedback.society.id, 'view']">{{ societyFeedback.society.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/society-feedback', societyFeedback.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/society-feedback', societyFeedback.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(societyFeedback)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

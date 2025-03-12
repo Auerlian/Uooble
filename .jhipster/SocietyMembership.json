@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112008"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "joiningTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "membership",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "societyrank",
+      "fieldType": "UserSocietyAuthorityType",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NORMAL,ADMIN,OWNER"
+    }
+  ],
+  "name": "SocietyMembership",
+  "relationships": [
+    {
+      "otherEntityName": "society",
+      "otherEntityRelationshipName": "memberships",
+      "relationshipName": "society",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "memberships",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

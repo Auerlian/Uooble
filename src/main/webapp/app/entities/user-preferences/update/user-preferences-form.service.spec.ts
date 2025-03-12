@@ -20,15 +20,12 @@ describe('UserPreferences Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            userId: expect.any(Object),
             preferredCategories: expect.any(Object),
             eventPreference: expect.any(Object),
             availableDays: expect.any(Object),
             selectionFactors: expect.any(Object),
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
-            tags: expect.any(Object),
-            events: expect.any(Object),
           }),
         );
       });
@@ -39,15 +36,12 @@ describe('UserPreferences Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            userId: expect.any(Object),
             preferredCategories: expect.any(Object),
             eventPreference: expect.any(Object),
             availableDays: expect.any(Object),
             selectionFactors: expect.any(Object),
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
-            tags: expect.any(Object),
-            events: expect.any(Object),
           }),
         );
       });

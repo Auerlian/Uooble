@@ -1,187 +1,53 @@
 <div class="d-flex justify-content-center">
   <div class="col-8">
     @if (teamAdmin(); as teamAdminRef) {
-      <style>
-        body {
-          font-family: Arial, sans-serif;
-
-          margin: 20px;
-
-          padding: 0;
-
-          background-color: #f9f9f9;
-        }
-
-        .container {
-          max-width: 100%;
-
-          margin: auto;
-
-          background: white;
-
-          padding: 20px;
-
-          border-radius: 8px;
-
-          box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-
-          overflow-x: auto;
-        }
-
-        .tabs {
-          display: flex;
-
-          border-bottom: 2px solid #ddd;
-        }
-
-        .tab {
-          flex: 1;
-
-          padding: 10px;
-
-          cursor: pointer;
-
-          text-align: center;
-
-          border-bottom: 2px solid transparent;
-
-          white-space: nowrap;
-        }
-
-        .tab.active {
-          border-bottom: 2px solid red;
-
-          font-weight: bold;
-        }
-
-        table {
-          width: 100%;
-
-          border-collapse: collapse;
-
-          margin-top: 20px;
-        }
-
-        th,
-        td {
-          padding: 10px;
-
-          border: 1px solid #ddd;
-
-          text-align: left;
-        }
-
-        .switch {
-          width: 40px;
-
-          height: 20px;
-
-          background: #ddd;
-
-          border-radius: 10px;
-
-          position: relative;
-
-          cursor: pointer;
-        }
-
-        .switch:before {
-          content: '';
-
-          position: absolute;
-
-          width: 18px;
-
-          height: 18px;
-
-          background: white;
-
-          border-radius: 50%;
-
-          top: 1px;
-
-          left: 1px;
-
-          transition: 0.3s;
-        }
-
-        .switch.active {
-          background: green;
-        }
-
-        .switch.active:before {
-          left: 20px;
-        }
-
-        .delete-btn {
-          background: red;
-
-          color: white;
-
-          border: none;
-
-          padding: 5px 10px;
-
-          cursor: pointer;
-
-          border-radius: 5px;
-        }
-      </style>
-
-      <div class="container">
-        <div class="tabs">
-          <div class="tab active">User</div>
-
-          <div class="tab">Society</div>
-
-          <div class="tab">Events</div>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>User Id</th>
-
-              <th>User Name</th>
-
-              <th>Email</th>
-
-              <th>Created Date</th>
-
-              <th>Role</th>
-
-              <th>Enabled</th>
-
-              <th>Delete</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr>
-              <td>U_00001</td>
-
-              <td>BenB</td>
-
-              <td>1111</td>
-
-              <td>10/02/2025</td>
-
-              <td>
-                <select>
-                  <option>USER</option>
-                </select>
-              </td>
-
-              <td>
-                <div class="switch active"></div>
-              </td>
-
-              <td>
-                <button class="delete-btn">Delete</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div>
+        <h2 data-cy="teamAdminDetailsHeading"><span>Team Admin</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.id }}</span>
+          </dd>
+          <dt><span>Admin Name</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.adminName }}</span>
+          </dd>
+          <dt><span>Role</span></dt>
+          <dd>
+            <span>{{ { null: '', STUDENT: 'STUDENT', ADMIN: 'ADMIN', SUPER_ADMIN: 'SUPER_ADMIN' }[teamAdminRef.role ?? 'null'] }}</span>
+          </dd>
+          <dt><span>Email</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.email }}</span>
+          </dd>
+          <dt><span>Created At</span></dt>
+          <dd>
+            <span>{{ teamAdminRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span>Team Pro User</span></dt>
+          <dd>
+            @if (teamAdmin()!.teamProUser) {
+              <div>
+                <a [routerLink]="['/team-pro-user', teamAdmin()!.teamProUser?.id, 'view']">{{ teamAdminRef.teamProUser?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/team-admin', teamAdminRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
       </div>
     }
   </div>

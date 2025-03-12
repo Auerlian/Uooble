@@ -1,14 +1,20 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, OnInit, inject } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize } from 'rxjs/operators';
+import { finalize, map } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { ISociety } from '../society.model';
+import { AlertError } from 'app/shared/alert/alert-error.model';
+import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
+import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
+import { ITag } from 'app/entities/tag/tag.model';
+import { TagService } from 'app/entities/tag/service/tag.service';
+import { SocietyCategory } from 'app/entities/enumerations/society-category.model';
 import { SocietyService } from '../service/society.service';
+import { ISociety } from '../society.model';
 import { SocietyFormGroup, SocietyFormService } from './society-form.service';
 
 @Component({
@@ -20,13 +26,22 @@ import { SocietyFormGroup, SocietyFormService } from './society-form.service';
 export class SocietyUpdateComponent implements OnInit {
   isSaving = false;
   society: ISociety | null = null;
+  societyCategoryValues = Object.keys(SocietyCategory);
 
+  tagsSharedCollection: ITag[] = [];
+
+  protected dataUtils = inject(DataUtils);
+  protected eventManager = inject(EventManager);
   protected societyService = inject(SocietyService);
   protected societyFormService = inject(SocietyFormService);
+  protected tagService = inject(TagService);
+  protected elementRef = inject(ElementRef);
   protected activatedRoute = inject(ActivatedRoute);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: SocietyFormGroup = this.societyFormService.createSocietyFormGroup();
+
+  compareTag = (o1: ITag | null, o2: ITag | null): boolean => this.tagService.compareTag(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ society }) => {
@@ -34,7 +49,34 @@ export class SocietyUpdateComponent implements OnInit {
       if (society) {
         this.updateForm(society);
       }
+
+      this.loadRelationshipsOptions();
     });
+  }
+
+  byteSize(base64String: string): string {
+    return this.dataUtils.byteSize(base64String);
+  }
+
+  openFile(base64String: string, contentType: string | null | undefined): void {
+    this.dataUtils.openFile(base64String, contentType);
+  }
+
+  setFileData(event: Event, field: string, isImage: boolean): void {
+    this.dataUtils.loadFileToForm(event, this.editForm, field, isImage).subscribe({
+      error: (err: FileLoadError) =>
+        this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: err.message })),
+    });
+  }
+
+  clearInputImage(field: string, fieldContentType: string, idInput: string): void {
+    this.editForm.patchValue({
+      [field]: null,
+      [fieldContentType]: null,
+    });
+    if (idInput && this.elementRef.nativeElement.querySelector(`#${idInput}`)) {
+      this.elementRef.nativeElement.querySelector(`#${idInput}`).value = null;
+    }
   }
 
   previousState(): void {
@@ -73,5 +115,15 @@ export class SocietyUpdateComponent implements OnInit {
   protected updateForm(society: ISociety): void {
     this.society = society;
     this.societyFormService.resetForm(this.editForm, society);
+
+    this.tagsSharedCollection = this.tagService.addTagToCollectionIfMissing<ITag>(this.tagsSharedCollection, ...(society.tags ?? []));
+  }
+
+  protected loadRelationshipsOptions(): void {
+    this.tagService
+      .query()
+      .pipe(map((res: HttpResponse<ITag[]>) => res.body ?? []))
+      .pipe(map((tags: ITag[]) => this.tagService.addTagToCollectionIfMissing<ITag>(tags, ...(this.society?.tags ?? []))))
+      .subscribe((tags: ITag[]) => (this.tagsSharedCollection = tags));
   }
 }

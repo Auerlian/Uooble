@@ -4,12 +4,10 @@ import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Subject, from, of } from 'rxjs';
 
-import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
-import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
-import { IEvent } from 'app/entities/event/event.model';
-import { EventService } from 'app/entities/event/service/event.service';
-import { ITag } from '../tag.model';
+import { ISociety } from 'app/entities/society/society.model';
+import { SocietyService } from 'app/entities/society/service/society.service';
 import { TagService } from '../service/tag.service';
+import { ITag } from '../tag.model';
 import { TagFormService } from './tag-form.service';
 
 import { TagUpdateComponent } from './tag-update.component';
@@ -20,8 +18,7 @@ describe('Tag Management Update Component', () => {
   let activatedRoute: ActivatedRoute;
   let tagFormService: TagFormService;
   let tagService: TagService;
-  let userPreferencesService: UserPreferencesService;
-  let eventService: EventService;
+  let societyService: SocietyService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -44,69 +41,43 @@ describe('Tag Management Update Component', () => {
     activatedRoute = TestBed.inject(ActivatedRoute);
     tagFormService = TestBed.inject(TagFormService);
     tagService = TestBed.inject(TagService);
-    userPreferencesService = TestBed.inject(UserPreferencesService);
-    eventService = TestBed.inject(EventService);
+    societyService = TestBed.inject(SocietyService);
 
     comp = fixture.componentInstance;
   });
 
   describe('ngOnInit', () => {
-    it('Should call UserPreferences query and add missing value', () => {
+    it('Should call Society query and add missing value', () => {
       const tag: ITag = { id: 456 };
-      const userPreferences: IUserPreferences[] = [{ id: 5919 }];
-      tag.userPreferences = userPreferences;
+      const societies: ISociety[] = [{ id: 18898 }];
+      tag.societies = societies;
 
-      const userPreferencesCollection: IUserPreferences[] = [{ id: 26881 }];
-      jest.spyOn(userPreferencesService, 'query').mockReturnValue(of(new HttpResponse({ body: userPreferencesCollection })));
-      const additionalUserPreferences = [...userPreferences];
-      const expectedCollection: IUserPreferences[] = [...additionalUserPreferences, ...userPreferencesCollection];
-      jest.spyOn(userPreferencesService, 'addUserPreferencesToCollectionIfMissing').mockReturnValue(expectedCollection);
+      const societyCollection: ISociety[] = [{ id: 30637 }];
+      jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
+      const additionalSocieties = [...societies];
+      const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
+      jest.spyOn(societyService, 'addSocietyToCollectionIfMissing').mockReturnValue(expectedCollection);
 
       activatedRoute.data = of({ tag });
       comp.ngOnInit();
 
-      expect(userPreferencesService.query).toHaveBeenCalled();
-      expect(userPreferencesService.addUserPreferencesToCollectionIfMissing).toHaveBeenCalledWith(
-        userPreferencesCollection,
-        ...additionalUserPreferences.map(expect.objectContaining),
+      expect(societyService.query).toHaveBeenCalled();
+      expect(societyService.addSocietyToCollectionIfMissing).toHaveBeenCalledWith(
+        societyCollection,
+        ...additionalSocieties.map(expect.objectContaining),
       );
-      expect(comp.userPreferencesSharedCollection).toEqual(expectedCollection);
-    });
-
-    it('Should call Event query and add missing value', () => {
-      const tag: ITag = { id: 456 };
-      const events: IEvent[] = [{ id: 19631 }];
-      tag.events = events;
-
-      const eventCollection: IEvent[] = [{ id: 26263 }];
-      jest.spyOn(eventService, 'query').mockReturnValue(of(new HttpResponse({ body: eventCollection })));
-      const additionalEvents = [...events];
-      const expectedCollection: IEvent[] = [...additionalEvents, ...eventCollection];
-      jest.spyOn(eventService, 'addEventToCollectionIfMissing').mockReturnValue(expectedCollection);
-
-      activatedRoute.data = of({ tag });
-      comp.ngOnInit();
-
-      expect(eventService.query).toHaveBeenCalled();
-      expect(eventService.addEventToCollectionIfMissing).toHaveBeenCalledWith(
-        eventCollection,
-        ...additionalEvents.map(expect.objectContaining),
-      );
-      expect(comp.eventsSharedCollection).toEqual(expectedCollection);
+      expect(comp.societiesSharedCollection).toEqual(expectedCollection);
     });
 
     it('Should update editForm', () => {
       const tag: ITag = { id: 456 };
-      const userPreferences: IUserPreferences = { id: 31935 };
-      tag.userPreferences = [userPreferences];
-      const events: IEvent = { id: 30514 };
-      tag.events = [events];
+      const societies: ISociety = { id: 29079 };
+      tag.societies = [societies];
 
       activatedRoute.data = of({ tag });
       comp.ngOnInit();
 
-      expect(comp.userPreferencesSharedCollection).toContain(userPreferences);
-      expect(comp.eventsSharedCollection).toContain(events);
+      expect(comp.societiesSharedCollection).toContain(societies);
       expect(comp.tag).toEqual(tag);
     });
   });
@@ -180,23 +151,13 @@ describe('Tag Management Update Component', () => {
   });
 
   describe('Compare relationships', () => {
-    describe('compareUserPreferences', () => {
-      it('Should forward to userPreferencesService', () => {
+    describe('compareSociety', () => {
+      it('Should forward to societyService', () => {
         const entity = { id: 123 };
         const entity2 = { id: 456 };
-        jest.spyOn(userPreferencesService, 'compareUserPreferences');
-        comp.compareUserPreferences(entity, entity2);
-        expect(userPreferencesService.compareUserPreferences).toHaveBeenCalledWith(entity, entity2);
-      });
-    });
-
-    describe('compareEvent', () => {
-      it('Should forward to eventService', () => {
-        const entity = { id: 123 };
-        const entity2 = { id: 456 };
-        jest.spyOn(eventService, 'compareEvent');
-        comp.compareEvent(entity, entity2);
-        expect(eventService.compareEvent).toHaveBeenCalledWith(entity, entity2);
+        jest.spyOn(societyService, 'compareSociety');
+        comp.compareSociety(entity, entity2);
+        expect(societyService.compareSociety).toHaveBeenCalledWith(entity, entity2);
       });
     });
   });

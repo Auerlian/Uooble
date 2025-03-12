@@ -47,7 +47,6 @@ public class UserPreferencesAsserts {
     public static void assertUserPreferencesUpdatableFieldsEquals(UserPreferences expected, UserPreferences actual) {
         assertThat(expected)
             .as("Verify UserPreferences relevant properties")
-            .satisfies(e -> assertThat(e.getUserId()).as("check userId").isEqualTo(actual.getUserId()))
             .satisfies(e ->
                 assertThat(e.getPreferredCategories()).as("check preferredCategories").isEqualTo(actual.getPreferredCategories())
             )
@@ -65,9 +64,6 @@ public class UserPreferencesAsserts {
      * @param actual the actual entity
      */
     public static void assertUserPreferencesUpdatableRelationshipsEquals(UserPreferences expected, UserPreferences actual) {
-        assertThat(expected)
-            .as("Verify UserPreferences relationships")
-            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()))
-            .satisfies(e -> assertThat(e.getEvents()).as("check events").isEqualTo(actual.getEvents()));
+        // empty method
     }
 }

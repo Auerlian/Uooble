@@ -35,9 +35,6 @@ import org.springframework.transaction.annotation.Transactional;
 @WithMockUser
 class TeamAdminResourceIT {
 
-    private static final Long DEFAULT_ADMIN_ID = 1L;
-    private static final Long UPDATED_ADMIN_ID = 2L;
-
     private static final String DEFAULT_ADMIN_NAME = "AAAAAAAAAA";
     private static final String UPDATED_ADMIN_NAME = "BBBBBBBBBB";
 
@@ -79,12 +76,7 @@ class TeamAdminResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static TeamAdmin createEntity() {
-        return new TeamAdmin()
-            .adminID(DEFAULT_ADMIN_ID)
-            .adminName(DEFAULT_ADMIN_NAME)
-            .role(DEFAULT_ROLE)
-            .email(DEFAULT_EMAIL)
-            .createdAt(DEFAULT_CREATED_AT);
+        return new TeamAdmin().adminName(DEFAULT_ADMIN_NAME).role(DEFAULT_ROLE).email(DEFAULT_EMAIL).createdAt(DEFAULT_CREATED_AT);
     }
 
     /**
@@ -94,12 +86,7 @@ class TeamAdminResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static TeamAdmin createUpdatedEntity() {
-        return new TeamAdmin()
-            .adminID(UPDATED_ADMIN_ID)
-            .adminName(UPDATED_ADMIN_NAME)
-            .role(UPDATED_ROLE)
-            .email(UPDATED_EMAIL)
-            .createdAt(UPDATED_CREATED_AT);
+        return new TeamAdmin().adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE).email(UPDATED_EMAIL).createdAt(UPDATED_CREATED_AT);
     }
 
     @BeforeEach
@@ -152,22 +139,6 @@ class TeamAdminResourceIT {
 
         // Validate the TeamAdmin in the database
         assertSameRepositoryCount(databaseSizeBeforeCreate);
-    }
-
-    @Test
-    @Transactional
-    void checkAdminIDIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        // set the field null
-        teamAdmin.setAdminID(null);
-
-        // Create the TeamAdmin, which fails.
-
-        restTeamAdminMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(teamAdmin)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
     }
 
     @Test
@@ -246,7 +217,6 @@ class TeamAdminResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(teamAdmin.getId().intValue())))
-            .andExpect(jsonPath("$.[*].adminID").value(hasItem(DEFAULT_ADMIN_ID.intValue())))
             .andExpect(jsonPath("$.[*].adminName").value(hasItem(DEFAULT_ADMIN_NAME)))
             .andExpect(jsonPath("$.[*].role").value(hasItem(DEFAULT_ROLE.toString())))
             .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)))
@@ -265,7 +235,6 @@ class TeamAdminResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(teamAdmin.getId().intValue()))
-            .andExpect(jsonPath("$.adminID").value(DEFAULT_ADMIN_ID.intValue()))
             .andExpect(jsonPath("$.adminName").value(DEFAULT_ADMIN_NAME))
             .andExpect(jsonPath("$.role").value(DEFAULT_ROLE.toString()))
             .andExpect(jsonPath("$.email").value(DEFAULT_EMAIL))
@@ -291,12 +260,7 @@ class TeamAdminResourceIT {
         TeamAdmin updatedTeamAdmin = teamAdminRepository.findById(teamAdmin.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedTeamAdmin are not directly saved in db
         em.detach(updatedTeamAdmin);
-        updatedTeamAdmin
-            .adminID(UPDATED_ADMIN_ID)
-            .adminName(UPDATED_ADMIN_NAME)
-            .role(UPDATED_ROLE)
-            .email(UPDATED_EMAIL)
-            .createdAt(UPDATED_CREATED_AT);
+        updatedTeamAdmin.adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE).email(UPDATED_EMAIL).createdAt(UPDATED_CREATED_AT);
 
         restTeamAdminMockMvc
             .perform(
@@ -374,7 +338,7 @@ class TeamAdminResourceIT {
         TeamAdmin partialUpdatedTeamAdmin = new TeamAdmin();
         partialUpdatedTeamAdmin.setId(teamAdmin.getId());
 
-        partialUpdatedTeamAdmin.adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE).email(UPDATED_EMAIL).createdAt(UPDATED_CREATED_AT);
+        partialUpdatedTeamAdmin.adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE).email(UPDATED_EMAIL);
 
         restTeamAdminMockMvc
             .perform(
@@ -405,12 +369,7 @@ class TeamAdminResourceIT {
         TeamAdmin partialUpdatedTeamAdmin = new TeamAdmin();
         partialUpdatedTeamAdmin.setId(teamAdmin.getId());
 
-        partialUpdatedTeamAdmin
-            .adminID(UPDATED_ADMIN_ID)
-            .adminName(UPDATED_ADMIN_NAME)
-            .role(UPDATED_ROLE)
-            .email(UPDATED_EMAIL)
-            .createdAt(UPDATED_CREATED_AT);
+        partialUpdatedTeamAdmin.adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE).email(UPDATED_EMAIL).createdAt(UPDATED_CREATED_AT);
 
         restTeamAdminMockMvc
             .perform(

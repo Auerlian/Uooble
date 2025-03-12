@@ -15,10 +15,6 @@
           <dd>
             <span>{{ eventRef.id }}</span>
           </dd>
-          <dt><span>Event ID</span></dt>
-          <dd>
-            <span>{{ eventRef.eventID }}</span>
-          </dd>
           <dt><span>Title</span></dt>
           <dd>
             <span>{{ eventRef.title }}</span>
@@ -58,38 +54,12 @@
               </div>
             }
           </dd>
-          <dt><span>Created At</span></dt>
-          <dd>
-            <span>{{ eventRef.createdAt | formatMediumDatetime }}</span>
-          </dd>
-          <dt><span>Last Updated At</span></dt>
-          <dd>
-            <span>{{ eventRef.lastUpdatedAt | formatMediumDatetime }}</span>
-          </dd>
-          <dt><span>Tags</span></dt>
-          <dd>
-            @for (tags of eventRef.tags; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
-          </dd>
           <dt><span>Society</span></dt>
           <dd>
             @if (event()!.society) {
               <div>
                 <a [routerLink]="['/society', event()!.society?.id, 'view']">{{ eventRef.society?.id }}</a>
               </div>
-            }
-          </dd>
-          <dt><span>Users</span></dt>
-          <dd>
-            @for (users of eventRef.users; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/user-preferences', users.id, 'view']">{{ users?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
             }
           </dd>
         </dl>

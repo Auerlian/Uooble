@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (socialMediaProfile(); as socialMediaProfileRef) {
+      <div>
+        <h2 data-cy="socialMediaProfileDetailsHeading"><span>Social Media Profile</span></h2>
+
+        <hr />
+
+        <jhi-alert-error></jhi-alert-error>
+
+        <jhi-alert></jhi-alert>
+
+        <dl class="row-md jh-entity-details">
+          <dt><span>ID</span></dt>
+          <dd>
+            <span>{{ socialMediaProfileRef.id }}</span>
+          </dd>
+          <dt><span>Type</span></dt>
+          <dd>
+            <span>{{
+              {
+                null: '',
+                DISCORD: 'DISCORD',
+                INSTAGRAM: 'INSTAGRAM',
+                FACEBOOK: 'FACEBOOK',
+                TWITTER: 'TWITTER',
+                WHATSAPP: 'WHATSAPP',
+                YOUTUBE: 'YOUTUBE',
+                OTHER: 'OTHER',
+              }[socialMediaProfileRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span>Url</span></dt>
+          <dd>
+            <span>{{ socialMediaProfileRef.url }}</span>
+          </dd>
+          <dt><span>Society</span></dt>
+          <dd>
+            @if (socialMediaProfile()!.society) {
+              <div>
+                <a [routerLink]="['/society', socialMediaProfile()!.society?.id, 'view']">{{ socialMediaProfileRef.society?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/social-media-profile', socialMediaProfileRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

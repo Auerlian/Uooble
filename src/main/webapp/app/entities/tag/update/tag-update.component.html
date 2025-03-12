@@ -68,35 +68,18 @@
         </div>
 
         <div class="mb-3">
-          <label for="field_userPreferences">User Preferences</label>
+          <label for="field_societies">Societies</label>
           <select
             class="form-control"
-            id="field_userPreferences"
-            data-cy="userPreferences"
+            id="field_societies"
+            data-cy="societies"
             multiple
-            name="userPreferences"
-            formControlName="userPreferences"
-            [compareWith]="compareUserPreferences"
+            name="societies"
+            formControlName="societies"
+            [compareWith]="compareSociety"
           >
-            @for (userPreferencesOption of userPreferencesSharedCollection; track $index) {
-              <option [ngValue]="userPreferencesOption">{{ userPreferencesOption.id }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="mb-3">
-          <label for="field_events">Events</label>
-          <select
-            class="form-control"
-            id="field_events"
-            data-cy="events"
-            multiple
-            name="events"
-            formControlName="events"
-            [compareWith]="compareEvent"
-          >
-            @for (eventOption of eventsSharedCollection; track $index) {
-              <option [ngValue]="eventOption">{{ eventOption.id }}</option>
+            @for (societyOption of societiesSharedCollection; track $index) {
+              <option [ngValue]="societyOption">{{ societyOption.id }}</option>
             }
           </select>
         </div>

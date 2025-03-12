@@ -19,21 +19,18 @@ type EventFormGroupInput = IEvent | PartialWithRequiredKeyOf<NewEvent>;
 /**
  * Type that converts some properties for forms.
  */
-type FormValueOf<T extends IEvent | NewEvent> = Omit<T, 'date' | 'createdAt' | 'lastUpdatedAt'> & {
+type FormValueOf<T extends IEvent | NewEvent> = Omit<T, 'date'> & {
   date?: string | null;
-  createdAt?: string | null;
-  lastUpdatedAt?: string | null;
 };
 
 type EventFormRawValue = FormValueOf<IEvent>;
 
 type NewEventFormRawValue = FormValueOf<NewEvent>;
 
-type EventFormDefaults = Pick<NewEvent, 'id' | 'date' | 'createdAt' | 'lastUpdatedAt' | 'tags' | 'users'>;
+type EventFormDefaults = Pick<NewEvent, 'id' | 'date'>;
 
 type EventFormGroupContent = {
   id: FormControl<EventFormRawValue['id'] | NewEvent['id']>;
-  eventID: FormControl<EventFormRawValue['eventID']>;
   title: FormControl<EventFormRawValue['title']>;
   description: FormControl<EventFormRawValue['description']>;
   location: FormControl<EventFormRawValue['location']>;
@@ -42,11 +39,7 @@ type EventFormGroupContent = {
   ticketPrice: FormControl<EventFormRawValue['ticketPrice']>;
   eventPoster: FormControl<EventFormRawValue['eventPoster']>;
   eventPosterContentType: FormControl<EventFormRawValue['eventPosterContentType']>;
-  createdAt: FormControl<EventFormRawValue['createdAt']>;
-  lastUpdatedAt: FormControl<EventFormRawValue['lastUpdatedAt']>;
-  tags: FormControl<EventFormRawValue['tags']>;
   society: FormControl<EventFormRawValue['society']>;
-  users: FormControl<EventFormRawValue['users']>;
 };
 
 export type EventFormGroup = FormGroup<EventFormGroupContent>;
@@ -66,9 +59,6 @@ export class EventFormService {
           validators: [Validators.required],
         },
       ),
-      eventID: new FormControl(eventRawValue.eventID, {
-        validators: [Validators.required],
-      }),
       title: new FormControl(eventRawValue.title, {
         validators: [Validators.required],
       }),
@@ -85,13 +75,7 @@ export class EventFormService {
       ticketPrice: new FormControl(eventRawValue.ticketPrice),
       eventPoster: new FormControl(eventRawValue.eventPoster),
       eventPosterContentType: new FormControl(eventRawValue.eventPosterContentType),
-      createdAt: new FormControl(eventRawValue.createdAt, {
-        validators: [Validators.required],
-      }),
-      lastUpdatedAt: new FormControl(eventRawValue.lastUpdatedAt),
-      tags: new FormControl(eventRawValue.tags ?? []),
       society: new FormControl(eventRawValue.society),
-      users: new FormControl(eventRawValue.users ?? []),
     });
   }
 
@@ -115,10 +99,6 @@ export class EventFormService {
     return {
       id: null,
       date: currentTime,
-      createdAt: currentTime,
-      lastUpdatedAt: currentTime,
-      tags: [],
-      users: [],
     };
   }
 
@@ -126,8 +106,6 @@ export class EventFormService {
     return {
       ...rawEvent,
       date: dayjs(rawEvent.date, DATE_TIME_FORMAT),
-      createdAt: dayjs(rawEvent.createdAt, DATE_TIME_FORMAT),
-      lastUpdatedAt: dayjs(rawEvent.lastUpdatedAt, DATE_TIME_FORMAT),
     };
   }
 
@@ -137,10 +115,6 @@ export class EventFormService {
     return {
       ...event,
       date: event.date ? event.date.format(DATE_TIME_FORMAT) : undefined,
-      createdAt: event.createdAt ? event.createdAt.format(DATE_TIME_FORMAT) : undefined,
-      lastUpdatedAt: event.lastUpdatedAt ? event.lastUpdatedAt.format(DATE_TIME_FORMAT) : undefined,
-      tags: event.tags ?? [],
-      users: event.users ?? [],
     };
   }
 }

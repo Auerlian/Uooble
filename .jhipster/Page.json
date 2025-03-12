@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20250227112006"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "pageURL",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "title",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Page",
+  "relationships": [
+    {
+      "otherEntityName": "society",
+      "otherEntityRelationshipName": "pages",
+      "relationshipName": "society",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no"
+}

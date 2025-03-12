@@ -28,15 +28,14 @@ type TagFormRawValue = FormValueOf<ITag>;
 
 type NewTagFormRawValue = FormValueOf<NewTag>;
 
-type TagFormDefaults = Pick<NewTag, 'id' | 'createdAt' | 'lastUpdatedAt' | 'userPreferences' | 'events'>;
+type TagFormDefaults = Pick<NewTag, 'id' | 'createdAt' | 'lastUpdatedAt' | 'societies'>;
 
 type TagFormGroupContent = {
   id: FormControl<TagFormRawValue['id'] | NewTag['id']>;
   label: FormControl<TagFormRawValue['label']>;
   createdAt: FormControl<TagFormRawValue['createdAt']>;
   lastUpdatedAt: FormControl<TagFormRawValue['lastUpdatedAt']>;
-  userPreferences: FormControl<TagFormRawValue['userPreferences']>;
-  events: FormControl<TagFormRawValue['events']>;
+  societies: FormControl<TagFormRawValue['societies']>;
 };
 
 export type TagFormGroup = FormGroup<TagFormGroupContent>;
@@ -63,8 +62,7 @@ export class TagFormService {
         validators: [Validators.required],
       }),
       lastUpdatedAt: new FormControl(tagRawValue.lastUpdatedAt),
-      userPreferences: new FormControl(tagRawValue.userPreferences ?? []),
-      events: new FormControl(tagRawValue.events ?? []),
+      societies: new FormControl(tagRawValue.societies ?? []),
     });
   }
 
@@ -89,8 +87,7 @@ export class TagFormService {
       id: null,
       createdAt: currentTime,
       lastUpdatedAt: currentTime,
-      userPreferences: [],
-      events: [],
+      societies: [],
     };
   }
 
@@ -109,8 +106,7 @@ export class TagFormService {
       ...tag,
       createdAt: tag.createdAt ? tag.createdAt.format(DATE_TIME_FORMAT) : undefined,
       lastUpdatedAt: tag.lastUpdatedAt ? tag.lastUpdatedAt.format(DATE_TIME_FORMAT) : undefined,
-      userPreferences: tag.userPreferences ?? [],
-      events: tag.events ?? [],
+      societies: tag.societies ?? [],
     };
   }
 }

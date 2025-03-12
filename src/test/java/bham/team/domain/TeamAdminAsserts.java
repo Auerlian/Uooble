@@ -47,7 +47,6 @@ public class TeamAdminAsserts {
     public static void assertTeamAdminUpdatableFieldsEquals(TeamAdmin expected, TeamAdmin actual) {
         assertThat(expected)
             .as("Verify TeamAdmin relevant properties")
-            .satisfies(e -> assertThat(e.getAdminID()).as("check adminID").isEqualTo(actual.getAdminID()))
             .satisfies(e -> assertThat(e.getAdminName()).as("check adminName").isEqualTo(actual.getAdminName()))
             .satisfies(e -> assertThat(e.getRole()).as("check role").isEqualTo(actual.getRole()))
             .satisfies(e -> assertThat(e.getEmail()).as("check email").isEqualTo(actual.getEmail()))
@@ -61,6 +60,8 @@ public class TeamAdminAsserts {
      * @param actual the actual entity
      */
     public static void assertTeamAdminUpdatableRelationshipsEquals(TeamAdmin expected, TeamAdmin actual) {
-        // empty method
+        assertThat(expected)
+            .as("Verify TeamAdmin relationships")
+            .satisfies(e -> assertThat(e.getTeamProUser()).as("check teamProUser").isEqualTo(actual.getTeamProUser()));
     }
 }

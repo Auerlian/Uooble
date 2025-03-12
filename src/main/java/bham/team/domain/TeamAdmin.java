@@ -1,6 +1,7 @@
 package bham.team.domain;
 
 import bham.team.domain.enumeration.UserRole;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
@@ -26,10 +27,6 @@ public class TeamAdmin implements Serializable {
     private Long id;
 
     @NotNull
-    @Column(name = "admin_id", nullable = false)
-    private Long adminID;
-
-    @NotNull
     @Column(name = "admin_name", nullable = false)
     private String adminName;
 
@@ -46,6 +43,14 @@ public class TeamAdmin implements Serializable {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @JsonIgnoreProperties(
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        allowSetters = true
+    )
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(unique = true)
+    private TeamProUser teamProUser;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -59,19 +64,6 @@ public class TeamAdmin implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Long getAdminID() {
-        return this.adminID;
-    }
-
-    public TeamAdmin adminID(Long adminID) {
-        this.setAdminID(adminID);
-        return this;
-    }
-
-    public void setAdminID(Long adminID) {
-        this.adminID = adminID;
     }
 
     public String getAdminName() {
@@ -126,6 +118,19 @@ public class TeamAdmin implements Serializable {
         this.createdAt = createdAt;
     }
 
+    public TeamProUser getTeamProUser() {
+        return this.teamProUser;
+    }
+
+    public void setTeamProUser(TeamProUser teamProUser) {
+        this.teamProUser = teamProUser;
+    }
+
+    public TeamAdmin teamProUser(TeamProUser teamProUser) {
+        this.setTeamProUser(teamProUser);
+        return this;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -150,7 +155,6 @@ public class TeamAdmin implements Serializable {
     public String toString() {
         return "TeamAdmin{" +
             "id=" + getId() +
-            ", adminID=" + getAdminID() +
             ", adminName='" + getAdminName() + "'" +
             ", role='" + getRole() + "'" +
             ", email='" + getEmail() + "'" +

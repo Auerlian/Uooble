@@ -1,0 +1,128 @@
+<div>
+  <h2 id="page-heading" data-cy="SocialMediaProfileHeading">
+    <span>Social Media Profiles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-social-media-profile"
+        [routerLink]="['/social-media-profile/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span>Create a new Social Media Profile</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  @if (socialMediaProfiles?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>No Social Media Profiles found</span>
+    </div>
+  }
+
+  @if (socialMediaProfiles && socialMediaProfiles.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span>ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span>Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="url">
+              <div class="d-flex">
+                <span>Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="society.id">
+              <div class="d-flex">
+                <span>Society</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (socialMediaProfile of socialMediaProfiles; track trackId(socialMediaProfile)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/social-media-profile', socialMediaProfile.id, 'view']">{{ socialMediaProfile.id }}</a>
+              </td>
+              <td>
+                {{
+                  {
+                    null: '',
+                    DISCORD: 'DISCORD',
+                    INSTAGRAM: 'INSTAGRAM',
+                    FACEBOOK: 'FACEBOOK',
+                    TWITTER: 'TWITTER',
+                    WHATSAPP: 'WHATSAPP',
+                    YOUTUBE: 'YOUTUBE',
+                    OTHER: 'OTHER',
+                  }[socialMediaProfile.type ?? 'null']
+                }}
+              </td>
+              <td>{{ socialMediaProfile.url }}</td>
+              <td>
+                @if (socialMediaProfile.society) {
+                  <div>
+                    <a [routerLink]="['/society', socialMediaProfile.society.id, 'view']">{{ socialMediaProfile.society.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/social-media-profile', socialMediaProfile.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/social-media-profile', socialMediaProfile.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(socialMediaProfile)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

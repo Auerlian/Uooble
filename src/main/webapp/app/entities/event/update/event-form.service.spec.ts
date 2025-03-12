@@ -20,7 +20,6 @@ describe('Event Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            eventID: expect.any(Object),
             title: expect.any(Object),
             description: expect.any(Object),
             location: expect.any(Object),
@@ -28,11 +27,7 @@ describe('Event Form Service', () => {
             duration: expect.any(Object),
             ticketPrice: expect.any(Object),
             eventPoster: expect.any(Object),
-            createdAt: expect.any(Object),
-            lastUpdatedAt: expect.any(Object),
-            tags: expect.any(Object),
             society: expect.any(Object),
-            users: expect.any(Object),
           }),
         );
       });
@@ -43,7 +38,6 @@ describe('Event Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            eventID: expect.any(Object),
             title: expect.any(Object),
             description: expect.any(Object),
             location: expect.any(Object),
@@ -51,11 +45,7 @@ describe('Event Form Service', () => {
             duration: expect.any(Object),
             ticketPrice: expect.any(Object),
             eventPoster: expect.any(Object),
-            createdAt: expect.any(Object),
-            lastUpdatedAt: expect.any(Object),
-            tags: expect.any(Object),
             society: expect.any(Object),
-            users: expect.any(Object),
           }),
         );
       });

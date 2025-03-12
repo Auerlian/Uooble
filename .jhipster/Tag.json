@@ -1,6 +1,6 @@
 {
   "annotations": {
-    "changelogDate": "20250227144042"
+    "changelogDate": "20250227112011"
   },
   "applications": "*",
   "fields": [
@@ -22,16 +22,9 @@
   "name": "Tag",
   "relationships": [
     {
-      "otherEntityName": "userPreferences",
+      "otherEntityName": "society",
       "otherEntityRelationshipName": "tags",
-      "relationshipName": "userPreferences",
-      "relationshipSide": "right",
-      "relationshipType": "many-to-many"
-    },
-    {
-      "otherEntityName": "event",
-      "otherEntityRelationshipName": "tags",
-      "relationshipName": "events",
+      "relationshipName": "societies",
       "relationshipSide": "right",
       "relationshipType": "many-to-many"
     }

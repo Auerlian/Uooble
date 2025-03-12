@@ -40,13 +40,8 @@ public class Tag implements Serializable {
 
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "tags", "events" }, allowSetters = true)
-    private Set<UserPreferences> userPreferences = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "tags", "society", "users" }, allowSetters = true)
-    private Set<Event> events = new HashSet<>();
+    @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
+    private Set<Society> societies = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -102,65 +97,34 @@ public class Tag implements Serializable {
         this.lastUpdatedAt = lastUpdatedAt;
     }
 
-    public Set<UserPreferences> getUserPreferences() {
-        return this.userPreferences;
+    public Set<Society> getSocieties() {
+        return this.societies;
     }
 
-    public void setUserPreferences(Set<UserPreferences> userPreferences) {
-        if (this.userPreferences != null) {
-            this.userPreferences.forEach(i -> i.removeTags(this));
+    public void setSocieties(Set<Society> societies) {
+        if (this.societies != null) {
+            this.societies.forEach(i -> i.removeTags(this));
         }
-        if (userPreferences != null) {
-            userPreferences.forEach(i -> i.addTags(this));
+        if (societies != null) {
+            societies.forEach(i -> i.addTags(this));
         }
-        this.userPreferences = userPreferences;
+        this.societies = societies;
     }
 
-    public Tag userPreferences(Set<UserPreferences> userPreferences) {
-        this.setUserPreferences(userPreferences);
+    public Tag societies(Set<Society> societies) {
+        this.setSocieties(societies);
         return this;
     }
 
-    public Tag addUserPreferences(UserPreferences userPreferences) {
-        this.userPreferences.add(userPreferences);
-        userPreferences.getTags().add(this);
+    public Tag addSocieties(Society society) {
+        this.societies.add(society);
+        society.getTags().add(this);
         return this;
     }
 
-    public Tag removeUserPreferences(UserPreferences userPreferences) {
-        this.userPreferences.remove(userPreferences);
-        userPreferences.getTags().remove(this);
-        return this;
-    }
-
-    public Set<Event> getEvents() {
-        return this.events;
-    }
-
-    public void setEvents(Set<Event> events) {
-        if (this.events != null) {
-            this.events.forEach(i -> i.removeTags(this));
-        }
-        if (events != null) {
-            events.forEach(i -> i.addTags(this));
-        }
-        this.events = events;
-    }
-
-    public Tag events(Set<Event> events) {
-        this.setEvents(events);
-        return this;
-    }
-
-    public Tag addEvents(Event event) {
-        this.events.add(event);
-        event.getTags().add(this);
-        return this;
-    }
-
-    public Tag removeEvents(Event event) {
-        this.events.remove(event);
-        event.getTags().remove(this);
+    public Tag removeSocieties(Society society) {
+        this.societies.remove(society);
+        society.getTags().remove(this);
         return this;
     }
 

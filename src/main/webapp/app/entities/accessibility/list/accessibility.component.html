@@ -1,0 +1,138 @@
+<div>
+  <h2 id="page-heading" data-cy="AccessibilityHeading">
+    <span>Accessibilities</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-accessibility"
+        [routerLink]="['/accessibility/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span>Create a new Accessibility</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  @if (accessibilities?.length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span>No Accessibilities found</span>
+    </div>
+  }
+
+  @if (accessibilities && accessibilities.length > 0) {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span>ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="darkMode">
+              <div class="d-flex">
+                <span>Dark Mode</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="highContrast">
+              <div class="d-flex">
+                <span>High Contrast</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reducedMotion">
+              <div class="d-flex">
+                <span>Reduced Motion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="landingPage">
+              <div class="d-flex">
+                <span>Landing Page</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="language">
+              <div class="d-flex">
+                <span>Language</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fontSize">
+              <div class="d-flex">
+                <span>Font Size</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (accessibility of accessibilities; track trackId(accessibility)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/accessibility', accessibility.id, 'view']">{{ accessibility.id }}</a>
+              </td>
+              <td>{{ accessibility.darkMode }}</td>
+              <td>{{ accessibility.highContrast }}</td>
+              <td>{{ accessibility.reducedMotion }}</td>
+              <td>
+                {{
+                  { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[
+                    accessibility.landingPage ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>
+                {{
+                  { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[
+                    accessibility.language ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[accessibility.fontSize ?? 'null'] }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/accessibility', accessibility.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline">View</span>
+                  </a>
+
+                  <a [routerLink]="['/accessibility', accessibility.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(accessibility)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

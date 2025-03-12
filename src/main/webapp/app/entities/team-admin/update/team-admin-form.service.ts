@@ -31,11 +31,11 @@ type TeamAdminFormDefaults = Pick<NewTeamAdmin, 'id' | 'createdAt'>;
 
 type TeamAdminFormGroupContent = {
   id: FormControl<TeamAdminFormRawValue['id'] | NewTeamAdmin['id']>;
-  adminID: FormControl<TeamAdminFormRawValue['adminID']>;
   adminName: FormControl<TeamAdminFormRawValue['adminName']>;
   role: FormControl<TeamAdminFormRawValue['role']>;
   email: FormControl<TeamAdminFormRawValue['email']>;
   createdAt: FormControl<TeamAdminFormRawValue['createdAt']>;
+  teamProUser: FormControl<TeamAdminFormRawValue['teamProUser']>;
 };
 
 export type TeamAdminFormGroup = FormGroup<TeamAdminFormGroupContent>;
@@ -55,9 +55,6 @@ export class TeamAdminFormService {
           validators: [Validators.required],
         },
       ),
-      adminID: new FormControl(teamAdminRawValue.adminID, {
-        validators: [Validators.required],
-      }),
       adminName: new FormControl(teamAdminRawValue.adminName, {
         validators: [Validators.required],
       }),
@@ -70,6 +67,7 @@ export class TeamAdminFormService {
       createdAt: new FormControl(teamAdminRawValue.createdAt, {
         validators: [Validators.required],
       }),
+      teamProUser: new FormControl(teamAdminRawValue.teamProUser),
     });
   }
 

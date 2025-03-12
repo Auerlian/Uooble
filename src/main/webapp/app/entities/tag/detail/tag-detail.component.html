@@ -27,20 +27,11 @@
           <dd>
             <span>{{ tagRef.lastUpdatedAt | formatMediumDatetime }}</span>
           </dd>
-          <dt><span>User Preferences</span></dt>
+          <dt><span>Societies</span></dt>
           <dd>
-            @for (userPreferences of tagRef.userPreferences; track $index; let last = $last) {
+            @for (societies of tagRef.societies; track $index; let last = $last) {
               <span>
-                <a [routerLink]="['/user-preferences', userPreferences.id, 'view']">{{ userPreferences?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
-          </dd>
-          <dt><span>Events</span></dt>
-          <dd>
-            @for (events of tagRef.events; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/event', events.id, 'view']">{{ events?.id }}</a
+                <a [routerLink]="['/society', societies.id, 'view']">{{ societies?.id }}</a
                 >{{ last ? '' : ', ' }}
               </span>
             }

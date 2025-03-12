@@ -121,9 +121,6 @@ public class EventResource {
         Optional<Event> result = eventRepository
             .findById(event.getId())
             .map(existingEvent -> {
-                if (event.getEventID() != null) {
-                    existingEvent.setEventID(event.getEventID());
-                }
                 if (event.getTitle() != null) {
                     existingEvent.setTitle(event.getTitle());
                 }
@@ -148,12 +145,6 @@ public class EventResource {
                 if (event.getEventPosterContentType() != null) {
                     existingEvent.setEventPosterContentType(event.getEventPosterContentType());
                 }
-                if (event.getCreatedAt() != null) {
-                    existingEvent.setCreatedAt(event.getCreatedAt());
-                }
-                if (event.getLastUpdatedAt() != null) {
-                    existingEvent.setLastUpdatedAt(event.getLastUpdatedAt());
-                }
 
                 return existingEvent;
             })
@@ -168,17 +159,12 @@ public class EventResource {
     /**
      * {@code GET  /events} : get all the events.
      *
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of events in body.
      */
     @GetMapping("")
-    public List<Event> getAllEvents(@RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload) {
+    public List<Event> getAllEvents() {
         LOG.debug("REST request to get all Events");
-        if (eagerload) {
-            return eventRepository.findAllWithEagerRelationships();
-        } else {
-            return eventRepository.findAll();
-        }
+        return eventRepository.findAll();
     }
 
     /**
@@ -190,7 +176,7 @@ public class EventResource {
     @GetMapping("/{id}")
     public ResponseEntity<Event> getEvent(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Event : {}", id);
-        Optional<Event> event = eventRepository.findOneWithEagerRelationships(id);
+        Optional<Event> event = eventRepository.findById(id);
         return ResponseUtil.wrapOrNotFound(event);
     }
 

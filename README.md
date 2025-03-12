@@ -3,9 +3,10 @@
 This application was generated using JHipster 8.7.3 for the team project 2024-2025 module at the university of Birmingham.
 
 # Team 41
+
 - Ethan W. EXW358@student.bham.ac.uk
 - Shize Deng sxd371@student.bham.ac.uk
-- Alex B. agb194@student.bham.ac.uk
+- Alex Burnet agb194@student.bham.ac.uk
 - Xiangyu K xxk410@student.bham.ac.uk
 - Yu L yxl1963@student.bham.ac.uk
 - James Lapslie jxl1774@student.bham.ac.uk

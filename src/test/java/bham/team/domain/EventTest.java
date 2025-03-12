@@ -2,13 +2,9 @@ package bham.team.domain;
 
 import static bham.team.domain.EventTestSamples.*;
 import static bham.team.domain.SocietyTestSamples.*;
-import static bham.team.domain.TagTestSamples.*;
-import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import bham.team.web.rest.TestUtil;
-import java.util.HashSet;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class EventTest {
@@ -28,24 +24,6 @@ class EventTest {
     }
 
     @Test
-    void tagsTest() {
-        Event event = getEventRandomSampleGenerator();
-        Tag tagBack = getTagRandomSampleGenerator();
-
-        event.addTags(tagBack);
-        assertThat(event.getTags()).containsOnly(tagBack);
-
-        event.removeTags(tagBack);
-        assertThat(event.getTags()).doesNotContain(tagBack);
-
-        event.tags(new HashSet<>(Set.of(tagBack)));
-        assertThat(event.getTags()).containsOnly(tagBack);
-
-        event.setTags(new HashSet<>());
-        assertThat(event.getTags()).doesNotContain(tagBack);
-    }
-
-    @Test
     void societyTest() {
         Event event = getEventRandomSampleGenerator();
         Society societyBack = getSocietyRandomSampleGenerator();
@@ -55,27 +33,5 @@ class EventTest {
 
         event.society(null);
         assertThat(event.getSociety()).isNull();
-    }
-
-    @Test
-    void usersTest() {
-        Event event = getEventRandomSampleGenerator();
-        UserPreferences userPreferencesBack = getUserPreferencesRandomSampleGenerator();
-
-        event.addUsers(userPreferencesBack);
-        assertThat(event.getUsers()).containsOnly(userPreferencesBack);
-        assertThat(userPreferencesBack.getEvents()).containsOnly(event);
-
-        event.removeUsers(userPreferencesBack);
-        assertThat(event.getUsers()).doesNotContain(userPreferencesBack);
-        assertThat(userPreferencesBack.getEvents()).doesNotContain(event);
-
-        event.users(new HashSet<>(Set.of(userPreferencesBack)));
-        assertThat(event.getUsers()).containsOnly(userPreferencesBack);
-        assertThat(userPreferencesBack.getEvents()).containsOnly(event);
-
-        event.setUsers(new HashSet<>());
-        assertThat(event.getUsers()).doesNotContain(userPreferencesBack);
-        assertThat(userPreferencesBack.getEvents()).doesNotContain(event);
     }
 }

@@ -3,41 +3,37 @@ import dayjs from 'dayjs/esm';
 import { IUserPreferences, NewUserPreferences } from './user-preferences.model';
 
 export const sampleWithRequiredData: IUserPreferences = {
-  id: 19026,
-  userId: 355,
-  preferredCategories: 'deeply consequently wherever',
-  eventPreference: 'within',
-  availableDays: 'pixellate careless',
-  createdAt: dayjs('2025-02-26T18:42'),
+  id: 7897,
+  preferredCategories: 'misjudge partial',
+  eventPreference: 'hm querulous qua',
+  availableDays: 'readily clamour',
+  createdAt: dayjs('2025-02-27T08:08'),
 };
 
 export const sampleWithPartialData: IUserPreferences = {
-  id: 17360,
-  userId: 28949,
-  preferredCategories: 'afterwards',
-  eventPreference: 'illiterate',
-  availableDays: 'bin uselessly',
-  createdAt: dayjs('2025-02-27T10:52'),
-  lastUpdatedAt: dayjs('2025-02-27T08:37'),
+  id: 30370,
+  preferredCategories: 'gosh finally oh',
+  eventPreference: 'juggernaut psst',
+  availableDays: 'bog cannon',
+  createdAt: dayjs('2025-02-27T10:23'),
+  lastUpdatedAt: dayjs('2025-02-27T02:38'),
 };
 
 export const sampleWithFullData: IUserPreferences = {
-  id: 12125,
-  userId: 16637,
-  preferredCategories: 'ignorance yawningly woot',
-  eventPreference: 'unlike within from',
-  availableDays: 'thorn behind familiar',
-  selectionFactors: 'hm',
-  createdAt: dayjs('2025-02-26T20:15'),
-  lastUpdatedAt: dayjs('2025-02-26T16:03'),
+  id: 4659,
+  preferredCategories: 'adjudge meadow before',
+  eventPreference: 'polite naturally lace',
+  availableDays: 'fedora finally before',
+  selectionFactors: 'admonish',
+  createdAt: dayjs('2025-02-26T23:37'),
+  lastUpdatedAt: dayjs('2025-02-27T10:16'),
 };
 
 export const sampleWithNewData: NewUserPreferences = {
-  userId: 864,
-  preferredCategories: 'tensely briskly',
-  eventPreference: 'aircraft cleave',
-  availableDays: 'once',
-  createdAt: dayjs('2025-02-26T17:51'),
+  preferredCategories: 'once before yum',
+  eventPreference: 'near yahoo almost',
+  availableDays: 'ack aha bewail',
+  createdAt: dayjs('2025-02-27T08:10'),
   id: null,
 };
 

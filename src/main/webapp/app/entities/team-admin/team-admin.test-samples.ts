@@ -3,38 +3,34 @@ import dayjs from 'dayjs/esm';
 import { ITeamAdmin, NewTeamAdmin } from './team-admin.model';
 
 export const sampleWithRequiredData: ITeamAdmin = {
-  id: 10580,
-  adminID: 8807,
-  adminName: 'spattering optimistically onto',
+  id: 5829,
+  adminName: 'disloyal amazing',
   role: 'ADMIN',
-  email: 'Neoma14@hotmail.com',
-  createdAt: dayjs('2025-03-12T13:04'),
+  email: 'Dusty74@hotmail.com',
+  createdAt: dayjs('2025-03-12T12:53'),
 };
 
 export const sampleWithPartialData: ITeamAdmin = {
-  id: 7844,
-  adminID: 21426,
-  adminName: 'gulp',
-  role: 'STUDENT',
-  email: 'Lavina.Boehm@yahoo.com',
-  createdAt: dayjs('2025-03-12T04:41'),
+  id: 2985,
+  adminName: 'hungrily for casement',
+  role: 'ADMIN',
+  email: 'Joana.Kulas@yahoo.com',
+  createdAt: dayjs('2025-03-12T13:27'),
 };
 
 export const sampleWithFullData: ITeamAdmin = {
-  id: 24517,
-  adminID: 2595,
+  id: 2595,
   adminName: 'when',
   role: 'STUDENT',
   email: 'Amalia.Jacobson51@gmail.com',
-  createdAt: dayjs('2025-03-11T23:26'),
+  createdAt: dayjs('2025-03-12T01:14'),
 };
 
 export const sampleWithNewData: NewTeamAdmin = {
-  adminID: 18906,
-  adminName: 'since',
-  role: 'SUPER_ADMIN',
-  email: 'Logan.Reinger10@gmail.com',
-  createdAt: dayjs('2025-03-12T01:18'),
+  adminName: 'tensely enrich',
+  role: 'STUDENT',
+  email: 'Emilia_Mitchell@gmail.com',
+  createdAt: dayjs('2025-03-11T19:42'),
   id: null,
 };
 

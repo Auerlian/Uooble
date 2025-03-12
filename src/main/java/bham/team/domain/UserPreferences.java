@@ -5,8 +5,6 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.time.Instant;
-import java.util.HashSet;
-import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -26,10 +24,6 @@ public class UserPreferences implements Serializable {
     @SequenceGenerator(name = "sequenceGenerator")
     @Column(name = "id")
     private Long id;
-
-    @NotNull
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
 
     @NotNull
     @Column(name = "preferred_categories", nullable = false)
@@ -53,25 +47,12 @@ public class UserPreferences implements Serializable {
     @Column(name = "last_updated_at")
     private Instant lastUpdatedAt;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "rel_user_preferences__tags",
-        joinColumns = @JoinColumn(name = "user_preferences_id"),
-        inverseJoinColumns = @JoinColumn(name = "tags_id")
+    @JsonIgnoreProperties(
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        allowSetters = true
     )
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "userPreferences", "events" }, allowSetters = true)
-    private Set<Tag> tags = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "rel_user_preferences__events",
-        joinColumns = @JoinColumn(name = "user_preferences_id"),
-        inverseJoinColumns = @JoinColumn(name = "events_id")
-    )
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "tags", "society", "users" }, allowSetters = true)
-    private Set<Event> events = new HashSet<>();
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "preferences")
+    private TeamProUser user;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -86,19 +67,6 @@ public class UserPreferences implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Long getUserId() {
-        return this.userId;
-    }
-
-    public UserPreferences userId(Long userId) {
-        this.setUserId(userId);
-        return this;
-    }
-
-    public void setUserId(Long userId) {
-        this.userId = userId;
     }
 
     public String getPreferredCategories() {
@@ -179,49 +147,22 @@ public class UserPreferences implements Serializable {
         this.lastUpdatedAt = lastUpdatedAt;
     }
 
-    public Set<Tag> getTags() {
-        return this.tags;
+    public TeamProUser getUser() {
+        return this.user;
     }
 
-    public void setTags(Set<Tag> tags) {
-        this.tags = tags;
+    public void setUser(TeamProUser teamProUser) {
+        if (this.user != null) {
+            this.user.setPreferences(null);
+        }
+        if (teamProUser != null) {
+            teamProUser.setPreferences(this);
+        }
+        this.user = teamProUser;
     }
 
-    public UserPreferences tags(Set<Tag> tags) {
-        this.setTags(tags);
-        return this;
-    }
-
-    public UserPreferences addTags(Tag tag) {
-        this.tags.add(tag);
-        return this;
-    }
-
-    public UserPreferences removeTags(Tag tag) {
-        this.tags.remove(tag);
-        return this;
-    }
-
-    public Set<Event> getEvents() {
-        return this.events;
-    }
-
-    public void setEvents(Set<Event> events) {
-        this.events = events;
-    }
-
-    public UserPreferences events(Set<Event> events) {
-        this.setEvents(events);
-        return this;
-    }
-
-    public UserPreferences addEvents(Event event) {
-        this.events.add(event);
-        return this;
-    }
-
-    public UserPreferences removeEvents(Event event) {
-        this.events.remove(event);
+    public UserPreferences user(TeamProUser teamProUser) {
+        this.setUser(teamProUser);
         return this;
     }
 
@@ -249,7 +190,6 @@ public class UserPreferences implements Serializable {
     public String toString() {
         return "UserPreferences{" +
             "id=" + getId() +
-            ", userId=" + getUserId() +
             ", preferredCategories='" + getPreferredCategories() + "'" +
             ", eventPreference='" + getEventPreference() + "'" +
             ", availableDays='" + getAvailableDays() + "'" +

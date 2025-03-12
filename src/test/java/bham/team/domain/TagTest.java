@@ -1,8 +1,7 @@
 package bham.team.domain;
 
-import static bham.team.domain.EventTestSamples.*;
+import static bham.team.domain.SocietyTestSamples.*;
 import static bham.team.domain.TagTestSamples.*;
-import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import bham.team.web.rest.TestUtil;
@@ -27,46 +26,24 @@ class TagTest {
     }
 
     @Test
-    void userPreferencesTest() {
+    void societiesTest() {
         Tag tag = getTagRandomSampleGenerator();
-        UserPreferences userPreferencesBack = getUserPreferencesRandomSampleGenerator();
+        Society societyBack = getSocietyRandomSampleGenerator();
 
-        tag.addUserPreferences(userPreferencesBack);
-        assertThat(tag.getUserPreferences()).containsOnly(userPreferencesBack);
-        assertThat(userPreferencesBack.getTags()).containsOnly(tag);
+        tag.addSocieties(societyBack);
+        assertThat(tag.getSocieties()).containsOnly(societyBack);
+        assertThat(societyBack.getTags()).containsOnly(tag);
 
-        tag.removeUserPreferences(userPreferencesBack);
-        assertThat(tag.getUserPreferences()).doesNotContain(userPreferencesBack);
-        assertThat(userPreferencesBack.getTags()).doesNotContain(tag);
+        tag.removeSocieties(societyBack);
+        assertThat(tag.getSocieties()).doesNotContain(societyBack);
+        assertThat(societyBack.getTags()).doesNotContain(tag);
 
-        tag.userPreferences(new HashSet<>(Set.of(userPreferencesBack)));
-        assertThat(tag.getUserPreferences()).containsOnly(userPreferencesBack);
-        assertThat(userPreferencesBack.getTags()).containsOnly(tag);
+        tag.societies(new HashSet<>(Set.of(societyBack)));
+        assertThat(tag.getSocieties()).containsOnly(societyBack);
+        assertThat(societyBack.getTags()).containsOnly(tag);
 
-        tag.setUserPreferences(new HashSet<>());
-        assertThat(tag.getUserPreferences()).doesNotContain(userPreferencesBack);
-        assertThat(userPreferencesBack.getTags()).doesNotContain(tag);
-    }
-
-    @Test
-    void eventsTest() {
-        Tag tag = getTagRandomSampleGenerator();
-        Event eventBack = getEventRandomSampleGenerator();
-
-        tag.addEvents(eventBack);
-        assertThat(tag.getEvents()).containsOnly(eventBack);
-        assertThat(eventBack.getTags()).containsOnly(tag);
-
-        tag.removeEvents(eventBack);
-        assertThat(tag.getEvents()).doesNotContain(eventBack);
-        assertThat(eventBack.getTags()).doesNotContain(tag);
-
-        tag.events(new HashSet<>(Set.of(eventBack)));
-        assertThat(tag.getEvents()).containsOnly(eventBack);
-        assertThat(eventBack.getTags()).containsOnly(tag);
-
-        tag.setEvents(new HashSet<>());
-        assertThat(tag.getEvents()).doesNotContain(eventBack);
-        assertThat(eventBack.getTags()).doesNotContain(tag);
+        tag.setSocieties(new HashSet<>());
+        assertThat(tag.getSocieties()).doesNotContain(societyBack);
+        assertThat(societyBack.getTags()).doesNotContain(tag);
     }
 }

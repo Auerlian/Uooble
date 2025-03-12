@@ -5,7 +5,6 @@ import static bham.team.web.rest.TestUtil.createUpdateProxyForBean;
 import static bham.team.web.rest.TestUtil.sameNumber;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -17,20 +16,14 @@ import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.Base64;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -40,13 +33,9 @@ import org.springframework.transaction.annotation.Transactional;
  * Integration tests for the {@link EventResource} REST controller.
  */
 @IntegrationTest
-@ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
 @WithMockUser
 class EventResourceIT {
-
-    private static final Integer DEFAULT_EVENT_ID = 1;
-    private static final Integer UPDATED_EVENT_ID = 2;
 
     private static final String DEFAULT_TITLE = "AAAAAAAAAA";
     private static final String UPDATED_TITLE = "BBBBBBBBBB";
@@ -71,12 +60,6 @@ class EventResourceIT {
     private static final String DEFAULT_EVENT_POSTER_CONTENT_TYPE = "image/jpg";
     private static final String UPDATED_EVENT_POSTER_CONTENT_TYPE = "image/png";
 
-    private static final Instant DEFAULT_CREATED_AT = Instant.ofEpochMilli(0L);
-    private static final Instant UPDATED_CREATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
-
-    private static final Instant DEFAULT_LAST_UPDATED_AT = Instant.ofEpochMilli(0L);
-    private static final Instant UPDATED_LAST_UPDATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
-
     private static final String ENTITY_API_URL = "/api/events";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -88,9 +71,6 @@ class EventResourceIT {
 
     @Autowired
     private EventRepository eventRepository;
-
-    @Mock
-    private EventRepository eventRepositoryMock;
 
     @Autowired
     private EntityManager em;
@@ -110,7 +90,6 @@ class EventResourceIT {
      */
     public static Event createEntity() {
         return new Event()
-            .eventID(DEFAULT_EVENT_ID)
             .title(DEFAULT_TITLE)
             .description(DEFAULT_DESCRIPTION)
             .location(DEFAULT_LOCATION)
@@ -118,9 +97,7 @@ class EventResourceIT {
             .duration(DEFAULT_DURATION)
             .ticketPrice(DEFAULT_TICKET_PRICE)
             .eventPoster(DEFAULT_EVENT_POSTER)
-            .eventPosterContentType(DEFAULT_EVENT_POSTER_CONTENT_TYPE)
-            .createdAt(DEFAULT_CREATED_AT)
-            .lastUpdatedAt(DEFAULT_LAST_UPDATED_AT);
+            .eventPosterContentType(DEFAULT_EVENT_POSTER_CONTENT_TYPE);
     }
 
     /**
@@ -131,7 +108,6 @@ class EventResourceIT {
      */
     public static Event createUpdatedEntity() {
         return new Event()
-            .eventID(UPDATED_EVENT_ID)
             .title(UPDATED_TITLE)
             .description(UPDATED_DESCRIPTION)
             .location(UPDATED_LOCATION)
@@ -139,9 +115,7 @@ class EventResourceIT {
             .duration(UPDATED_DURATION)
             .ticketPrice(UPDATED_TICKET_PRICE)
             .eventPoster(UPDATED_EVENT_POSTER)
-            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE);
     }
 
     @BeforeEach
@@ -194,22 +168,6 @@ class EventResourceIT {
 
         // Validate the Event in the database
         assertSameRepositoryCount(databaseSizeBeforeCreate);
-    }
-
-    @Test
-    @Transactional
-    void checkEventIDIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        // set the field null
-        event.setEventID(null);
-
-        // Create the Event, which fails.
-
-        restEventMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(event)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
     }
 
     @Test
@@ -278,22 +236,6 @@ class EventResourceIT {
 
     @Test
     @Transactional
-    void checkCreatedAtIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        // set the field null
-        event.setCreatedAt(null);
-
-        // Create the Event, which fails.
-
-        restEventMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(event)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-    }
-
-    @Test
-    @Transactional
     void getAllEvents() throws Exception {
         // Initialize the database
         insertedEvent = eventRepository.saveAndFlush(event);
@@ -304,7 +246,6 @@ class EventResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(event.getId().intValue())))
-            .andExpect(jsonPath("$.[*].eventID").value(hasItem(DEFAULT_EVENT_ID)))
             .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
             .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
             .andExpect(jsonPath("$.[*].location").value(hasItem(DEFAULT_LOCATION)))
@@ -312,26 +253,7 @@ class EventResourceIT {
             .andExpect(jsonPath("$.[*].duration").value(hasItem(DEFAULT_DURATION)))
             .andExpect(jsonPath("$.[*].ticketPrice").value(hasItem(sameNumber(DEFAULT_TICKET_PRICE))))
             .andExpect(jsonPath("$.[*].eventPosterContentType").value(hasItem(DEFAULT_EVENT_POSTER_CONTENT_TYPE)))
-            .andExpect(jsonPath("$.[*].eventPoster").value(hasItem(Base64.getEncoder().encodeToString(DEFAULT_EVENT_POSTER))))
-            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
-            .andExpect(jsonPath("$.[*].lastUpdatedAt").value(hasItem(DEFAULT_LAST_UPDATED_AT.toString())));
-    }
-
-    @SuppressWarnings({ "unchecked" })
-    void getAllEventsWithEagerRelationshipsIsEnabled() throws Exception {
-        when(eventRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        restEventMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
-
-        verify(eventRepositoryMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
-    @SuppressWarnings({ "unchecked" })
-    void getAllEventsWithEagerRelationshipsIsNotEnabled() throws Exception {
-        when(eventRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        restEventMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
-        verify(eventRepositoryMock, times(1)).findAll(any(Pageable.class));
+            .andExpect(jsonPath("$.[*].eventPoster").value(hasItem(Base64.getEncoder().encodeToString(DEFAULT_EVENT_POSTER))));
     }
 
     @Test
@@ -346,7 +268,6 @@ class EventResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(event.getId().intValue()))
-            .andExpect(jsonPath("$.eventID").value(DEFAULT_EVENT_ID))
             .andExpect(jsonPath("$.title").value(DEFAULT_TITLE))
             .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
             .andExpect(jsonPath("$.location").value(DEFAULT_LOCATION))
@@ -354,9 +275,7 @@ class EventResourceIT {
             .andExpect(jsonPath("$.duration").value(DEFAULT_DURATION))
             .andExpect(jsonPath("$.ticketPrice").value(sameNumber(DEFAULT_TICKET_PRICE)))
             .andExpect(jsonPath("$.eventPosterContentType").value(DEFAULT_EVENT_POSTER_CONTENT_TYPE))
-            .andExpect(jsonPath("$.eventPoster").value(Base64.getEncoder().encodeToString(DEFAULT_EVENT_POSTER)))
-            .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()))
-            .andExpect(jsonPath("$.lastUpdatedAt").value(DEFAULT_LAST_UPDATED_AT.toString()));
+            .andExpect(jsonPath("$.eventPoster").value(Base64.getEncoder().encodeToString(DEFAULT_EVENT_POSTER)));
     }
 
     @Test
@@ -379,7 +298,6 @@ class EventResourceIT {
         // Disconnect from session so that the updates on updatedEvent are not directly saved in db
         em.detach(updatedEvent);
         updatedEvent
-            .eventID(UPDATED_EVENT_ID)
             .title(UPDATED_TITLE)
             .description(UPDATED_DESCRIPTION)
             .location(UPDATED_LOCATION)
@@ -387,9 +305,7 @@ class EventResourceIT {
             .duration(UPDATED_DURATION)
             .ticketPrice(UPDATED_TICKET_PRICE)
             .eventPoster(UPDATED_EVENT_POSTER)
-            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE);
 
         restEventMockMvc
             .perform(
@@ -466,8 +382,7 @@ class EventResourceIT {
         partialUpdatedEvent.setId(event.getId());
 
         partialUpdatedEvent
-            .title(UPDATED_TITLE)
-            .description(UPDATED_DESCRIPTION)
+            .location(UPDATED_LOCATION)
             .date(UPDATED_DATE)
             .duration(UPDATED_DURATION)
             .eventPoster(UPDATED_EVENT_POSTER)
@@ -500,7 +415,6 @@ class EventResourceIT {
         partialUpdatedEvent.setId(event.getId());
 
         partialUpdatedEvent
-            .eventID(UPDATED_EVENT_ID)
             .title(UPDATED_TITLE)
             .description(UPDATED_DESCRIPTION)
             .location(UPDATED_LOCATION)
@@ -508,9 +422,7 @@ class EventResourceIT {
             .duration(UPDATED_DURATION)
             .ticketPrice(UPDATED_TICKET_PRICE)
             .eventPoster(UPDATED_EVENT_POSTER)
-            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .eventPosterContentType(UPDATED_EVENT_POSTER_CONTENT_TYPE);
 
         restEventMockMvc
             .perform(

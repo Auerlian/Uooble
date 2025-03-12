@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
-import dayjs from 'dayjs/esm';
-import { DATE_TIME_FORMAT } from 'app/config/input.constants';
 import { ISociety, NewSociety } from '../society.model';
 
 /**
@@ -16,27 +14,25 @@ type PartialWithRequiredKeyOf<T extends { id: unknown }> = Partial<Omit<T, 'id'>
  */
 type SocietyFormGroupInput = ISociety | PartialWithRequiredKeyOf<NewSociety>;
 
-/**
- * Type that converts some properties for forms.
- */
-type FormValueOf<T extends ISociety | NewSociety> = Omit<T, 'createdAt' | 'lastUpdatedAt'> & {
-  createdAt?: string | null;
-  lastUpdatedAt?: string | null;
-};
-
-type SocietyFormRawValue = FormValueOf<ISociety>;
-
-type NewSocietyFormRawValue = FormValueOf<NewSociety>;
-
-type SocietyFormDefaults = Pick<NewSociety, 'id' | 'createdAt' | 'lastUpdatedAt'>;
+type SocietyFormDefaults = Pick<NewSociety, 'id' | 'active' | 'tags'>;
 
 type SocietyFormGroupContent = {
-  id: FormControl<SocietyFormRawValue['id'] | NewSociety['id']>;
-  societyID: FormControl<SocietyFormRawValue['societyID']>;
-  name: FormControl<SocietyFormRawValue['name']>;
-  description: FormControl<SocietyFormRawValue['description']>;
-  createdAt: FormControl<SocietyFormRawValue['createdAt']>;
-  lastUpdatedAt: FormControl<SocietyFormRawValue['lastUpdatedAt']>;
+  id: FormControl<ISociety['id'] | NewSociety['id']>;
+  title: FormControl<ISociety['title']>;
+  tagline: FormControl<ISociety['tagline']>;
+  description: FormControl<ISociety['description']>;
+  email: FormControl<ISociety['email']>;
+  logo: FormControl<ISociety['logo']>;
+  logoContentType: FormControl<ISociety['logoContentType']>;
+  societyPicture: FormControl<ISociety['societyPicture']>;
+  societyPictureContentType: FormControl<ISociety['societyPictureContentType']>;
+  searchInfo: FormControl<ISociety['searchInfo']>;
+  website: FormControl<ISociety['website']>;
+  active: FormControl<ISociety['active']>;
+  ratingAverage: FormControl<ISociety['ratingAverage']>;
+  category: FormControl<ISociety['category']>;
+  keywords: FormControl<ISociety['keywords']>;
+  tags: FormControl<ISociety['tags']>;
 };
 
 export type SocietyFormGroup = FormGroup<SocietyFormGroupContent>;
@@ -44,10 +40,10 @@ export type SocietyFormGroup = FormGroup<SocietyFormGroupContent>;
 @Injectable({ providedIn: 'root' })
 export class SocietyFormService {
   createSocietyFormGroup(society: SocietyFormGroupInput = { id: null }): SocietyFormGroup {
-    const societyRawValue = this.convertSocietyToSocietyRawValue({
+    const societyRawValue = {
       ...this.getFormDefaults(),
       ...society,
-    });
+    };
     return new FormGroup<SocietyFormGroupContent>({
       id: new FormControl(
         { value: societyRawValue.id, disabled: true },
@@ -56,26 +52,34 @@ export class SocietyFormService {
           validators: [Validators.required],
         },
       ),
-      societyID: new FormControl(societyRawValue.societyID, {
+      title: new FormControl(societyRawValue.title, {
         validators: [Validators.required],
       }),
-      name: new FormControl(societyRawValue.name, {
-        validators: [Validators.required],
-      }),
+      tagline: new FormControl(societyRawValue.tagline),
       description: new FormControl(societyRawValue.description),
-      createdAt: new FormControl(societyRawValue.createdAt, {
+      email: new FormControl(societyRawValue.email, {
         validators: [Validators.required],
       }),
-      lastUpdatedAt: new FormControl(societyRawValue.lastUpdatedAt),
+      logo: new FormControl(societyRawValue.logo),
+      logoContentType: new FormControl(societyRawValue.logoContentType),
+      societyPicture: new FormControl(societyRawValue.societyPicture),
+      societyPictureContentType: new FormControl(societyRawValue.societyPictureContentType),
+      searchInfo: new FormControl(societyRawValue.searchInfo),
+      website: new FormControl(societyRawValue.website),
+      active: new FormControl(societyRawValue.active),
+      ratingAverage: new FormControl(societyRawValue.ratingAverage),
+      category: new FormControl(societyRawValue.category),
+      keywords: new FormControl(societyRawValue.keywords),
+      tags: new FormControl(societyRawValue.tags ?? []),
     });
   }
 
   getSociety(form: SocietyFormGroup): ISociety | NewSociety {
-    return this.convertSocietyRawValueToSociety(form.getRawValue() as SocietyFormRawValue | NewSocietyFormRawValue);
+    return form.getRawValue() as ISociety | NewSociety;
   }
 
   resetForm(form: SocietyFormGroup, society: SocietyFormGroupInput): void {
-    const societyRawValue = this.convertSocietyToSocietyRawValue({ ...this.getFormDefaults(), ...society });
+    const societyRawValue = { ...this.getFormDefaults(), ...society };
     form.reset(
       {
         ...societyRawValue,
@@ -85,30 +89,10 @@ export class SocietyFormService {
   }
 
   private getFormDefaults(): SocietyFormDefaults {
-    const currentTime = dayjs();
-
     return {
       id: null,
-      createdAt: currentTime,
-      lastUpdatedAt: currentTime,
-    };
-  }
-
-  private convertSocietyRawValueToSociety(rawSociety: SocietyFormRawValue | NewSocietyFormRawValue): ISociety | NewSociety {
-    return {
-      ...rawSociety,
-      createdAt: dayjs(rawSociety.createdAt, DATE_TIME_FORMAT),
-      lastUpdatedAt: dayjs(rawSociety.lastUpdatedAt, DATE_TIME_FORMAT),
-    };
-  }
-
-  private convertSocietyToSocietyRawValue(
-    society: ISociety | (Partial<NewSociety> & SocietyFormDefaults),
-  ): SocietyFormRawValue | PartialWithRequiredKeyOf<NewSocietyFormRawValue> {
-    return {
-      ...society,
-      createdAt: society.createdAt ? society.createdAt.format(DATE_TIME_FORMAT) : undefined,
-      lastUpdatedAt: society.lastUpdatedAt ? society.lastUpdatedAt.format(DATE_TIME_FORMAT) : undefined,
+      active: false,
+      tags: [],
     };
   }
 }

@@ -1,14 +1,9 @@
 {
   "annotations": {
-    "changelogDate": "20250227144041"
+    "changelogDate": "20250227112010"
   },
   "applications": "*",
   "fields": [
-    {
-      "fieldName": "userId",
-      "fieldType": "Long",
-      "fieldValidateRules": ["required"]
-    },
     {
       "fieldName": "preferredCategories",
       "fieldType": "String",
@@ -41,18 +36,11 @@
   "name": "UserPreferences",
   "relationships": [
     {
-      "otherEntityName": "tag",
-      "otherEntityRelationshipName": "userPreferences",
-      "relationshipName": "tags",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-many"
-    },
-    {
-      "otherEntityName": "event",
-      "otherEntityRelationshipName": "users",
-      "relationshipName": "events",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-many"
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "preferences",
+      "relationshipName": "user",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one"
     }
   ],
   "searchEngine": "no"

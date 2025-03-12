@@ -5,12 +5,10 @@ import { provideHttpClient } from '@angular/common/http';
 import { ISociety } from '../society.model';
 import { sampleWithFullData, sampleWithNewData, sampleWithPartialData, sampleWithRequiredData } from '../society.test-samples';
 
-import { RestSociety, SocietyService } from './society.service';
+import { SocietyService } from './society.service';
 
-const requireRestSample: RestSociety = {
+const requireRestSample: ISociety = {
   ...sampleWithRequiredData,
-  createdAt: sampleWithRequiredData.createdAt?.toJSON(),
-  lastUpdatedAt: sampleWithRequiredData.lastUpdatedAt?.toJSON(),
 };
 
 describe('Society Service', () => {

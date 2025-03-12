@@ -1,13 +1,10 @@
 package bham.team.domain;
 
-import static bham.team.domain.EventTestSamples.*;
-import static bham.team.domain.TagTestSamples.*;
+import static bham.team.domain.TeamProUserTestSamples.*;
 import static bham.team.domain.UserPreferencesTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import bham.team.web.rest.TestUtil;
-import java.util.HashSet;
-import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class UserPreferencesTest {
@@ -27,38 +24,16 @@ class UserPreferencesTest {
     }
 
     @Test
-    void tagsTest() {
+    void userTest() {
         UserPreferences userPreferences = getUserPreferencesRandomSampleGenerator();
-        Tag tagBack = getTagRandomSampleGenerator();
+        TeamProUser teamProUserBack = getTeamProUserRandomSampleGenerator();
 
-        userPreferences.addTags(tagBack);
-        assertThat(userPreferences.getTags()).containsOnly(tagBack);
+        userPreferences.setUser(teamProUserBack);
+        assertThat(userPreferences.getUser()).isEqualTo(teamProUserBack);
+        assertThat(teamProUserBack.getPreferences()).isEqualTo(userPreferences);
 
-        userPreferences.removeTags(tagBack);
-        assertThat(userPreferences.getTags()).doesNotContain(tagBack);
-
-        userPreferences.tags(new HashSet<>(Set.of(tagBack)));
-        assertThat(userPreferences.getTags()).containsOnly(tagBack);
-
-        userPreferences.setTags(new HashSet<>());
-        assertThat(userPreferences.getTags()).doesNotContain(tagBack);
-    }
-
-    @Test
-    void eventsTest() {
-        UserPreferences userPreferences = getUserPreferencesRandomSampleGenerator();
-        Event eventBack = getEventRandomSampleGenerator();
-
-        userPreferences.addEvents(eventBack);
-        assertThat(userPreferences.getEvents()).containsOnly(eventBack);
-
-        userPreferences.removeEvents(eventBack);
-        assertThat(userPreferences.getEvents()).doesNotContain(eventBack);
-
-        userPreferences.events(new HashSet<>(Set.of(eventBack)));
-        assertThat(userPreferences.getEvents()).containsOnly(eventBack);
-
-        userPreferences.setEvents(new HashSet<>());
-        assertThat(userPreferences.getEvents()).doesNotContain(eventBack);
+        userPreferences.user(null);
+        assertThat(userPreferences.getUser()).isNull();
+        assertThat(teamProUserBack.getPreferences()).isNull();
     }
 }

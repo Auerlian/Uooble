@@ -48,7 +48,6 @@ public class EventAsserts {
     public static void assertEventUpdatableFieldsEquals(Event expected, Event actual) {
         assertThat(expected)
             .as("Verify Event relevant properties")
-            .satisfies(e -> assertThat(e.getEventID()).as("check eventID").isEqualTo(actual.getEventID()))
             .satisfies(e -> assertThat(e.getTitle()).as("check title").isEqualTo(actual.getTitle()))
             .satisfies(e -> assertThat(e.getDescription()).as("check description").isEqualTo(actual.getDescription()))
             .satisfies(e -> assertThat(e.getLocation()).as("check location").isEqualTo(actual.getLocation()))
@@ -65,9 +64,7 @@ public class EventAsserts {
                 assertThat(e.getEventPosterContentType())
                     .as("check eventPoster contenty type")
                     .isEqualTo(actual.getEventPosterContentType())
-            )
-            .satisfies(e -> assertThat(e.getCreatedAt()).as("check createdAt").isEqualTo(actual.getCreatedAt()))
-            .satisfies(e -> assertThat(e.getLastUpdatedAt()).as("check lastUpdatedAt").isEqualTo(actual.getLastUpdatedAt()));
+            );
     }
 
     /**
@@ -79,8 +76,6 @@ public class EventAsserts {
     public static void assertEventUpdatableRelationshipsEquals(Event expected, Event actual) {
         assertThat(expected)
             .as("Verify Event relationships")
-            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()))
-            .satisfies(e -> assertThat(e.getSociety()).as("check society").isEqualTo(actual.getSociety()))
-            .satisfies(e -> assertThat(e.getUsers()).as("check users").isEqualTo(actual.getUsers()));
+            .satisfies(e -> assertThat(e.getSociety()).as("check society").isEqualTo(actual.getSociety()));
     }
 }

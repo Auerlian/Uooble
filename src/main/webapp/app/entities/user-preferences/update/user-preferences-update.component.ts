@@ -2,17 +2,13 @@ import { Component, OnInit, inject } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { finalize, map } from 'rxjs/operators';
+import { finalize } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { ITag } from 'app/entities/tag/tag.model';
-import { TagService } from 'app/entities/tag/service/tag.service';
-import { IEvent } from 'app/entities/event/event.model';
-import { EventService } from 'app/entities/event/service/event.service';
-import { UserPreferencesService } from '../service/user-preferences.service';
 import { IUserPreferences } from '../user-preferences.model';
+import { UserPreferencesService } from '../service/user-preferences.service';
 import { UserPreferencesFormGroup, UserPreferencesFormService } from './user-preferences-form.service';
 
 @Component({
@@ -25,21 +21,12 @@ export class UserPreferencesUpdateComponent implements OnInit {
   isSaving = false;
   userPreferences: IUserPreferences | null = null;
 
-  tagsSharedCollection: ITag[] = [];
-  eventsSharedCollection: IEvent[] = [];
-
   protected userPreferencesService = inject(UserPreferencesService);
   protected userPreferencesFormService = inject(UserPreferencesFormService);
-  protected tagService = inject(TagService);
-  protected eventService = inject(EventService);
   protected activatedRoute = inject(ActivatedRoute);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: UserPreferencesFormGroup = this.userPreferencesFormService.createUserPreferencesFormGroup();
-
-  compareTag = (o1: ITag | null, o2: ITag | null): boolean => this.tagService.compareTag(o1, o2);
-
-  compareEvent = (o1: IEvent | null, o2: IEvent | null): boolean => this.eventService.compareEvent(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ userPreferences }) => {
@@ -47,8 +34,6 @@ export class UserPreferencesUpdateComponent implements OnInit {
       if (userPreferences) {
         this.updateForm(userPreferences);
       }
-
-      this.loadRelationshipsOptions();
     });
   }
 
@@ -88,30 +73,5 @@ export class UserPreferencesUpdateComponent implements OnInit {
   protected updateForm(userPreferences: IUserPreferences): void {
     this.userPreferences = userPreferences;
     this.userPreferencesFormService.resetForm(this.editForm, userPreferences);
-
-    this.tagsSharedCollection = this.tagService.addTagToCollectionIfMissing<ITag>(
-      this.tagsSharedCollection,
-      ...(userPreferences.tags ?? []),
-    );
-    this.eventsSharedCollection = this.eventService.addEventToCollectionIfMissing<IEvent>(
-      this.eventsSharedCollection,
-      ...(userPreferences.events ?? []),
-    );
-  }
-
-  protected loadRelationshipsOptions(): void {
-    this.tagService
-      .query()
-      .pipe(map((res: HttpResponse<ITag[]>) => res.body ?? []))
-      .pipe(map((tags: ITag[]) => this.tagService.addTagToCollectionIfMissing<ITag>(tags, ...(this.userPreferences?.tags ?? []))))
-      .subscribe((tags: ITag[]) => (this.tagsSharedCollection = tags));
-
-    this.eventService
-      .query()
-      .pipe(map((res: HttpResponse<IEvent[]>) => res.body ?? []))
-      .pipe(
-        map((events: IEvent[]) => this.eventService.addEventToCollectionIfMissing<IEvent>(events, ...(this.userPreferences?.events ?? []))),
-      )
-      .subscribe((events: IEvent[]) => (this.eventsSharedCollection = events));
   }
 }

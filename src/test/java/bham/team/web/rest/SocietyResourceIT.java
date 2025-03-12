@@ -4,23 +4,30 @@ import static bham.team.domain.SocietyAsserts.*;
 import static bham.team.web.rest.TestUtil.createUpdateProxyForBean;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import bham.team.IntegrationTest;
 import bham.team.domain.Society;
+import bham.team.domain.enumeration.SocietyCategory;
 import bham.team.repository.SocietyRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.persistence.EntityManager;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -30,24 +37,50 @@ import org.springframework.transaction.annotation.Transactional;
  * Integration tests for the {@link SocietyResource} REST controller.
  */
 @IntegrationTest
+@ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
 @WithMockUser
 class SocietyResourceIT {
 
-    private static final Integer DEFAULT_SOCIETY_ID = 1;
-    private static final Integer UPDATED_SOCIETY_ID = 2;
+    private static final String DEFAULT_TITLE = "AAAAAAAAAA";
+    private static final String UPDATED_TITLE = "BBBBBBBBBB";
 
-    private static final String DEFAULT_NAME = "AAAAAAAAAA";
-    private static final String UPDATED_NAME = "BBBBBBBBBB";
+    private static final String DEFAULT_TAGLINE = "AAAAAAAAAA";
+    private static final String UPDATED_TAGLINE = "BBBBBBBBBB";
 
     private static final String DEFAULT_DESCRIPTION = "AAAAAAAAAA";
     private static final String UPDATED_DESCRIPTION = "BBBBBBBBBB";
 
-    private static final Instant DEFAULT_CREATED_AT = Instant.ofEpochMilli(0L);
-    private static final Instant UPDATED_CREATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+    private static final String DEFAULT_EMAIL = "AAAAAAAAAA";
+    private static final String UPDATED_EMAIL = "BBBBBBBBBB";
 
-    private static final Instant DEFAULT_LAST_UPDATED_AT = Instant.ofEpochMilli(0L);
-    private static final Instant UPDATED_LAST_UPDATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
+    private static final byte[] DEFAULT_LOGO = TestUtil.createByteArray(1, "0");
+    private static final byte[] UPDATED_LOGO = TestUtil.createByteArray(1, "1");
+    private static final String DEFAULT_LOGO_CONTENT_TYPE = "image/jpg";
+    private static final String UPDATED_LOGO_CONTENT_TYPE = "image/png";
+
+    private static final byte[] DEFAULT_SOCIETY_PICTURE = TestUtil.createByteArray(1, "0");
+    private static final byte[] UPDATED_SOCIETY_PICTURE = TestUtil.createByteArray(1, "1");
+    private static final String DEFAULT_SOCIETY_PICTURE_CONTENT_TYPE = "image/jpg";
+    private static final String UPDATED_SOCIETY_PICTURE_CONTENT_TYPE = "image/png";
+
+    private static final String DEFAULT_SEARCH_INFO = "AAAAAAAAAA";
+    private static final String UPDATED_SEARCH_INFO = "BBBBBBBBBB";
+
+    private static final String DEFAULT_WEBSITE = "AAAAAAAAAA";
+    private static final String UPDATED_WEBSITE = "BBBBBBBBBB";
+
+    private static final Boolean DEFAULT_ACTIVE = false;
+    private static final Boolean UPDATED_ACTIVE = true;
+
+    private static final Float DEFAULT_RATING_AVERAGE = 1F;
+    private static final Float UPDATED_RATING_AVERAGE = 2F;
+
+    private static final SocietyCategory DEFAULT_CATEGORY = SocietyCategory.ACADEMIC;
+    private static final SocietyCategory UPDATED_CATEGORY = SocietyCategory.SPORTS;
+
+    private static final String DEFAULT_KEYWORDS = "AAAAAAAAAA";
+    private static final String UPDATED_KEYWORDS = "BBBBBBBBBB";
 
     private static final String ENTITY_API_URL = "/api/societies";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -60,6 +93,9 @@ class SocietyResourceIT {
 
     @Autowired
     private SocietyRepository societyRepository;
+
+    @Mock
+    private SocietyRepository societyRepositoryMock;
 
     @Autowired
     private EntityManager em;
@@ -79,11 +115,20 @@ class SocietyResourceIT {
      */
     public static Society createEntity() {
         return new Society()
-            .societyID(DEFAULT_SOCIETY_ID)
-            .name(DEFAULT_NAME)
+            .title(DEFAULT_TITLE)
+            .tagline(DEFAULT_TAGLINE)
             .description(DEFAULT_DESCRIPTION)
-            .createdAt(DEFAULT_CREATED_AT)
-            .lastUpdatedAt(DEFAULT_LAST_UPDATED_AT);
+            .email(DEFAULT_EMAIL)
+            .logo(DEFAULT_LOGO)
+            .logoContentType(DEFAULT_LOGO_CONTENT_TYPE)
+            .societyPicture(DEFAULT_SOCIETY_PICTURE)
+            .societyPictureContentType(DEFAULT_SOCIETY_PICTURE_CONTENT_TYPE)
+            .searchInfo(DEFAULT_SEARCH_INFO)
+            .website(DEFAULT_WEBSITE)
+            .active(DEFAULT_ACTIVE)
+            .ratingAverage(DEFAULT_RATING_AVERAGE)
+            .category(DEFAULT_CATEGORY)
+            .keywords(DEFAULT_KEYWORDS);
     }
 
     /**
@@ -94,11 +139,20 @@ class SocietyResourceIT {
      */
     public static Society createUpdatedEntity() {
         return new Society()
-            .societyID(UPDATED_SOCIETY_ID)
-            .name(UPDATED_NAME)
+            .title(UPDATED_TITLE)
+            .tagline(UPDATED_TAGLINE)
             .description(UPDATED_DESCRIPTION)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .email(UPDATED_EMAIL)
+            .logo(UPDATED_LOGO)
+            .logoContentType(UPDATED_LOGO_CONTENT_TYPE)
+            .societyPicture(UPDATED_SOCIETY_PICTURE)
+            .societyPictureContentType(UPDATED_SOCIETY_PICTURE_CONTENT_TYPE)
+            .searchInfo(UPDATED_SEARCH_INFO)
+            .website(UPDATED_WEBSITE)
+            .active(UPDATED_ACTIVE)
+            .ratingAverage(UPDATED_RATING_AVERAGE)
+            .category(UPDATED_CATEGORY)
+            .keywords(UPDATED_KEYWORDS);
     }
 
     @BeforeEach
@@ -155,10 +209,10 @@ class SocietyResourceIT {
 
     @Test
     @Transactional
-    void checkSocietyIDIsRequired() throws Exception {
+    void checkTitleIsRequired() throws Exception {
         long databaseSizeBeforeTest = getRepositoryCount();
         // set the field null
-        society.setSocietyID(null);
+        society.setTitle(null);
 
         // Create the Society, which fails.
 
@@ -171,26 +225,10 @@ class SocietyResourceIT {
 
     @Test
     @Transactional
-    void checkNameIsRequired() throws Exception {
+    void checkEmailIsRequired() throws Exception {
         long databaseSizeBeforeTest = getRepositoryCount();
         // set the field null
-        society.setName(null);
-
-        // Create the Society, which fails.
-
-        restSocietyMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(society)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-    }
-
-    @Test
-    @Transactional
-    void checkCreatedAtIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        // set the field null
-        society.setCreatedAt(null);
+        society.setEmail(null);
 
         // Create the Society, which fails.
 
@@ -213,11 +251,37 @@ class SocietyResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(society.getId().intValue())))
-            .andExpect(jsonPath("$.[*].societyID").value(hasItem(DEFAULT_SOCIETY_ID)))
-            .andExpect(jsonPath("$.[*].name").value(hasItem(DEFAULT_NAME)))
-            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION)))
-            .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
-            .andExpect(jsonPath("$.[*].lastUpdatedAt").value(hasItem(DEFAULT_LAST_UPDATED_AT.toString())));
+            .andExpect(jsonPath("$.[*].title").value(hasItem(DEFAULT_TITLE)))
+            .andExpect(jsonPath("$.[*].tagline").value(hasItem(DEFAULT_TAGLINE)))
+            .andExpect(jsonPath("$.[*].description").value(hasItem(DEFAULT_DESCRIPTION.toString())))
+            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)))
+            .andExpect(jsonPath("$.[*].logoContentType").value(hasItem(DEFAULT_LOGO_CONTENT_TYPE)))
+            .andExpect(jsonPath("$.[*].logo").value(hasItem(Base64.getEncoder().encodeToString(DEFAULT_LOGO))))
+            .andExpect(jsonPath("$.[*].societyPictureContentType").value(hasItem(DEFAULT_SOCIETY_PICTURE_CONTENT_TYPE)))
+            .andExpect(jsonPath("$.[*].societyPicture").value(hasItem(Base64.getEncoder().encodeToString(DEFAULT_SOCIETY_PICTURE))))
+            .andExpect(jsonPath("$.[*].searchInfo").value(hasItem(DEFAULT_SEARCH_INFO)))
+            .andExpect(jsonPath("$.[*].website").value(hasItem(DEFAULT_WEBSITE)))
+            .andExpect(jsonPath("$.[*].active").value(hasItem(DEFAULT_ACTIVE.booleanValue())))
+            .andExpect(jsonPath("$.[*].ratingAverage").value(hasItem(DEFAULT_RATING_AVERAGE.doubleValue())))
+            .andExpect(jsonPath("$.[*].category").value(hasItem(DEFAULT_CATEGORY.toString())))
+            .andExpect(jsonPath("$.[*].keywords").value(hasItem(DEFAULT_KEYWORDS.toString())));
+    }
+
+    @SuppressWarnings({ "unchecked" })
+    void getAllSocietiesWithEagerRelationshipsIsEnabled() throws Exception {
+        when(societyRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+
+        restSocietyMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
+
+        verify(societyRepositoryMock, times(1)).findAllWithEagerRelationships(any());
+    }
+
+    @SuppressWarnings({ "unchecked" })
+    void getAllSocietiesWithEagerRelationshipsIsNotEnabled() throws Exception {
+        when(societyRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+
+        restSocietyMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
+        verify(societyRepositoryMock, times(1)).findAll(any(Pageable.class));
     }
 
     @Test
@@ -232,11 +296,20 @@ class SocietyResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(society.getId().intValue()))
-            .andExpect(jsonPath("$.societyID").value(DEFAULT_SOCIETY_ID))
-            .andExpect(jsonPath("$.name").value(DEFAULT_NAME))
-            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION))
-            .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()))
-            .andExpect(jsonPath("$.lastUpdatedAt").value(DEFAULT_LAST_UPDATED_AT.toString()));
+            .andExpect(jsonPath("$.title").value(DEFAULT_TITLE))
+            .andExpect(jsonPath("$.tagline").value(DEFAULT_TAGLINE))
+            .andExpect(jsonPath("$.description").value(DEFAULT_DESCRIPTION.toString()))
+            .andExpect(jsonPath("$.email").value(DEFAULT_EMAIL))
+            .andExpect(jsonPath("$.logoContentType").value(DEFAULT_LOGO_CONTENT_TYPE))
+            .andExpect(jsonPath("$.logo").value(Base64.getEncoder().encodeToString(DEFAULT_LOGO)))
+            .andExpect(jsonPath("$.societyPictureContentType").value(DEFAULT_SOCIETY_PICTURE_CONTENT_TYPE))
+            .andExpect(jsonPath("$.societyPicture").value(Base64.getEncoder().encodeToString(DEFAULT_SOCIETY_PICTURE)))
+            .andExpect(jsonPath("$.searchInfo").value(DEFAULT_SEARCH_INFO))
+            .andExpect(jsonPath("$.website").value(DEFAULT_WEBSITE))
+            .andExpect(jsonPath("$.active").value(DEFAULT_ACTIVE.booleanValue()))
+            .andExpect(jsonPath("$.ratingAverage").value(DEFAULT_RATING_AVERAGE.doubleValue()))
+            .andExpect(jsonPath("$.category").value(DEFAULT_CATEGORY.toString()))
+            .andExpect(jsonPath("$.keywords").value(DEFAULT_KEYWORDS.toString()));
     }
 
     @Test
@@ -259,11 +332,20 @@ class SocietyResourceIT {
         // Disconnect from session so that the updates on updatedSociety are not directly saved in db
         em.detach(updatedSociety);
         updatedSociety
-            .societyID(UPDATED_SOCIETY_ID)
-            .name(UPDATED_NAME)
+            .title(UPDATED_TITLE)
+            .tagline(UPDATED_TAGLINE)
             .description(UPDATED_DESCRIPTION)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .email(UPDATED_EMAIL)
+            .logo(UPDATED_LOGO)
+            .logoContentType(UPDATED_LOGO_CONTENT_TYPE)
+            .societyPicture(UPDATED_SOCIETY_PICTURE)
+            .societyPictureContentType(UPDATED_SOCIETY_PICTURE_CONTENT_TYPE)
+            .searchInfo(UPDATED_SEARCH_INFO)
+            .website(UPDATED_WEBSITE)
+            .active(UPDATED_ACTIVE)
+            .ratingAverage(UPDATED_RATING_AVERAGE)
+            .category(UPDATED_CATEGORY)
+            .keywords(UPDATED_KEYWORDS);
 
         restSocietyMockMvc
             .perform(
@@ -339,7 +421,13 @@ class SocietyResourceIT {
         Society partialUpdatedSociety = new Society();
         partialUpdatedSociety.setId(society.getId());
 
-        partialUpdatedSociety.name(UPDATED_NAME).description(UPDATED_DESCRIPTION).lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+        partialUpdatedSociety
+            .description(UPDATED_DESCRIPTION)
+            .email(UPDATED_EMAIL)
+            .searchInfo(UPDATED_SEARCH_INFO)
+            .website(UPDATED_WEBSITE)
+            .active(UPDATED_ACTIVE)
+            .ratingAverage(UPDATED_RATING_AVERAGE);
 
         restSocietyMockMvc
             .perform(
@@ -368,11 +456,20 @@ class SocietyResourceIT {
         partialUpdatedSociety.setId(society.getId());
 
         partialUpdatedSociety
-            .societyID(UPDATED_SOCIETY_ID)
-            .name(UPDATED_NAME)
+            .title(UPDATED_TITLE)
+            .tagline(UPDATED_TAGLINE)
             .description(UPDATED_DESCRIPTION)
-            .createdAt(UPDATED_CREATED_AT)
-            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+            .email(UPDATED_EMAIL)
+            .logo(UPDATED_LOGO)
+            .logoContentType(UPDATED_LOGO_CONTENT_TYPE)
+            .societyPicture(UPDATED_SOCIETY_PICTURE)
+            .societyPictureContentType(UPDATED_SOCIETY_PICTURE_CONTENT_TYPE)
+            .searchInfo(UPDATED_SEARCH_INFO)
+            .website(UPDATED_WEBSITE)
+            .active(UPDATED_ACTIVE)
+            .ratingAverage(UPDATED_RATING_AVERAGE)
+            .category(UPDATED_CATEGORY)
+            .keywords(UPDATED_KEYWORDS);
 
         restSocietyMockMvc
             .perform(

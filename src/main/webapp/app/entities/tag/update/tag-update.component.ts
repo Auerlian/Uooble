@@ -7,12 +7,10 @@ import { finalize, map } from 'rxjs/operators';
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
-import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
-import { IEvent } from 'app/entities/event/event.model';
-import { EventService } from 'app/entities/event/service/event.service';
-import { TagService } from '../service/tag.service';
+import { ISociety } from 'app/entities/society/society.model';
+import { SocietyService } from 'app/entities/society/service/society.service';
 import { ITag } from '../tag.model';
+import { TagService } from '../service/tag.service';
 import { TagFormGroup, TagFormService } from './tag-form.service';
 
 @Component({
@@ -25,22 +23,17 @@ export class TagUpdateComponent implements OnInit {
   isSaving = false;
   tag: ITag | null = null;
 
-  userPreferencesSharedCollection: IUserPreferences[] = [];
-  eventsSharedCollection: IEvent[] = [];
+  societiesSharedCollection: ISociety[] = [];
 
   protected tagService = inject(TagService);
   protected tagFormService = inject(TagFormService);
-  protected userPreferencesService = inject(UserPreferencesService);
-  protected eventService = inject(EventService);
+  protected societyService = inject(SocietyService);
   protected activatedRoute = inject(ActivatedRoute);
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: TagFormGroup = this.tagFormService.createTagFormGroup();
 
-  compareUserPreferences = (o1: IUserPreferences | null, o2: IUserPreferences | null): boolean =>
-    this.userPreferencesService.compareUserPreferences(o1, o2);
-
-  compareEvent = (o1: IEvent | null, o2: IEvent | null): boolean => this.eventService.compareEvent(o1, o2);
+  compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ tag }) => {
@@ -90,34 +83,21 @@ export class TagUpdateComponent implements OnInit {
     this.tag = tag;
     this.tagFormService.resetForm(this.editForm, tag);
 
-    this.userPreferencesSharedCollection = this.userPreferencesService.addUserPreferencesToCollectionIfMissing<IUserPreferences>(
-      this.userPreferencesSharedCollection,
-      ...(tag.userPreferences ?? []),
-    );
-    this.eventsSharedCollection = this.eventService.addEventToCollectionIfMissing<IEvent>(
-      this.eventsSharedCollection,
-      ...(tag.events ?? []),
+    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing<ISociety>(
+      this.societiesSharedCollection,
+      ...(tag.societies ?? []),
     );
   }
 
   protected loadRelationshipsOptions(): void {
-    this.userPreferencesService
+    this.societyService
       .query()
-      .pipe(map((res: HttpResponse<IUserPreferences[]>) => res.body ?? []))
+      .pipe(map((res: HttpResponse<ISociety[]>) => res.body ?? []))
       .pipe(
-        map((userPreferences: IUserPreferences[]) =>
-          this.userPreferencesService.addUserPreferencesToCollectionIfMissing<IUserPreferences>(
-            userPreferences,
-            ...(this.tag?.userPreferences ?? []),
-          ),
+        map((societies: ISociety[]) =>
+          this.societyService.addSocietyToCollectionIfMissing<ISociety>(societies, ...(this.tag?.societies ?? [])),
         ),
       )
-      .subscribe((userPreferences: IUserPreferences[]) => (this.userPreferencesSharedCollection = userPreferences));
-
-    this.eventService
-      .query()
-      .pipe(map((res: HttpResponse<IEvent[]>) => res.body ?? []))
-      .pipe(map((events: IEvent[]) => this.eventService.addEventToCollectionIfMissing<IEvent>(events, ...(this.tag?.events ?? []))))
-      .subscribe((events: IEvent[]) => (this.eventsSharedCollection = events));
+      .subscribe((societies: ISociety[]) => (this.societiesSharedCollection = societies));
   }
 }

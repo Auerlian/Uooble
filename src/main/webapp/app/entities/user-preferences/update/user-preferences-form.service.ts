@@ -28,19 +28,16 @@ type UserPreferencesFormRawValue = FormValueOf<IUserPreferences>;
 
 type NewUserPreferencesFormRawValue = FormValueOf<NewUserPreferences>;
 
-type UserPreferencesFormDefaults = Pick<NewUserPreferences, 'id' | 'createdAt' | 'lastUpdatedAt' | 'tags' | 'events'>;
+type UserPreferencesFormDefaults = Pick<NewUserPreferences, 'id' | 'createdAt' | 'lastUpdatedAt'>;
 
 type UserPreferencesFormGroupContent = {
   id: FormControl<UserPreferencesFormRawValue['id'] | NewUserPreferences['id']>;
-  userId: FormControl<UserPreferencesFormRawValue['userId']>;
   preferredCategories: FormControl<UserPreferencesFormRawValue['preferredCategories']>;
   eventPreference: FormControl<UserPreferencesFormRawValue['eventPreference']>;
   availableDays: FormControl<UserPreferencesFormRawValue['availableDays']>;
   selectionFactors: FormControl<UserPreferencesFormRawValue['selectionFactors']>;
   createdAt: FormControl<UserPreferencesFormRawValue['createdAt']>;
   lastUpdatedAt: FormControl<UserPreferencesFormRawValue['lastUpdatedAt']>;
-  tags: FormControl<UserPreferencesFormRawValue['tags']>;
-  events: FormControl<UserPreferencesFormRawValue['events']>;
 };
 
 export type UserPreferencesFormGroup = FormGroup<UserPreferencesFormGroupContent>;
@@ -60,9 +57,6 @@ export class UserPreferencesFormService {
           validators: [Validators.required],
         },
       ),
-      userId: new FormControl(userPreferencesRawValue.userId, {
-        validators: [Validators.required],
-      }),
       preferredCategories: new FormControl(userPreferencesRawValue.preferredCategories, {
         validators: [Validators.required],
       }),
@@ -77,8 +71,6 @@ export class UserPreferencesFormService {
         validators: [Validators.required],
       }),
       lastUpdatedAt: new FormControl(userPreferencesRawValue.lastUpdatedAt),
-      tags: new FormControl(userPreferencesRawValue.tags ?? []),
-      events: new FormControl(userPreferencesRawValue.events ?? []),
     });
   }
 
@@ -105,8 +97,6 @@ export class UserPreferencesFormService {
       id: null,
       createdAt: currentTime,
       lastUpdatedAt: currentTime,
-      tags: [],
-      events: [],
     };
   }
 
@@ -127,8 +117,6 @@ export class UserPreferencesFormService {
       ...userPreferences,
       createdAt: userPreferences.createdAt ? userPreferences.createdAt.format(DATE_TIME_FORMAT) : undefined,
       lastUpdatedAt: userPreferences.lastUpdatedAt ? userPreferences.lastUpdatedAt.format(DATE_TIME_FORMAT) : undefined,
-      tags: userPreferences.tags ?? [],
-      events: userPreferences.events ?? [],
     };
   }
 }

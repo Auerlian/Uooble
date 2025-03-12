@@ -1,35 +1,46 @@
-import dayjs from 'dayjs/esm';
-
 import { ISociety, NewSociety } from './society.model';
 
 export const sampleWithRequiredData: ISociety = {
-  id: 18987,
-  societyID: 9276,
-  name: 'properly',
-  createdAt: dayjs('2025-03-03T10:44'),
+  id: 25313,
+  title: 'experience knavishly',
+  email: 'Leone.Miller55@hotmail.com',
 };
 
 export const sampleWithPartialData: ISociety = {
-  id: 32254,
-  societyID: 10298,
-  name: 'crowded ah',
-  description: 'where fixed',
-  createdAt: dayjs('2025-03-03T11:20'),
+  id: 11086,
+  title: 'blissfully pluck tedious',
+  tagline: 'than as partridge',
+  description: '../fake-data/blob/hipster.txt',
+  email: 'Monty40@hotmail.com',
+  logo: '../fake-data/blob/hipster.png',
+  logoContentType: 'unknown',
+  societyPicture: '../fake-data/blob/hipster.png',
+  societyPictureContentType: 'unknown',
+  website: 'alongside however',
+  active: false,
 };
 
 export const sampleWithFullData: ISociety = {
-  id: 24233,
-  societyID: 10030,
-  name: 'orchestrate',
-  description: 'gah underneath',
-  createdAt: dayjs('2025-03-03T12:33'),
-  lastUpdatedAt: dayjs('2025-03-02T19:19'),
+  id: 14003,
+  title: 'provider geez',
+  tagline: 'geez',
+  description: '../fake-data/blob/hipster.txt',
+  email: 'June_Carroll@yahoo.com',
+  logo: '../fake-data/blob/hipster.png',
+  logoContentType: 'unknown',
+  societyPicture: '../fake-data/blob/hipster.png',
+  societyPictureContentType: 'unknown',
+  searchInfo: 'bouncy grizzled etch',
+  website: 'by if off',
+  active: true,
+  ratingAverage: 12553.13,
+  category: 'ACADEMIC',
+  keywords: '../fake-data/blob/hipster.txt',
 };
 
 export const sampleWithNewData: NewSociety = {
-  societyID: 29827,
-  name: 'as',
-  createdAt: dayjs('2025-03-02T17:47'),
+  title: 'though',
+  email: 'Hilda_Hermann@gmail.com',
   id: null,
 };
 

@@ -2,12 +2,102 @@
 Main page styles
 ========================================================================== */
 
-.hipster {
-  display: inline-block;
-  width: 347px;
-  height: 497px;
-  background: url('../../content/images/jhipster_family_member_2.svg') no-repeat center top;
+.col-md-3 {
+  width: 1500px; /* 自定义宽度 */
+  height: 600px; /* 自定义高度 */
+  display: flex;
+  //
+  //border-top: 2px solid red; /* 上边框是红色 */
+  //border-right: 2px solid green; /* 右边框是绿色 */
+  //border-bottom: 2px solid red; /* 下边框是红色 */
+  //border-left: 2px solid green; /* 左边框是绿色 */
+}
+
+.hipster1 {
+  width: 200px; /* 设置图片宽度 */
+  height: 150px; /* 设置图片高度 */
+  background: url('../../content/images/quiz.png') no-repeat center top;
   background-size: contain;
+  margin-top: 400px; /* 调整图片距离顶部的距离 */
+  margin-left: 310px; /* 调整图片距离左边框的距离 */
+}
+.hipster2 {
+  width: 200px; /* 设置图片宽度 */
+  height: 150px; /* 设置图片高度 */
+  background: url('../../content/images/society.png') no-repeat center top;
+  background-size: contain;
+  margin-top: 400px; /* 调整图片距离顶部的距离 */
+  margin-left: 100px; /* 调整图片距离左边框的距离 */
+}
+.hipster3 {
+  width: 200px; /* 设置图片宽度 */
+  height: 150px; /* 设置图片高度 */
+  background: url('../../content/images/events.png') no-repeat center top;
+  background-size: contain;
+  margin-top: 400px; /* 调整图片距离顶部的距离 */
+  margin-left: 100px; /* 调整图片距离左边框的距离 */
+}
+
+.fixed-text {
+  position: absolute;
+  top: 20px;
+  left: 1200px;
+  font-size: 16px;
+  color: black; /* 你可以根据需要设置颜色 */
+  z-index: 9999; /* 确保它在其他内容之上 */
+  padding: 10px 20px; /* 为了让它看起来更加整洁 */
+}
+
+.centered-text {
+  position: absolute; /* 使文本可以相对于视口定位 */
+  top: 150px;
+  left: 510px;
+  font-size: 100px; /* 设置字体大小 */
+  font-weight: bold; /* 设置字体加粗 */
+  letter-spacing: -10px; /* 调小字母间距 */
+}
+
+.sub-text {
+  position: absolute;
+  top: 120px;
+  left: 55px;
+  font-size: 15px;
+  font-weight: normal;
+  color: black;
+  letter-spacing: 2px; /* 增加字母间距 */
+  display: inline-block; /* 避免文字压缩 */
+  font-style: italic; /* 斜体 */
+}
+
+.search-container {
+  position: absolute;
+  top: 180px; /* 根据你的需求调整位置 */
+  left: -20px;
+  display: flex;
+  align-items: center;
+  width: 500px;
+  height: 50px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 5px;
+}
+
+.search-bar {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 25px;
+}
+
+.search-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 10px;
 }
 
 /* wait autoprefixer update to allow simple generation of high pixel density media query */
@@ -16,8 +106,4 @@ Main page styles
   only screen and (-o-min-device-pixel-ratio: 2/1),
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
-  .hipster {
-    background: url('../../content/images/jhipster_family_member_2.svg') no-repeat center top;
-    background-size: contain;
-  }
 }

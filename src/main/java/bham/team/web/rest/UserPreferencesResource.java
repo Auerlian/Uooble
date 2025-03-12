@@ -10,6 +10,7 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -124,9 +125,6 @@ public class UserPreferencesResource {
         Optional<UserPreferences> result = userPreferencesRepository
             .findById(userPreferences.getId())
             .map(existingUserPreferences -> {
-                if (userPreferences.getUserId() != null) {
-                    existingUserPreferences.setUserId(userPreferences.getUserId());
-                }
                 if (userPreferences.getPreferredCategories() != null) {
                     existingUserPreferences.setPreferredCategories(userPreferences.getPreferredCategories());
                 }
@@ -159,19 +157,19 @@ public class UserPreferencesResource {
     /**
      * {@code GET  /user-preferences} : get all the userPreferences.
      *
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
+     * @param filter the filter of the request.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of userPreferences in body.
      */
     @GetMapping("")
-    public List<UserPreferences> getAllUserPreferences(
-        @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
-    ) {
-        LOG.debug("REST request to get all UserPreferences");
-        if (eagerload) {
-            return userPreferencesRepository.findAllWithEagerRelationships();
-        } else {
-            return userPreferencesRepository.findAll();
+    public List<UserPreferences> getAllUserPreferences(@RequestParam(name = "filter", required = false) String filter) {
+        if ("user-is-null".equals(filter)) {
+            LOG.debug("REST request to get all UserPreferencess where user is null");
+            return StreamSupport.stream(userPreferencesRepository.findAll().spliterator(), false)
+                .filter(userPreferences -> userPreferences.getUser() == null)
+                .toList();
         }
+        LOG.debug("REST request to get all UserPreferences");
+        return userPreferencesRepository.findAll();
     }
 
     /**
@@ -183,7 +181,7 @@ public class UserPreferencesResource {
     @GetMapping("/{id}")
     public ResponseEntity<UserPreferences> getUserPreferences(@PathVariable("id") Long id) {
         LOG.debug("REST request to get UserPreferences : {}", id);
-        Optional<UserPreferences> userPreferences = userPreferencesRepository.findOneWithEagerRelationships(id);
+        Optional<UserPreferences> userPreferences = userPreferencesRepository.findById(id);
         return ResponseUtil.wrapOrNotFound(userPreferences);
     }
 

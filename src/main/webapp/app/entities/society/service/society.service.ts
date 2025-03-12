@@ -1,8 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-
-import dayjs from 'dayjs/esm';
+import { Observable } from 'rxjs';
 
 import { isPresent } from 'app/core/util/operators';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
@@ -10,17 +8,6 @@ import { createRequestOption } from 'app/core/request/request-util';
 import { ISociety, NewSociety } from '../society.model';
 
 export type PartialUpdateSociety = Partial<ISociety> & Pick<ISociety, 'id'>;
-
-type RestOf<T extends ISociety | NewSociety> = Omit<T, 'createdAt' | 'lastUpdatedAt'> & {
-  createdAt?: string | null;
-  lastUpdatedAt?: string | null;
-};
-
-export type RestSociety = RestOf<ISociety>;
-
-export type NewRestSociety = RestOf<NewSociety>;
-
-export type PartialUpdateRestSociety = RestOf<PartialUpdateSociety>;
 
 export type EntityResponseType = HttpResponse<ISociety>;
 export type EntityArrayResponseType = HttpResponse<ISociety[]>;
@@ -33,37 +20,24 @@ export class SocietyService {
   protected resourceUrl = this.applicationConfigService.getEndpointFor('api/societies');
 
   create(society: NewSociety): Observable<EntityResponseType> {
-    const copy = this.convertDateFromClient(society);
-    return this.http
-      .post<RestSociety>(this.resourceUrl, copy, { observe: 'response' })
-      .pipe(map(res => this.convertResponseFromServer(res)));
+    return this.http.post<ISociety>(this.resourceUrl, society, { observe: 'response' });
   }
 
   update(society: ISociety): Observable<EntityResponseType> {
-    const copy = this.convertDateFromClient(society);
-    return this.http
-      .put<RestSociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, copy, { observe: 'response' })
-      .pipe(map(res => this.convertResponseFromServer(res)));
+    return this.http.put<ISociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, society, { observe: 'response' });
   }
 
   partialUpdate(society: PartialUpdateSociety): Observable<EntityResponseType> {
-    const copy = this.convertDateFromClient(society);
-    return this.http
-      .patch<RestSociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, copy, { observe: 'response' })
-      .pipe(map(res => this.convertResponseFromServer(res)));
+    return this.http.patch<ISociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, society, { observe: 'response' });
   }
 
   find(id: number): Observable<EntityResponseType> {
-    return this.http
-      .get<RestSociety>(`${this.resourceUrl}/${id}`, { observe: 'response' })
-      .pipe(map(res => this.convertResponseFromServer(res)));
+    return this.http.get<ISociety>(`${this.resourceUrl}/${id}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
-    return this.http
-      .get<RestSociety[]>(this.resourceUrl, { params: options, observe: 'response' })
-      .pipe(map(res => this.convertResponseArrayFromServer(res)));
+    return this.http.get<ISociety[]>(this.resourceUrl, { params: options, observe: 'response' });
   }
 
   delete(id: number): Observable<HttpResponse<{}>> {
@@ -96,33 +70,5 @@ export class SocietyService {
       return [...societiesToAdd, ...societyCollection];
     }
     return societyCollection;
-  }
-
-  protected convertDateFromClient<T extends ISociety | NewSociety | PartialUpdateSociety>(society: T): RestOf<T> {
-    return {
-      ...society,
-      createdAt: society.createdAt?.toJSON() ?? null,
-      lastUpdatedAt: society.lastUpdatedAt?.toJSON() ?? null,
-    };
-  }
-
-  protected convertDateFromServer(restSociety: RestSociety): ISociety {
-    return {
-      ...restSociety,
-      createdAt: restSociety.createdAt ? dayjs(restSociety.createdAt) : undefined,
-      lastUpdatedAt: restSociety.lastUpdatedAt ? dayjs(restSociety.lastUpdatedAt) : undefined,
-    };
-  }
-
-  protected convertResponseFromServer(res: HttpResponse<RestSociety>): HttpResponse<ISociety> {
-    return res.clone({
-      body: res.body ? this.convertDateFromServer(res.body) : null,
-    });
-  }
-
-  protected convertResponseArrayFromServer(res: HttpResponse<RestSociety[]>): HttpResponse<ISociety[]> {
-    return res.clone({
-      body: res.body ? res.body.map(item => this.convertDateFromServer(item)) : null,
-    });
   }
 }

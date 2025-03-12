@@ -12,7 +12,6 @@ public class UserPreferencesTestSamples {
     public static UserPreferences getUserPreferencesSample1() {
         return new UserPreferences()
             .id(1L)
-            .userId(1L)
             .preferredCategories("preferredCategories1")
             .eventPreference("eventPreference1")
             .availableDays("availableDays1")
@@ -22,7 +21,6 @@ public class UserPreferencesTestSamples {
     public static UserPreferences getUserPreferencesSample2() {
         return new UserPreferences()
             .id(2L)
-            .userId(2L)
             .preferredCategories("preferredCategories2")
             .eventPreference("eventPreference2")
             .availableDays("availableDays2")
@@ -32,7 +30,6 @@ public class UserPreferencesTestSamples {
     public static UserPreferences getUserPreferencesRandomSampleGenerator() {
         return new UserPreferences()
             .id(longCount.incrementAndGet())
-            .userId(longCount.incrementAndGet())
             .preferredCategories(UUID.randomUUID().toString())
             .eventPreference(UUID.randomUUID().toString())
             .availableDays(UUID.randomUUID().toString())

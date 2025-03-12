@@ -13,20 +13,6 @@
           </div>
         }
 
-        @let userIdRef = editForm.get('userId')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_userId">User Id</label>
-          <input type="number" class="form-control" name="userId" id="field_userId" data-cy="userId" formControlName="userId" />
-          @if (userIdRef.invalid && (userIdRef.dirty || userIdRef.touched)) {
-            <div>
-              @if (editForm.get('userId')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              <small class="form-text text-danger" [hidden]="!editForm.get('userId')?.errors?.number">This field should be a number.</small>
-            </div>
-          }
-        </div>
-
         @let preferredCategoriesRef = editForm.get('preferredCategories')!;
         <div class="mb-3">
           <label class="form-label" for="field_preferredCategories">Preferred Categories</label>
@@ -138,40 +124,6 @@
               placeholder="YYYY-MM-DD HH:mm"
             />
           </div>
-        </div>
-
-        <div class="mb-3">
-          <label for="field_tags">Tags</label>
-          <select
-            class="form-control"
-            id="field_tags"
-            data-cy="tags"
-            multiple
-            name="tags"
-            formControlName="tags"
-            [compareWith]="compareTag"
-          >
-            @for (tagOption of tagsSharedCollection; track $index) {
-              <option [ngValue]="tagOption">{{ tagOption.id }}</option>
-            }
-          </select>
-        </div>
-
-        <div class="mb-3">
-          <label for="field_events">Events</label>
-          <select
-            class="form-control"
-            id="field_events"
-            data-cy="events"
-            multiple
-            name="events"
-            formControlName="events"
-            [compareWith]="compareEvent"
-          >
-            @for (eventOption of eventsSharedCollection; track $index) {
-              <option [ngValue]="eventOption">{{ eventOption.id }}</option>
-            }
-          </select>
         </div>
       </div>
 

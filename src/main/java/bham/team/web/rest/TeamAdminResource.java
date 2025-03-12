@@ -123,9 +123,6 @@ public class TeamAdminResource {
         Optional<TeamAdmin> result = teamAdminRepository
             .findById(teamAdmin.getId())
             .map(existingTeamAdmin -> {
-                if (teamAdmin.getAdminID() != null) {
-                    existingTeamAdmin.setAdminID(teamAdmin.getAdminID());
-                }
                 if (teamAdmin.getAdminName() != null) {
                     existingTeamAdmin.setAdminName(teamAdmin.getAdminName());
                 }

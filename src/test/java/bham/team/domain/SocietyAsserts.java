@@ -47,11 +47,24 @@ public class SocietyAsserts {
     public static void assertSocietyUpdatableFieldsEquals(Society expected, Society actual) {
         assertThat(expected)
             .as("Verify Society relevant properties")
-            .satisfies(e -> assertThat(e.getSocietyID()).as("check societyID").isEqualTo(actual.getSocietyID()))
-            .satisfies(e -> assertThat(e.getName()).as("check name").isEqualTo(actual.getName()))
+            .satisfies(e -> assertThat(e.getTitle()).as("check title").isEqualTo(actual.getTitle()))
+            .satisfies(e -> assertThat(e.getTagline()).as("check tagline").isEqualTo(actual.getTagline()))
             .satisfies(e -> assertThat(e.getDescription()).as("check description").isEqualTo(actual.getDescription()))
-            .satisfies(e -> assertThat(e.getCreatedAt()).as("check createdAt").isEqualTo(actual.getCreatedAt()))
-            .satisfies(e -> assertThat(e.getLastUpdatedAt()).as("check lastUpdatedAt").isEqualTo(actual.getLastUpdatedAt()));
+            .satisfies(e -> assertThat(e.getEmail()).as("check email").isEqualTo(actual.getEmail()))
+            .satisfies(e -> assertThat(e.getLogo()).as("check logo").isEqualTo(actual.getLogo()))
+            .satisfies(e -> assertThat(e.getLogoContentType()).as("check logo contenty type").isEqualTo(actual.getLogoContentType()))
+            .satisfies(e -> assertThat(e.getSocietyPicture()).as("check societyPicture").isEqualTo(actual.getSocietyPicture()))
+            .satisfies(e ->
+                assertThat(e.getSocietyPictureContentType())
+                    .as("check societyPicture contenty type")
+                    .isEqualTo(actual.getSocietyPictureContentType())
+            )
+            .satisfies(e -> assertThat(e.getSearchInfo()).as("check searchInfo").isEqualTo(actual.getSearchInfo()))
+            .satisfies(e -> assertThat(e.getWebsite()).as("check website").isEqualTo(actual.getWebsite()))
+            .satisfies(e -> assertThat(e.getActive()).as("check active").isEqualTo(actual.getActive()))
+            .satisfies(e -> assertThat(e.getRatingAverage()).as("check ratingAverage").isEqualTo(actual.getRatingAverage()))
+            .satisfies(e -> assertThat(e.getCategory()).as("check category").isEqualTo(actual.getCategory()))
+            .satisfies(e -> assertThat(e.getKeywords()).as("check keywords").isEqualTo(actual.getKeywords()));
     }
 
     /**
@@ -61,6 +74,8 @@ public class SocietyAsserts {
      * @param actual the actual entity
      */
     public static void assertSocietyUpdatableRelationshipsEquals(Society expected, Society actual) {
-        // empty method
+        assertThat(expected)
+            .as("Verify Society relationships")
+            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()));
     }
 }

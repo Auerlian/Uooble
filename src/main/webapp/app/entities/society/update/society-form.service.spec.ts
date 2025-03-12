@@ -20,11 +20,19 @@ describe('Society Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            societyID: expect.any(Object),
-            name: expect.any(Object),
+            title: expect.any(Object),
+            tagline: expect.any(Object),
             description: expect.any(Object),
-            createdAt: expect.any(Object),
-            lastUpdatedAt: expect.any(Object),
+            email: expect.any(Object),
+            logo: expect.any(Object),
+            societyPicture: expect.any(Object),
+            searchInfo: expect.any(Object),
+            website: expect.any(Object),
+            active: expect.any(Object),
+            ratingAverage: expect.any(Object),
+            category: expect.any(Object),
+            keywords: expect.any(Object),
+            tags: expect.any(Object),
           }),
         );
       });
@@ -35,11 +43,19 @@ describe('Society Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            societyID: expect.any(Object),
-            name: expect.any(Object),
+            title: expect.any(Object),
+            tagline: expect.any(Object),
             description: expect.any(Object),
-            createdAt: expect.any(Object),
-            lastUpdatedAt: expect.any(Object),
+            email: expect.any(Object),
+            logo: expect.any(Object),
+            societyPicture: expect.any(Object),
+            searchInfo: expect.any(Object),
+            website: expect.any(Object),
+            active: expect.any(Object),
+            ratingAverage: expect.any(Object),
+            category: expect.any(Object),
+            keywords: expect.any(Object),
+            tags: expect.any(Object),
           }),
         );
       });

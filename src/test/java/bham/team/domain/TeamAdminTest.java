@@ -1,6 +1,7 @@
 package bham.team.domain;
 
 import static bham.team.domain.TeamAdminTestSamples.*;
+import static bham.team.domain.TeamProUserTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import bham.team.web.rest.TestUtil;
@@ -20,5 +21,17 @@ class TeamAdminTest {
 
         teamAdmin2 = getTeamAdminSample2();
         assertThat(teamAdmin1).isNotEqualTo(teamAdmin2);
+    }
+
+    @Test
+    void teamProUserTest() {
+        TeamAdmin teamAdmin = getTeamAdminRandomSampleGenerator();
+        TeamProUser teamProUserBack = getTeamProUserRandomSampleGenerator();
+
+        teamAdmin.setTeamProUser(teamProUserBack);
+        assertThat(teamAdmin.getTeamProUser()).isEqualTo(teamProUserBack);
+
+        teamAdmin.teamProUser(null);
+        assertThat(teamAdmin.getTeamProUser()).isNull();
     }
 }

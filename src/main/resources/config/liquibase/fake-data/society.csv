@@ -1,11 +1,11 @@
-id;society_id;name;description;created_at;last_updated_at
-1;20773;plain;until hose bobble;2025-03-02T21:10:09;2025-03-02T15:06:22
-2;19564;status loosely officially;so anti reassuringly;2025-03-03T13:57:57;2025-03-03T10:54:21
-3;21193;whoever;yuck pish really;2025-03-03T04:05:21;2025-03-03T02:11:26
-4;10452;pro hollow;gah;2025-03-02T18:45:39;2025-03-02T14:55:45
-5;15631;keenly;secularize boulevard verify;2025-03-03T08:58:28;2025-03-02T17:58:56
-6;27198;nearly quickly if;speedily yesterday partially;2025-03-03T07:37:50;2025-03-02T19:01:31
-7;23776;snarling;safely;2025-03-02T23:21:35;2025-03-02T14:40:37
-8;4669;instead kiddingly unwritten;proliferate happy;2025-03-03T01:24:01;2025-03-03T08:54:05
-9;8833;instead makeover contravene;polite upliftingly what;2025-03-02T20:38:22;2025-03-03T13:26:10
-10;17667;um;rapidly;2025-03-02T21:04:02;2025-03-02T17:24:56
+id;title;tagline;description;email;logo;logo_content_type;society_picture;society_picture_content_type;search_info;website;active;rating_average;category;keywords
+1;usefully mortally;uh-huh so;../fake-data/blob/hipster.txt;Dorthy_Metz13@gmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;reschedule task;programme equate;false;12396.13;IDENTITY;../fake-data/blob/hipster.txt
+2;reassuringly;telescope frightfully the;../fake-data/blob/hipster.txt;Ima68@gmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;hygienic pro;boo gah;true;510.87;POLITICAL;../fake-data/blob/hipster.txt
+3;keenly;secularize boulevard verify;../fake-data/blob/hipster.txt;Bryon_Runolfsdottir61@hotmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;biodegradable behind complete;willow;true;6556.03;OTHER;../fake-data/blob/hipster.txt
+4;rekindle yum winged;restaurant instead;../fake-data/blob/hipster.txt;Yoshiko.Runolfsson-Vandervort@yahoo.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;favorable digestive nor;gah brr noon;false;5658.91;CAREER;../fake-data/blob/hipster.txt
+5;coarse;developing ick thorn;../fake-data/blob/hipster.txt;Zackary_Ratke@yahoo.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;inasmuch;dependency properly;false;1081.86;CAREER;../fake-data/blob/hipster.txt
+6;responsible finally simple;holster;../fake-data/blob/hipster.txt;Dorothy.Ritchie@hotmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;release heavily er;despite;true;2109.61;ACADEMIC;../fake-data/blob/hipster.txt
+7;um unless going;limping;../fake-data/blob/hipster.txt;Keenan.Goyette@gmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;daddy blah;pitiful yearningly;true;3750.59;HOBBY;../fake-data/blob/hipster.txt
+8;per phooey;boo amidst gah;../fake-data/blob/hipster.txt;Matt72@gmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;tabulate;dense;true;12151.36;HOBBY;../fake-data/blob/hipster.txt
+9;inject;annual gee oof;../fake-data/blob/hipster.txt;Adam.Abbott@gmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;huddle;poorly ha;false;21115.58;SPORTS;../fake-data/blob/hipster.txt
+10;arcade vaguely;sediment within;../fake-data/blob/hipster.txt;Madisen.Stamm85@hotmail.com;../fake-data/blob/hipster.png;image/png;../fake-data/blob/hipster.png;image/png;father terribly;prickly;false;10189.53;IDENTITY;../fake-data/blob/hipster.txt

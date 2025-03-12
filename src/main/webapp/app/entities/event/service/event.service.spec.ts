@@ -10,8 +10,6 @@ import { EventService, RestEvent } from './event.service';
 const requireRestSample: RestEvent = {
   ...sampleWithRequiredData,
   date: sampleWithRequiredData.date?.toJSON(),
-  createdAt: sampleWithRequiredData.createdAt?.toJSON(),
-  lastUpdatedAt: sampleWithRequiredData.lastUpdatedAt?.toJSON(),
 };
 
 describe('Event Service', () => {

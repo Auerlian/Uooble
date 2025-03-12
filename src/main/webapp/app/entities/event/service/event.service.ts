@@ -11,10 +11,8 @@ import { IEvent, NewEvent } from '../event.model';
 
 export type PartialUpdateEvent = Partial<IEvent> & Pick<IEvent, 'id'>;
 
-type RestOf<T extends IEvent | NewEvent> = Omit<T, 'date' | 'createdAt' | 'lastUpdatedAt'> & {
+type RestOf<T extends IEvent | NewEvent> = Omit<T, 'date'> & {
   date?: string | null;
-  createdAt?: string | null;
-  lastUpdatedAt?: string | null;
 };
 
 export type RestEvent = RestOf<IEvent>;
@@ -101,8 +99,6 @@ export class EventService {
     return {
       ...event,
       date: event.date?.toJSON() ?? null,
-      createdAt: event.createdAt?.toJSON() ?? null,
-      lastUpdatedAt: event.lastUpdatedAt?.toJSON() ?? null,
     };
   }
 
@@ -110,8 +106,6 @@ export class EventService {
     return {
       ...restEvent,
       date: restEvent.date ? dayjs(restEvent.date) : undefined,
-      createdAt: restEvent.createdAt ? dayjs(restEvent.createdAt) : undefined,
-      lastUpdatedAt: restEvent.lastUpdatedAt ? dayjs(restEvent.lastUpdatedAt) : undefined,
     };
   }
 

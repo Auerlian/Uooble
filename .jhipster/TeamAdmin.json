@@ -1,14 +1,9 @@
 {
   "annotations": {
-    "changelogDate": "20250312174128"
+    "changelogDate": "20250312193005"
   },
   "applications": "*",
   "fields": [
-    {
-      "fieldName": "adminID",
-      "fieldType": "Long",
-      "fieldValidateRules": ["required"]
-    },
     {
       "fieldName": "adminName",
       "fieldType": "String",
@@ -32,6 +27,13 @@
     }
   ],
   "name": "TeamAdmin",
-  "relationships": [],
+  "relationships": [
+    {
+      "otherEntityName": "teamProUser",
+      "relationshipName": "teamProUser",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    }
+  ],
   "searchEngine": "no"
 }

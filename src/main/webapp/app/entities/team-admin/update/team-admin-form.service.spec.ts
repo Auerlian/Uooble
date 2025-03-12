@@ -20,11 +20,11 @@ describe('TeamAdmin Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            adminID: expect.any(Object),
             adminName: expect.any(Object),
             role: expect.any(Object),
             email: expect.any(Object),
             createdAt: expect.any(Object),
+            teamProUser: expect.any(Object),
           }),
         );
       });
@@ -35,11 +35,11 @@ describe('TeamAdmin Form Service', () => {
         expect(formGroup.controls).toEqual(
           expect.objectContaining({
             id: expect.any(Object),
-            adminID: expect.any(Object),
             adminName: expect.any(Object),
             role: expect.any(Object),
             email: expect.any(Object),
             createdAt: expect.any(Object),
+            teamProUser: expect.any(Object),
           }),
         );
       });

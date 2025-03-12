@@ -1,14 +1,9 @@
 {
   "annotations": {
-    "changelogDate": "20250303143317"
+    "changelogDate": "20250227112004"
   },
   "applications": "*",
   "fields": [
-    {
-      "fieldName": "eventID",
-      "fieldType": "Integer",
-      "fieldValidateRules": ["required", "unique"]
-    },
     {
       "fieldName": "title",
       "fieldType": "String",
@@ -40,39 +35,16 @@
     {
       "fieldName": "eventPoster",
       "fieldType": "ImageBlob"
-    },
-    {
-      "fieldName": "createdAt",
-      "fieldType": "Instant",
-      "fieldValidateRules": ["required"]
-    },
-    {
-      "fieldName": "lastUpdatedAt",
-      "fieldType": "Instant"
     }
   ],
   "name": "Event",
   "relationships": [
-    {
-      "otherEntityName": "tag",
-      "otherEntityRelationshipName": "events",
-      "relationshipName": "tags",
-      "relationshipSide": "left",
-      "relationshipType": "many-to-many"
-    },
     {
       "otherEntityName": "society",
       "otherEntityRelationshipName": "events",
       "relationshipName": "society",
       "relationshipSide": "right",
       "relationshipType": "many-to-one"
-    },
-    {
-      "otherEntityName": "userPreferences",
-      "otherEntityRelationshipName": "events",
-      "relationshipName": "users",
-      "relationshipSide": "right",
-      "relationshipType": "many-to-many"
     }
   ],
   "searchEngine": "no"

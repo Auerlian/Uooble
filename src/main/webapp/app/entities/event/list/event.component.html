@@ -42,13 +42,6 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
-            <th scope="col" jhiSortBy="eventID">
-              <div class="d-flex">
-                <span>Event ID</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
             <th scope="col" jhiSortBy="title">
               <div class="d-flex">
                 <span>Title</span>
@@ -98,35 +91,9 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
-            <th scope="col" jhiSortBy="createdAt">
-              <div class="d-flex">
-                <span>Created At</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="lastUpdatedAt">
-              <div class="d-flex">
-                <span>Last Updated At</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="tags.id">
-              <div class="d-flex">
-                <span>Tags</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
             <th scope="col" jhiSortBy="society.id">
               <div class="d-flex">
                 <span>Society</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="users.id">
-              <div class="d-flex">
-                <span>Users</span>
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
@@ -139,7 +106,6 @@
               <td>
                 <a [routerLink]="['/event', event.id, 'view']">{{ event.id }}</a>
               </td>
-              <td>{{ event.eventID }}</td>
               <td>{{ event.title }}</td>
               <td>{{ event.description }}</td>
               <td>{{ event.location }}</td>
@@ -158,29 +124,11 @@
                   <span>{{ event.eventPosterContentType }}, {{ byteSize(event.eventPoster) }}</span>
                 }
               </td>
-              <td>{{ event.createdAt | formatMediumDatetime }}</td>
-              <td>{{ event.lastUpdatedAt | formatMediumDatetime }}</td>
-              <td>
-                @for (tags of event.tags; track $index; let last = $last) {
-                  <span>
-                    <a class="form-control-static" [routerLink]="['/tag', tags.id, 'view']">{{ tags.id }}</a
-                    >{{ last ? '' : ', ' }}
-                  </span>
-                }
-              </td>
               <td>
                 @if (event.society) {
                   <div>
                     <a [routerLink]="['/society', event.society.id, 'view']">{{ event.society.id }}</a>
                   </div>
-                }
-              </td>
-              <td>
-                @for (users of event.users; track $index; let last = $last) {
-                  <span>
-                    <a class="form-control-static" [routerLink]="['/user-preferences', users.id, 'view']">{{ users.id }}</a
-                    >{{ last ? '' : ', ' }}
-                  </span>
                 }
               </td>
               <td class="text-end">

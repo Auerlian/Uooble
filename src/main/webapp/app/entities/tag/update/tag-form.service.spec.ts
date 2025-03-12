@@ -23,8 +23,7 @@ describe('Tag Form Service', () => {
             label: expect.any(Object),
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
-            userPreferences: expect.any(Object),
-            events: expect.any(Object),
+            societies: expect.any(Object),
           }),
         );
       });
@@ -38,8 +37,7 @@ describe('Tag Form Service', () => {
             label: expect.any(Object),
             createdAt: expect.any(Object),
             lastUpdatedAt: expect.any(Object),
-            userPreferences: expect.any(Object),
-            events: expect.any(Object),
+            societies: expect.any(Object),
           }),
         );
       });

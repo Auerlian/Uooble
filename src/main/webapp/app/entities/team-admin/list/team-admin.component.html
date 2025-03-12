@@ -42,13 +42,6 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
-            <th scope="col" jhiSortBy="adminID">
-              <div class="d-flex">
-                <span>Admin ID</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
             <th scope="col" jhiSortBy="adminName">
               <div class="d-flex">
                 <span>Admin Name</span>
@@ -77,6 +70,12 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
+            <th scope="col" jhiSortBy="teamProUser.id">
+              <div class="d-flex">
+                <span>Team Pro User</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
             <th scope="col"></th>
           </tr>
         </thead>
@@ -86,11 +85,17 @@
               <td>
                 <a [routerLink]="['/team-admin', teamAdmin.id, 'view']">{{ teamAdmin.id }}</a>
               </td>
-              <td>{{ teamAdmin.adminID }}</td>
               <td>{{ teamAdmin.adminName }}</td>
               <td>{{ { null: '', STUDENT: 'STUDENT', ADMIN: 'ADMIN', SUPER_ADMIN: 'SUPER_ADMIN' }[teamAdmin.role ?? 'null'] }}</td>
               <td>{{ teamAdmin.email }}</td>
               <td>{{ teamAdmin.createdAt | formatMediumDatetime }}</td>
+              <td>
+                @if (teamAdmin.teamProUser) {
+                  <div>
+                    <a [routerLink]="['/team-pro-user', teamAdmin.teamProUser.id, 'view']">{{ teamAdmin.teamProUser.id }}</a>
+                  </div>
+                }
+              </td>
               <td class="text-end">
                 <div class="btn-group">
                   <a [routerLink]="['/team-admin', teamAdmin.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">

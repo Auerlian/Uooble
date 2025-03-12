@@ -3,52 +3,41 @@ import dayjs from 'dayjs/esm';
 import { IEvent, NewEvent } from './event.model';
 
 export const sampleWithRequiredData: IEvent = {
-  id: 14715,
-  eventID: 6970,
-  title: 'unless smooth mesh',
-  location: 'caption',
-  date: dayjs('2025-03-03T08:59'),
-  duration: 14892,
-  createdAt: dayjs('2025-03-03T08:40'),
+  id: 7685,
+  title: 'bug expansion ick',
+  location: 'meh',
+  date: dayjs('2025-02-27T04:37'),
+  duration: 31871,
 };
 
 export const sampleWithPartialData: IEvent = {
-  id: 20641,
-  eventID: 14302,
-  title: 'as',
-  description: 'finally hateful first',
-  location: 'aw ew final',
-  date: dayjs('2025-03-03T05:08'),
-  duration: 12135,
-  ticketPrice: 11580.2,
+  id: 17332,
+  title: 'on which pace',
+  location: 'blacken',
+  date: dayjs('2025-02-26T18:52'),
+  duration: 6492,
+  ticketPrice: 16947.73,
   eventPoster: '../fake-data/blob/hipster.png',
   eventPosterContentType: 'unknown',
-  createdAt: dayjs('2025-03-03T03:17'),
-  lastUpdatedAt: dayjs('2025-03-02T15:00'),
 };
 
 export const sampleWithFullData: IEvent = {
-  id: 27305,
-  eventID: 26945,
-  title: 'before highly never',
-  description: 'hence sightseeing neatly',
-  location: 'why across bar',
-  date: dayjs('2025-03-03T01:39'),
-  duration: 21618,
-  ticketPrice: 3542.11,
+  id: 1473,
+  title: 'gnaw upward',
+  description: 'reassuringly misjudge till',
+  location: 'ugh finer',
+  date: dayjs('2025-02-26T19:37'),
+  duration: 4280,
+  ticketPrice: 24209.5,
   eventPoster: '../fake-data/blob/hipster.png',
   eventPosterContentType: 'unknown',
-  createdAt: dayjs('2025-03-02T18:21'),
-  lastUpdatedAt: dayjs('2025-03-03T01:30'),
 };
 
 export const sampleWithNewData: NewEvent = {
-  eventID: 27661,
-  title: 'pfft',
-  location: 'fooey gadzooks scoop',
-  date: dayjs('2025-03-02T22:47'),
-  duration: 8994,
-  createdAt: dayjs('2025-03-02T15:52'),
+  title: 'indeed receptor supposing',
+  location: 'junior whoa',
+  date: dayjs('2025-02-26T16:47'),
+  duration: 6801,
   id: null,
 };
 

@@ -6,8 +6,6 @@ import jakarta.validation.constraints.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.HashSet;
-import java.util.Set;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -27,10 +25,6 @@ public class Event implements Serializable {
     @SequenceGenerator(name = "sequenceGenerator")
     @Column(name = "id")
     private Long id;
-
-    @NotNull
-    @Column(name = "event_id", nullable = false, unique = true)
-    private Integer eventID;
 
     @NotNull
     @Column(name = "title", nullable = false)
@@ -61,27 +55,9 @@ public class Event implements Serializable {
     @Column(name = "event_poster_content_type")
     private String eventPosterContentType;
 
-    @NotNull
-    @Column(name = "created_at", nullable = false)
-    private Instant createdAt;
-
-    @Column(name = "last_updated_at")
-    private Instant lastUpdatedAt;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "rel_event__tags", joinColumns = @JoinColumn(name = "event_id"), inverseJoinColumns = @JoinColumn(name = "tags_id"))
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "userPreferences", "events" }, allowSetters = true)
-    private Set<Tag> tags = new HashSet<>();
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "events" }, allowSetters = true)
+    @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
     private Society society;
-
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "events")
-    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "tags", "events" }, allowSetters = true)
-    private Set<UserPreferences> users = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -96,19 +72,6 @@ public class Event implements Serializable {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public Integer getEventID() {
-        return this.eventID;
-    }
-
-    public Event eventID(Integer eventID) {
-        this.setEventID(eventID);
-        return this;
-    }
-
-    public void setEventID(Integer eventID) {
-        this.eventID = eventID;
     }
 
     public String getTitle() {
@@ -215,55 +178,6 @@ public class Event implements Serializable {
         this.eventPosterContentType = eventPosterContentType;
     }
 
-    public Instant getCreatedAt() {
-        return this.createdAt;
-    }
-
-    public Event createdAt(Instant createdAt) {
-        this.setCreatedAt(createdAt);
-        return this;
-    }
-
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public Instant getLastUpdatedAt() {
-        return this.lastUpdatedAt;
-    }
-
-    public Event lastUpdatedAt(Instant lastUpdatedAt) {
-        this.setLastUpdatedAt(lastUpdatedAt);
-        return this;
-    }
-
-    public void setLastUpdatedAt(Instant lastUpdatedAt) {
-        this.lastUpdatedAt = lastUpdatedAt;
-    }
-
-    public Set<Tag> getTags() {
-        return this.tags;
-    }
-
-    public void setTags(Set<Tag> tags) {
-        this.tags = tags;
-    }
-
-    public Event tags(Set<Tag> tags) {
-        this.setTags(tags);
-        return this;
-    }
-
-    public Event addTags(Tag tag) {
-        this.tags.add(tag);
-        return this;
-    }
-
-    public Event removeTags(Tag tag) {
-        this.tags.remove(tag);
-        return this;
-    }
-
     public Society getSociety() {
         return this.society;
     }
@@ -274,37 +188,6 @@ public class Event implements Serializable {
 
     public Event society(Society society) {
         this.setSociety(society);
-        return this;
-    }
-
-    public Set<UserPreferences> getUsers() {
-        return this.users;
-    }
-
-    public void setUsers(Set<UserPreferences> userPreferences) {
-        if (this.users != null) {
-            this.users.forEach(i -> i.removeEvents(this));
-        }
-        if (userPreferences != null) {
-            userPreferences.forEach(i -> i.addEvents(this));
-        }
-        this.users = userPreferences;
-    }
-
-    public Event users(Set<UserPreferences> userPreferences) {
-        this.setUsers(userPreferences);
-        return this;
-    }
-
-    public Event addUsers(UserPreferences userPreferences) {
-        this.users.add(userPreferences);
-        userPreferences.getEvents().add(this);
-        return this;
-    }
-
-    public Event removeUsers(UserPreferences userPreferences) {
-        this.users.remove(userPreferences);
-        userPreferences.getEvents().remove(this);
         return this;
     }
 
@@ -332,7 +215,6 @@ public class Event implements Serializable {
     public String toString() {
         return "Event{" +
             "id=" + getId() +
-            ", eventID=" + getEventID() +
             ", title='" + getTitle() + "'" +
             ", description='" + getDescription() + "'" +
             ", location='" + getLocation() + "'" +
@@ -341,8 +223,6 @@ public class Event implements Serializable {
             ", ticketPrice=" + getTicketPrice() +
             ", eventPoster='" + getEventPoster() + "'" +
             ", eventPosterContentType='" + getEventPosterContentType() + "'" +
-            ", createdAt='" + getCreatedAt() + "'" +
-            ", lastUpdatedAt='" + getLastUpdatedAt() + "'" +
             "}";
     }
 }

@@ -4,7 +4,6 @@ import static bham.team.domain.UserPreferencesAsserts.*;
 import static bham.team.web.rest.TestUtil.createUpdateProxyForBean;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasItem;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -15,19 +14,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
@@ -37,13 +30,9 @@ import org.springframework.transaction.annotation.Transactional;
  * Integration tests for the {@link UserPreferencesResource} REST controller.
  */
 @IntegrationTest
-@ExtendWith(MockitoExtension.class)
 @AutoConfigureMockMvc
 @WithMockUser
 class UserPreferencesResourceIT {
-
-    private static final Long DEFAULT_USER_ID = 1L;
-    private static final Long UPDATED_USER_ID = 2L;
 
     private static final String DEFAULT_PREFERRED_CATEGORIES = "AAAAAAAAAA";
     private static final String UPDATED_PREFERRED_CATEGORIES = "BBBBBBBBBB";
@@ -75,9 +64,6 @@ class UserPreferencesResourceIT {
     @Autowired
     private UserPreferencesRepository userPreferencesRepository;
 
-    @Mock
-    private UserPreferencesRepository userPreferencesRepositoryMock;
-
     @Autowired
     private EntityManager em;
 
@@ -96,7 +82,6 @@ class UserPreferencesResourceIT {
      */
     public static UserPreferences createEntity() {
         return new UserPreferences()
-            .userId(DEFAULT_USER_ID)
             .preferredCategories(DEFAULT_PREFERRED_CATEGORIES)
             .eventPreference(DEFAULT_EVENT_PREFERENCE)
             .availableDays(DEFAULT_AVAILABLE_DAYS)
@@ -113,7 +98,6 @@ class UserPreferencesResourceIT {
      */
     public static UserPreferences createUpdatedEntity() {
         return new UserPreferences()
-            .userId(UPDATED_USER_ID)
             .preferredCategories(UPDATED_PREFERRED_CATEGORIES)
             .eventPreference(UPDATED_EVENT_PREFERENCE)
             .availableDays(UPDATED_AVAILABLE_DAYS)
@@ -172,22 +156,6 @@ class UserPreferencesResourceIT {
 
         // Validate the UserPreferences in the database
         assertSameRepositoryCount(databaseSizeBeforeCreate);
-    }
-
-    @Test
-    @Transactional
-    void checkUserIdIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        // set the field null
-        userPreferences.setUserId(null);
-
-        // Create the UserPreferences, which fails.
-
-        restUserPreferencesMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(userPreferences)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
     }
 
     @Test
@@ -266,30 +234,12 @@ class UserPreferencesResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(userPreferences.getId().intValue())))
-            .andExpect(jsonPath("$.[*].userId").value(hasItem(DEFAULT_USER_ID.intValue())))
             .andExpect(jsonPath("$.[*].preferredCategories").value(hasItem(DEFAULT_PREFERRED_CATEGORIES)))
             .andExpect(jsonPath("$.[*].eventPreference").value(hasItem(DEFAULT_EVENT_PREFERENCE)))
             .andExpect(jsonPath("$.[*].availableDays").value(hasItem(DEFAULT_AVAILABLE_DAYS)))
             .andExpect(jsonPath("$.[*].selectionFactors").value(hasItem(DEFAULT_SELECTION_FACTORS)))
             .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
             .andExpect(jsonPath("$.[*].lastUpdatedAt").value(hasItem(DEFAULT_LAST_UPDATED_AT.toString())));
-    }
-
-    @SuppressWarnings({ "unchecked" })
-    void getAllUserPreferencesWithEagerRelationshipsIsEnabled() throws Exception {
-        when(userPreferencesRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        restUserPreferencesMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
-
-        verify(userPreferencesRepositoryMock, times(1)).findAllWithEagerRelationships(any());
-    }
-
-    @SuppressWarnings({ "unchecked" })
-    void getAllUserPreferencesWithEagerRelationshipsIsNotEnabled() throws Exception {
-        when(userPreferencesRepositoryMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
-
-        restUserPreferencesMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
-        verify(userPreferencesRepositoryMock, times(1)).findAll(any(Pageable.class));
     }
 
     @Test
@@ -304,7 +254,6 @@ class UserPreferencesResourceIT {
             .andExpect(status().isOk())
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(userPreferences.getId().intValue()))
-            .andExpect(jsonPath("$.userId").value(DEFAULT_USER_ID.intValue()))
             .andExpect(jsonPath("$.preferredCategories").value(DEFAULT_PREFERRED_CATEGORIES))
             .andExpect(jsonPath("$.eventPreference").value(DEFAULT_EVENT_PREFERENCE))
             .andExpect(jsonPath("$.availableDays").value(DEFAULT_AVAILABLE_DAYS))
@@ -333,7 +282,6 @@ class UserPreferencesResourceIT {
         // Disconnect from session so that the updates on updatedUserPreferences are not directly saved in db
         em.detach(updatedUserPreferences);
         updatedUserPreferences
-            .userId(UPDATED_USER_ID)
             .preferredCategories(UPDATED_PREFERRED_CATEGORIES)
             .eventPreference(UPDATED_EVENT_PREFERENCE)
             .availableDays(UPDATED_AVAILABLE_DAYS)
@@ -419,10 +367,7 @@ class UserPreferencesResourceIT {
         UserPreferences partialUpdatedUserPreferences = new UserPreferences();
         partialUpdatedUserPreferences.setId(userPreferences.getId());
 
-        partialUpdatedUserPreferences
-            .eventPreference(UPDATED_EVENT_PREFERENCE)
-            .availableDays(UPDATED_AVAILABLE_DAYS)
-            .createdAt(UPDATED_CREATED_AT);
+        partialUpdatedUserPreferences.availableDays(UPDATED_AVAILABLE_DAYS).createdAt(UPDATED_CREATED_AT);
 
         restUserPreferencesMockMvc
             .perform(
@@ -454,7 +399,6 @@ class UserPreferencesResourceIT {
         partialUpdatedUserPreferences.setId(userPreferences.getId());
 
         partialUpdatedUserPreferences
-            .userId(UPDATED_USER_ID)
             .preferredCategories(UPDATED_PREFERRED_CATEGORIES)
             .eventPreference(UPDATED_EVENT_PREFERENCE)
             .availableDays(UPDATED_AVAILABLE_DAYS)

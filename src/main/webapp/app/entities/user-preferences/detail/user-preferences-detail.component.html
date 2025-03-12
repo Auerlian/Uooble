@@ -15,10 +15,6 @@
           <dd>
             <span>{{ userPreferencesRef.id }}</span>
           </dd>
-          <dt><span>User Id</span></dt>
-          <dd>
-            <span>{{ userPreferencesRef.userId }}</span>
-          </dd>
           <dt><span>Preferred Categories</span></dt>
           <dd>
             <span>{{ userPreferencesRef.preferredCategories }}</span>
@@ -42,24 +38,6 @@
           <dt><span>Last Updated At</span></dt>
           <dd>
             <span>{{ userPreferencesRef.lastUpdatedAt | formatMediumDatetime }}</span>
-          </dd>
-          <dt><span>Tags</span></dt>
-          <dd>
-            @for (tags of userPreferencesRef.tags; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/tag', tags.id, 'view']">{{ tags?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
-          </dd>
-          <dt><span>Events</span></dt>
-          <dd>
-            @for (events of userPreferencesRef.events; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/event', events.id, 'view']">{{ events?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
           </dd>
         </dl>
 

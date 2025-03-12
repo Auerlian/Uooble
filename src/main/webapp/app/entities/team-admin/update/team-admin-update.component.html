@@ -13,22 +13,6 @@
           </div>
         }
 
-        @let adminIDRef = editForm.get('adminID')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_adminID">Admin ID</label>
-          <input type="number" class="form-control" name="adminID" id="field_adminID" data-cy="adminID" formControlName="adminID" />
-          @if (adminIDRef.invalid && (adminIDRef.dirty || adminIDRef.touched)) {
-            <div>
-              @if (editForm.get('adminID')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              <small class="form-text text-danger" [hidden]="!editForm.get('adminID')?.errors?.number"
-                >This field should be a number.</small
-              >
-            </div>
-          }
-        </div>
-
         @let adminNameRef = editForm.get('adminName')!;
         <div class="mb-3">
           <label class="form-label" for="field_adminName">Admin Name</label>
@@ -99,6 +83,23 @@
               >
             </div>
           }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_teamProUser">Team Pro User</label>
+          <select
+            class="form-control"
+            id="field_teamProUser"
+            data-cy="teamProUser"
+            name="teamProUser"
+            formControlName="teamProUser"
+            [compareWith]="compareTeamProUser"
+          >
+            <option [ngValue]="null"></option>
+            @for (teamProUserOption of teamProUsersCollection; track $index) {
+              <option [ngValue]="teamProUserOption">{{ teamProUserOption.id }}</option>
+            }
+          </select>
         </div>
       </div>
 
