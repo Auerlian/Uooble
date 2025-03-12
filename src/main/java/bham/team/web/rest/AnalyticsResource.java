@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import tech.jhipster.web.util.ResponseUtil;
 
@@ -31,6 +32,7 @@ public class AnalyticsResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of analytics in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public List<AnalyticsDTO> getAllAnalytics() {
         LOG.debug("REST request to get all Analytics");
         return analyticsService.findAll();

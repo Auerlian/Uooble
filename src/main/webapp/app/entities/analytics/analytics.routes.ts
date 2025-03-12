@@ -17,6 +17,9 @@ const analyticsRoute: Routes = [
     path: '',
     loadComponent: () => import('./page/analytics-page.component').then(m => m.AnalyticsPageComponent),
     canActivate: [UserRouteAccessService],
+    data: {
+      authorities: ['ROLE_ADMIN'],
+    },
   },
   {
     path: ':id/view',
