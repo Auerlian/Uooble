@@ -61,6 +61,7 @@ public class CacheConfiguration {
             createCache(cm, bham.team.domain.Event.class.getName() + ".users");
             createCache(cm, bham.team.domain.Society.class.getName());
             createCache(cm, bham.team.domain.Society.class.getName() + ".events");
+            createCache(cm, bham.team.domain.TeamAdmin.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

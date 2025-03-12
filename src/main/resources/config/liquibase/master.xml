@@ -21,6 +21,7 @@
     <include file="config/liquibase/changelog/20250227144042_added_entity_Tag.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250303143317_added_entity_Event.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250303143318_added_entity_Society.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250312174128_added_entity_TeamAdmin.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250227144041_added_entity_constraints_UserPreferences.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250303143317_added_entity_constraints_Event.xml" relativeToChangelogFile="false"/>
