@@ -131,7 +131,7 @@ entity SearchEngine {
   matchedEvents TextBlob
 }
 
-entity Admin {
+entity TeamAdmin {
   adminName String required
   role UserRole required
   email String required unique
