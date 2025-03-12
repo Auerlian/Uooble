@@ -170,12 +170,6 @@ public class TeamProUserResource {
      */
     @GetMapping("")
     public List<TeamProUser> getAllTeamProUsers(@RequestParam(name = "filter", required = false) String filter) {
-        if ("admin-is-null".equals(filter)) {
-            LOG.debug("REST request to get all TeamProUsers where admin is null");
-            return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
-                .filter(teamProUser -> teamProUser.getAdmin() == null)
-                .toList();
-        }
         LOG.debug("REST request to get all TeamProUsers");
         return teamProUserRepository.findAll();
     }

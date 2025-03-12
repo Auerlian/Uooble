@@ -1,7 +1,6 @@
 package bham.team.domain;
 
 import static bham.team.domain.AccessibilityTestSamples.*;
-import static bham.team.domain.AdminTestSamples.*;
 import static bham.team.domain.SearchEngineTestSamples.*;
 import static bham.team.domain.SessionTestSamples.*;
 import static bham.team.domain.SocietyMembershipTestSamples.*;
@@ -118,19 +117,5 @@ class TeamProUserTest {
         teamProUser.setMemberships(new HashSet<>());
         assertThat(teamProUser.getMemberships()).doesNotContain(societyMembershipBack);
         assertThat(societyMembershipBack.getUser()).isNull();
-    }
-
-    @Test
-    void adminTest() {
-        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
-        Admin adminBack = getAdminRandomSampleGenerator();
-
-        teamProUser.setAdmin(adminBack);
-        assertThat(teamProUser.getAdmin()).isEqualTo(adminBack);
-        assertThat(adminBack.getTeamProUser()).isEqualTo(teamProUser);
-
-        teamProUser.admin(null);
-        assertThat(teamProUser.getAdmin()).isNull();
-        assertThat(adminBack.getTeamProUser()).isNull();
     }
 }
