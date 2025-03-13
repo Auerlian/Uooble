@@ -1,33 +1,16 @@
-<!-- Tab Bar & Bar Chart -->
-<div class="tab-bar">
-  <button (click)="onTabChange('Days')" [class.active]="selectedTab === 'Days'">Days</button>
-  <button (click)="onTabChange('Weeks')" [class.active]="selectedTab === 'Weeks'">Weeks</button>
-  <button (click)="onTabChange('Months')" [class.active]="selectedTab === 'Months'">Months</button>
+<!-- Bar chart: full width on top -->
+<div class="chart-container">
+  <div echarts [options]="chartOptionBar" style="width: 100%; height: 350px"></div>
 </div>
 
-<div id="barChart">
-  <highcharts-chart
-    [Highcharts]="Highcharts"
-    [options]="chartOptionsBar"
-    style="width: 100%; height: 350px; display: block"
-  ></highcharts-chart>
-</div>
-
-<!-- Split area for text and distribution chart -->
+<!-- Next row: average time on the left, line chart on the right -->
 <div class="split-container">
-  <!-- Left Side: Text -->
   <div class="text-container">
-    <h2>Users stay for an average of</h2>
+    <h1>Average Page Time</h1>
     <h1>{{ averageTime }}</h1>
-    <h2>{{ timeUnit }}</h2>
+    <h1>{{ timeUnit }}</h1>
   </div>
-
-  <!-- Right Side: Distribution Line Chart -->
   <div class="chart-container">
-    <highcharts-chart
-      [Highcharts]="Highcharts"
-      [options]="chartOptionsLine"
-      style="width: 100%; height: 350px; display: block"
-    ></highcharts-chart>
+    <div echarts [options]="chartOptionLine" style="width: 100%; height: 350px"></div>
   </div>
 </div>
