@@ -85,6 +85,8 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/events")).permitAll()
                     // Allow public access for accessibility
                     .requestMatchers(mvc.pattern("/api/accessibility")).permitAll()
+                    // Allow public access for search engine
+                    .requestMatchers(mvc.pattern("/api/search-engines")).permitAll()
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/api/**")).authenticated()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
