@@ -1,8 +1,7 @@
-<div *ngIf="societyRef as society" class="society-page">
+<div *ngIf="society() as society" class="society-page">
   <!-- Header -->
   <header>
     <div class="header-left">
-      <!-- Dynamically load society logo if available -->
       <img
         *ngIf="society.logo"
         [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
@@ -11,14 +10,12 @@
       />
     </div>
     <div class="header-center">
-      <!-- Breadcrumb using routerLink for navigation -->
       <nav class="breadcrumb">
         <a routerLink="/">Home</a> &gt; <a routerLink="/societies">Societies</a> &gt;
         <span>{{ society.title }}</span>
       </nav>
     </div>
     <div class="header-right">
-      <!-- Membership buttons (adjust logic as needed) -->
       <div id="no-membership" class="no-membership">
         <button id="membership-btn" class="membership-btn">Get Membership</button>
       </div>
@@ -32,9 +29,9 @@
   <!-- Main Navigation -->
   <nav class="main-nav">
     <ul>
-      <li><a href="javascript:void(0)" id="nav-info">Society Info</a></li>
-      <li><a href="javascript:void(0)" id="nav-calendar">Calendar</a></li>
-      <li><a href="javascript:void(0)" id="nav-reviews">Reviews</a></li>
+      <li><a (click)="setActiveSection('info')" [class.active]="activeSection === 'info'">Society Info</a></li>
+      <li><a (click)="setActiveSection('calendar')" [class.active]="activeSection === 'calendar'">Calendar</a></li>
+      <li><a (click)="setActiveSection('reviews')" [class.active]="activeSection === 'reviews'">Reviews</a></li>
       <li><a class="member-tabs">Events</a></li>
       <li><a class="member-tabs">Admin</a></li>
       <li><a class="member-tabs">Analytics</a></li>
@@ -43,7 +40,7 @@
   </nav>
 
   <!-- Society Info Section -->
-  <section id="info-section" class="flex-section">
+  <section id="info-section" class="flex-section" *ngIf="activeSection === 'info'">
     <div class="content-left">
       <h1>{{ society.title }}</h1>
       <h2>{{ society.tagline }}</h2>
@@ -53,7 +50,7 @@
         <strong>Website:</strong>
         <a [href]="society.website" target="_blank">{{ society.website }}</a>
       </p>
-      <!-- Additional Membership Information -->
+
       <h2>Membership</h2>
       <p>
         <strong>Standard</strong> – Get this one if you're a registered student. <br /><br />
@@ -71,16 +68,13 @@
     <div class="content-right">
       <h2>Connect with us</h2>
       <ul class="social-links">
-        <!-- Loop through social media profiles if available -->
         <li *ngFor="let profile of society.socialMediaProfiles">
           <a [href]="profile.url" target="_blank">
-            <!-- Assume getIcon() returns the correct icon URL based on the platform -->
             <img [src]="getIcon(profile.type)" alt="{{ profile.type }} icon" />
             <span>{{ profile.type }}</span>
           </a>
         </li>
-        <!-- Fallback static links (optional) -->
-        <li *ngIf="!society.socialMediaProfiles || society.socialMediaProfiles.length === 0">
+        <li *ngIf="!society.socialMediaProfiles?.length">
           <a href="https://cssbham.com" target="_blank">
             <img src="assets/img/logo.png" alt="Website" />
             <span>Website</span>
@@ -91,23 +85,22 @@
   </section>
 
   <!-- Calendar Section -->
-  <section id="calendar-section" class="hidden">
+  <section id="calendar-section" *ngIf="activeSection === 'calendar'">
     <nav class="calendar-views">
       <a href="javascript:void(0)" id="view-day">Day</a>
       <a href="javascript:void(0)" id="view-week">Week</a>
       <a href="javascript:void(0)" id="view-month" class="active">Month</a>
     </nav>
-    <div id="calendar"></div>
+    <full-calendar [options]="calendarOptions"></full-calendar>
   </section>
 
   <!-- Reviews Section -->
-  <section id="reviews-section" class="hidden reviews-section">
+  <section id="reviews-section" class="reviews-section" *ngIf="activeSection === 'reviews'">
     <div class="reviews-header">
       <h1>
         <span id="total-reviews">{{ society.societyFeedbacks?.length || 0 }}</span> Ratings
       </h1>
       <div class="average-rating-display">
-        <!-- You might calculate the average rating in your component -->
         <span id="avg-score">{{ getAverageRating(society.societyFeedbacks) }}</span>
         <div id="avg-stars" class="stars"></div>
       </div>
@@ -128,7 +121,6 @@
         </div>
       </div>
       <div id="reviews-list" class="reviews-list">
-        <!-- Render each review dynamically -->
         <div *ngFor="let review of society.societyFeedbacks" class="review">
           <p>
             {{ review.comment }} - <strong>{{ review.rating }}</strong>

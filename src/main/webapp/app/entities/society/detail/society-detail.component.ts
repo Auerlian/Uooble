@@ -6,16 +6,40 @@ import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'ap
 import { DataUtils } from 'app/core/util/data-util.service';
 import { ISociety } from '../society.model';
 
+import { FullCalendarModule } from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import { CalendarOptions } from '@fullcalendar/core';
+
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  imports: [SharedModule, RouterModule],
+  styleUrls: ['./society-detail.component.scss'],
+  imports: [SharedModule, RouterModule, FullCalendarModule],
 })
 export class SocietyDetailComponent {
+  calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
+  calendarEvents = [];
+
+  calendarOptions: CalendarOptions = {
+    initialView: 'dayGridMonth',
+    plugins: [dayGridPlugin],
+    events: [
+      { title: 'Welcome Fair', date: '2025-03-21' },
+      { title: 'Hackathon', date: '2025-03-25' },
+    ],
+  };
+
+  activeSection = 'info';
+
   society = input<ISociety | null>(null);
-  societyRef: any;
   protected dataUtils = inject(DataUtils);
+
+  setActiveSection(section: string): void {
+    this.activeSection = section;
+  }
 
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);
@@ -56,7 +80,7 @@ export class SocietyDetailComponent {
    * Calculates and returns the average rating.
    * Expects an array of feedback objects with a 'rating' property.
    */
-  getAverageRating(feedbacks: any[] | undefined): number {
+  getAverageRating(feedbacks: any[] | null | undefined): number {
     if (!feedbacks || feedbacks.length === 0) {
       return 0;
     }
