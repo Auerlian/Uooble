@@ -1,0 +1,153 @@
+#info-section h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+#info-section p {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.admin-only {
+  background-color: #ffa502;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.admin-only:hover {
+  background-color: #ff9f1a;
+}
+
+.social-links {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.social-links li {
+  list-style: none;
+}
+
+.social-links li a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.4rem;
+  border: 2px solid #000;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  width: 200px;
+}
+
+.social-links li a:hover {
+  background-color: #000;
+  color: #fff;
+}
+
+.social-links li a img {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+#calendar {
+  margin-top: 1rem;
+  max-width: 800px;
+  margin-right: auto;
+}
+
+#reviews-section h1 {
+  color: #000;
+  font-size: 2rem;
+  text-decoration: underline;
+}
+
+#average-rating {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.review-form {
+  margin: 1.5rem 0;
+}
+
+#rateYo {
+  margin-bottom: 1rem;
+}
+
+#review-text {
+  width: 100%;
+  height: 100px;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  resize: vertical;
+  font-size: 1rem;
+  font-family: inherit;
+  margin-bottom: 1rem;
+}
+
+#submit-review {
+  background-color: #06f;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+#submit-review:hover {
+  background-color: #f39c12;
+}
+
+#reviews-list .single-review {
+  border: 1px solid #e0e0e0;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+#reviews-list .single-review p {
+  margin-bottom: 0.5rem;
+}
+
+.calendar-views {
+  margin-bottom: 1rem;
+}
+
+.calendar-views a {
+  display: inline-block;
+  padding: 0 1rem;
+  color: #aaa;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+  border-bottom: 3px solid #aaa;
+  margin-right: 16px;
+}
+
+.calendar-views a:hover,
+.calendar-views a.active {
+  color: #ff4757;
+  border-bottom: 3px solid #ff4757;
+}
