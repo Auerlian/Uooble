@@ -76,6 +76,15 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/activate")).permitAll()
                     .requestMatchers(mvc.pattern("/api/account/reset-password/init")).permitAll()
                     .requestMatchers(mvc.pattern("/api/account/reset-password/finish")).permitAll()
+                    // Allow public access for user-preferences
+                    .requestMatchers(mvc.pattern("/api/user-preferences")).permitAll()
+                    // Allow public access for societies
+                    .requestMatchers(mvc.pattern("/api/societies")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/societies/*")).permitAll()
+                    // Allow public access for events
+                    .requestMatchers(mvc.pattern("/api/events")).permitAll()
+                    // Allow public access for accessibility
+                    .requestMatchers(mvc.pattern("/api/accessibility")).permitAll()
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/api/**")).authenticated()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
