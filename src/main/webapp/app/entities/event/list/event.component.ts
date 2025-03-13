@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, inject } from '@angular/core';
+import { Component, NgZone, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
 import { Observable, Subscription, combineLatest, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -31,6 +31,7 @@ import { EventDeleteDialogComponent } from '../delete/event-delete-dialog.compon
 export class EventComponent implements OnInit {
   subscription: Subscription | null = null;
   events?: IEvent[];
+  selectedEvent?: IEvent;
   isLoading = false;
 
   sortState = sortStateSignal({});
@@ -42,6 +43,7 @@ export class EventComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+  protected changeDetectorRef = inject(ChangeDetectorRef);
 
   trackId = (item: IEvent): number => this.eventService.getEventIdentifier(item);
 
@@ -88,6 +90,20 @@ export class EventComponent implements OnInit {
 
   navigateToWithComponentValues(event: SortState): void {
     this.handleNavigation(event);
+  }
+
+  changeSelectedEvent(event: IEvent): void {
+    this.selectedEvent = event;
+    this.changeDetectorRef.detectChanges(); // Manually trigger change detection
+  }
+
+  clearSelectedEvent(): void {
+    this.selectedEvent = undefined;
+    this.changeDetectorRef.detectChanges(); // Manually trigger change detection
+  }
+
+  getEventPosterUrl(base64String: string): string {
+    return `data:image/jpeg;base64,${base64String}`;
   }
 
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
