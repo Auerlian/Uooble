@@ -29,8 +29,8 @@
     </div>
     <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a class="nav-link" style="color: black" routerLink="/accessibility/1001/view" (click)="collapseNavbar()">
+        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" routerLink="/accessibility/1101/view">
+          <a class="nav-link" style="color: black" (click)="collapseNavbar()">
             <span>
               <fa-icon icon="wrench"></fa-icon>
               <span>Settings</span>
@@ -203,7 +203,7 @@
               <li>
                 <a
                   class="dropdown-item"
-                  routerLink="/accessibility"
+                  routerLink="/accessibility/1101/view"
                   routerLinkActive="active"
                   [routerLinkActiveOptions]="{ exact: true }"
                   (click)="collapseNavbar()"
