@@ -30,7 +30,7 @@
     <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-          <a class="nav-link" style="color: black" routerLink="/" (click)="collapseNavbar()">
+          <a class="nav-link" style="color: black" routerLink="/accessibility/1/view" (click)="collapseNavbar()">
             <span>
               <fa-icon icon="wrench"></fa-icon>
               <span>Settings</span>
@@ -266,7 +266,6 @@
         }
         @if (account() !== null) {
           @let accountRef = account();
-
           <li
             *jhiHasAnyAuthority="'ROLE_ADMIN'"
             ngbDropdown
@@ -293,7 +292,7 @@
               <li>
                 <a
                   class="dropdown-item"
-                  routerLink="/authority"
+                  routerLink="/team-pro-user"
                   routerLinkActive="active"
                   [routerLinkActiveOptions]="{ exact: true }"
                   (click)="collapseNavbar()"
@@ -384,7 +383,7 @@
                   <a
                     class="dropdown-item"
                     style="color: black"
-                    routerLink="/home"
+                    routerLink="/accessibility/1/view"
                     routerLinkActive="active"
                     (click)="collapseNavbar()"
                     data-cy="passwordItem"
@@ -393,30 +392,17 @@
                     <span>Accessibility</span>
                   </a>
                 </li>
-                <li>
+                <li *jhiHasAnyAuthority="'ROLE_ADMIN'">
                   <a
                     class="dropdown-item"
                     style="color: black"
-                    routerLink="/home"
+                    routerLink="/team-pro-user"
                     routerLinkActive="active"
                     (click)="collapseNavbar()"
                     data-cy="passwordItem"
                   >
                     <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
                     <span>Admin</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    class="dropdown-item"
-                    style="color: black"
-                    routerLink="/home"
-                    routerLinkActive="active"
-                    (click)="collapseNavbar()"
-                    data-cy="passwordItem"
-                  >
-                    <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
-                    <span>Analytics</span>
                   </a>
                 </li>
                 <li>
