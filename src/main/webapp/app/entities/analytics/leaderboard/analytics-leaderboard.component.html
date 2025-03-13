@@ -55,9 +55,9 @@
     </table>
   </div>
 
-  <!-- Right Side: Pie Chart -->
+  <!-- Right Side: Pie Chart (ECharts) -->
   <div class="pie-chart-container">
-    <highcharts-chart [Highcharts]="Highcharts" [options]="pieChartOptions" style="width: 100%; height: 350px; display: block">
-    </highcharts-chart>
+    <!-- Instead of <highcharts-chart>, we use the ngx-echarts directive -->
+    <div echarts [options]="chartOptionPie" style="width: 100%; height: 350px"></div>
   </div>
 </div>
