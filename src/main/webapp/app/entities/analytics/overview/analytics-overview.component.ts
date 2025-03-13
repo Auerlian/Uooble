@@ -29,6 +29,7 @@ export class AnalyticsOverviewComponent {
 
   // Bar chart option (initialized with "Days")
   public chartOptionBar: EChartsOption = {
+    color: ['#008ffb'],
     title: { text: 'Views Over Time' },
     tooltip: { trigger: 'axis' },
     xAxis: {
@@ -49,6 +50,7 @@ export class AnalyticsOverviewComponent {
 
   // Line chart option (dummy data)
   public chartOptionLine: EChartsOption = {
+    color: ['#008ffb'],
     title: { text: 'Distribution of Time on Pages' },
     tooltip: { trigger: 'axis' },
     xAxis: {
