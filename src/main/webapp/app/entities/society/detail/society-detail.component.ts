@@ -12,12 +12,14 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { CalendarOptions } from '@fullcalendar/core';
 
+import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
+
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
   styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
-  imports: [SharedModule, RouterModule, FullCalendarModule],
+  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent],
 })
 export class SocietyDetailComponent {
   calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
