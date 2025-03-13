@@ -1,219 +1,80 @@
-<div>
-  <h2 id="page-heading" data-cy="SocietyHeading">
-    <span>Societies</span>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 id="page-heading" data-cy="SocietyHeading">
+          <span>Societies</span>
+        </h2>
+        <div class="d-flex">
+          <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+            <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+            <span>Refresh list</span>
+          </button>
+          <button
+            id="jh-create-entity"
+            data-cy="entityCreateButton"
+            class="btn btn-primary jh-create-entity create-society"
+            [routerLink]="['/society/new']"
+          >
+            <fa-icon icon="plus"></fa-icon>
+            <span>Create a new Society</span>
+          </button>
+        </div>
+      </div>
 
-    <div class="d-flex justify-content-end">
-      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        <span>Refresh list</span>
-      </button>
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
 
-      <button
-        id="jh-create-entity"
-        data-cy="entityCreateButton"
-        class="btn btn-primary jh-create-entity create-society"
-        [routerLink]="['/society/new']"
-      >
-        <fa-icon icon="plus"></fa-icon>
-        <span>Create a new Society</span>
-      </button>
-    </div>
-  </h2>
+      <div class="row">
+        <div class="col-md-8" style="width: 100%">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex">
+              <input type="text" placeholder="Society Name" class="form-control me-2" />
+              <input type="date" class="form-control" />
+            </div>
+          </div>
 
-  <jhi-alert-error></jhi-alert-error>
-
-  <jhi-alert></jhi-alert>
-
-  @if (societies?.length === 0) {
-    <div class="alert alert-warning" id="no-result">
-      <span>No Societies found</span>
-    </div>
-  }
-
-  @if (societies && societies.length > 0) {
-    <div class="table-responsive table-entities" id="entities">
-      <table class="table table-striped" aria-describedby="page-heading">
-        <thead>
-          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
-            <th scope="col" jhiSortBy="id">
-              <div class="d-flex">
-                <span>ID</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="title">
-              <div class="d-flex">
-                <span>Title</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="tagline">
-              <div class="d-flex">
-                <span>Tagline</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="description">
-              <div class="d-flex">
-                <span>Description</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="email">
-              <div class="d-flex">
-                <span>Email</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="logo">
-              <div class="d-flex">
-                <span>Logo</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="societyPicture">
-              <div class="d-flex">
-                <span>Society Picture</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="searchInfo">
-              <div class="d-flex">
-                <span>Search Info</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="website">
-              <div class="d-flex">
-                <span>Website</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="active">
-              <div class="d-flex">
-                <span>Active</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="ratingAverage">
-              <div class="d-flex">
-                <span>Rating Average</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="category">
-              <div class="d-flex">
-                <span>Category</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="keywords">
-              <div class="d-flex">
-                <span>Keywords</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="tags.id">
-              <div class="d-flex">
-                <span>Tags</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (society of societies; track trackId(society)) {
-            <tr data-cy="entityTable">
-              <td>
-                <a [routerLink]="['/society', society.id, 'view']">{{ society.id }}</a>
-              </td>
-              <td>{{ society.title }}</td>
-              <td>{{ society.tagline }}</td>
-              <td>{{ society.description }}</td>
-              <td>{{ society.email }}</td>
-              <td>
-                @if (society.logo) {
-                  <a (click)="openFile(society.logo, society.logoContentType)">
-                    <img [src]="'data:' + society.logoContentType + ';base64,' + society.logo" style="max-height: 30px" alt="society" />
-                  </a>
-                  <span>{{ society.logoContentType }}, {{ byteSize(society.logo) }}</span>
-                }
-              </td>
-              <td>
-                @if (society.societyPicture) {
-                  <a (click)="openFile(society.societyPicture, society.societyPictureContentType)">
-                    <img
-                      [src]="'data:' + society.societyPictureContentType + ';base64,' + society.societyPicture"
-                      style="max-height: 30px"
-                      alt="society"
-                    />
-                  </a>
-                  <span>{{ society.societyPictureContentType }}, {{ byteSize(society.societyPicture) }}</span>
-                }
-              </td>
-              <td>{{ society.searchInfo }}</td>
-              <td>{{ society.website }}</td>
-              <td>{{ society.active }}</td>
-              <td>{{ society.ratingAverage }}</td>
-              <td>
-                {{
-                  {
-                    null: '',
-                    ACADEMIC: 'ACADEMIC',
-                    SPORTS: 'SPORTS',
-                    HOBBY: 'HOBBY',
-                    POLITICAL: 'POLITICAL',
-                    CAREER: 'CAREER',
-                    IDENTITY: 'IDENTITY',
-                    OTHER: 'OTHER',
-                  }[society.category ?? 'null']
-                }}
-              </td>
-              <td>{{ society.keywords }}</td>
-              <td>
-                @for (tags of society.tags; track $index; let last = $last) {
-                  <span>
-                    <a class="form-control-static" [routerLink]="['/tag', tags.id, 'view']">{{ tags.id }}</a
-                    >{{ last ? '' : ', ' }}
-                  </span>
-                }
-              </td>
-              <td class="text-end">
-                <div class="btn-group">
-                  <a [routerLink]="['/society', society.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
-                    <fa-icon icon="eye"></fa-icon>
-                    <span class="d-none d-md-inline">View</span>
-                  </a>
-
-                  <a [routerLink]="['/society', society.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
-                    <fa-icon icon="pencil-alt"></fa-icon>
-                    <span class="d-none d-md-inline">Edit</span>
-                  </a>
-
-                  <button type="submit" (click)="delete(society)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
-                    <fa-icon icon="times"></fa-icon>
-                    <span class="d-none d-md-inline">Delete</span>
-                  </button>
+          <div class="card" style="width: 100%">
+            <div class="card-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <span>Societies</span>
+                <div class="d-flex">
+                  <button class="btn btn-light me-2"><fa-icon icon="filter"></fa-icon></button>
+                  <button class="btn btn-light"><fa-icon icon="calendar"></fa-icon></button>
                 </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+              </div>
+            </div>
+            <div class="card-body">
+              @if (societies?.length === 0) {
+                <div class="alert alert-warning" id="no-result">
+                  <span>No Socieites found</span>
+                </div>
+              }
+              @if (societies && societies.length > 0) {
+                <div class="list-group">
+                  @for (society of societies; track trackId(society)) {
+                    <a class="list-group-item list-group-item-action" [routerLink]="['/society', society.id, 'view']">
+                      <div class="d-flex w-100">
+                        <img
+                          *ngIf="society.societyPicture"
+                          [src]="getSocietyPosterUrl(society.societyPicture)"
+                          alt="Society Poster"
+                          class="img-fluid"
+                          style="width: auto; max-height: 128px"
+                        />
+                        <div class="d-flex flex-column justify-content-center">
+                          <h5 class="mb-1" style="font-size: 30px">{{ society.title }}</h5>
+                          <h5 class="mb-1">{{ society.tagline }}</h5>
+                        </div>
+                      </div>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  }
+  </div>
 </div>

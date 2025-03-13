@@ -66,6 +66,10 @@ export class SocietyComponent implements OnInit {
     return this.dataUtils.openFile(base64String, contentType);
   }
 
+  getSocietyPosterUrl(base64String: string): string {
+    return `data:image/jpeg;base64,${base64String}`;
+  }
+
   delete(society: ISociety): void {
     const modalRef = this.modalService.open(SocietyDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.society = society;
