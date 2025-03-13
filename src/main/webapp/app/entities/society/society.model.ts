@@ -1,6 +1,16 @@
 import { ITag } from 'app/entities/tag/tag.model';
 import { SocietyCategory } from 'app/entities/enumerations/society-category.model';
 
+export interface ISocialProfile {
+  type: string;
+  url: string;
+}
+
+export interface ISocietyFeedback {
+  rating: number;
+  comment: string;
+}
+
 export interface ISociety {
   id: number;
   title?: string | null;
@@ -18,6 +28,9 @@ export interface ISociety {
   category?: keyof typeof SocietyCategory | null;
   keywords?: string | null;
   tags?: ITag[] | null;
+
+  socialMediaProfiles?: ISocialProfile[] | null;
+  societyFeedbacks?: ISocietyFeedback[] | null;
 }
 
 export type NewSociety = Omit<ISociety, 'id'> & { id: null };
