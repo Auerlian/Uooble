@@ -16,7 +16,7 @@ import { CalendarOptions } from '@fullcalendar/core';
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  styleUrls: ['./society-detail.component.scss'],
+  styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
   imports: [SharedModule, RouterModule, FullCalendarModule],
 })
 export class SocietyDetailComponent {
