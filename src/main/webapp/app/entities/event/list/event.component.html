@@ -1,158 +1,103 @@
-<div>
-  <h2 id="page-heading" data-cy="EventHeading">
-    <span>Events</span>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 id="page-heading" data-cy="EventHeading">
+          <span>Events</span>
+        </h2>
+        <div class="d-flex">
+          <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+            <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+            <span>Refresh list</span>
+          </button>
+          <button
+            id="jh-create-entity"
+            data-cy="entityCreateButton"
+            class="btn btn-primary jh-create-entity create-event"
+            [routerLink]="['/event/new']"
+          >
+            <fa-icon icon="plus"></fa-icon>
+            <span>Create a new Event</span>
+          </button>
+        </div>
+      </div>
 
-    <div class="d-flex justify-content-end">
-      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-        <span>Refresh list</span>
-      </button>
+      <jhi-alert-error></jhi-alert-error>
+      <jhi-alert></jhi-alert>
 
-      <button
-        id="jh-create-entity"
-        data-cy="entityCreateButton"
-        class="btn btn-primary jh-create-entity create-event"
-        [routerLink]="['/event/new']"
-      >
-        <fa-icon icon="plus"></fa-icon>
-        <span>Create a new Event</span>
-      </button>
-    </div>
-  </h2>
+      <div class="row">
+        <div class="col-md-8">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>1405 Upcoming Events</h3>
+            <div class="d-flex">
+              <input type="text" placeholder="Society Name" class="form-control me-2" />
+              <input type="date" class="form-control" />
+            </div>
+          </div>
 
-  <jhi-alert-error></jhi-alert-error>
-
-  <jhi-alert></jhi-alert>
-
-  @if (events?.length === 0) {
-    <div class="alert alert-warning" id="no-result">
-      <span>No Events found</span>
-    </div>
-  }
-
-  @if (events && events.length > 0) {
-    <div class="table-responsive table-entities" id="entities">
-      <table class="table table-striped" aria-describedby="page-heading">
-        <thead>
-          <tr jhiSort [sortState]="sortState" (sortChange)="navigateToWithComponentValues($event)">
-            <th scope="col" jhiSortBy="id">
-              <div class="d-flex">
-                <span>ID</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="title">
-              <div class="d-flex">
-                <span>Title</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="description">
-              <div class="d-flex">
-                <span>Description</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="location">
-              <div class="d-flex">
-                <span>Location</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="date">
-              <div class="d-flex">
-                <span>Date</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="duration">
-              <div class="d-flex">
-                <span>Duration</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="ticketPrice">
-              <div class="d-flex">
-                <span>Ticket Price</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="eventPoster">
-              <div class="d-flex">
-                <span>Event Poster</span>
-
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col" jhiSortBy="society.id">
-              <div class="d-flex">
-                <span>Society</span>
-                <fa-icon class="p-1" icon="sort"></fa-icon>
-              </div>
-            </th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (event of events; track trackId(event)) {
-            <tr data-cy="entityTable">
-              <td>
-                <a [routerLink]="['/event', event.id, 'view']">{{ event.id }}</a>
-              </td>
-              <td>{{ event.title }}</td>
-              <td>{{ event.description }}</td>
-              <td>{{ event.location }}</td>
-              <td>{{ event.date | formatMediumDatetime }}</td>
-              <td>{{ event.duration }}</td>
-              <td>{{ event.ticketPrice }}</td>
-              <td>
-                @if (event.eventPoster) {
-                  <a (click)="openFile(event.eventPoster, event.eventPosterContentType)">
-                    <img
-                      [src]="'data:' + event.eventPosterContentType + ';base64,' + event.eventPoster"
-                      style="max-height: 30px"
-                      alt="event"
-                    />
-                  </a>
-                  <span>{{ event.eventPosterContentType }}, {{ byteSize(event.eventPoster) }}</span>
-                }
-              </td>
-              <td>
-                @if (event.society) {
-                  <div>
-                    <a [routerLink]="['/society', event.society.id, 'view']">{{ event.society.id }}</a>
-                  </div>
-                }
-              </td>
-              <td class="text-end">
-                <div class="btn-group">
-                  <a [routerLink]="['/event', event.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
-                    <fa-icon icon="eye"></fa-icon>
-                    <span class="d-none d-md-inline">View</span>
-                  </a>
-
-                  <a [routerLink]="['/event', event.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
-                    <fa-icon icon="pencil-alt"></fa-icon>
-                    <span class="d-none d-md-inline">Edit</span>
-                  </a>
-
-                  <button type="submit" (click)="delete(event)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
-                    <fa-icon icon="times"></fa-icon>
-                    <span class="d-none d-md-inline">Delete</span>
-                  </button>
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <span>Events</span>
+                <div class="d-flex">
+                  <button class="btn btn-light me-2"><fa-icon icon="filter"></fa-icon></button>
+                  <button class="btn btn-light"><fa-icon icon="calendar"></fa-icon></button>
                 </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+              </div>
+            </div>
+            <div class="card-body">
+              @if (events?.length === 0) {
+                <div class="alert alert-warning" id="no-result">
+                  <span>No Events found</span>
+                </div>
+              }
+              @if (events && events.length > 0) {
+                <div class="list-group">
+                  @for (event of events; track trackId(event)) {
+                    <a href="javascript:void(0);" class="list-group-item list-group-item-action" (click)="changeSelectedEvent(event)">
+                      <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ event.title }}</h5>
+                        <small>{{ event.ticketPrice ? '£' + event.ticketPrice : 'FREE' }}</small>
+                      </div>
+                      <small>
+                        {{ event.date | formatMediumDatetime }} - {{ event.duration }}<br />
+                        Location: {{ event.location }}
+                      </small>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="selectedEvent">
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <span>{{ selectedEvent.title }}</span>
+                <button class="btn btn-light btn-sm" (click)="clearSelectedEvent()"><fa-icon icon="times"></fa-icon></button>
+              </div>
+              <small>{{ selectedEvent.date | formatMediumDatetime }}</small>
+            </div>
+            <div class="card-body">
+              <div class="text-center">
+                <img
+                  *ngIf="selectedEvent.eventPoster"
+                  [src]="getEventPosterUrl(selectedEvent.eventPoster)"
+                  alt="Event Poster"
+                  class="img-fluid"
+                />
+                <fa-icon *ngIf="!selectedEvent.eventPoster" icon="image" size="5x"></fa-icon>
+                <p *ngIf="!selectedEvent.eventPoster" class="mt-2">No Image Available</p>
+              </div>
+              <p>Location: {{ selectedEvent.location }}</p>
+              <p>Ticket Price: {{ selectedEvent.ticketPrice ? '£' + selectedEvent.ticketPrice : 'FREE' }}</p>
+              <p>Event Description: {{ selectedEvent.description }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  }
+  </div>
 </div>
