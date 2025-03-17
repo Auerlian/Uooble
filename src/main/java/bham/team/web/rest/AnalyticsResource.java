@@ -1,7 +1,15 @@
 package bham.team.web.rest;
 
+import bham.team.domain.Page;
+import bham.team.domain.Session;
+import bham.team.repository.PageRepository;
+import bham.team.repository.SessionRepository;
+import bham.team.repository.TeamProUserRepository;
+import bham.team.security.SecurityUtils;
 import bham.team.service.AnalyticsService;
 import bham.team.service.dto.AnalyticsDTO;
+import bham.team.service.dto.SessionTrackingDTO;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -22,8 +30,20 @@ public class AnalyticsResource {
 
     private final AnalyticsService analyticsService;
 
-    public AnalyticsResource(AnalyticsService analyticsService) {
+    private final SessionRepository sessionRepository;
+    private final PageRepository pageRepository;
+    private final TeamProUserRepository teamProUserRepository;
+
+    public AnalyticsResource(
+        AnalyticsService analyticsService,
+        SessionRepository sessionRepository,
+        PageRepository pageRepository,
+        TeamProUserRepository teamProUserRepository
+    ) {
         this.analyticsService = analyticsService;
+        this.sessionRepository = sessionRepository;
+        this.pageRepository = pageRepository;
+        this.teamProUserRepository = teamProUserRepository;
     }
 
     /**
@@ -49,5 +69,38 @@ public class AnalyticsResource {
         LOG.debug("REST request to get Analytics : {}", id);
         Optional<AnalyticsDTO> analyticsDTO = analyticsService.findOne(id);
         return ResponseUtil.wrapOrNotFound(analyticsDTO);
+    }
+
+    @PostMapping("/session-track")
+    public ResponseEntity<Void> trackSession(@RequestBody SessionTrackingDTO dto, HttpServletRequest request) {
+        LOG.debug("Tracking session for page ID: {}", dto.getPageId());
+
+        Optional<Page> pageOpt = pageRepository.findById(dto.getPageId());
+        if (pageOpt.isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        Page page = pageOpt.get();
+
+        Session session = new Session();
+        session.setStartTime(dto.getStartTime());
+        session.setEndTime(dto.getEndTime());
+        session.setBrowser(dto.getBrowser());
+        session.setDeviceType(dto.getDeviceType());
+        session.setIpAddress(getClientIp(request));
+        session.setPage(page);
+
+        // Optional: Associate user if logged in
+        // SecurityUtils.getCurrentUserLogin().ifPresent(username -> {
+        //     teamProUserRepository.findByUsername(username).ifPresent(session::setUser);
+        // });
+
+        sessionRepository.save(session);
+        return ResponseEntity.ok().build();
+    }
+
+    private String getClientIp(HttpServletRequest request) {
+        String xfHeader = request.getHeader("X-Forwarded-For");
+        return xfHeader == null ? request.getRemoteAddr() : xfHeader.split(",")[0];
     }
 }

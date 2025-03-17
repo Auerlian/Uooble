@@ -34,6 +34,10 @@ export class AnalyticsService {
     return o1 && o2 ? this.getAnalyticsIdentifier(o1) === this.getAnalyticsIdentifier(o2) : o1 === o2;
   }
 
+  recordSession(sessionData: any): Observable<any> {
+    return this.http.post('api/analytics/session-track', sessionData);
+  }
+
   addAnalyticsToCollectionIfMissing<Type extends Pick<IAnalytics, 'id'>>(
     analyticsCollection: Type[],
     ...analyticsToCheck: (Type | null | undefined)[]

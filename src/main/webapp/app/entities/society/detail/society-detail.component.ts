@@ -12,6 +12,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { CalendarOptions } from '@fullcalendar/core';
 
+import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
 import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
 
 @Component({
@@ -19,7 +20,7 @@ import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.comp
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
   styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
-  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent],
+  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent, AnalyticsTrackerWrapperComponent],
 })
 export class SocietyDetailComponent {
   calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
