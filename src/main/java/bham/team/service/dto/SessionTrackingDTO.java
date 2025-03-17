@@ -9,9 +9,7 @@ public class SessionTrackingDTO {
     private Instant endTime;
     private String browser;
     private DeviceType deviceType;
-    private String pageURL;
-    private String pageTitle;
-    private Long societyId;
+    private Long pageId;
 
     public Instant getStartTime() {
         return startTime;
@@ -45,27 +43,11 @@ public class SessionTrackingDTO {
         this.deviceType = deviceType;
     }
 
-    public String getPageURL() {
-        return pageURL;
+    public Long getPageId() {
+        return pageId;
     }
 
-    public void setPageURL(String pageURL) {
-        this.pageURL = pageURL;
-    }
-
-    public String getPageTitle() {
-        return pageTitle;
-    }
-
-    public void setPageTitle(String pageTitle) {
-        this.pageTitle = pageTitle;
-    }
-
-    public Long getSocietyId() {
-        return societyId;
-    }
-
-    public void setSocietyId(Long societyId) {
-        this.societyId = societyId;
+    public void setPageId(Long pageId) {
+        this.pageId = pageId;
     }
 }
