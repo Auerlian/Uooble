@@ -73,17 +73,14 @@ public class AnalyticsResource {
 
     @PostMapping("/session-track")
     public ResponseEntity<Void> trackSession(@RequestBody SessionTrackingDTO dto, HttpServletRequest request) {
-        LOG.debug("Tracking session for page: {}", dto.getPageURL());
+        LOG.debug("Tracking session for page ID: {}", dto.getPageId());
 
-        // Create or find the Page
-        Page page = pageRepository
-            .findByPageURL(dto.getPageURL())
-            .orElseGet(() -> {
-                Page newPage = new Page();
-                newPage.setPageURL(dto.getPageURL());
-                newPage.setTitle(dto.getPageTitle());
-                return pageRepository.save(newPage);
-            });
+        Optional<Page> pageOpt = pageRepository.findById(dto.getPageId());
+        if (pageOpt.isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        Page page = pageOpt.get();
 
         Session session = new Session();
         session.setStartTime(dto.getStartTime());
