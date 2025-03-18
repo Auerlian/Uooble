@@ -81,7 +81,7 @@ export class AccessibilityService {
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private currentTheme: string = 'light-theme'; // Default theme
+  private currentTheme = 'light-theme'; // Default theme
 
   setTheme(theme: string): void {
     this.currentTheme = theme;
