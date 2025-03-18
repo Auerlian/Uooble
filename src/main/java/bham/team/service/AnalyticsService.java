@@ -11,6 +11,8 @@ import bham.team.service.dto.SocietyAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeBin;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeSeriesPoint;
 import bham.team.service.mapper.AnalyticsMapper;
+import java.sql.Time;
+import java.time.Instant;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -125,23 +127,106 @@ public class AnalyticsService {
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastDays(List<Session> sessions, int days) {
+        // get the start of today
+        Instant today = Instant.now();
+        today = today.truncatedTo(java.time.temporal.ChronoUnit.DAYS);
+
+        TimeSeriesPoint[] points = new TimeSeriesPoint[days];
+
         // iterate through the sessions. If in the last `days` days, increment the count
-        return null;
+        for (Session session : sessions) {
+            Instant start = session.getStartTime();
+            if (today.toEpochMilli() - start.toEpochMilli() < days * 24 * 60 * 60 * 1000) {
+                int index = (int) ((today.toEpochMilli() - start.toEpochMilli()) / (24 * 60 * 60 * 1000));
+                if (index >= 0 && index < days) {
+                    if (points[index] == null) {
+                        points[index] = new TimeSeriesPoint(start.toString(), 1);
+                    } else {
+                        points[index].setCount(points[index].getCount() + 1);
+                    }
+                }
+            }
+        }
+        return List.of(points);
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastWeeks(List<Session> sessions, int weeks) {
-        return null;
+        Instant today = Instant.now();
+        today = today.truncatedTo(java.time.temporal.ChronoUnit.DAYS);
+
+        TimeSeriesPoint[] points = new TimeSeriesPoint[weeks];
+
+        for (Session session : sessions) {
+            Instant start = session.getStartTime();
+            if (today.toEpochMilli() - start.toEpochMilli() < weeks * 7 * 24 * 60 * 60 * 1000) {
+                int index = (int) ((today.toEpochMilli() - start.toEpochMilli()) / (7 * 24 * 60 * 60 * 1000));
+                if (index >= 0 && index < weeks) {
+                    if (points[index] == null) {
+                        points[index] = new TimeSeriesPoint(start.toString(), 1);
+                    } else {
+                        points[index].setCount(points[index].getCount() + 1);
+                    }
+                }
+            }
+        }
+        return List.of(points);
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastMonths(List<Session> sessions, int months) {
-        return null;
+        Instant today = Instant.now();
+        today = today.truncatedTo(java.time.temporal.ChronoUnit.DAYS);
+
+        TimeSeriesPoint[] points = new TimeSeriesPoint[months];
+
+        for (Session session : sessions) {
+            Instant start = session.getStartTime();
+            if (today.toEpochMilli() - start.toEpochMilli() < months * 30 * 24 * 60 * 60 * 1000) {
+                int index = (int) ((today.toEpochMilli() - start.toEpochMilli()) / (30 * 24 * 60 * 60 * 1000));
+                if (index >= 0 && index < months) {
+                    if (points[index] == null) {
+                        points[index] = new TimeSeriesPoint(start.toString(), 1);
+                    } else {
+                        points[index].setCount(points[index].getCount() + 1);
+                    }
+                }
+            }
+        }
+        return List.of(points);
     }
 
     private double calculateAverageSessionDuration(List<Session> sessions) {
-        return 0;
+        double totalDuration = 0;
+        for (Session session : sessions) {
+            totalDuration += session.getEndTime().toEpochMilli() - session.getStartTime().toEpochMilli();
+        }
+        return totalDuration / sessions.size();
     }
 
     private List<TimeBin> calculateTimeBins(List<Session> sessions, int numBins) {
-        return null;
+        long minDuration = Long.MAX_VALUE;
+        long maxDuration = Long.MIN_VALUE;
+
+        for (Session session : sessions) {
+            long duration = session.getEndTime().toEpochMilli() - session.getStartTime().toEpochMilli();
+            minDuration = Math.min(minDuration, duration);
+            maxDuration = Math.max(maxDuration, duration);
+        }
+
+        long binSize = (maxDuration - minDuration) / numBins;
+
+        TimeBin[] bins = new TimeBin[numBins];
+
+        for (Session session : sessions) {
+            long duration = session.getEndTime().toEpochMilli() - session.getStartTime().toEpochMilli();
+            int index = (int) ((duration - minDuration) / binSize);
+            if (index >= 0 && index < numBins) {
+                if (bins[index] == null) {
+                    bins[index] = new TimeBin(minDuration + index * binSize, minDuration + (index + 1) * binSize, 1);
+                } else {
+                    bins[index].setCount(bins[index].getCount() + 1);
+                }
+            }
+        }
+        return List.of(bins);
     }
 }
