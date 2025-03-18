@@ -9,6 +9,7 @@ import bham.team.security.SecurityUtils;
 import bham.team.service.AnalyticsService;
 import bham.team.service.dto.AnalyticsDTO;
 import bham.team.service.dto.SessionTrackingDTO;
+import bham.team.service.dto.SocietyAnalyticsDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
@@ -102,5 +103,12 @@ public class AnalyticsResource {
     private String getClientIp(HttpServletRequest request) {
         String xfHeader = request.getHeader("X-Forwarded-For");
         return xfHeader == null ? request.getRemoteAddr() : xfHeader.split(",")[0];
+    }
+
+    @GetMapping("/society-statistics/{id}")
+    public ResponseEntity<SocietyAnalyticsDTO> getSocietyStatistics(@PathVariable Long id) {
+        LOG.debug("REST request to get Society statistics for society ID: {}", id);
+        SocietyAnalyticsDTO societyAnalytics = analyticsService.getSocietyAnalytics(id);
+        return ResponseEntity.ok().body(societyAnalytics);
     }
 }
