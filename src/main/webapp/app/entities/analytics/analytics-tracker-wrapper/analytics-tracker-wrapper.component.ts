@@ -10,7 +10,7 @@ import { AccountService } from 'app/core/auth/account.service';
   templateUrl: './analytics-tracker-wrapper.component.html',
 })
 export class AnalyticsTrackerWrapperComponent implements OnInit, OnDestroy {
-  @Input() pageId!: number;
+  @Input() pageId?: number;
 
   private startTime!: Date;
 
@@ -33,6 +33,8 @@ export class AnalyticsTrackerWrapperComponent implements OnInit, OnDestroy {
       deviceType: this.getDeviceType(),
       pageId: this.pageId,
     };
+
+    if (this.pageId === undefined) return;
 
     this.analyticsService.recordSession(session).subscribe();
   }
