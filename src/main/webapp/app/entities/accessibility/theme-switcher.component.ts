@@ -4,7 +4,7 @@ import { ThemeService } from './service/accessibility.service';
 @Component({
   selector: 'jhi-theme-switcher',
   template: `
-    <select (change)="onThemeChange($event.target.value)">
+    <select #themeSelect (change)="onThemeChange(themeSelect.value)">
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>
