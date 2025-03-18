@@ -78,3 +78,23 @@ export class AccessibilityService {
     return accessibilityCollection;
   }
 }
+
+@Injectable({ providedIn: 'root' })
+export class ThemeService {
+  private currentTheme: string = 'light-theme'; // Default theme
+
+  setTheme(theme: string): void {
+    this.currentTheme = theme;
+    const body = document.body;
+    body.classList.remove('light-theme', 'dark-theme'); // Remove old theme class
+    if (theme === 'dark') {
+      body.classList.add('dark-theme');
+    } else {
+      body.classList.add('light-theme');
+    }
+  }
+
+  getTheme(): string {
+    return this.currentTheme;
+  }
+}
