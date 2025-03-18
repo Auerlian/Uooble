@@ -112,3 +112,7 @@ a.hipster-link {
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
 }
+
+.page-background {
+  background-color: var(--t41-background-color);
+}
