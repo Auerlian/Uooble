@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { EChartsOption } from 'echarts';
 
 import * as echarts from 'echarts/core';
@@ -12,6 +13,25 @@ echarts.use([BarChart, LineChart, GridComponent, TitleComponent, TooltipComponen
 
 type TimeFrame = 'Days' | 'Weeks' | 'Months';
 
+interface TimeSeriesPoint {
+  label: string;
+  count: number;
+}
+
+interface TimeBin {
+  rangeStart: number;
+  rangeEnd: number;
+  count: number;
+}
+
+interface SocietyAnalyticsDTO {
+  last7DaysViews: TimeSeriesPoint[];
+  last4WeeksViews: TimeSeriesPoint[];
+  last12MonthsViews: TimeSeriesPoint[];
+  averageTimeSpentSeconds: number;
+  timeSpentDistributionBins: TimeBin[];
+}
+
 @Component({
   standalone: true,
   selector: 'jhi-analytics-overview',
@@ -20,109 +40,109 @@ type TimeFrame = 'Days' | 'Weeks' | 'Months';
   imports: [NgxEchartsDirective],
   providers: [provideEchartsCore({ echarts })],
 })
-export class AnalyticsOverviewComponent {
-  // --- Public fields (placed before private fields) ---
-  public averageTime = 5;
-  public timeUnit = 'Minutes';
+export class AnalyticsOverviewComponent implements OnInit {
+  @Input() societyId!: number;
 
+  public averageTime = 0;
+  public timeUnit = 'Seconds';
   public selectedTab: TimeFrame = 'Days';
 
-  // Bar chart option (initialized with "Days")
-  public chartOptionBar: EChartsOption = {
-    color: ['#008ffb'],
-    title: { text: 'Views Over Time' },
-    tooltip: { trigger: 'axis' },
-    xAxis: {
-      type: 'category',
-      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: 'Views',
-        type: 'bar',
-        data: [10, 20, 30, 40, 50, 60, 70],
-      },
-    ],
-  };
+  public chartOptionBar: EChartsOption = {};
+  public chartOptionLine: EChartsOption = {};
 
-  // Line chart option (dummy data)
-  public chartOptionLine: EChartsOption = {
-    color: ['#008ffb'],
-    title: { text: 'Distribution of Time on Pages' },
-    tooltip: { trigger: 'axis' },
-    xAxis: {
-      type: 'category',
-      data: ['0-1', '1-2', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9'],
-    },
-    yAxis: {
-      type: 'value',
-    },
-    series: [
-      {
-        name: 'No. People',
-        type: 'line',
-        data: [5, 15, 20, 35, 40, 30, 25, 15, 10],
-        smooth: true,
-      },
-    ],
-  };
-
-  // --- Private fields (after public fields) ---
   private dataByTimeFrame: Record<TimeFrame, { categories: string[]; series: number[] }> = {
-    Days: {
-      categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-      series: [10, 20, 30, 40, 50, 60, 70],
-    },
-    Weeks: {
-      categories: ['W/C 10/02', 'W/C 17/02', 'W/C 24/02', 'W/C 03/03'],
-      series: [100, 200, 150, 300],
-    },
-    Months: {
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      series: [400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500],
-    },
+    Days: { categories: [], series: [] },
+    Weeks: { categories: [], series: [] },
+    Months: { categories: [], series: [] },
   };
 
-  // --- Public methods (after fields) ---
+  constructor(private http: HttpClient) {}
+
+  ngOnInit(): void {
+    this.loadAnalytics();
+  }
+
   public onTabChange(tab: TimeFrame): void {
     this.selectedTab = tab;
     this.updateBarChart();
   }
 
-  // --- Private methods (last) ---
+  private loadAnalytics(): void {
+    this.http.get<SocietyAnalyticsDTO>(`/api/analytics/society-statistics/${this.societyId}`).subscribe(data => {
+      // Populate timeframes
+      this.dataByTimeFrame.Days = {
+        categories: data.last7DaysViews.map(d => d.label),
+        series: data.last7DaysViews.map(d => d.count),
+      };
+      this.dataByTimeFrame.Weeks = {
+        categories: data.last4WeeksViews.map(d => d.label),
+        series: data.last4WeeksViews.map(d => d.count),
+      };
+      this.dataByTimeFrame.Months = {
+        categories: data.last12MonthsViews.map(d => d.label),
+        series: data.last12MonthsViews.map(d => d.count),
+      };
+
+      // Convert average time to minutes if long
+      if (data.averageTimeSpentSeconds > 90) {
+        this.averageTime = Math.round(data.averageTimeSpentSeconds / 60);
+        this.timeUnit = 'Minutes';
+      } else {
+        this.averageTime = Math.round(data.averageTimeSpentSeconds);
+        this.timeUnit = 'Seconds';
+      }
+
+      // Update both charts
+      this.updateBarChart();
+      this.updateLineChart(data.timeSpentDistributionBins);
+    });
+  }
+
   private updateBarChart(): void {
     const { categories, series } = this.dataByTimeFrame[this.selectedTab];
 
-    // If xAxis is an array, use the first item; otherwise, use the object
-    let oldXAxis: any;
-    if (Array.isArray(this.chartOptionBar.xAxis)) {
-      oldXAxis = this.chartOptionBar.xAxis[0];
-    } else {
-      oldXAxis = this.chartOptionBar.xAxis;
-    }
-
-    // If series is an array, use the first item; otherwise, use the object
-    let oldSeries: any;
-    if (Array.isArray(this.chartOptionBar.series)) {
-      oldSeries = this.chartOptionBar.series[0];
-    } else {
-      oldSeries = this.chartOptionBar.series;
-    }
-
-    // Overwrite the bar chart configuration
     this.chartOptionBar = {
-      ...this.chartOptionBar,
+      color: ['#008ffb'],
+      title: { text: 'Views Over Time' },
+      tooltip: { trigger: 'axis' },
       xAxis: {
-        ...oldXAxis,
+        type: 'category',
         data: categories,
+      },
+      yAxis: {
+        type: 'value',
       },
       series: [
         {
-          ...oldSeries,
+          name: 'Views',
+          type: 'bar',
           data: series,
+        },
+      ],
+    };
+  }
+
+  private updateLineChart(bins: TimeBin[]): void {
+    const labels = bins.map(bin => `${bin.rangeStart}-${bin.rangeEnd}s`);
+    const values = bins.map(bin => bin.count);
+
+    this.chartOptionLine = {
+      color: ['#008ffb'],
+      title: { text: 'Distribution of Time on Pages' },
+      tooltip: { trigger: 'axis' },
+      xAxis: {
+        type: 'category',
+        data: labels,
+      },
+      yAxis: {
+        type: 'value',
+      },
+      series: [
+        {
+          name: 'No. People',
+          type: 'line',
+          data: values,
+          smooth: true,
         },
       ],
     };

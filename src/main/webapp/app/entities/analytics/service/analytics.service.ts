@@ -38,6 +38,10 @@ export class AnalyticsService {
     return this.http.post('api/analytics/session-track', sessionData);
   }
 
+  getSocietyStatistics(societyId: number): Observable<any> {
+    return this.http.get<any>(`${this.resourceUrl}/society-statistics/${societyId}`);
+  }
+
   addAnalyticsToCollectionIfMissing<Type extends Pick<IAnalytics, 'id'>>(
     analyticsCollection: Type[],
     ...analyticsToCheck: (Type | null | undefined)[]

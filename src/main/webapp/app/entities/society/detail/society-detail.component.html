@@ -1,6 +1,6 @@
 <!-- Hard coded the page id for now - please make this dynamic!-->
-<jhi-analytics-tracker-wrapper [pageId]="pageId">
-  <div *ngIf="society() as society" class="society-page">
+<jhi-analytics-tracker-wrapper *ngIf="society() as society" [pageId]="pageId">
+  <div class="society-page">
     <!-- Header -->
     <header>
       <div class="header-left">
@@ -133,7 +133,7 @@
     </section>
 
     <section id="analytics-section" *ngIf="activeSection === 'analytics'">
-      <jhi-analytics-page></jhi-analytics-page>
+      <jhi-analytics-page [societyId]="society.id!"></jhi-analytics-page>
     </section>
   </div>
 </jhi-analytics-tracker-wrapper>
