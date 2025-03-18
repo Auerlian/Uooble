@@ -2,57 +2,155 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Page Not Found</title>
+    <title>404 Not Found - Uooble</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="favicon.ico" />
     <style>
+      /* Reset and basic styling */
       * {
-        line-height: 1.2;
         margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        color: #333;
       }
 
-      html {
-        color: #888;
-        display: table;
-        font-family: sans-serif;
+      /* Center container */
+      .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
         height: 100%;
         text-align: center;
-        width: 100%;
+        padding: 20px;
       }
 
-      body {
-        display: table-cell;
-        vertical-align: middle;
-        margin: 2em auto;
+      /* Uooble Logo Styling with animated flicker effect */
+      .uooble-logo {
+        font-size: 4rem;
+        font-weight: bold;
+        letter-spacing: -8px;
+        margin-bottom: 20px;
       }
 
-      h1 {
-        color: #555;
-        font-size: 2em;
-        font-weight: 400;
+      .uooble-logo .letter {
+        display: inline-block;
+        animation: flicker 2s forwards;
       }
 
+      /* Final colours and staggered delays for each letter */
+      .uooble-logo .u {
+        --final-color: #4285f4;
+        animation-delay: 0s;
+      }
+      .uooble-logo .o1 {
+        --final-color: #ea4335;
+        animation-delay: 0.2s;
+      }
+      .uooble-logo .o2 {
+        --final-color: #fbbc05;
+        animation-delay: 0.4s;
+      }
+      .uooble-logo .b {
+        --final-color: #4285f4;
+        animation-delay: 0.6s;
+      }
+      .uooble-logo .l {
+        --final-color: #34a853;
+        animation-delay: 0.8s;
+      }
+      .uooble-logo .e {
+        --final-color: #ea4335;
+        animation-delay: 1s;
+      }
+
+      /* Keyframes for flicker effect */
+      @keyframes flicker {
+        0% {
+          color: #f44336;
+        }
+        10% {
+          color: #9c27b0;
+        }
+        20% {
+          color: #3f51b5;
+        }
+        30% {
+          color: #2196f3;
+        }
+        40% {
+          color: #00bcd4;
+        }
+        50% {
+          color: #009688;
+        }
+        60% {
+          color: #4caf50;
+        }
+        70% {
+          color: #ffeb3b;
+        }
+        80% {
+          color: #ff9800;
+        }
+        90% {
+          color: #e64a19;
+        }
+        100% {
+          color: var(--final-color);
+        }
+      }
+
+      /* 404 message styling */
+      h2 {
+        font-size: 2rem;
+        margin: 20px 0;
+      }
       p {
-        margin: 0 auto;
-        width: 280px;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        max-width: 400px;
       }
 
-      @media only screen and (max-width: 280px) {
-        body,
-        p {
-          width: 95%;
-        }
-
-        h1 {
-          font-size: 1.5em;
-          margin: 0 0 0.3em;
-        }
+      /* Call-to-action button styling */
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #4285f4;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+      }
+      .btn:hover {
+        background-color: #357ae8;
       }
     </style>
   </head>
   <body>
-    <h1>Page Not Found</h1>
-    <p>Sorry, but the page you were trying to view does not exist.</p>
+    <div class="container">
+      <!-- Uooble animated logo -->
+      <h1 class="uooble-logo" aria-label="Uooble">
+        <span class="letter u" aria-hidden="true">U</span>
+        <span class="letter o1" aria-hidden="true">o</span>
+        <span class="letter o2" aria-hidden="true">o</span>
+        <span class="letter b" aria-hidden="true">b</span>
+        <span class="letter l" aria-hidden="true">l</span>
+        <span class="letter e" aria-hidden="true">e</span>
+      </h1>
+      <!-- 404 Message -->
+      <h2>404 - Page Not Found</h2>
+      <p>Oops! It looks like you've wandered off the map. Our Uooble logo is busy searching, but it can't seem to find that page.</p>
+      <!-- Button to return home -->
+      <a href="/" class="btn">Return Home</a>
+    </div>
+    <!-- IE needs 512+ bytes: http://blogs.msdn.com/b/ieinternals/archive/2010/08/19/http-error-pages-in-internet-explorer.aspx -->
   </body>
 </html>
-<!-- IE needs 512+ bytes: http://blogs.msdn.com/b/ieinternals/archive/2010/08/19/http-error-pages-in-internet-explorer.aspx -->

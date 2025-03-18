@@ -15,7 +15,6 @@
     <input id="search-input" type="text" class="form-control search-input" placeholder="Search..." aria-required="true" />
   </form>
 
-  <!-- Buttons with descriptive ARIA labels and explicit types -->
   <div class="mb-5">
     <button type="button" class="btn btn-light me-2" [routerLink]="'/search-engine'" aria-label="Perform Uooble search">
       Uooble search
@@ -27,15 +26,14 @@
 
   <div class="row g-4 justify-content-center">
     <div class="col-12 col-md-4 col-lg-3">
-      <!-- Events Card: Made focusable, interactive and accessible -->
       <div
         class="card events"
         tabindex="0"
         role="button"
         aria-label="View upcoming events"
-        [routerLink]="'/events'"
-        (keydown.enter)="onCardActivate('/events')"
-        (keydown.space)="onCardActivate('/events')"
+        [routerLink]="'/event'"
+        (keydown.enter)="onCardActivate('/event')"
+        (keydown.space)="onCardActivate('/event')"
       >
         <div class="card-header">
           <h3>Upcoming Events</h3>
@@ -58,9 +56,9 @@
         tabindex="0"
         role="button"
         aria-label="View societies"
-        [routerLink]="'/societies'"
-        (keydown.enter)="onCardActivate('/societies')"
-        (keydown.space)="onCardActivate('/societies')"
+        [routerLink]="'/society'"
+        (keydown.enter)="onCardActivate('/society')"
+        (keydown.space)="onCardActivate('/society')"
       >
         <div class="card-header">
           <h3>Societies</h3>
@@ -83,9 +81,9 @@
         tabindex="0"
         role="button"
         aria-label="Take a quiz"
-        [routerLink]="'/quiz'"
-        (keydown.enter)="onCardActivate('/quiz')"
-        (keydown.space)="onCardActivate('/quiz')"
+        [routerLink]="'/user-preferences'"
+        (keydown.enter)="onCardActivate('/user-preferences')"
+        (keydown.space)="onCardActivate('/user-preferences')"
       >
         <div class="card-header">
           <h3>Take a quiz?</h3>
