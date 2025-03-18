@@ -68,7 +68,7 @@ a.hipster-link {
   left: 55px;
   font-size: 15px;
   font-weight: normal;
-  color: black;
+  color: #000000;
   letter-spacing: 2px; /* 增加字母间距 */
   display: inline-block; /* 避免文字压缩 */
   font-style: italic; /* 斜体 */
@@ -111,8 +111,4 @@ a.hipster-link {
   only screen and (-o-min-device-pixel-ratio: 2/1),
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
-}
-
-.page-background {
-  background-color: var(--t41-background-color);
 }
