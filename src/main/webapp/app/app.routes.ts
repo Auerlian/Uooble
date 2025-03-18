@@ -4,6 +4,7 @@ import { Authority } from 'app/config/authority.constants';
 
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { errorRoute } from './layouts/error/error.route';
+
 const routes: Routes = [
   {
     path: 'gdpr-policy',
@@ -13,7 +14,7 @@ const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./home/home.component'),
-    title: 'Team project 2024-2025 app',
+    title: 'Uooble, The UoB Society Search Engine',
   },
   {
     path: '',

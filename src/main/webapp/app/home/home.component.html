@@ -1,85 +1,105 @@
-<!--<div class="row">-->
-<!--  <div class="col-md-3">-->
-<!--    <span class="hipster img-fluid rounded"></span>-->
-<!--  </div>-->
+<div class="container text-center py-5">
+  <!-- Accessible logo: decorative letters are hidden; the h1 has an accessible name -->
+  <h1 class="uooble-logo mb-3" aria-label="Uooble">
+    <span class="letter u" aria-hidden="true">U</span>
+    <span class="letter o1" aria-hidden="true">o</span>
+    <span class="letter o2" aria-hidden="true">o</span>
+    <span class="letter b" aria-hidden="true">b</span>
+    <span class="letter l" aria-hidden="true">l</span>
+    <span class="letter e" aria-hidden="true">e</span>
+  </h1>
 
-<!--  <div class="col-md-9">-->
-<!--    <h1 class="display-4"><span>Welcome, Java Hipster!</span> (Teamproject 24)</h1>-->
+  <!-- Search form with an accessible label -->
+  <form class="search-bar mx-auto mb-3" role="search" aria-label="Search for societies">
+    <label for="search-input" class="visually-hidden">Search for societies</label>
+    <input id="search-input" type="text" class="form-control search-input" placeholder="Search..." aria-required="true" />
+  </form>
 
-<!--    <p class="lead">This is your homepage</p>-->
-
-<!--    <div>-->
-<!--      @if (account() !== null) {-->
-<!--        <div class="alert alert-success">-->
-<!--          @if (account(); as accountRef) {-->
-<!--            <span id="home-logged-message">You are logged in as user &quot;{{ accountRef.login }}&quot;.</span>-->
-<!--          }-->
-<!--        </div>-->
-<!--      } @else {-->
-<!--        <div class="alert alert-warning">-->
-<!--          <span>If you want to </span>-->
-<!--          <a class="alert-link" (click)="login()">sign in</a-->
-<!--          ><span-->
-<!--            >, you can try the default accounts:<br />- Administrator (login=&quot;admin&quot; and password=&quot;admin&quot;) <br />- User-->
-<!--            (login=&quot;user&quot; and password=&quot;user&quot;).</span-->
-<!--          >-->
-<!--        </div>-->
-
-<!--        <div class="alert alert-warning">-->
-<!--          <span>You don&apos;t have an account yet?</span>&nbsp;-->
-<!--          <a class="alert-link" routerLink="/account/register">Register a new account</a>-->
-<!--        </div>-->
-<!--      }-->
-<!--    </div>-->
-
-<!--    <p>If you have any question on JHipster:</p>-->
-
-<!--    <ul>-->
-<!--      <li><a href="https://www.jhipster.tech/" target="_blank" rel="noopener noreferrer">JHipster homepage</a></li>-->
-<!--      <li>-->
-<!--        <a href="https://stackoverflow.com/tags/jhipster/info" target="_blank" rel="noopener noreferrer">JHipster on Stack Overflow</a>-->
-<!--      </li>-->
-<!--      <li>-->
-<!--        <a href="https://github.com/jhipster/generator-jhipster/issues?state=open" target="_blank" rel="noopener noreferrer"-->
-<!--          >JHipster bug tracker</a-->
-<!--        >-->
-<!--      </li>-->
-<!--      <li>-->
-<!--        <a href="https://gitter.im/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">JHipster public chat room</a>-->
-<!--      </li>-->
-<!--      <li><a href="https://twitter.com/jhipster" target="_blank" rel="noopener noreferrer">follow &#64;jhipster on Twitter</a></li>-->
-<!--    </ul>-->
-
-<!--    <p>-->
-<!--      <span>If you like JHipster, don&apos;t forget to give us a star on</span>-->
-<!--      <a href="https://github.com/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">GitHub</a>!-->
-<!--    </p>-->
-<!--  </div>-->
-<!--</div>-->
-<div class="row">
-  <div class="col-md-3">
-    <!--    <a routerLink="/path1" class="hipster-link">-->
-    <span class="hipster1 img-fluid rounded"></span>
-    <!--    </a>-->
-    <!--    <a routerLink="/path2" class="hipster-link">-->
-    <span class="hipster2 img-fluid rounded"></span>
-    <!--    </a>-->
-    <!--    <a routerLink="/path3" class="hipster-link">-->
-    <span class="hipster3 img-fluid rounded"></span>
-    <!--    </a>-->
+  <!-- Buttons with descriptive ARIA labels and explicit types -->
+  <div class="mb-5">
+    <button type="button" class="btn btn-light me-2" [routerLink]="'/search-engine'" aria-label="Perform Uooble search">
+      Uooble search
+    </button>
+    <button type="button" id="lucky-btn" class="btn btn-light" aria-label="I'm Feeling Lucky, perform a random search">
+      I'm Feeling Lucky
+    </button>
   </div>
 
-  <div class="centered-text">
-    <span class="letter" style="color: #1e90ff">U</span>
-    <span class="letter" style="color: #ff4500">o</span>
-    <span class="letter" style="color: orange">o</span>
-    <span class="letter" style="color: #1e90ff">b</span>
-    <span class="letter" style="color: #32cd32">l</span>
-    <span class="letter" style="color: red">e</span>
-    <div class="sub-text">The society search engine</div>
-    <div class="search-container">
-      <input type="text" class="search-bar" placeholder="Search..." />
-      <button class="search-button" [routerLink]="'/search-engine'">🔍</button>
+  <div class="row g-4 justify-content-center">
+    <div class="col-12 col-md-4 col-lg-3">
+      <!-- Events Card: Made focusable, interactive and accessible -->
+      <div
+        class="card events"
+        tabindex="0"
+        role="button"
+        aria-label="View upcoming events"
+        [routerLink]="'/events'"
+        (keydown.enter)="onCardActivate('/events')"
+        (keydown.space)="onCardActivate('/events')"
+      >
+        <div class="card-header">
+          <h3>Upcoming Events</h3>
+        </div>
+        <div class="card-body">
+          <span class="icon icon-1 rot-1" aria-hidden="true">⭐</span>
+          <span class="icon icon-2 rot-2" aria-hidden="true">⭐</span>
+          <span class="icon icon-center" aria-hidden="true">⭐</span>
+          <span class="icon icon-4 rot-3" aria-hidden="true">⭐</span>
+          <span class="icon icon-5 rot-4" aria-hidden="true">⭐</span>
+          <span class="icon icon-6 rot-1" aria-hidden="true">⭐</span>
+          <span class="icon icon-7 rot-2" aria-hidden="true">⭐</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4 col-lg-3">
+      <!-- Societies Card: Made focusable, interactive and accessible -->
+      <div
+        class="card societies"
+        tabindex="0"
+        role="button"
+        aria-label="View societies"
+        [routerLink]="'/societies'"
+        (keydown.enter)="onCardActivate('/societies')"
+        (keydown.space)="onCardActivate('/societies')"
+      >
+        <div class="card-header">
+          <h3>Societies</h3>
+        </div>
+        <div class="card-body">
+          <span class="icon icon-1" aria-hidden="true">👤</span>
+          <span class="icon icon-5" aria-hidden="true">👤</span>
+          <span class="icon icon-2" aria-hidden="true">👤</span>
+          <span class="icon icon-4" aria-hidden="true">👤</span>
+          <span class="icon icon-center" aria-hidden="true">👤</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Card -->
+    <div class="col-12 col-md-4 col-lg-3">
+      <!-- Quiz Card: Made focusable, interactive and accessible -->
+      <div
+        class="card quiz"
+        tabindex="0"
+        role="button"
+        aria-label="Take a quiz"
+        [routerLink]="'/quiz'"
+        (keydown.enter)="onCardActivate('/quiz')"
+        (keydown.space)="onCardActivate('/quiz')"
+      >
+        <div class="card-header">
+          <h3>Take a quiz?</h3>
+        </div>
+        <div class="card-body">
+          <span class="icon icon-1 rot-1" aria-hidden="true">?</span>
+          <span class="icon icon-2 rot-2" aria-hidden="true">?</span>
+          <span class="icon icon-center" aria-hidden="true">?</span>
+          <span class="icon icon-4 rot-3" aria-hidden="true">?</span>
+          <span class="icon icon-5 rot-4" aria-hidden="true">?</span>
+          <span class="icon icon-6 rot-1" aria-hidden="true">?</span>
+          <span class="icon icon-7 rot-3" aria-hidden="true">?</span>
+        </div>
+      </div>
     </div>
   </div>
 </div>
