@@ -3,7 +3,7 @@
     @if (teamProUser(); as teamProUserRef) {
       <div class="card shadow">
         <div class="card-body">
-          <h2 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Team Pro User</h2>
+          <h2 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Personal Profile</h2>
 
           <jhi-alert-error></jhi-alert-error>
           <jhi-alert></jhi-alert>
@@ -31,14 +31,14 @@
                     [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
                     class="img-fluid rounded"
                     alt="User Avatar"
-                    style="max-height: 250px;"
+                    style="max-height: 250px"
                   />
                 </a>
                 <small class="text-muted d-block mt-2">
                   {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
                 </small>
               } @else {
-                <span class="text-muted">No avatar uploaded.</span>
+                <span class="text-muted">Upload your Avatar!!!.</span>
               }
             </div>
           </div>

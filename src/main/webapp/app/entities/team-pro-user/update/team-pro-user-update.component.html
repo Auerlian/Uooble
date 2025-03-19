@@ -1,56 +1,10 @@
 <div class="d-flex justify-content-center">
   <div class="col-8">
     <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
-      <h2 id="jhi-team-pro-user-heading" data-cy="TeamProUserCreateUpdateHeading">Create or edit a Team Pro User</h2>
+      <h2 id="jhi-team-pro-user-heading" data-cy="TeamProUserCreateUpdateHeading">Want to Edit some info?</h2>
 
       <div>
         <jhi-alert-error></jhi-alert-error>
-
-        @if (editForm.controls.id.value !== null) {
-          <div class="mb-3">
-            <label class="form-label" for="field_id">ID</label>
-            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
-          </div>
-        }
-
-        @let userIDRef = editForm.get('userID')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_userID">User ID</label>
-          <input type="text" class="form-control" name="userID" id="field_userID" data-cy="userID" formControlName="userID" />
-          @if (userIDRef.invalid && (userIDRef.dirty || userIDRef.touched)) {
-            <div>
-              @if (editForm.get('userID')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        @let usernameRef = editForm.get('username')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_username">Username</label>
-          <input type="text" class="form-control" name="username" id="field_username" data-cy="username" formControlName="username" />
-          @if (usernameRef.invalid && (usernameRef.dirty || usernameRef.touched)) {
-            <div>
-              @if (editForm.get('username')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        @let emailRef = editForm.get('email')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_email">Email</label>
-          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
-          @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
-            <div>
-              @if (editForm.get('email')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
 
         @let passwordRef = editForm.get('password')!;
         <div class="mb-3">
@@ -98,71 +52,6 @@
             id="field_avatarContentType"
             formControlName="avatarContentType"
           />
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_creationtime">Creationtime</label>
-          <div class="d-flex">
-            <input
-              id="field_creationtime"
-              data-cy="creationtime"
-              type="datetime-local"
-              class="form-control"
-              name="creationtime"
-              formControlName="creationtime"
-              placeholder="YYYY-MM-DD HH:mm"
-            />
-          </div>
-        </div>
-
-        @let activatedRef = editForm.get('activated')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_activated">Activated</label>
-          <input type="checkbox" class="form-check" name="activated" id="field_activated" data-cy="activated" formControlName="activated" />
-          @if (activatedRef.invalid && (activatedRef.dirty || activatedRef.touched)) {
-            <div>
-              @if (editForm.get('activated')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        @let authorityRef = editForm.get('authority')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_authority">Authority</label>
-          <select class="form-control" name="authority" formControlName="authority" id="field_authority" data-cy="authority">
-            <option [ngValue]="null"></option>
-            @for (userAuthorityType of userAuthorityTypeValues; track $index) {
-              <option [value]="userAuthorityType">
-                {{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[userAuthorityType] }}
-              </option>
-            }
-          </select>
-          @if (authorityRef.invalid && (authorityRef.dirty || authorityRef.touched)) {
-            <div>
-              @if (editForm.get('authority')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_accessibility">Accessibility</label>
-          <select
-            class="form-control"
-            id="field_accessibility"
-            data-cy="accessibility"
-            name="accessibility"
-            formControlName="accessibility"
-            [compareWith]="compareAccessibility"
-          >
-            <option [ngValue]="null"></option>
-            @for (accessibilityOption of accessibilitiesCollection; track $index) {
-              <option [ngValue]="accessibilityOption">{{ accessibilityOption.id }}</option>
-            }
-          </select>
         </div>
 
         <div class="mb-3">
