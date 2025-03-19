@@ -10,7 +10,11 @@ import bham.team.service.dto.SocietyAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeBin;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeSeriesPoint;
 import bham.team.service.mapper.AnalyticsMapper;
+import java.time.DayOfWeek;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -74,7 +78,7 @@ public class AnalyticsService {
         List<Session> sessions = sessionRepository.findAllByPageIn(societyPages);
 
         List<TimeSeriesPoint> last7Days = calculateViewsOverLastDays(sessions, 7);
-        List<TimeSeriesPoint> last4Weeks = calculateViewsOverLastWeeks(sessions, 4);
+        List<TimeSeriesPoint> last4Weeks = calculateViewsOverLastWeeks(sessions);
         List<TimeSeriesPoint> last12Months = calculateViewsOverLastMonths(sessions, 12);
         double avgTime = calculateAverageSessionDuration(sessions);
         List<TimeBin> distribution = calculateTimeBins(sessions, 8);
@@ -83,63 +87,86 @@ public class AnalyticsService {
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastDays(List<Session> sessions, int days) {
-        Instant today = Instant.now().truncatedTo(ChronoUnit.DAYS);
-        TimeSeriesPoint[] points = new TimeSeriesPoint[days];
+        Map<LocalDate, Integer> dailyCounts = new HashMap<>();
+
+        ZoneId zoneId = ZoneId.systemDefault();
+        LocalDate today = LocalDate.now(zoneId);
 
         for (Session session : sessions) {
-            Instant start = session.getStartTime();
-            long delta = today.toEpochMilli() - start.toEpochMilli();
-            if (delta >= 0 && delta < days * 24L * 60 * 60 * 1000) {
-                int index = (int) (delta / (24L * 60 * 60 * 1000));
-                if (points[index] == null) {
-                    points[index] = new TimeSeriesPoint("Day -" + index, 1);
-                } else {
-                    points[index].setCount(points[index].getCount() + 1);
-                }
+            LocalDate sessionDate = session.getStartTime().atZone(zoneId).toLocalDate();
+
+            long daysAgo = ChronoUnit.DAYS.between(sessionDate, today);
+
+            if (daysAgo >= 0 && daysAgo < days) {
+                dailyCounts.merge(sessionDate, 1, Integer::sum);
             }
         }
 
-        return Arrays.stream(points).filter(Objects::nonNull).collect(Collectors.toList());
+        List<TimeSeriesPoint> result = new ArrayList<>();
+        for (int i = days - 1; i >= 0; i--) {
+            LocalDate date = today.minusDays(i);
+            int count = dailyCounts.getOrDefault(date, 0);
+            result.add(new TimeSeriesPoint(date.toString(), count));
+        }
+
+        return result;
     }
 
-    private List<TimeSeriesPoint> calculateViewsOverLastWeeks(List<Session> sessions, int weeks) {
-        Instant today = Instant.now().truncatedTo(ChronoUnit.DAYS);
-        TimeSeriesPoint[] points = new TimeSeriesPoint[weeks];
+    private List<TimeSeriesPoint> calculateViewsOverLastWeeks(List<Session> sessions) {
+        int numberOfWeeks = 7;
+        Map<LocalDate, Integer> weeklyCounts = new HashMap<>();
+
+        // Get the current date and find the start of this week (Monday)
+        ZoneId zoneId = ZoneId.systemDefault();
+        LocalDate today = LocalDate.now(zoneId);
+        LocalDate startOfThisWeek = today.with(DayOfWeek.MONDAY);
 
         for (Session session : sessions) {
-            Instant start = session.getStartTime();
-            long delta = today.toEpochMilli() - start.toEpochMilli();
-            if (delta >= 0 && delta < weeks * 7L * 24 * 60 * 60 * 1000) {
-                int index = (int) (delta / (7L * 24 * 60 * 60 * 1000));
-                if (points[index] == null) {
-                    points[index] = new TimeSeriesPoint("Week -" + index, 1);
-                } else {
-                    points[index].setCount(points[index].getCount() + 1);
-                }
+            LocalDate sessionDate = session.getStartTime().atZone(zoneId).toLocalDate();
+            LocalDate sessionWeekStart = sessionDate.with(DayOfWeek.MONDAY);
+
+            long weeksAgo = ChronoUnit.WEEKS.between(sessionWeekStart, startOfThisWeek);
+
+            if (weeksAgo >= 0 && weeksAgo < numberOfWeeks) {
+                weeklyCounts.merge(sessionWeekStart, 1, Integer::sum);
             }
         }
 
-        return Arrays.stream(points).filter(Objects::nonNull).collect(Collectors.toList());
+        List<TimeSeriesPoint> result = new ArrayList<>();
+        for (int i = numberOfWeeks - 1; i >= 0; i--) {
+            LocalDate weekStart = startOfThisWeek.minusWeeks(i);
+            int count = weeklyCounts.getOrDefault(weekStart, 0);
+            result.add(new TimeSeriesPoint(weekStart.toString(), count));
+        }
+
+        return result;
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastMonths(List<Session> sessions, int months) {
-        Instant today = Instant.now().truncatedTo(ChronoUnit.DAYS);
-        TimeSeriesPoint[] points = new TimeSeriesPoint[months];
+        Map<YearMonth, Integer> monthlyCounts = new HashMap<>();
+
+        ZoneId zoneId = ZoneId.systemDefault();
+        YearMonth currentMonth = YearMonth.now(zoneId);
 
         for (Session session : sessions) {
-            Instant start = session.getStartTime();
-            long delta = today.toEpochMilli() - start.toEpochMilli();
-            if (delta >= 0 && delta < months * 30L * 24 * 60 * 60 * 1000) {
-                int index = (int) (delta / (30L * 24 * 60 * 60 * 1000));
-                if (points[index] == null) {
-                    points[index] = new TimeSeriesPoint("Month -" + index, 1);
-                } else {
-                    points[index].setCount(points[index].getCount() + 1);
-                }
+            LocalDate sessionDate = session.getStartTime().atZone(zoneId).toLocalDate();
+            YearMonth sessionMonth = YearMonth.from(sessionDate);
+
+            long monthsAgo = ChronoUnit.MONTHS.between(sessionMonth, currentMonth);
+
+            if (monthsAgo >= 0 && monthsAgo < months) {
+                monthlyCounts.merge(sessionMonth, 1, Integer::sum);
             }
         }
 
-        return Arrays.stream(points).filter(Objects::nonNull).collect(Collectors.toList());
+        List<TimeSeriesPoint> result = new ArrayList<>();
+        for (int i = months - 1; i >= 0; i--) {
+            YearMonth month = currentMonth.minusMonths(i);
+            int count = monthlyCounts.getOrDefault(month, 0);
+            result.add(new TimeSeriesPoint(month.toString(), count)); // e.g., "2025-03"
+        }
+
+        return result;
     }
 
     private double calculateAverageSessionDuration(List<Session> sessions) {
@@ -156,35 +183,38 @@ public class AnalyticsService {
     private List<TimeBin> calculateTimeBins(List<Session> sessions, int numBins) {
         if (sessions.isEmpty()) return List.of();
 
-        long minDuration = Long.MAX_VALUE;
-        long maxDuration = Long.MIN_VALUE;
+        long minDurationSec = Long.MAX_VALUE;
+        long maxDurationSec = Long.MIN_VALUE;
 
-        List<Long> durations = new ArrayList<>();
+        List<Long> durationsSec = new ArrayList<>();
         for (Session session : sessions) {
-            long duration = session.getEndTime().toEpochMilli() - session.getStartTime().toEpochMilli();
-            durations.add(duration);
-            minDuration = Math.min(minDuration, duration);
-            maxDuration = Math.max(maxDuration, duration);
+            long durationMillis = session.getEndTime().toEpochMilli() - session.getStartTime().toEpochMilli();
+            long durationSec = durationMillis / 1000;
+            durationsSec.add(durationSec);
+            minDurationSec = Math.min(minDurationSec, durationSec);
+            maxDurationSec = Math.max(maxDurationSec, durationSec);
         }
 
-        long range = maxDuration - minDuration;
-        long binSize = range == 0 ? 1 : range / numBins;
+        long range = maxDurationSec - minDurationSec;
+        long binSize = range == 0 ? 1 : (long) Math.ceil((double) range / numBins);
 
-        TimeBin[] bins = new TimeBin[numBins];
+        List<TimeBin> bins = new ArrayList<>(numBins);
 
-        for (long duration : durations) {
-            int index = range == 0 ? 0 : (int) ((duration - minDuration) / binSize);
-            if (index >= numBins) index = numBins - 1;
-
-            if (bins[index] == null) {
-                double start = (minDuration + index * binSize) / 1000.0;
-                double end = (minDuration + (index + 1) * binSize) / 1000.0;
-                bins[index] = new TimeBin(start, end, 1);
-            } else {
-                bins[index].setCount(bins[index].getCount() + 1);
-            }
+        // Initialize all bins with count = 0
+        for (int i = 0; i < numBins; i++) {
+            long rangeStart = minDurationSec + i * binSize;
+            long rangeEnd = rangeStart + binSize;
+            bins.add(new TimeBin(rangeStart, rangeEnd, 0));
         }
 
-        return Arrays.stream(bins).filter(Objects::nonNull).collect(Collectors.toList());
+        // Populate counts
+        for (long duration : durationsSec) {
+            int index = (int) ((duration - minDurationSec) / binSize);
+            if (index >= numBins) index = numBins - 1; // Edge case: max duration
+            TimeBin bin = bins.get(index);
+            bin.setCount(bin.getCount() + 1);
+        }
+
+        return bins;
     }
 }
