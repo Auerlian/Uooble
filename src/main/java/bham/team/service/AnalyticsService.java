@@ -9,6 +9,7 @@ import bham.team.service.dto.AnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeBin;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeSeriesPoint;
+import bham.team.service.dto.TopSocietiesByViewsDTO;
 import bham.team.service.mapper.AnalyticsMapper;
 import java.time.DayOfWeek;
 import java.time.Instant;
@@ -84,6 +85,51 @@ public class AnalyticsService {
         List<TimeBin> distribution = calculateTimeBins(sessions, 8);
 
         return new SocietyAnalyticsDTO(last7Days, last4Weeks, last12Months, avgTime, distribution);
+    }
+
+    @Transactional(readOnly = true)
+    public TopSocietiesByViewsDTO getTop5SocietiesByViews() {
+        // Fetch all sessions
+        List<Session> allSessions = sessionRepository.findAll();
+
+        // Map societyName → view count
+        Map<String, Long> viewCounts = new HashMap<>();
+        for (Session session : allSessions) {
+            Page page = session.getPage();
+            if (page != null && page.getSociety() != null) {
+                String societyName = page.getSociety().getTitle(); // or .getId() if preferred
+                viewCounts.merge(societyName, 1L, Long::sum);
+            }
+        }
+
+        // Sort entries by view count (descending)
+        List<Map.Entry<String, Long>> sorted = viewCounts
+            .entrySet()
+            .stream()
+            .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+            .toList();
+
+        // Extract top 5
+        List<TopSocietiesByViewsDTO.SocietyViewCount> top5 = new ArrayList<>();
+        long otherTotal = 0;
+
+        for (int i = 0; i < sorted.size(); i++) {
+            Map.Entry<String, Long> entry = sorted.get(i);
+            if (i < 5) {
+                top5.add(new TopSocietiesByViewsDTO.SocietyViewCount(entry.getKey(), entry.getValue()));
+            } else {
+                otherTotal += entry.getValue();
+            }
+        }
+
+        TopSocietiesByViewsDTO.SocietyViewCount other = new TopSocietiesByViewsDTO.SocietyViewCount("Other", otherTotal);
+
+        // Build result DTO
+        TopSocietiesByViewsDTO result = new TopSocietiesByViewsDTO();
+        result.setTop5Societies(top5);
+        result.setOther(other);
+
+        return result;
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastDays(List<Session> sessions, int days) {
