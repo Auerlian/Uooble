@@ -1,51 +1,59 @@
-<div class="d-flex justify-content-center">
-  <div class="col-8">
+<div class="d-flex justify-content-center my-4">
+  <div class="col-md-10">
     @if (teamProUser(); as teamProUserRef) {
-      <div>
-        <h2 data-cy="teamProUserDetailsHeading"><span>Team Pro User</span></h2>
+      <div class="card shadow">
+        <div class="card-body">
+          <h2 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Team Pro User</h2>
 
-        <hr />
+          <jhi-alert-error></jhi-alert-error>
+          <jhi-alert></jhi-alert>
 
-        <jhi-alert-error></jhi-alert-error>
+          <div class="row align-items-start">
+            <!-- 文本信息列 -->
+            <div class="col-md-8">
+              <dl class="row">
+                <dt class="col-sm-4">Username</dt>
+                <dd class="col-sm-8">{{ teamProUserRef.username }}</dd>
 
-        <jhi-alert></jhi-alert>
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8">{{ teamProUserRef.email }}</dd>
 
-        <dl class="row-md jh-entity-details">
-          <dt><span>Username</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.username }}</span>
-          </dd>
-          <dt><span>Your Email</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.email }}</span>
-          </dd>
-          <dt><span>Joining time</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.creationtime | formatMediumDatetime }}</span>
-          </dd>
-          <dd>
-            @if (teamProUserRef.avatar) {
-              <div>
+                <dt class="col-sm-4">Joining Time</dt>
+                <dd class="col-sm-8">{{ teamProUserRef.creationtime | formatMediumDatetime }}</dd>
+              </dl>
+            </div>
+
+            <!-- 头像图片列 -->
+            <div class="col-md-4 text-center">
+              @if (teamProUserRef.avatar) {
                 <a (click)="openFile(teamProUserRef.avatar, teamProUserRef.avatarContentType)">
                   <img
                     [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
-                    style="max-width: 100%"
-                    alt="teamProUser"
+                    class="img-fluid rounded"
+                    alt="User Avatar"
+                    style="max-height: 250px;"
                   />
                 </a>
-                {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
-              </div>
-            }
-          </dd>
-        </dl>
+                <small class="text-muted d-block mt-2">
+                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
+                </small>
+              } @else {
+                <span class="text-muted">No avatar uploaded.</span>
+              }
+            </div>
+          </div>
 
-        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
-          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
-        </button>
+          <!-- 按钮组 -->
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
+              <fa-icon icon="arrow-left"></fa-icon>&nbsp;Back
+            </button>
 
-        <button type="button" [routerLink]="['/team-pro-user', teamProUserRef.id, 'edit']" class="btn btn-primary">
-          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
-        </button>
+            <button type="button" [routerLink]="['/team-pro-user', teamProUserRef.id, 'edit']" class="btn btn-primary">
+              <fa-icon icon="pencil-alt"></fa-icon>&nbsp;Edit
+            </button>
+          </div>
+        </div>
       </div>
     }
   </div>
