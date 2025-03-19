@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NgIf, NgClass } from '@angular/common';
 import { AnalyticsOverviewComponent } from '../overview/analytics-overview.component';
 import { AnalyticsLeaderboardComponent } from '../leaderboard/analytics-leaderboard.component';
@@ -11,6 +11,8 @@ import { AnalyticsLeaderboardComponent } from '../leaderboard/analytics-leaderbo
   styleUrls: ['./analytics-page.component.scss'],
 })
 export class AnalyticsPageComponent {
+  @Input() societyId!: number;
+
   activeTab: 'overview' | 'leaderboard' = 'overview';
 
   setTab(tab: 'overview' | 'leaderboard'): void {

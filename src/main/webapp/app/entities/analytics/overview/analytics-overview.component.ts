@@ -1,122 +1,150 @@
-import { Component } from '@angular/core';
-import * as Highcharts from 'highcharts';
-import { HighchartsChartModule } from 'highcharts-angular';
+import { Component, Input, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { EChartsOption } from 'echarts';
+
+import * as echarts from 'echarts/core';
+import { BarChart, LineChart } from 'echarts/charts';
+import { GridComponent, TitleComponent, TooltipComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+
+import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
+
+echarts.use([BarChart, LineChart, GridComponent, TitleComponent, TooltipComponent, CanvasRenderer]);
+
+type TimeFrame = 'Days' | 'Weeks' | 'Months';
+
+interface TimeSeriesPoint {
+  label: string;
+  count: number;
+}
+
+interface TimeBin {
+  rangeStart: number;
+  rangeEnd: number;
+  count: number;
+}
+
+interface SocietyAnalyticsDTO {
+  last7DaysViews: TimeSeriesPoint[];
+  last4WeeksViews: TimeSeriesPoint[];
+  last12MonthsViews: TimeSeriesPoint[];
+  averageTimeSpentSeconds: number;
+  timeSpentDistributionBins: TimeBin[];
+}
 
 @Component({
   standalone: true,
   selector: 'jhi-analytics-overview',
   templateUrl: './analytics-overview.component.html',
   styleUrls: ['./analytics-overview.component.scss'],
-  imports: [HighchartsChartModule],
+  imports: [NgxEchartsDirective],
+  providers: [provideEchartsCore({ echarts })],
 })
-export class AnalyticsOverviewComponent {
-  // Highcharts reference for the wrapper
-  Highcharts: typeof Highcharts = Highcharts;
+export class AnalyticsOverviewComponent implements OnInit {
+  @Input() societyId!: number;
 
-  // Average time text data
-  public averageTime = 5;
-  public timeUnit = 'Minutes';
+  public averageTime = 0;
+  public timeUnit = 'Seconds';
+  public selectedTab: TimeFrame = 'Days';
 
-  // Bar chart (page views) configuration using Highcharts
-  public selectedTab: 'Days' | 'Weeks' | 'Months' = 'Days';
-  public chartOptionsBar: Highcharts.Options = {
-    chart: {
-      type: 'column',
-      height: 350,
-      backgroundColor: 'transparent',
-    },
-    title: {
-      text: 'CSS Society Page Views',
-      style: {
-        fontSize: '32px',
-        fontWeight: 'bold',
-      },
-    },
-    xAxis: {
-      categories: [],
-    },
-    yAxis: {
-      title: {
-        text: 'Page Views',
-      },
-    },
-    series: [{ name: 'Page Views', type: 'column', data: [] }],
+  public chartOptionBar: EChartsOption = {};
+  public chartOptionLine: EChartsOption = {};
+
+  private dataByTimeFrame: Record<TimeFrame, { categories: string[]; series: number[] }> = {
+    Days: { categories: [], series: [] },
+    Weeks: { categories: [], series: [] },
+    Months: { categories: [], series: [] },
   };
 
-  // Line chart (distribution) configuration using Highcharts
-  public chartOptionsLine: Highcharts.Options = {
-    chart: {
-      type: 'spline',
-      height: 350,
-      backgroundColor: 'transparent',
-    },
-    title: {
-      text: 'Time Spent Distribution',
-    },
-    xAxis: {
-      categories: ['0-1', '1-2', '2-3', '3-4', '4-5', '5-6', '6-7', '7-8', '8-9'],
-    },
-    yAxis: {
-      title: {
-        text: 'No. People',
-      },
-    },
-    legend: {
-      enabled: false,
-    },
-    series: [{ name: 'No. People', type: 'spline', data: [5, 15, 20, 35, 40, 30, 25, 15, 10] }],
-    tooltip: {
-      enabled: true,
-    },
-    plotOptions: {
-      spline: {
-        marker: {
-          enabled: true,
-        },
-        lineWidth: 2,
-        states: {
-          hover: {
-            lineWidth: 3,
-          },
-        },
-      },
-    },
-  };
+  constructor(private http: HttpClient) {}
 
-  // Sample data for each time frame for the bar chart
-  private dataByTimeFrame = {
-    Days: {
-      series: [10, 20, 30, 40, 50, 60, 70],
-      categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    },
-    Weeks: {
-      series: [100, 200, 150, 300],
-      categories: ['W/C 10/02/2025', 'W/C 17/02/2025', 'W/C 24/02/2025', 'W/C 03/03/2025'],
-    },
-    Months: {
-      series: [400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500],
-      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-    },
-  };
-
-  constructor() {
-    // Initialize bar chart with default data (Days)
-    this.updateChartData();
+  ngOnInit(): void {
+    this.loadAnalytics();
   }
 
-  // Update bar chart data based on selected tab
-  updateChartData(): void {
-    const { series, categories } = this.dataByTimeFrame[this.selectedTab];
-    this.chartOptionsBar = {
-      ...this.chartOptionsBar,
-      xAxis: { categories },
-      series: [{ name: 'Page Views', type: 'column', data: series }],
+  public onTabChange(tab: TimeFrame): void {
+    this.selectedTab = tab;
+    this.updateBarChart();
+  }
+
+  private loadAnalytics(): void {
+    this.http.get<SocietyAnalyticsDTO>(`/api/analytics/society-statistics/${this.societyId}`).subscribe(data => {
+      // Populate timeframes
+      this.dataByTimeFrame.Days = {
+        categories: data.last7DaysViews.map(d => d.label),
+        series: data.last7DaysViews.map(d => d.count),
+      };
+      this.dataByTimeFrame.Weeks = {
+        categories: data.last4WeeksViews.map(d => d.label),
+        series: data.last4WeeksViews.map(d => d.count),
+      };
+      this.dataByTimeFrame.Months = {
+        categories: data.last12MonthsViews.map(d => d.label),
+        series: data.last12MonthsViews.map(d => d.count),
+      };
+
+      // Convert average time to minutes if long
+      if (data.averageTimeSpentSeconds > 90) {
+        this.averageTime = Math.round(data.averageTimeSpentSeconds / 60);
+        this.timeUnit = 'Minutes';
+      } else {
+        this.averageTime = Math.round(data.averageTimeSpentSeconds);
+        this.timeUnit = 'Seconds';
+      }
+
+      // Update both charts
+      this.updateBarChart();
+      this.updateLineChart(data.timeSpentDistributionBins);
+    });
+  }
+
+  private updateBarChart(): void {
+    const { categories, series } = this.dataByTimeFrame[this.selectedTab];
+
+    this.chartOptionBar = {
+      color: ['#008ffb'],
+      title: { text: 'Views Over Time' },
+      tooltip: { trigger: 'axis' },
+      xAxis: {
+        type: 'category',
+        data: categories,
+      },
+      yAxis: {
+        type: 'value',
+      },
+      series: [
+        {
+          name: 'Views',
+          type: 'bar',
+          data: series,
+        },
+      ],
     };
   }
 
-  // Handle tab change event
-  onTabChange(tab: 'Days' | 'Weeks' | 'Months'): void {
-    this.selectedTab = tab;
-    this.updateChartData();
+  private updateLineChart(bins: TimeBin[]): void {
+    const labels = bins.map(bin => `${bin.rangeStart}-${bin.rangeEnd}s`);
+    const values = bins.map(bin => bin.count);
+
+    this.chartOptionLine = {
+      color: ['#008ffb'],
+      title: { text: 'Distribution of Time on Pages' },
+      tooltip: { trigger: 'axis' },
+      xAxis: {
+        type: 'category',
+        data: labels,
+      },
+      yAxis: {
+        type: 'value',
+      },
+      series: [
+        {
+          name: 'No. People',
+          type: 'line',
+          data: values,
+          smooth: true,
+        },
+      ],
+    };
   }
 }

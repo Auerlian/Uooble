@@ -6,6 +6,6 @@
 
 <!-- Tab Content -->
 <div class="tab-content">
-  <jhi-analytics-overview *ngIf="activeTab === 'overview'"></jhi-analytics-overview>
+  <jhi-analytics-overview *ngIf="activeTab === 'overview'" [societyId]="societyId"></jhi-analytics-overview>
   <jhi-analytics-leaderboard *ngIf="activeTab === 'leaderboard'"></jhi-analytics-leaderboard>
 </div>

@@ -1,6 +1,8 @@
 package bham.team.web.rest;
 
+import bham.team.domain.Page;
 import bham.team.domain.Society;
+import bham.team.repository.PageRepository;
 import bham.team.repository.SocietyRepository;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
@@ -35,9 +37,11 @@ public class SocietyResource {
     private String applicationName;
 
     private final SocietyRepository societyRepository;
+    private final PageRepository pageRepository;
 
-    public SocietyResource(SocietyRepository societyRepository) {
+    public SocietyResource(SocietyRepository societyRepository, PageRepository pageRepository) {
         this.societyRepository = societyRepository;
+        this.pageRepository = pageRepository;
     }
 
     /**
@@ -54,6 +58,13 @@ public class SocietyResource {
             throw new BadRequestAlertException("A new society cannot already have an ID", ENTITY_NAME, "idexists");
         }
         society = societyRepository.save(society);
+
+        Page detailPage = new Page();
+        detailPage.setTitle(society.getTitle() + " Details");
+        detailPage.setPageURL("/societies/" + society.getId());
+        detailPage.setSociety(society);
+        pageRepository.save(detailPage);
+
         return ResponseEntity.created(new URI("/api/societies/" + society.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(applicationName, false, ENTITY_NAME, society.getId().toString()))
             .body(society);

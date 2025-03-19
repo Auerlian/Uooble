@@ -2,31 +2,19 @@
 
 <div class="podium-container">
   <div class="podium-item podium-2">
-    <img
-      src="https://t4.ftcdn.net/jpg/02/15/84/43/360_F_215844325_ttX9YiIIyeaR7Ne6EaLLjMAmy4GvPC69.jpg"
-      alt="2nd Place Profile"
-      class="profile-pic"
-    />
+    <img src="content/images/profile_picture.jpg" alt="2nd Place Profile" class="profile-pic" />
     <h4>2nd Place</h4>
     <p>{{ podium2.name }}</p>
     <p>{{ podium2.views }} Views</p>
   </div>
   <div class="podium-item podium-1">
-    <img
-      src="https://t4.ftcdn.net/jpg/02/15/84/43/360_F_215844325_ttX9YiIIyeaR7Ne6EaLLjMAmy4GvPC69.jpg"
-      alt="1st Place Profile"
-      class="profile-pic"
-    />
+    <img src="content/images/profile_picture.jpg" alt="1st Place Profile" class="profile-pic" />
     <h4>1st Place</h4>
     <p>{{ podium1.name }}</p>
     <p>{{ podium1.views }} Views</p>
   </div>
   <div class="podium-item podium-3">
-    <img
-      src="https://t4.ftcdn.net/jpg/02/15/84/43/360_F_215844325_ttX9YiIIyeaR7Ne6EaLLjMAmy4GvPC69.jpg"
-      alt="3rd Place Profile"
-      class="profile-pic"
-    />
+    <img src="content/images/profile_picture.jpg" alt="3rd Place Profile" class="profile-pic" />
     <h4>3rd Place</h4>
     <p>{{ podium3.name }}</p>
     <p>{{ podium3.views }} Views</p>
@@ -55,9 +43,9 @@
     </table>
   </div>
 
-  <!-- Right Side: Pie Chart -->
+  <!-- Right Side: Pie Chart (ECharts) -->
   <div class="pie-chart-container">
-    <highcharts-chart [Highcharts]="Highcharts" [options]="pieChartOptions" style="width: 100%; height: 350px; display: block">
-    </highcharts-chart>
+    <!-- Instead of <highcharts-chart>, we use the ngx-echarts directive -->
+    <div echarts [options]="chartOptionPie" style="width: 100%; height: 350px"></div>
   </div>
 </div>

@@ -149,6 +149,13 @@ public class PageResource {
         return pageRepository.findAll();
     }
 
+    @GetMapping("/by-society/{societyId}")
+    public ResponseEntity<List<Page>> getPagesBySociety(@PathVariable Long societyId) {
+        LOG.debug("REST request to get Pages by societyId: {}", societyId);
+        List<Page> pages = pageRepository.findBySocietyId(societyId);
+        return ResponseEntity.ok().body(pages);
+    }
+
     /**
      * {@code GET  /pages/:id} : get the "id" page.
      *

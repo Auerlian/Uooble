@@ -71,4 +71,8 @@ export class PageService {
     }
     return pageCollection;
   }
+
+  getBySociety(societyId: number): Observable<EntityArrayResponseType> {
+    return this.http.get<IPage[]>(`${this.resourceUrl}/by-society/${societyId}`, { observe: 'response' });
+  }
 }

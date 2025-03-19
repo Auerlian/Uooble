@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, effect, inject, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
@@ -12,12 +12,16 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import { CalendarOptions } from '@fullcalendar/core';
 
+import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
+import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
+import { PageService } from 'app/entities/page/service/page.service';
+
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  styleUrls: ['./society-detail.component.scss'],
-  imports: [SharedModule, RouterModule, FullCalendarModule],
+  styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
+  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent, AnalyticsTrackerWrapperComponent],
 })
 export class SocietyDetailComponent {
   calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
@@ -35,7 +39,24 @@ export class SocietyDetailComponent {
   activeSection = 'info';
 
   society = input<ISociety | null>(null);
+  pageId?: number;
+
   protected dataUtils = inject(DataUtils);
+
+  constructor(protected pageService: PageService) {
+    // 👇 react to input signal updates
+    effect(() => {
+      const soc = this.society(); // get the current society
+      if (soc?.id) {
+        this.pageService.getBySociety(soc.id).subscribe(res => {
+          const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
+          if (detailPage) {
+            this.pageId = detailPage.id;
+          }
+        });
+      }
+    });
+  }
 
   setActiveSection(section: string): void {
     this.activeSection = section;
@@ -53,10 +74,6 @@ export class SocietyDetailComponent {
     window.history.back();
   }
 
-  /**
-   * Returns an icon URL based on the social media platform.
-   * Adjust the returned paths to match your asset locations.
-   */
   getIcon(platform: string): string {
     switch (platform.toUpperCase()) {
       case 'DISCORD':
@@ -76,10 +93,6 @@ export class SocietyDetailComponent {
     }
   }
 
-  /**
-   * Calculates and returns the average rating.
-   * Expects an array of feedback objects with a 'rating' property.
-   */
   getAverageRating(feedbacks: any[] | null | undefined): number {
     if (!feedbacks || feedbacks.length === 0) {
       return 0;

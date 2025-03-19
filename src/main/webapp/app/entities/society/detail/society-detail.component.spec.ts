@@ -20,7 +20,7 @@ interface Review {
 @Component({
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  styleUrls: ['./society-detail.component.scss'], // or .css if applicable
+  styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
 })
 export class SocietyDetailComponent implements OnInit, AfterViewInit {
   @Input() society: ISociety | null = null;
