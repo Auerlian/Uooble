@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>teamproject24</title>
-    <meta name="description" content="Description for teamproject24" />
+    <title>Uooble</title>
+    <meta
+      name="description"
+      content="Uooble is the google of Uob societies, a society search engine that helps you find societies you'll love"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="theme-color" content="#000000" />
     <base href="/" />
@@ -22,22 +25,20 @@
     <![endif]-->
     <jhi-app>
       <div class="app-loading">
-        <div class="lds-pacman">
-          <div>
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
-          <div>
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
-        </div>
+        <!-- Uooble animated logo using pure CSS keyframes -->
+        <h1 class="uooble-logo" aria-label="Uooble">
+          <span class="letter u" aria-hidden="true">U</span>
+          <span class="letter o1" aria-hidden="true">o</span>
+          <span class="letter o2" aria-hidden="true">o</span>
+          <span class="letter b" aria-hidden="true">b</span>
+          <span class="letter l" aria-hidden="true">l</span>
+          <span class="letter e" aria-hidden="true">e</span>
+        </h1>
+        <p>Loading, please wait...</p>
       </div>
       <div class="app-loading">
         <div id="jhipster-error" style="display: none">
-          <!-- This content is for troubleshooting purpose and will be removed when app renders -->
+          <!-- Troubleshooting content; will be removed when the app renders -->
           <h1>An error has occurred :-(</h1>
           <h2>Usual error causes</h2>
           <ol>
@@ -66,15 +67,12 @@
             </li>
             <li>Start the server with <code style="color: red">./mvnw</code> or using your IDE</li>
           </ol>
-
           <h2>Getting more help</h2>
-
           <h3>If you have a question on how to use JHipster</h3>
           <p>
             Go to Stack Overflow with the
             <a href="http://stackoverflow.com/tags/jhipster" target="_blank" rel="noopener noreferrer">"jhipster"</a> tag.
           </p>
-
           <h3>If you have a bug or a feature request</h3>
           <p>
             First read our
@@ -88,7 +86,6 @@
               >bug tracker</a
             >, we'll be happy to resolve your issue!
           </p>
-
           <h3>If you want to chat with contributors and other users</h3>
           <p>
             Join our chat room on
@@ -103,7 +100,7 @@
       <h1>You must enable JavaScript to view this page.</h1>
     </noscript>
     <script type="text/javascript">
-      // show an error message if the app loading takes more than 4 sec
+      // Show an error message if the app loading takes more than 4 sec
       window.onload = function () {
         setTimeout(showError, 4000);
       };

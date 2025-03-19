@@ -1,114 +1,378 @@
-/* ==========================================================================
-Main page styles
-========================================================================== */
-
-.col-md-3 {
-  width: 1500px; /* 自定义宽度 */
-  height: 600px; /* 自定义高度 */
-  display: flex;
-  //
-  //border-top: 2px solid red; /* 上边框是红色 */
-  //border-right: 2px solid green; /* 右边框是绿色 */
-  //border-bottom: 2px solid red; /* 下边框是红色 */
-  //border-left: 2px solid green; /* 左边框是绿色 */
+.uooble-logo {
+  font-family: Arial, sans-serif;
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: -6px;
+  margin-bottom: -8px !important;
 }
 
-a.hipster-link {
-  width: 200px;
-  height: 150px;
+.uooble-logo .letter {
+  display: inline-block;
 }
 
-.hipster1 {
-  width: 200px; /* 设置图片宽度 */
-  height: 150px; /* 设置图片高度 */
-  background: url('../../content/images/quiz.png') no-repeat center top;
-  background-size: contain;
-  margin-top: 400px; /* 调整图片距离顶部的距离 */
-  margin-left: 310px; /* 调整图片距离左边框的距离 */
+.uooble-logo .u {
+  color: #4285f4;
 }
-.hipster2 {
-  width: 200px; /* 设置图片宽度 */
-  height: 150px; /* 设置图片高度 */
-  background: url('../../content/images/society.png') no-repeat center top;
-  background-size: contain;
-  margin-top: 400px; /* 调整图片距离顶部的距离 */
-  margin-left: 100px; /* 调整图片距离左边框的距离 */
+.uooble-logo .o1 {
+  color: #ea4335;
 }
-.hipster3 {
-  width: 200px; /* 设置图片宽度 */
-  height: 150px; /* 设置图片高度 */
-  background: url('../../content/images/events.png') no-repeat center top;
-  background-size: contain;
-  margin-top: 400px; /* 调整图片距离顶部的距离 */
-  margin-left: 100px; /* 调整图片距离左边框的距离 */
+.uooble-logo .o2 {
+  color: #fbbc05;
 }
-
-.fixed-text {
-  position: absolute;
-  top: 20px;
-  left: 1200px;
-  font-size: 16px;
-  color: black; /* 你可以根据需要设置颜色 */
-  z-index: 9999; /* 确保它在其他内容之上 */
-  padding: 10px 20px; /* 为了让它看起来更加整洁 */
+.uooble-logo .b {
+  color: #4285f4;
 }
-
-.centered-text {
-  position: absolute; /* 使文本可以相对于视口定位 */
-  top: 150px;
-  left: 510px;
-  font-size: 100px; /* 设置字体大小 */
-  font-weight: bold; /* 设置字体加粗 */
-  letter-spacing: -10px; /* 调小字母间距 */
+.uooble-logo .l {
+  color: #34a853;
 }
-
-.sub-text {
-  position: absolute;
-  top: 120px;
-  left: 55px;
-  font-size: 15px;
-  font-weight: normal;
-  color: #000000;
-  letter-spacing: 2px; /* 增加字母间距 */
-  display: inline-block; /* 避免文字压缩 */
-  font-style: italic; /* 斜体 */
-}
-
-.search-container {
-  position: absolute;
-  top: 180px; /* 根据你的需求调整位置 */
-  left: -20px;
-  display: flex;
-  align-items: center;
-  width: 500px;
-  height: 50px;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  padding: 5px;
+.uooble-logo .e {
+  color: #ea4335;
 }
 
 .search-bar {
-  flex: 1;
-  border: none;
+  max-width: 500px;
+}
+
+.search-input {
+  border-radius: 24px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
   outline: none;
-  font-size: 18px;
-  padding: 10px;
-  border-radius: 25px;
+  background: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22%23666%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M15.5 14h-.79l-.28-.27a6.518 6.518 0 001.48-5.34c-.53-2.77-2.8-5-5.58-5.34A6.505 6.505 0 003 9.5C3 12.54 5.46 15 8.5 15c1.61 0 3.09-.63 4.23-1.66l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-7 0C6.01 14 4 11.99 4 9.5S6.01 5 8.5 5 13 7.01 13 9.5 10.99 14 8.5 14z%22/%3E%3C/svg%3E')
+    no-repeat 12px center;
+  background-size: 18px 18px;
+  padding-left: 2.5rem;
 }
 
-.search-button {
-  background: none;
+.btn-light {
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-light:hover {
+  background-color: #f8f9fa;
+}
+
+.card {
   border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
   cursor: pointer;
-  font-size: 20px;
-  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* wait autoprefixer update to allow simple generation of high pixel density media query */
-@media only screen and (-webkit-min-device-pixel-ratio: 2),
-  only screen and (-moz-min-device-pixel-ratio: 2),
-  only screen and (-o-min-device-pixel-ratio: 2/1),
-  only screen and (min-resolution: 192dpi),
-  only screen and (min-resolution: 2dppx) {
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  padding: 1rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card-body {
+  position: relative;
+  height: 130px;
+  background-color: #fff;
+  color: inherit;
+  padding-top: 1rem;
+}
+
+.card-body .icon {
+  position: absolute;
+  font-size: 1.6rem;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.card-body .icon.icon-center {
+  font-size: 2rem;
+  font-weight: bold;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.5s ease;
+}
+
+.card:hover .icon:not(.icon-center) {
+  opacity: 0;
+}
+
+.rot-1 {
+  transform: rotate(15deg);
+}
+.rot-2 {
+  transform: rotate(-10deg);
+}
+.rot-3 {
+  transform: rotate(25deg);
+}
+.rot-4 {
+  transform: rotate(-20deg);
+}
+
+.icon-center {
+  font-size: 4rem !important;
+}
+.icon-2,
+.icon-4 {
+  font-size: 3rem !important;
+}
+.icon-1,
+.icon-5 {
+  font-size: 2rem !important;
+}
+
+.events {
+  color: #ff9800;
+}
+.events .card-header {
+  background-color: #ff9800;
+}
+.events .icon-1 {
+  left: 10%;
+  top: 20%;
+}
+.events .icon-2 {
+  right: 15%;
+  top: 5%;
+}
+.events .icon-center {
+  font-size: 2.4rem;
+}
+.events .icon-4 {
+  left: 10%;
+  bottom: 0%;
+}
+.events .icon-5 {
+  right: 24%;
+  bottom: 2%;
+}
+.events .icon-6 {
+  left: 33%;
+  top: 4%;
+  transform: translateX(-50%);
+}
+.events .icon-7 {
+  right: 10%;
+  top: 50%;
+}
+
+.societies {
+  color: #2196f3;
+}
+.societies .card-header {
+  background-color: #2196f3;
+}
+.societies .icon-1 {
+  left: 20%;
+  top: 30%;
+  transform: translateX(-50%);
+}
+.societies .icon-2 {
+  left: 20%;
+  top: 20%;
+}
+.societies .icon-center {
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+}
+.societies .icon-4 {
+  right: 20%;
+  top: 20%;
+}
+.societies .icon-5 {
+  left: 80%;
+  bottom: 33%;
+  transform: translateX(-50%);
+}
+
+.quiz {
+  color: #f44336;
+}
+.quiz .card-header {
+  background-color: #f44336;
+}
+.quiz .icon-1 {
+  left: 10%;
+  top: 25%;
+}
+.quiz .icon-2 {
+  right: 15%;
+  top: 25%;
+}
+.quiz .icon-center {
+  font-size: 2.4rem;
+}
+.quiz .icon-4 {
+  left: 20%;
+  bottom: 15%;
+}
+.quiz .icon-5 {
+  right: 30%;
+  bottom: 10%;
+}
+.quiz .icon-6 {
+  left: 30%;
+  top: 12%;
+}
+.quiz .icon-7 {
+  left: 64%;
+  top: 20%;
+}
+
+.card:hover .icon-1 {
+  transform: translate(-100%, -100%) scale(0.6);
+}
+.card:hover .icon-2 {
+  transform: translate(100%, -100%) scale(0.6);
+}
+.card:hover .icon-4 {
+  transform: translate(-100%, 100%) scale(0.6);
+}
+.card:hover .icon-5 {
+  transform: translate(100%, 100%) scale(0.6);
+}
+.card:hover .icon-6 {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+.card:hover .icon-7 {
+  transform: translate(100%, 0) scale(0.6);
+}
+
+.card:hover .icon.icon-center {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+@media (max-width: 767px) {
+  .card-body {
+    display: none;
+  }
+  .mb-5 {
+    display: none;
+  }
+  div:has(.card) {
+    margin-top: -12px;
+  }
+  div:not(.row):has(.card) {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+  .card-header h3 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Make the search input a bit more interactive */
+.search-input {
+  border-radius: 24px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  background: url('data:image/svg+xml,%3Csvg ...') no-repeat 12px center;
+  background-size: 18px 18px;
+  padding-left: 2.5rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* On hover/focus, give the search box a highlight */
+.search-input:hover,
+.search-input:focus {
+  border-color: #4285f4; /* or another accent color */
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+  outline: none; /* or use a custom focus style if you prefer */
+}
+
+/* Override button styling so text is not forced uppercase */
+.btn-light {
+  text-transform: none; /* Remove uppercase if Bootstrap or other styles enforce it */
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease; /* Smooth animation */
+  margin-bottom: 0.5rem;
+}
+
+/* Add a hover effect to make the buttons more reactive */
+.btn-light:hover {
+  background-color: #f1f3f4; /* Slightly different from #f8f9fa */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: Add an active state so the button feels clickable */
+.btn-light:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.search-bar {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-bar .position-relative {
+  position: relative;
+}
+
+.search-input {
+  border-radius: 24px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  /* Remove the old background */
+  background: none;
+  /* Add extra left padding so text doesn't overlap icon */
+  padding-left: 2.5rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* The magnifying glass icon */
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 1.2rem;
+  pointer-events: none; /* ensure clicks go through to the input */
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Hover/focus effect on the input triggers the icon animation */
+.search-input:hover ~ .search-icon,
+.search-input:focus ~ .search-icon {
+  transform: translateY(-50%) rotate(20deg) scale(1.1);
+  color: #4285f4;
+}
+
+/* Also give the input a more obvious focus/hover state */
+.search-input:hover,
+.search-input:focus {
+  border-color: #4285f4; /* or a brand color you prefer */
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+  outline: none;
 }
