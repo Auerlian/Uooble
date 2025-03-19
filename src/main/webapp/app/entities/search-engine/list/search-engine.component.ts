@@ -13,6 +13,7 @@ import { ISearchEngine } from '../search-engine.model';
 import { EntityArrayResponseType, SearchEngineService } from '../service/search-engine.service';
 import { SearchEngineDeleteDialogComponent } from '../delete/search-engine-delete-dialog.component';
 import { HttpClient } from '@angular/common/http';
+import Fuse from 'fuse.js';
 
 @Component({
   standalone: true,
@@ -30,13 +31,14 @@ import { HttpClient } from '@angular/common/http';
   ],
 })
 export class SearchEngineComponent implements OnInit {
+  searchTerm = '';
+  results: any[] = [];
   subscription: Subscription | null = null;
   searchEngines?: ISearchEngine[];
   isLoading = false;
-  searchResults: any[] = [];
-  keyword = '';
   sortState = sortStateSignal({});
-
+  data = [{ title: 'sport' }, { title: 'student' }, { title: 'css' }, { title: 'football club' }, { title: 'single club' }];
+  fuse: Fuse<any>;
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
   protected readonly activatedRoute = inject(ActivatedRoute);
@@ -45,20 +47,30 @@ export class SearchEngineComponent implements OnInit {
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
 
-  constructor(private http: HttpClient) {}
+  constructor(private route: ActivatedRoute) {
+    // 配置 Fuse.js
+    const options = {
+      keys: ['title'],
+      threshold: 0.3,
+    };
+    this.fuse = new Fuse(this.data, options);
+  }
   trackId = (item: ISearchEngine): number => this.searchEngineService.getSearchEngineIdentifier(item);
-
   ngOnInit(): void {
-    this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
-      .pipe(
-        tap(([params, data]) => this.fillComponentAttributeFromRoute(params, data)),
-        tap(() => {
-          if (!this.searchEngines || this.searchEngines.length === 0) {
-            this.load();
-          }
-        }),
-      )
-      .subscribe();
+    // 从 URL 查询参数获取搜索关键字 ?q=xxx
+    this.route.queryParams.subscribe(params => {
+      this.searchTerm = params['q'] || '';
+      this.doSearch();
+    });
+  }
+  doSearch(): void {
+    if (!this.searchTerm) {
+      // 没有输入关键词就不显示任何结果
+      this.results = [];
+      return;
+    }
+    // 用 Fuse.js 在 data 中查找匹配项
+    this.results = this.fuse.search(this.searchTerm);
   }
 
   byteSize(base64String: string): string {
@@ -93,13 +105,6 @@ export class SearchEngineComponent implements OnInit {
     this.handleNavigation(event);
   }
 
-  search(): void {
-    if (this.keyword.trim()) {
-      this.http.get(`/api/search-engine/search?keyword=${this.keyword}`).subscribe((data: any) => {
-        this.searchResults = data;
-      });
-    }
-  }
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
     this.sortState.set(this.sortService.parseSortParam(params.get(SORT) ?? data[DEFAULT_SORT_DATA]));
   }
