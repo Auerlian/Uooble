@@ -37,50 +37,6 @@
             </span>
           </a>
         </li>
-
-        <!-- jhipster-needle-add-element-to-menu - JHipster will add new menu items here -->
-        <!--        @if (account() !== null) {-->
-        <!--          <li-->
-        <!--            ngbDropdown-->
-        <!--            class="nav-item dropdown pointer"-->
-        <!--            display="dynamic"-->
-        <!--            routerLinkActive="active"-->
-        <!--            [routerLinkActiveOptions]="{ exact: true }"-->
-        <!--          >-->
-        <!--            <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu" data-cy="entity">-->
-        <!--              <span>-->
-        <!--                <fa-icon icon="th-list"></fa-icon>-->
-        <!--                <span>Entities</span>-->
-        <!--              </span>-->
-        <!--            </a>-->
-        <!--            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="entity-menu">-->
-        <!--              <li>-->
-        <!--                <a-->
-        <!--                  class="dropdown-item"-->
-        <!--                  routerLink="/team-pro-user"-->
-        <!--                  routerLinkActive="active"-->
-        <!--                  [routerLinkActiveOptions]="{ exact: true }"-->
-        <!--                  (click)="collapseNavbar()"-->
-        <!--                >-->
-        <!--                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>-->
-        <!--                  <span>Team Pro User</span>-->
-        <!--                </a>-->
-        <!--              </li>-->
-        <!--              <li>-->
-        <!--                <a-->
-        <!--                  class="dropdown-item"-->
-        <!--                  routerLink="/search-engine"-->
-        <!--                  routerLinkActive="active"-->
-        <!--                  [routerLinkActiveOptions]="{ exact: true }"-->
-        <!--                  (click)="collapseNavbar()"-->
-        <!--                >-->
-        <!--                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>-->
-        <!--                  <span>Search Engine</span>-->
-        <!--                </a>-->
-        <!--              </li>-->
-        <!--            </ul>-->
-        <!--          </li>-->
-        <!--        }-->
         @if (account() !== null) {
           <li
             *jhiHasAnyAuthority="'ROLE_ADMIN'"
@@ -380,6 +336,19 @@
             </a>
             @if (accountRef !== null) {
               <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    style="color: black"
+                    routerLink="/team-pro-user/1/view"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="passwordItem"
+                  >
+                    <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
+                    <span>Profile</span>
+                  </a>
+                </li>
                 <li>
                   <a
                     class="dropdown-item"
