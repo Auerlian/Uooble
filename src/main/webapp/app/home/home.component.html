@@ -8,22 +8,21 @@
     <span class="letter l" aria-hidden="true">l</span>
     <span class="letter e" aria-hidden="true">e</span>
   </h1>
-
-  <!-- Search form with an accessible label -->
-  <form class="search-bar mx-auto mb-3" role="search" aria-label="Search for societies">
+  <p>The UoB society search engine</p>
+  <form class="search-bar mx-auto mb-3" role="search">
     <label for="search-input" class="visually-hidden">Search for societies</label>
-    <input id="search-input" type="text" class="form-control search-input" placeholder="Search..." aria-required="true" />
+    <div class="position-relative">
+      <input id="search-input" type="search" class="form-control search-input" placeholder="Search..." required />
+      <span class="search-icon" aria-hidden="true">🔍</span>
+    </div>
   </form>
 
   <div class="mb-5">
-    <button type="button" class="btn btn-light me-2" [routerLink]="'/search-engine'" aria-label="Perform Uooble search">
-      Uooble search
-    </button>
-    <button type="button" id="lucky-btn" class="btn btn-light" aria-label="I'm Feeling Lucky, perform a random search">
+    <button type="button" class="btn btn-light me-2" [routerLink]="'/search-engine'">Uooble search</button>
+    <button type="button" id="lucky-btn" class="btn btn-light" aria-label="I'm Feeling Lucky, performs a random search">
       I'm Feeling Lucky
     </button>
   </div>
-
   <div class="row g-4 justify-content-center">
     <div class="col-12 col-md-4 col-lg-3">
       <div

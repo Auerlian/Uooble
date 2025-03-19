@@ -11,19 +11,18 @@ import { Account } from 'app/core/auth/account.model';
   standalone: true,
   selector: 'jhi-home',
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.scss'], // corrected to styleUrls
+  styleUrls: ['./home.component.scss'],
   imports: [SharedModule, RouterModule],
 })
-export default class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
-  /**
-   * Internal signal for the current Account.
-   * We'll provide a getter method (account()) for test compatibility.
-   */
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly _accountSignal = signal<Account | null>(null);
   private readonly destroy$ = new Subject<void>();
 
   private readonly accountService = inject(AccountService);
   private readonly router = inject(Router);
+
+  // Define Uooble brand colors
+  private readonly UOOBLE_COLORS: string[] = ['#4285f4', '#ea4335', '#fbbc05', '#34a853'];
 
   ngOnInit(): void {
     // Subscribe to authentication state changes
@@ -34,13 +33,26 @@ export default class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // Run the animation after the view is initialized
+    // Run the logo animation after the view is initialized
     this.animateLetters();
 
     // Wire up the "I'm Feeling Lucky" button to re-run the animation
-    const luckyBtn: HTMLElement | null = document.getElementById('lucky-btn');
+    const luckyBtn = document.getElementById('lucky-btn');
     if (luckyBtn) {
       luckyBtn.addEventListener('click', () => this.animateLetters());
+    }
+
+    // Set up search input event listeners for dynamic border color changes
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+      searchInput.addEventListener('mouseover', () => this.randomizeSearchBarBorderColor());
+      searchInput.addEventListener('focus', () => this.randomizeSearchBarBorderColor());
+      searchInput.addEventListener('input', () => this.randomizeSearchBarBorderColor());
+      searchInput.addEventListener('blur', () => {
+        // Revert to default styling on blur
+        searchInput.style.borderColor = '#ddd';
+        searchInput.style.boxShadow = 'none';
+      });
     }
   }
 
@@ -74,7 +86,7 @@ export default class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.router.navigate([route]);
   }
 
-  // Returns a random rgb color string
+  // Returns a random RGB color string.
   getRandomColor(): string {
     const r = Math.floor(Math.random() * 256);
     const g = Math.floor(Math.random() * 256);
@@ -82,7 +94,7 @@ export default class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     return `rgb(${r}, ${g}, ${b})`;
   }
 
-  // Animates each letter of the logo with random colors, then sets it to a final color
+  // Animates each letter of the logo with random colors, then sets it to a final color.
   animateLetters(): void {
     const letters = document.querySelectorAll<HTMLSpanElement>('.uooble-logo .letter');
     const finalColors: string[] = ['#4285F4', '#EA4335', '#FBBC05', '#4285F4', '#34A853', '#EA4335'];
@@ -99,5 +111,15 @@ export default class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         }
       }, 150);
     });
+  }
+
+  // Dynamically changes the search bar's border color.
+  private randomizeSearchBarBorderColor(): void {
+    const randomColor = this.UOOBLE_COLORS[Math.floor(Math.random() * this.UOOBLE_COLORS.length)];
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+      searchInput.style.borderColor = randomColor;
+      searchInput.style.boxShadow = `0 0 0 2px ${randomColor}33`; // The '33' adds a subtle transparency.
+    }
   }
 }

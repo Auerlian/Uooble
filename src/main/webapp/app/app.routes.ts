@@ -13,7 +13,7 @@ const routes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./home/home.component'),
+    loadComponent: () => import('./home/home.component').then(m => m.HomeComponent),
     title: 'Uooble, The UoB Society Search Engine',
   },
   {

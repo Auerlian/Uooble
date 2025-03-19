@@ -3,6 +3,7 @@
   font-size: 3rem;
   font-weight: bold;
   letter-spacing: -6px;
+  margin-bottom: -8px !important;
 }
 
 .uooble-logo .letter {
@@ -276,4 +277,102 @@
   .card-header h3 {
     font-size: 1.4rem;
   }
+}
+
+/* Make the search input a bit more interactive */
+.search-input {
+  border-radius: 24px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  background: url('data:image/svg+xml,%3Csvg ...') no-repeat 12px center;
+  background-size: 18px 18px;
+  padding-left: 2.5rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* On hover/focus, give the search box a highlight */
+.search-input:hover,
+.search-input:focus {
+  border-color: #4285f4; /* or another accent color */
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+  outline: none; /* or use a custom focus style if you prefer */
+}
+
+/* Override button styling so text is not forced uppercase */
+.btn-light {
+  text-transform: none; /* Remove uppercase if Bootstrap or other styles enforce it */
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease; /* Smooth animation */
+  margin-bottom: 0.5rem;
+}
+
+/* Add a hover effect to make the buttons more reactive */
+.btn-light:hover {
+  background-color: #f1f3f4; /* Slightly different from #f8f9fa */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional: Add an active state so the button feels clickable */
+.btn-light:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.search-bar {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-bar .position-relative {
+  position: relative;
+}
+
+.search-input {
+  border-radius: 24px;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  /* Remove the old background */
+  background: none;
+  /* Add extra left padding so text doesn't overlap icon */
+  padding-left: 2.5rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* The magnifying glass icon */
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 1.2rem;
+  pointer-events: none; /* ensure clicks go through to the input */
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Hover/focus effect on the input triggers the icon animation */
+.search-input:hover ~ .search-icon,
+.search-input:focus ~ .search-icon {
+  transform: translateY(-50%) rotate(20deg) scale(1.1);
+  color: #4285f4;
+}
+
+/* Also give the input a more obvious focus/hover state */
+.search-input:hover,
+.search-input:focus {
+  border-color: #4285f4; /* or a brand color you prefer */
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+  outline: none;
 }
