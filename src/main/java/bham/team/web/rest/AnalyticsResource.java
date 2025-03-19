@@ -10,6 +10,7 @@ import bham.team.service.AnalyticsService;
 import bham.team.service.dto.AnalyticsDTO;
 import bham.team.service.dto.SessionTrackingDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO;
+import bham.team.service.dto.TopSocietiesByViewsDTO;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
@@ -110,5 +111,12 @@ public class AnalyticsResource {
         LOG.debug("REST request to get Society statistics for society ID: {}", id);
         SocietyAnalyticsDTO societyAnalytics = analyticsService.getSocietyAnalytics(id);
         return ResponseEntity.ok().body(societyAnalytics);
+    }
+
+    @GetMapping("/leaderboard-statistics")
+    public ResponseEntity<TopSocietiesByViewsDTO> getLeaderboardStatistics() {
+        LOG.debug("REST request to get leaderboard statistics");
+        TopSocietiesByViewsDTO dto = analyticsService.getTop5SocietiesByViews();
+        return ResponseEntity.ok().body(dto);
     }
 }
