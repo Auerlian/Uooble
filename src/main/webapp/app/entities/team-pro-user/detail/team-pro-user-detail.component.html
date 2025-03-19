@@ -35,14 +35,14 @@
           <dd>
             @if (teamProUserRef.avatar) {
               <div>
-                <a (click)="openFile(teamProUserRef.avatar ?? '', teamProUserRef.avatarContentType)">
+                <a (click)="openFile(teamProUserRef.avatar, teamProUserRef.avatarContentType)">
                   <img
                     [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
                     style="max-width: 100%"
                     alt="teamProUser"
                   />
                 </a>
-                {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar ?? '') }}
+                {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
               </div>
             }
           </dd>
