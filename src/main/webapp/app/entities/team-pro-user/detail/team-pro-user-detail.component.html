@@ -11,27 +11,18 @@
         <jhi-alert></jhi-alert>
 
         <dl class="row-md jh-entity-details">
-          <dt><span>ID</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.id }}</span>
-          </dd>
-          <dt><span>User ID</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.userID }}</span>
-          </dd>
           <dt><span>Username</span></dt>
           <dd>
             <span>{{ teamProUserRef.username }}</span>
           </dd>
-          <dt><span>Email</span></dt>
+          <dt><span>Your Email</span></dt>
           <dd>
             <span>{{ teamProUserRef.email }}</span>
           </dd>
-          <dt><span>Password</span></dt>
+          <dt><span>Joining time</span></dt>
           <dd>
-            <span>{{ teamProUserRef.password }}</span>
+            <span>{{ teamProUserRef.creationtime | formatMediumDatetime }}</span>
           </dd>
-          <dt><span>Avatar</span></dt>
           <dd>
             @if (teamProUserRef.avatar) {
               <div>
@@ -43,34 +34,6 @@
                   />
                 </a>
                 {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
-              </div>
-            }
-          </dd>
-          <dt><span>Creationtime</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.creationtime | formatMediumDatetime }}</span>
-          </dd>
-          <dt><span>Activated</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.activated }}</span>
-          </dd>
-          <dt><span>Authority</span></dt>
-          <dd>
-            <span>{{ { null: '', NORMAL: 'NORMAL', ADMIN: 'ADMIN', DEVELOPER: 'DEVELOPER' }[teamProUserRef.authority ?? 'null'] }}</span>
-          </dd>
-          <dt><span>Accessibility</span></dt>
-          <dd>
-            @if (teamProUser()!.accessibility) {
-              <div>
-                <a [routerLink]="['/accessibility', teamProUser()!.accessibility?.id, 'view']">{{ teamProUserRef.accessibility?.id }}</a>
-              </div>
-            }
-          </dd>
-          <dt><span>Preferences</span></dt>
-          <dd>
-            @if (teamProUser()!.preferences) {
-              <div>
-                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
               </div>
             }
           </dd>
