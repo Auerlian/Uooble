@@ -13,6 +13,10 @@ This application was generated using JHipster 8.7.3 for the team project 2024-20
 - Yuchen Zhu yxz1514@student.bham.ac.uk
 - Erica Martin-Shepherd exm362@student.bham.ac.uk
 
+# API documentation
+
+- [Analytics API](./docs/analytics.md)
+
 # Required software
 
 To run the code from this repository requires at least:
