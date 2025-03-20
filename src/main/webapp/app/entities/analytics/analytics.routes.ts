@@ -15,7 +15,7 @@ const analyticsRoute: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./page/analytics-page.component').then(m => m.AnalyticsPageComponent),
+    loadComponent: () => import('./sitewide-analytics/sitewide-analytics.component').then(m => m.SitewideAnalyticsComponent),
     canActivate: [UserRouteAccessService],
     data: {
       authorities: ['ROLE_ADMIN'],
