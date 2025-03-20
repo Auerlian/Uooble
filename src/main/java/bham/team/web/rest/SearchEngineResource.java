@@ -2,6 +2,9 @@ package bham.team.web.rest;
 
 import bham.team.domain.SearchEngine;
 import bham.team.repository.SearchEngineRepository;
+import bham.team.repository.SocietyRepository;
+import bham.team.service.SearchEngineService;
+import bham.team.service.dto.SearchEngineDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -27,6 +30,7 @@ import tech.jhipster.web.util.ResponseUtil;
 @Transactional
 public class SearchEngineResource {
 
+    private final SocietyRepository societyRepository;
     private static final Logger LOG = LoggerFactory.getLogger(SearchEngineResource.class);
 
     private static final String ENTITY_NAME = "searchEngine";
@@ -35,9 +39,16 @@ public class SearchEngineResource {
     private String applicationName;
 
     private final SearchEngineRepository searchEngineRepository;
+    private final SearchEngineService searchEngineService;
 
-    public SearchEngineResource(SearchEngineRepository searchEngineRepository) {
+    public SearchEngineResource(
+        SearchEngineRepository searchEngineRepository,
+        SocietyRepository societyRepository,
+        SearchEngineService searchEngineService
+    ) {
         this.searchEngineRepository = searchEngineRepository;
+        this.societyRepository = societyRepository;
+        this.searchEngineService = searchEngineService;
     }
 
     /**
@@ -183,5 +194,10 @@ public class SearchEngineResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @GetMapping("/search")
+    public SearchEngineDTO search(@RequestParam String query) {
+        return searchEngineService.search(query);
     }
 }

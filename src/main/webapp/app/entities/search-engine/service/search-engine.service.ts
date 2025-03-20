@@ -124,4 +124,11 @@ export class SearchEngineService {
       body: res.body ? res.body.map(item => this.convertDateFromServer(item)) : null,
     });
   }
+
+  search(term: string): Observable<EntityArrayResponseType> {
+    const options = createRequestOption({ query: term });
+    return this.http
+      .get<RestSearchEngine[]>(`${this.resourceUrl}/search`, { params: options, observe: 'response' })
+      .pipe(map(res => this.convertResponseArrayFromServer(res)));
+  }
 }

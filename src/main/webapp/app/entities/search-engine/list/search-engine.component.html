@@ -84,16 +84,31 @@
 <!--  }-->
 <!--</style>-->
 <div>
-  <h2>Search Results</h2>
+  <h2 id="page-heading">Search Results</h2>
 
-  <!-- 显示当前的搜索词 -->
   <p *ngIf="searchTerm">Searching for: {{ searchTerm }}</p>
 
-  <div *ngIf="results.length === 0">
-    <p>No result</p>
+  <div *ngIf="isLoading">
+    <p>Loading...</p>
   </div>
 
-  <div *ngFor="let r of results" class="result-item">
-    {{ r.item.title }}
+  <div *ngIf="results.length === 0 && !isLoading">
+    <p>No results found</p>
+  </div>
+
+  <div *ngIf="results.length > 0">
+    <h3 class="section-title">Matched Societies</h3>
+    <div class="society-container">
+      <div *ngFor="let result of results" class="minicard society-card" title="{{ result.matchedSociety }}">
+        <span class="society-text">{{ result.matchedSociety }}</span>
+      </div>
+    </div>
+
+    <h3 class="section-title">Matched Events</h3>
+    <div class="event-container">
+      <div *ngFor="let result of results" class="event-card" title="{{ result.matchedEvents }}">
+        <span class="event-text">{{ result.matchedEvents }}</span>
+      </div>
+    </div>
   </div>
 </div>
