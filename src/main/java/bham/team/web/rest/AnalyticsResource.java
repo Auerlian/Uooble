@@ -9,6 +9,7 @@ import bham.team.security.SecurityUtils;
 import bham.team.service.AnalyticsService;
 import bham.team.service.dto.AnalyticsDTO;
 import bham.team.service.dto.SessionTrackingDTO;
+import bham.team.service.dto.SiteWideAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO;
 import bham.team.service.dto.TopSocietiesByViewsDTO;
 import jakarta.servlet.http.HttpServletRequest;
@@ -118,5 +119,17 @@ public class AnalyticsResource {
         LOG.debug("REST request to get leaderboard statistics");
         TopSocietiesByViewsDTO dto = analyticsService.getTop5SocietiesByViews();
         return ResponseEntity.ok().body(dto);
+    }
+
+    /**
+     * GET /analytics/admin-statistics : Return global analytics data
+     * such as browser/device distribution, unique visitors, and last 7 days of views.
+     */
+    @GetMapping("/admin-statistics")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
+    public ResponseEntity<SiteWideAnalyticsDTO> getAdminStatistics() {
+        LOG.debug("REST request to get site-wide admin statistics");
+        SiteWideAnalyticsDTO stats = analyticsService.getSiteWideAnalytics();
+        return ResponseEntity.ok().body(stats);
     }
 }
