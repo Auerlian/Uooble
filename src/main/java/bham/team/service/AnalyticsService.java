@@ -6,6 +6,7 @@ import bham.team.repository.AnalyticsRepository;
 import bham.team.repository.PageRepository;
 import bham.team.repository.SessionRepository;
 import bham.team.service.dto.AnalyticsDTO;
+import bham.team.service.dto.SiteWideAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeBin;
 import bham.team.service.dto.SocietyAnalyticsDTO.TimeSeriesPoint;
@@ -130,6 +131,38 @@ public class AnalyticsService {
         result.setOther(other);
 
         return result;
+    }
+
+    @Transactional(readOnly = true)
+    public SiteWideAnalyticsDTO getSiteWideAnalytics() {
+        List<Session> sessions = sessionRepository.findAll();
+
+        // BROWSER DISTRIBUTION
+        Map<String, Long> browserDistribution = sessions
+            .stream()
+            .filter(s -> s.getBrowser() != null)
+            .collect(Collectors.groupingBy(Session::getBrowser, Collectors.counting()));
+
+        // DEVICE DISTRIBUTION
+        Map<String, Long> deviceDistribution = sessions
+            .stream()
+            .filter(s -> s.getDeviceType() != null)
+            .collect(Collectors.groupingBy(s -> s.getDeviceType().name(), Collectors.counting()));
+
+        // UNIQUE VISITORS (based on IP) over last 7 days
+        Instant sevenDaysAgo = Instant.now().minus(7, ChronoUnit.DAYS);
+        long uniqueVisitors = sessions
+            .stream()
+            .filter(s -> s.getStartTime() != null && s.getStartTime().isAfter(sevenDaysAgo))
+            .map(Session::getIpAddress)
+            .filter(Objects::nonNull)
+            .distinct()
+            .count();
+
+        // VIEWS OVER LAST 7 DAYS
+        List<SocietyAnalyticsDTO.TimeSeriesPoint> last7DaysViews = calculateViewsOverLastDays(sessions, 7);
+
+        return new SiteWideAnalyticsDTO(browserDistribution, deviceDistribution, uniqueVisitors, last7DaysViews);
     }
 
     private List<TimeSeriesPoint> calculateViewsOverLastDays(List<Session> sessions, int days) {
