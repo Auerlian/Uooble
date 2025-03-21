@@ -2,6 +2,8 @@ package bham.team.web.rest;
 
 import bham.team.domain.SearchEngine;
 import bham.team.repository.SearchEngineRepository;
+import bham.team.service.SocietySearchService;
+import bham.team.service.dto.SocietySearchResultDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -36,8 +38,11 @@ public class SearchEngineResource {
 
     private final SearchEngineRepository searchEngineRepository;
 
-    public SearchEngineResource(SearchEngineRepository searchEngineRepository) {
+    private final SocietySearchService societySearchService;
+
+    public SearchEngineResource(SearchEngineRepository searchEngineRepository, SocietySearchService societySearchService) {
         this.searchEngineRepository = searchEngineRepository;
+        this.societySearchService = societySearchService;
     }
 
     /**
@@ -183,5 +188,10 @@ public class SearchEngineResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @GetMapping("/search")
+    public List<SocietySearchResultDTO> searchSocieties(@RequestParam("q") String query) {
+        return societySearchService.search(query);
     }
 }

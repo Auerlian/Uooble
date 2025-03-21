@@ -1,6 +1,6 @@
 import { Component, NgZone, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, combineLatest, filter, tap } from 'rxjs';
+import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
+import { Observable, Subscription, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import SharedModule from 'app/shared/shared.module';
@@ -12,13 +12,12 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { ISearchEngine } from '../search-engine.model';
 import { EntityArrayResponseType, SearchEngineService } from '../service/search-engine.service';
 import { SearchEngineDeleteDialogComponent } from '../delete/search-engine-delete-dialog.component';
-import { HttpClient } from '@angular/common/http';
-import Fuse from 'fuse.js';
 
 @Component({
   standalone: true,
   selector: 'jhi-search-engine',
   templateUrl: './search-engine.component.html',
+  styleUrls: ['./search-engine.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
@@ -33,12 +32,10 @@ import Fuse from 'fuse.js';
 export class SearchEngineComponent implements OnInit {
   searchTerm = '';
   results: any[] = [];
-  subscription: Subscription | null = null;
-  searchEngines?: ISearchEngine[];
   isLoading = false;
+
   sortState = sortStateSignal({});
-  data = [{ title: 'sport' }, { title: 'student' }, { title: 'css' }, { title: 'football club' }, { title: 'single club' }];
-  fuse: Fuse<any>;
+
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
   protected readonly activatedRoute = inject(ActivatedRoute);
@@ -47,30 +44,34 @@ export class SearchEngineComponent implements OnInit {
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
 
-  constructor(private route: ActivatedRoute) {
-    // 配置 Fuse.js
-    const options = {
-      keys: ['title'],
-      threshold: 0.3,
-    };
-    this.fuse = new Fuse(this.data, options);
-  }
-  trackId = (item: ISearchEngine): number => this.searchEngineService.getSearchEngineIdentifier(item);
   ngOnInit(): void {
-    // 从 URL 查询参数获取搜索关键字 ?q=xxx
-    this.route.queryParams.subscribe(params => {
+    this.activatedRoute.queryParams.subscribe(params => {
       this.searchTerm = params['q'] || '';
       this.doSearch();
     });
   }
+
   doSearch(): void {
     if (!this.searchTerm) {
-      // 没有输入关键词就不显示任何结果
       this.results = [];
       return;
     }
-    // 用 Fuse.js 在 data 中查找匹配项
-    this.results = this.fuse.search(this.searchTerm);
+
+    this.isLoading = true;
+    this.searchEngineService.searchSocieties(this.searchTerm).subscribe({
+      next: res => {
+        this.results = res;
+        this.isLoading = false;
+      },
+      error: () => {
+        this.results = [];
+        this.isLoading = false;
+      },
+    });
+  }
+
+  goToSociety(id: number): void {
+    this.router.navigate([`/society/${id}/view`]);
   }
 
   byteSize(base64String: string): string {
@@ -84,7 +85,6 @@ export class SearchEngineComponent implements OnInit {
   delete(searchEngine: ISearchEngine): void {
     const modalRef = this.modalService.open(SearchEngineDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.searchEngine = searchEngine;
-    // unsubscribe not needed because closed completes on modal close
     modalRef.closed
       .pipe(
         filter(reason => reason === ITEM_DELETED_EVENT),
@@ -101,22 +101,9 @@ export class SearchEngineComponent implements OnInit {
     });
   }
 
-  navigateToWithComponentValues(event: SortState): void {
-    this.handleNavigation(event);
-  }
-
-  protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
-    this.sortState.set(this.sortService.parseSortParam(params.get(SORT) ?? data[DEFAULT_SORT_DATA]));
-  }
-
   protected onResponseSuccess(response: EntityArrayResponseType): void {
     const dataFromBody = this.fillComponentAttributesFromResponseBody(response.body);
-    this.searchEngines = this.refineData(dataFromBody);
-  }
-
-  protected refineData(data: ISearchEngine[]): ISearchEngine[] {
-    const { predicate, order } = this.sortState();
-    return predicate && order ? data.sort(this.sortService.startSort({ predicate, order })) : data;
+    this.results = dataFromBody;
   }
 
   protected fillComponentAttributesFromResponseBody(data: ISearchEngine[] | null): ISearchEngine[] {
@@ -124,23 +111,9 @@ export class SearchEngineComponent implements OnInit {
   }
 
   protected queryBackend(): Observable<EntityArrayResponseType> {
-    this.isLoading = true;
     const queryObject: any = {
       sort: this.sortService.buildSortParam(this.sortState()),
     };
-    return this.searchEngineService.query(queryObject).pipe(tap(() => (this.isLoading = false)));
-  }
-
-  protected handleNavigation(sortState: SortState): void {
-    const queryParamsObj = {
-      sort: this.sortService.buildSortParam(sortState),
-    };
-
-    this.ngZone.run(() => {
-      this.router.navigate(['./'], {
-        relativeTo: this.activatedRoute,
-        queryParams: queryParamsObj,
-      });
-    });
+    return this.searchEngineService.query(queryObject);
   }
 }
