@@ -1,113 +1,26 @@
-<!--<div>-->
-<!--  <h2 id="page-heading" data-cy="SearchEngineHeading">-->
-<!--    <a class="nav-link" routerLink="/">-->
-<!--      <span>-->
-<!--        <fa-icon icon="home"></fa-icon>-->
-<!--        <span>Home</span>-->
-<!--      </span>-->
-<!--    </a>-->
-<!--    <span class="separator"> &gt; </span>-->
-<!--    <span class="page-title">Matched Societies & Events</span>-->
-<!--  </h2>-->
-<!--  <hr class="divider" />-->
-
-<!--  <jhi-alert-error></jhi-alert-error>-->
-<!--  <jhi-alert></jhi-alert>-->
-
-<!--  @if (searchEngines && searchEngines.length > 0) {-->
-<!--    <h3 class="section-title">Matched Societies</h3>-->
-<!--    <div class="society-container">-->
-<!--      @for (searchEngine of searchEngines; track trackId(searchEngine)) {-->
-<!--        <div class="minicard society-card" title="{{ searchEngine.matchedSociety }}">-->
-<!--          <span class="society-text">{{ searchEngine.matchedSociety }}</span>-->
-<!--        </div>-->
-<!--      }-->
-<!--    </div>-->
-
-<!--    <h3 class="section-title">Matched Events</h3>-->
-<!--    <div class="event-container">-->
-<!--      @for (searchEngine of searchEngines; track trackId(searchEngine)) {-->
-<!--        <div class="event-card" title="{{ searchEngine.matchedEvents }}">-->
-<!--          <span class="event-text">{{ searchEngine.matchedEvents }}</span>-->
-<!--        </div>-->
-<!--      }-->
-<!--    </div>-->
-<!--  }-->
-<!--</div>-->
-
-<!--<style>-->
-<!--  .separator {-->
-<!--    margin: 0 10px;-->
-<!--    font-size: 1.2em;-->
-<!--    color: #555;-->
-<!--  }-->
-<!--  .page-title {-->
-<!--    font-size: 1.5em;-->
-<!--    font-weight: bold;-->
-<!--  }-->
-<!--  .divider {-->
-<!--    margin: 10px 0;-->
-<!--    border-top: 2px solid #ccc;-->
-<!--  }-->
-<!--  .section-title {-->
-<!--    margin-top: 20px;-->
-<!--    font-size: 1.3em;-->
-<!--    font-weight: bold;-->
-<!--  }-->
-<!--  .society-container {-->
-<!--    display: flex;-->
-<!--    flex-wrap: wrap;-->
-<!--    gap: 8px;-->
-<!--  }-->
-<!--  .minicard.society-card {-->
-<!--    width: 120px;-->
-<!--    height: 40px;-->
-<!--    background-color: #f0f0f0;-->
-<!--    border-radius: 8px;-->
-<!--    display: flex;-->
-<!--    align-items: center;-->
-<!--    justify-content: center;-->
-<!--    white-space: nowrap;-->
-<!--    overflow: hidden;-->
-<!--    text-overflow: ellipsis;-->
-<!--    padding: 4px;-->
-<!--  }-->
-<!--  .event-container {-->
-<!--    margin-top: 16px;-->
-<!--  }-->
-<!--  .event-card {-->
-<!--    width: 100%;-->
-<!--    background-color: #d0eaff;-->
-<!--    border-radius: 8px;-->
-<!--    padding: 8px;-->
-<!--    margin-bottom: 8px;-->
-<!--  }-->
-<!--</style>-->
 <div>
-  <h2 id="page-heading">Search Results</h2>
+  <h2>Search Results</h2>
 
   <p *ngIf="searchTerm">Searching for: {{ searchTerm }}</p>
 
-  <div *ngIf="isLoading">
-    <p>Loading...</p>
+  <div *ngIf="isLoading">Loading...</div>
+
+  <div *ngIf="!isLoading && results.length === 0">
+    <p>No results found.</p>
   </div>
 
-  <div *ngIf="results.length === 0 && !isLoading">
-    <p>No results found</p>
-  </div>
-
-  <div *ngIf="results.length > 0">
-    <h3 class="section-title">Matched Societies</h3>
-    <div class="society-container">
-      <div *ngFor="let result of results" class="minicard society-card" title="{{ result.matchedSociety }}">
-        <span class="society-text">{{ result.matchedSociety }}</span>
-      </div>
-    </div>
-
-    <h3 class="section-title">Matched Events</h3>
-    <div class="event-container">
-      <div *ngFor="let result of results" class="event-card" title="{{ result.matchedEvents }}">
-        <span class="event-text">{{ result.matchedEvents }}</span>
+  <div class="search-results" *ngIf="results.length > 0">
+    <div *ngFor="let society of results" class="society-card" (click)="goToSociety(society.id)" title="Click to view society">
+      <img
+        *ngIf="society.logo && society.logoContentType"
+        [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+        alt="Society Logo"
+        class="society-logo"
+      />
+      <div class="society-info">
+        <h4>{{ society.title }}</h4>
+        <p>{{ society.tagline }}</p>
+        <p class="similarity-score">Similarity Score: {{ society.score | number: '1.2-2' }}</p>
       </div>
     </div>
   </div>

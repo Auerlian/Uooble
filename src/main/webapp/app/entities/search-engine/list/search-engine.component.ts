@@ -1,22 +1,23 @@
 import { Component, NgZone, OnInit, inject } from '@angular/core';
-import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
-import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
+import { Observable, Subscription, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import SharedModule from 'app/shared/shared.module';
 import { SortByDirective, SortDirective, SortService, type SortState, sortStateSignal } from 'app/shared/sort';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
+import { FormsModule } from '@angular/forms';
+import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigation.constants';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { ISearchEngine } from '../search-engine.model';
-import { SearchEngineService } from '../service/search-engine.service';
+import { EntityArrayResponseType, SearchEngineService } from '../service/search-engine.service';
 import { SearchEngineDeleteDialogComponent } from '../delete/search-engine-delete-dialog.component';
 
 @Component({
   standalone: true,
   selector: 'jhi-search-engine',
   templateUrl: './search-engine.component.html',
+  styleUrls: ['./search-engine.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
@@ -30,8 +31,10 @@ import { SearchEngineDeleteDialogComponent } from '../delete/search-engine-delet
 })
 export class SearchEngineComponent implements OnInit {
   searchTerm = '';
-  results: string[] = [];
+  results: any[] = [];
   isLoading = false;
+
+  sortState = sortStateSignal({});
 
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
@@ -40,10 +43,8 @@ export class SearchEngineComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
-  protected http = inject(HttpClient); // Inject HttpClient
 
   ngOnInit(): void {
-    // 从 URL 查询参数获取搜索关键字 ?q=xxx
     this.activatedRoute.queryParams.subscribe(params => {
       this.searchTerm = params['q'] || '';
       this.doSearch();
@@ -57,9 +58,9 @@ export class SearchEngineComponent implements OnInit {
     }
 
     this.isLoading = true;
-    this.searchEngineService.search(this.searchTerm).subscribe({
-      next: data => {
-        this.results = data ? [data] : []; // API 可能返回单个对象，需要转成数组
+    this.searchEngineService.searchSocieties(this.searchTerm).subscribe({
+      next: res => {
+        this.results = res;
         this.isLoading = false;
       },
       error: () => {
@@ -69,13 +70,50 @@ export class SearchEngineComponent implements OnInit {
     });
   }
 
+  goToSociety(id: number): void {
+    this.router.navigate([`/society/${id}/view`]);
+  }
+
+  byteSize(base64String: string): string {
+    return this.dataUtils.byteSize(base64String);
+  }
+
+  openFile(base64String: string, contentType: string | null | undefined): void {
+    return this.dataUtils.openFile(base64String, contentType);
+  }
+
   delete(searchEngine: ISearchEngine): void {
     const modalRef = this.modalService.open(SearchEngineDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.searchEngine = searchEngine;
-    modalRef.closed.subscribe(reason => {
-      if (reason === 'deleted') {
-        this.doSearch(); // Refresh after delete
-      }
+    modalRef.closed
+      .pipe(
+        filter(reason => reason === ITEM_DELETED_EVENT),
+        tap(() => this.load()),
+      )
+      .subscribe();
+  }
+
+  load(): void {
+    this.queryBackend().subscribe({
+      next: (res: EntityArrayResponseType) => {
+        this.onResponseSuccess(res);
+      },
     });
+  }
+
+  protected onResponseSuccess(response: EntityArrayResponseType): void {
+    const dataFromBody = this.fillComponentAttributesFromResponseBody(response.body);
+    this.results = dataFromBody;
+  }
+
+  protected fillComponentAttributesFromResponseBody(data: ISearchEngine[] | null): ISearchEngine[] {
+    return data ?? [];
+  }
+
+  protected queryBackend(): Observable<EntityArrayResponseType> {
+    const queryObject: any = {
+      sort: this.sortService.buildSortParam(this.sortState()),
+    };
+    return this.searchEngineService.query(queryObject);
   }
 }

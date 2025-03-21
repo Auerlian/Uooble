@@ -2,9 +2,8 @@ package bham.team.web.rest;
 
 import bham.team.domain.SearchEngine;
 import bham.team.repository.SearchEngineRepository;
-import bham.team.repository.SocietyRepository;
-import bham.team.service.SearchEngineService;
-import bham.team.service.dto.SearchEngineDTO;
+import bham.team.service.SocietySearchService;
+import bham.team.service.dto.SocietySearchResultDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -30,7 +29,6 @@ import tech.jhipster.web.util.ResponseUtil;
 @Transactional
 public class SearchEngineResource {
 
-    private final SocietyRepository societyRepository;
     private static final Logger LOG = LoggerFactory.getLogger(SearchEngineResource.class);
 
     private static final String ENTITY_NAME = "searchEngine";
@@ -39,16 +37,12 @@ public class SearchEngineResource {
     private String applicationName;
 
     private final SearchEngineRepository searchEngineRepository;
-    private final SearchEngineService searchEngineService;
 
-    public SearchEngineResource(
-        SearchEngineRepository searchEngineRepository,
-        SocietyRepository societyRepository,
-        SearchEngineService searchEngineService
-    ) {
+    private final SocietySearchService societySearchService;
+
+    public SearchEngineResource(SearchEngineRepository searchEngineRepository, SocietySearchService societySearchService) {
         this.searchEngineRepository = searchEngineRepository;
-        this.societyRepository = societyRepository;
-        this.searchEngineService = searchEngineService;
+        this.societySearchService = societySearchService;
     }
 
     /**
@@ -197,7 +191,7 @@ public class SearchEngineResource {
     }
 
     @GetMapping("/search")
-    public SearchEngineDTO search(@RequestParam String query) {
-        return searchEngineService.search(query);
+    public List<SocietySearchResultDTO> searchSocieties(@RequestParam("q") String query) {
+        return societySearchService.search(query);
     }
 }
