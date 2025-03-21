@@ -42,6 +42,10 @@ export class AnalyticsService {
     return this.http.get<any>(`${this.resourceUrl}/society-statistics/${societyId}`);
   }
 
+  getLeaderboardStatistics(): Observable<any> {
+    return this.http.get<any>(`${this.resourceUrl}/leaderboard-statistics`);
+  }
+
   addAnalyticsToCollectionIfMissing<Type extends Pick<IAnalytics, 'id'>>(
     analyticsCollection: Type[],
     ...analyticsToCheck: (Type | null | undefined)[]

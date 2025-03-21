@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, AfterViewInit, inject, signal } from '@an
 import { Router, RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-
+import { FormsModule } from '@angular/forms';
 import SharedModule from 'app/shared/shared.module';
 import { AccountService } from 'app/core/auth/account.service';
 import { Account } from 'app/core/auth/account.model';
@@ -12,9 +12,10 @@ import { Account } from 'app/core/auth/account.model';
   selector: 'jhi-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [SharedModule, RouterModule],
+  imports: [SharedModule, RouterModule, FormsModule],
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  searchTerm = ''; // added
   private readonly _accountSignal = signal<Account | null>(null);
   private readonly destroy$ = new Subject<void>();
 
@@ -30,6 +31,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       .getAuthenticationState()
       .pipe(takeUntil(this.destroy$))
       .subscribe(account => this._accountSignal.set(account));
+  }
+  goSearch(): void {
+    // 将搜索关键词作为 Query Param（或路由参数）传递给 SearchResult 页面
+    this.router.navigate(['/search-engine'], {
+      queryParams: { q: this.searchTerm },
+    });
   }
 
   ngAfterViewInit(): void {

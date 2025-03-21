@@ -1,0 +1,24 @@
+<div class="analytics-wrapper">
+  <h1 class="page-title">Site-Wide Analytics</h1>
+
+  <!-- Unique Visitors -->
+  <div class="stat-card">
+    <h2>Unique Visitors in Last 7 Days</h2>
+    <p class="big-number">{{ uniqueVisitors }}</p>
+  </div>
+
+  <!-- Bar Chart -->
+  <div class="chart-container">
+    <div echarts [options]="chartOptionBar" style="width: 100%; height: 350px"></div>
+  </div>
+
+  <!-- Pie Charts Row -->
+  <div class="charts-row">
+    <div class="chart-half">
+      <div echarts [options]="chartOptionPieBrowsers" style="width: 100%; height: 350px"></div>
+    </div>
+    <div class="chart-half">
+      <div echarts [options]="chartOptionPieDevices" style="width: 100%; height: 350px"></div>
+    </div>
+  </div>
+</div>

@@ -9,15 +9,15 @@
     <span class="letter e" aria-hidden="true">e</span>
   </h1>
   <p>The UoB society search engine</p>
-  <form class="search-bar mx-auto mb-3" role="search">
+  <div class="search-bar mx-auto mb-3" role="search">
     <label for="search-input" class="visually-hidden">Search for societies</label>
     <div class="position-relative">
-      <input id="search-input" type="search" class="form-control search-input" placeholder="Search..." required />
+      <input id="search-input" type="text" class="form-control search-input" placeholder="Search..." [(ngModel)]="searchTerm" />
       <span class="search-icon" aria-hidden="true">🔍</span>
     </div>
-  </form>
+  </div>
   <div class="mb-5">
-    <button type="button" class="btn btn-light me-2" [routerLink]="'/search-engine'">Uooble search</button>
+    <button type="button" class="btn btn-light me-2" (click)="goSearch()">Uooble search</button>
     <button type="button" id="lucky-btn" class="btn btn-light" aria-label="I'm Feeling Lucky, performs a random search">
       I'm Feeling Lucky
     </button>
