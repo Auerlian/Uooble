@@ -12,9 +12,9 @@ When using generative AI, make sure the AI is completely aware of the project co
 
 Example of a good prompt (after having pasted and sent the above prompt into the LLM):
 
-```
-I am responsible for the XXX entity. I would like help implementing XXX. Please guide me through step by step how I should go about implementing it, explaining each step fully. Here is some additional context to this particular implementation: <write anything else here it might find helpful>
-```
+
+> I am responsible for the XXX entity. I would like help implementing XXX. Please guide me through step by step how I should go about implementing it, explaining each step fully. Here is some additional context to this particular implementation: <write anything else here it might find helpful>
+
 
 ## 💻 Frontend Guide – Full Stack 101
 
