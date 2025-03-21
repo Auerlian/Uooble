@@ -80,6 +80,13 @@
       "relationshipName": "memberships",
       "relationshipSide": "left",
       "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "society",
+      "otherEntityRelationshipName": "favoritebyuser",
+      "relationshipName": "favorite",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
     }
   ],
   "searchEngine": "no"

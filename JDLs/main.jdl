@@ -196,3 +196,8 @@ relationship OneToMany {
 relationship OneToOne {
   TeamAdmin{teamProUser} to TeamProUser
 }
+
+// update: add relationship for favorite
+relationship ManyToMany {
+  TeamProUser{favorite} to Society{favoritebyuser}
+}
