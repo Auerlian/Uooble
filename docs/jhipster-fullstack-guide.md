@@ -1,5 +1,21 @@
 # 👨‍💻 Developing in JHipster
 
+## Using AI
+
+### Meta Prompt
+
+When using generative AI, make sure the AI is completely aware of the project context. LLMs are a great tool to help with this project, but if it doesn't know the specifics of our project, it will likely create more problems than it will solve (due to incompatibiliteis in package dependencies etc). Before you ask an LLM to do **ANYTHING**, copy and paste this prompt into the AI first:
+
+[LLM Prompt](./LLMPrompt.md)
+
+### Prompt Engineering
+
+Example of a good prompt (after having pasted and sent the above prompt into the LLM):
+
+```
+I am responsible for the XXX entity. I would like help implementing XXX. Please guide me through step by step how I should go about implementing it, explaining each step fully. Here is some additional context to this particular implementation: <write anything else here it might find helpful>
+```
+
 ## 💻 Frontend Guide – Full Stack 101
 
 This guide explains how the frontend in JHipster works using Angular. It assumes no prior knowledge, and walks through how routing, components, and templates work.
