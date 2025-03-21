@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { ASC } from 'app/config/navigation.constants';
 import UserPreferencesResolve from './route/user-preferences-routing-resolve.service';
+import { QuizResultComponent } from 'app/entities/user-preferences/quiz-result/quiz-result.component';
 
 const userPreferencesRoute: Routes = [
   {
@@ -36,6 +37,10 @@ const userPreferencesRoute: Routes = [
       userPreferences: UserPreferencesResolve,
     },
     canActivate: [UserRouteAccessService],
+  },
+  {
+    path: 'quiz-result',
+    loadComponent: () => import('./quiz-result/quiz-result.component').then(m => m.QuizResultComponent),
   },
 ];
 

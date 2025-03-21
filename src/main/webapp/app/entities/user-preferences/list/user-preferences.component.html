@@ -147,7 +147,7 @@
           <div class="nav-buttons">
             <button *ngIf="i > 0" class="nav-btn" (click)="showQuestion(i - 1)">Previous</button>
             <button *ngIf="i < questions.length - 1" class="nav-btn" (click)="showQuestion(i + 1)">Next</button>
-            <button *ngIf="i === questions.length - 1" class="nav-btn">Finish</button>
+            <button *ngIf="i === questions.length - 1" class="nav-btn" (click)="submitQuiz()">Finish</button>
           </div>
         </div>
       </div>

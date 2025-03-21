@@ -11,6 +11,8 @@ import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigati
 import { IUserPreferences } from '../user-preferences.model';
 import { EntityArrayResponseType, UserPreferencesService } from '../service/user-preferences.service';
 import { UserPreferencesDeleteDialogComponent } from '../delete/user-preferences-delete-dialog.component';
+import { dayjs } from 'app/config/dayjs';
+import { NewUserPreferences } from '../user-preferences.model';
 
 @Component({
   standalone: true,
@@ -86,6 +88,30 @@ export class UserPreferencesComponent implements OnInit {
   isSelected(questionIndex: number, option: string): boolean {
     return this.userResponses[questionIndex].has(option) || false;
   }
+  submitQuiz(): void {
+    const getAnswer = (index: number): string =>
+      Object.prototype.hasOwnProperty.call(this.userResponses, index) ? Array.from(this.userResponses[index]).join(',') : '';
+    const preferences: NewUserPreferences = {
+      id: null,
+      preferredCategories: getAnswer(0),
+      eventPreference: getAnswer(1),
+      availableDays: getAnswer(4),
+      selectionFactors: getAnswer(5),
+      createdAt: dayjs(),
+      lastUpdatedAt: dayjs(),
+    };
+    this.userPreferencesService.create(preferences).subscribe({
+      next: () => {
+        alert('Your Preferences are saved！🎉');
+        this.router.navigate(['/quiz-result']);
+      },
+      error(err) {
+        console.error('Failed to save:', err);
+        alert('Fail to save, try again later');
+      },
+    });
+  }
+
   delete(userPreferences: IUserPreferences): void {
     const modalRef = this.modalService.open(UserPreferencesDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.userPreferences = userPreferences;
