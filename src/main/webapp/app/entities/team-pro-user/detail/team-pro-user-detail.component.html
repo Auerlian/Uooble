@@ -3,7 +3,7 @@
     @if (teamProUser(); as teamProUserRef) {
       <div class="card shadow">
         <div class="card-body">
-          <h2 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Personal Profile</h2>
+          <h1 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Personal Profile</h1>
 
           <jhi-alert-error></jhi-alert-error>
           <jhi-alert></jhi-alert>
@@ -42,6 +42,24 @@
               }
             </div>
           </div>
+
+          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite society</h2>
+
+          <!--          <div class="row align-items-start" *ngIf="favorited.length > 0">-->
+          <!--            <div *ngFor="let society of favorited" class="society-card" (click)="goToSociety(society.id)" title="Click to view society">-->
+          <!--              <img-->
+          <!--                *ngIf="society.logo && society.logoContentType"-->
+          <!--                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"-->
+          <!--                alt="Society Logo"-->
+          <!--                class="society-logo"-->
+          <!--              />-->
+          <!--              <div class="society-info">-->
+          <!--                <h4>{{ society.title }}</h4>-->
+          <!--                <p>{{ society.tagline }}</p>-->
+          <!--                <p class="similarity-score">Similarity Score: {{ society.score | number: '1.2-2' }}</p>-->
+          <!--              </div>-->
+          <!--            </div>-->
+          <!--          </div>-->
 
           <!-- 按钮组 -->
           <div class="d-flex justify-content-between mt-4">
