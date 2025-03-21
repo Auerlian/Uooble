@@ -33,6 +33,17 @@ export class UserPreferencesComponent implements OnInit {
   isLoading = false;
 
   sortState = sortStateSignal({});
+  userResponses: Record<number, Set<string>> = {};
+  questions = [
+    { id: 0, title: 'Social Club', options: ['Sports', 'Entertainment', 'Technology', 'Academia', 'Arts', 'International'] },
+    { id: 1, title: 'Events', options: ['Club Nights', 'Housing', 'International', 'Social/Mixer', 'Campaigns', 'Group events'] },
+    { id: 2, title: 'Interests', options: ['Social Work', 'Sports', 'Technology', 'Arts', 'Academic', 'Gaming'] },
+    { id: 3, title: 'Meeting type', options: ['Online', 'Offline'] },
+    { id: 4, title: 'Availability', options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
+    { id: 5, title: 'Factors', options: ['Activities', 'Society Size', 'Atmosphere', 'Other'] },
+  ];
+
+  currentQuestion = 0;
 
   public readonly router = inject(Router);
   protected readonly userPreferencesService = inject(UserPreferencesService);
@@ -42,7 +53,6 @@ export class UserPreferencesComponent implements OnInit {
   protected ngZone = inject(NgZone);
 
   trackId = (item: IUserPreferences): number => this.userPreferencesService.getUserPreferencesIdentifier(item);
-
   ngOnInit(): void {
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
@@ -55,7 +65,27 @@ export class UserPreferencesComponent implements OnInit {
       )
       .subscribe();
   }
+  showQuestion(index: number): void {
+    if (index < 0 || index >= this.questions.length) return;
+    this.currentQuestion = index;
+  }
+  toggleOption(questionIndex: number, option: string): void {
+    if (!Object.prototype.hasOwnProperty.call(this.userResponses, questionIndex)) {
+      this.userResponses[questionIndex] = new Set();
+    }
 
+    const selectedOptions = this.userResponses[questionIndex];
+
+    if (selectedOptions.has(option)) {
+      selectedOptions.delete(option);
+    } else {
+      selectedOptions.add(option);
+    }
+  }
+
+  isSelected(questionIndex: number, option: string): boolean {
+    return this.userResponses[questionIndex].has(option) || false;
+  }
   delete(userPreferences: IUserPreferences): void {
     const modalRef = this.modalService.open(UserPreferencesDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
     modalRef.componentInstance.userPreferences = userPreferences;
