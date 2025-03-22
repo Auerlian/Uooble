@@ -3,46 +3,49 @@ package bham.team.service;
 import bham.team.domain.Society;
 import bham.team.domain.UserPreferences;
 import bham.team.repository.SocietyRepository;
-import bham.team.service.dto.SocietyDTO;
-import bham.team.service.mapper.SocietyMapper;
+import bham.team.repository.UserPreferencesRepository;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 @Service
 public class RecommendationService {
 
+    private final UserPreferencesRepository userPreferencesRepository;
     private final SocietyRepository societyRepository;
-    private final SocietyMapper societyMapper;
 
-    public RecommendationService(SocietyRepository societyRepository, SocietyMapper societyMapper) {
+    public RecommendationService(UserPreferencesRepository userPreferencesRepository, SocietyRepository societyRepository) {
+        this.userPreferencesRepository = userPreferencesRepository;
         this.societyRepository = societyRepository;
-        this.societyMapper = societyMapper;
     }
 
-    public List<SocietyDTO> recommend(UserPreferences preferences) {
-        if (preferences == null || preferences.getPreferredCategories() == null) {
-            return List.of(); // 没有偏好，返回空
+    public List<Society> getRecommendationsForLatestUser() {
+        Optional<UserPreferences> latest = userPreferencesRepository
+            .findAll()
+            .stream()
+            .max(Comparator.comparing(UserPreferences::getCreatedAt));
+
+        if (latest.isEmpty()) {
+            return Collections.emptyList();
         }
 
-        String[] preferredCategories = preferences.getPreferredCategories().split(",");
+        UserPreferences prefs = latest.get();
+        String[] preferredCategories = prefs.getPreferredCategories().split(",");
+        String[] preferredEvents = prefs.getEventPreference().split(",");
 
-        List<Society> matched = societyRepository
+        return societyRepository
             .findAll()
             .stream()
             .filter(
                 society ->
-                    society.getCategory() != null &&
-                    Arrays.stream(preferredCategories)
-                        .map(String::trim)
-                        .filter(cat -> !cat.isEmpty())
-                        .anyMatch(cat -> society.getCategory().name().equalsIgnoreCase(cat))
+                    Arrays.stream(preferredCategories).anyMatch(cat -> society.getTags().contains(cat)) ||
+                    Arrays.stream(preferredEvents).anyMatch(evt -> society.getTags().contains(evt))
             )
+            .limit(5)
             .collect(Collectors.toList());
-
-        return societyMapper.toDto(matched);
     }
 }
