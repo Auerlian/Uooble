@@ -99,6 +99,13 @@
       "relationshipName": "tags",
       "relationshipSide": "left",
       "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "teamProUser",
+      "otherEntityRelationshipName": "favorite",
+      "relationshipName": "favoritebyuser",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
     }
   ],
   "searchEngine": "no"
