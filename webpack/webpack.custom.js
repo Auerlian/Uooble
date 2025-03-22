@@ -19,8 +19,8 @@ module.exports = async (config, options, targetOptions) => {
         extensions: ['ts', 'js', 'html'],
       }),
       new WebpackNotifierPlugin({
-        title: 'Teamproject 24',
-        contentImage: path.join(__dirname, 'logo-jhipster.png'),
+        title: 'Uooble, The Uob Society Finder',
+        contentImage: path.join(__dirname, 'android-chrome-192x192.png'),
       }),
     );
   }
