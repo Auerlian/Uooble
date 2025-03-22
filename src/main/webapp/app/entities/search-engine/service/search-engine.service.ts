@@ -99,6 +99,10 @@ export class SearchEngineService {
     return searchEngineCollection;
   }
 
+  searchSocieties(query: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.resourceUrl}/search`, { params: { q: query } });
+  }
+
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {
     return {
       ...searchEngine,

@@ -43,14 +43,14 @@
           <dd>
             @if (eventRef.eventPoster) {
               <div>
-                <a (click)="openFile(eventRef.eventPoster ?? '', eventRef.eventPosterContentType)">
+                <a (click)="openFile(eventRef.eventPoster, eventRef.eventPosterContentType)">
                   <img
                     [src]="'data:' + eventRef.eventPosterContentType + ';base64,' + eventRef.eventPoster"
                     style="max-width: 100%"
                     alt="event"
                   />
                 </a>
-                {{ eventRef.eventPosterContentType }}, {{ byteSize(eventRef.eventPoster ?? '') }}
+                {{ eventRef.eventPosterContentType }}, {{ byteSize(eventRef.eventPoster) }}
               </div>
             }
           </dd>

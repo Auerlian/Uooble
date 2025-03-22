@@ -1,0 +1,47 @@
+.search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.society-card {
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.society-card:hover {
+  background: #ececec;
+}
+
+.society-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.society-info h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.society-info p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+.similarity-score {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
