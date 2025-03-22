@@ -4,6 +4,7 @@ import bham.team.domain.Society;
 import bham.team.domain.UserPreferences;
 import bham.team.repository.SocietyRepository;
 import bham.team.repository.UserPreferencesRepository;
+import bham.team.service.RecommendationService;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -40,11 +41,11 @@ public class UserPreferencesResource {
     private String applicationName;
 
     private final UserPreferencesRepository userPreferencesRepository;
-    private final SocietyRepository societyRepository;
+    private final RecommendationService recommendationService;
 
-    public UserPreferencesResource(UserPreferencesRepository userPreferencesRepository, SocietyRepository societyRepository) {
+    public UserPreferencesResource(UserPreferencesRepository userPreferencesRepository, RecommendationService recommendationService) {
         this.userPreferencesRepository = userPreferencesRepository;
-        this.societyRepository = societyRepository;
+        this.recommendationService = recommendationService;
     }
 
     /**
@@ -180,37 +181,8 @@ public class UserPreferencesResource {
 
     @GetMapping("/recommendations")
     public ResponseEntity<List<Society>> getRecommendations() {
-        LOG.debug("REST request to get recommended societies");
-
-        // 1. 获取最新一条用户偏好记录
-        Optional<UserPreferences> latestUserPreferences = userPreferencesRepository
-            .findAll()
-            .stream()
-            .max(Comparator.comparing(UserPreferences::getCreatedAt));
-
-        if (latestUserPreferences.isEmpty()) {
-            return ResponseEntity.ok(Collections.emptyList()); // 如果没有用户偏好数据，返回空列表
-        }
-
-        UserPreferences preferences = latestUserPreferences.get();
-        String[] preferredCategories = preferences.getPreferredCategories().split(",");
-        String[] preferredEvents = preferences.getEventPreference().split(",");
-
-        // 2. 获取所有社团
-        List<Society> allSocieties = societyRepository.findAll();
-
-        // 3. 过滤社团，匹配用户偏好
-        List<Society> recommendedSocieties = allSocieties
-            .stream()
-            .filter(
-                society ->
-                    Arrays.stream(preferredCategories).anyMatch(category -> society.getTags().contains(category)) ||
-                    Arrays.stream(preferredEvents).anyMatch(event -> society.getTags().contains(event))
-            )
-            .limit(5) // 取前 5 个匹配的社团
-            .collect(Collectors.toList());
-
-        return ResponseEntity.ok(recommendedSocieties);
+        List<Society> recommendations = recommendationService.getRecommendationsForLatestUser();
+        return ResponseEntity.ok(recommendations);
     }
 
     /**
