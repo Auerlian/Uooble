@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
@@ -6,6 +7,7 @@ import { HttpClient } from '@angular/common/http';
   standalone: true,
   templateUrl: './quiz-result.component.html',
   styleUrls: ['./quiz-result.component.scss'],
+  imports: [CommonModule],
 })
 export class QuizResultComponent implements OnInit {
   isLoading = false;
