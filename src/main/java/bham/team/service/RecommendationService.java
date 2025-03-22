@@ -4,6 +4,7 @@ import bham.team.domain.Society;
 import bham.team.domain.UserPreferences;
 import bham.team.repository.SocietyRepository;
 import bham.team.repository.UserPreferencesRepository;
+import bham.team.service.dto.SocietyDTO;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
@@ -15,30 +16,23 @@ import org.springframework.stereotype.Service;
 @Service
 public class RecommendationService {
 
-    private final UserPreferencesRepository userPreferencesRepository;
     private final SocietyRepository societyRepository;
 
     public RecommendationService(UserPreferencesRepository userPreferencesRepository, SocietyRepository societyRepository) {
-        this.userPreferencesRepository = userPreferencesRepository;
         this.societyRepository = societyRepository;
     }
 
-    public List<Society> getRecommendationsForLatestUser() {
-        Optional<UserPreferences> latest = userPreferencesRepository
-            .findAll()
-            .stream()
-            .max(Comparator.comparing(UserPreferences::getCreatedAt));
-
-        if (latest.isEmpty()) {
+    public List<SocietyDTO> recommend(UserPreferences prefs) {
+        if (prefs.getPreferredCategories() == null && prefs.getEventPreference() == null) {
             return Collections.emptyList();
         }
 
-        UserPreferences prefs = latest.get();
-        String[] preferredCategories = prefs.getPreferredCategories().split(",");
-        String[] preferredEvents = prefs.getEventPreference().split(",");
+        String[] preferredCategories = prefs.getPreferredCategories() != null ? prefs.getPreferredCategories().split(",") : new String[0];
+        String[] preferredEvents = prefs.getEventPreference() != null ? prefs.getEventPreference().split(",") : new String[0];
 
-        return societyRepository
-            .findAll()
+        List<Society> allSocieties = societyRepository.findAll();
+
+        List<Society> matched = allSocieties
             .stream()
             .filter(
                 society ->
@@ -47,5 +41,7 @@ public class RecommendationService {
             )
             .limit(5)
             .collect(Collectors.toList());
+
+        return matched.stream().map(SocietyDTO::new).toList();
     }
 }
