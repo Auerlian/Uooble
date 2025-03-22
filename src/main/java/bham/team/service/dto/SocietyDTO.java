@@ -1,5 +1,6 @@
 package bham.team.service.dto;
 
+import bham.team.domain.Society;
 import java.io.Serializable;
 
 public class SocietyDTO implements Serializable {
@@ -9,8 +10,19 @@ public class SocietyDTO implements Serializable {
     private String tagline;
     private String email;
 
-    // 可按需添加更多字段，如 category, logo, website, ratingAverage 等
+    // Constructor from entity
+    public SocietyDTO(Society society) {
+        this.id = society.getId();
+        this.title = society.getTitle();
+        this.tagline = society.getTagline();
+        this.email = society.getEmail();
+    }
 
+    public SocietyDTO() {
+        // Default constructor
+    }
+
+    // Getters and setters
     public Long getId() {
         return id;
     }
