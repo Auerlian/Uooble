@@ -18,6 +18,7 @@ import { NewUserPreferences } from '../user-preferences.model';
   standalone: true,
   selector: 'jhi-user-preferences',
   templateUrl: './user-preferences.component.html',
+  styleUrls: ['./user-preferences.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
@@ -103,7 +104,7 @@ export class UserPreferencesComponent implements OnInit {
     this.userPreferencesService.create(preferences).subscribe({
       next: () => {
         alert('Your Preferences are saved！🎉');
-        this.router.navigate(['/quiz-result']);
+        this.router.navigate(['/user-preferences/quiz-result']);
       },
       error(err) {
         console.error('Failed to save:', err);
