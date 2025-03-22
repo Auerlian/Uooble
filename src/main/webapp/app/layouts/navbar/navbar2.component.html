@@ -1,0 +1,316 @@
+<nav data-cy="navbar" class="navbar navbar-dark navbar-expand-md bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+      <!--      <span class="logo-img"></span>-->
+      <span class="letter" style="color: #1e90ff; font-weight: bold">U</span>
+      <span class="letter" style="color: #ff4500; font-weight: bold">o</span>
+      <span class="letter" style="color: orange; font-weight: bold">o</span>
+      <span class="letter" style="color: #1e90ff; font-weight: bold">b</span>
+      <span class="letter" style="color: #32cd32; font-weight: bold">l</span>
+      <span class="letter" style="color: red; font-weight: bold">e</span>
+      <!--      <span class="navbar-title">Teamproject24</span>-->
+      <!--      <span class="navbar-version">{{ version }}</span>-->
+    </a>
+    <a
+      class="navbar-toggler d-lg-none"
+      href="javascript:void(0);"
+      data-toggle="collapse"
+      data-target="#navbarResponsive"
+      aria-controls="navbarResponsive"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+      (click)="toggleNavbar()"
+    >
+      <fa-icon icon="bars"></fa-icon>
+    </a>
+    <div class="search-container">
+      <input type="text" class="search-bar" placeholder="Search..." />
+      <button class="search-button" [routerLink]="'/search-engine'">🔍</button>
+    </div>
+    <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed()">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" routerLink="/accessibility/1101/view">
+          <a class="nav-link" style="color: black" (click)="collapseNavbar()">
+            <span>
+              <fa-icon icon="wrench"></fa-icon>
+              <span>Settings</span>
+            </span>
+          </a>
+        </li>
+        @if (account() !== null) {
+          <li
+            *jhiHasAnyAuthority="'ROLE_ADMIN'"
+            ngbDropdown
+            class="nav-item dropdown pointer"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <a
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="entity-menu"
+              data-cy="entity"
+              style="color: black"
+            >
+              <span>
+                <fa-icon icon="th-list"></fa-icon>
+                <span>Entities</span>
+              </span>
+            </a>
+            <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="entity-menu">
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/society"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Society</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/social-media-profile"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Social Media Profile</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/society-feedback"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Society Feedback</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/event"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Event</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/session"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Session</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/page"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Page</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/team-pro-user"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Team Pro User</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/society-membership"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Society Membership</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/accessibility/1101/view"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Accessibility</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/user-preferences"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>User Preferences</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/tag"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Tag</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/search-engine"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Search Engine</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="dropdown-item"
+                  routerLink="/team-admin"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  (click)="collapseNavbar()"
+                >
+                  <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                  <span>Team Admin</span>
+                </a>
+              </li>
+              <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
+            </ul>
+          </li>
+        }
+        <jhi-theme-switcher></jhi-theme-switcher>
+        @if (account() !== null) {
+          @let accountRef = account();
+          <li
+            ngbDropdown
+            class="nav-item dropdown pointer"
+            style="color: black"
+            display="dynamic"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <a
+              class="nav-link dropdown-toggle"
+              ngbDropdownToggle
+              href="javascript:void(0);"
+              id="account-menu"
+              data-cy="accountMenu"
+              style="color: black"
+            >
+              @if (!accountRef?.imageUrl) {
+                <span>
+                  <fa-icon icon="user"></fa-icon>
+                  <span>Account</span>
+                </span>
+              } @else {
+                <span>
+                  <img [src]="accountRef!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+                </span>
+              }
+            </a>
+            @if (accountRef !== null) {
+              <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    style="color: black"
+                    routerLink="/team-pro-user/1/view"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="passwordItem"
+                  >
+                    <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
+                    <span>Profile</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    style="color: black"
+                    routerLink="/accessibility/1101/view"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="passwordItem"
+                  >
+                    <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
+                    <span>Accessibility</span>
+                  </a>
+                </li>
+                <li *jhiHasAnyAuthority="'ROLE_ADMIN'">
+                  <a
+                    class="dropdown-item"
+                    style="color: black"
+                    routerLink="/team-pro-user"
+                    routerLinkActive="active"
+                    (click)="collapseNavbar()"
+                    data-cy="passwordItem"
+                  >
+                    <fa-icon icon="home" [fixedWidth]="true"></fa-icon>
+                    <span>Admin</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" style="color: black" (click)="logout()" id="logout" data-cy="logout">
+                    <fa-icon icon="sign-out-alt" [fixedWidth]="true"></fa-icon>
+                    <span>Sign out</span>
+                  </a>
+                </li>
+              </ul>
+            }
+          </li>
+        } @else {
+          <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <a class="nav-link" style="color: black" routerLink="/" (click)="login()" id="login" data-cy="login">
+              <span>
+                <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
+                <span>Sign in</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import HasAnyAuthorityDirective from 'app/shared/auth/has-any-authority.directive';
@@ -14,7 +15,7 @@ import NavbarItem from './navbar-item.model';
   standalone: true,
   selector: 'jhi-navbar',
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
+  styleUrls: ['./navbar.component.scss'],
   imports: [RouterModule, SharedModule, HasAnyAuthorityDirective],
 })
 export default class NavbarComponent implements OnInit {
@@ -22,8 +23,11 @@ export default class NavbarComponent implements OnInit {
   isNavbarCollapsed = signal(true);
   openAPIEnabled?: boolean;
   version = '';
+  // using a signal to track the current account
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
+  // New property to track if we're on the home page.
+  isHomePage = false;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
@@ -40,6 +44,10 @@ export default class NavbarComponent implements OnInit {
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
+    });
+    // Listen for navigation events to determine if the current route is the home page.
+    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
+      this.isHomePage = event.urlAfterRedirects === '/' || event.urlAfterRedirects === '/home';
     });
   }
 
@@ -59,5 +67,17 @@ export default class NavbarComponent implements OnInit {
 
   toggleNavbar(): void {
     this.isNavbarCollapsed.update(isNavbarCollapsed => !isNavbarCollapsed);
+  }
+
+  goToProfile(): void {
+    this.router.navigate(['/account']);
+  }
+
+  openSettings(): void {
+    this.router.navigate(['/settings']);
+  }
+
+  toggleUserMenu(): void {
+    // Optionally implement logic to toggle the user menu manually if not relying solely on CSS.
   }
 }
