@@ -1,14 +1,13 @@
 package bham.team.service.dto;
 
 import java.io.Serializable;
+import java.util.Base64;
 import java.util.List;
 
 public class TopSocietiesByViewsDTO {
 
     private List<SocietyViewCount> top5Societies;
     private SocietyViewCount other;
-
-    // Getters and setters
 
     public List<SocietyViewCount> getTop5Societies() {
         return top5Societies;
@@ -26,17 +25,21 @@ public class TopSocietiesByViewsDTO {
         this.other = other;
     }
 
-    // Inner DTO class for society name + views
-    public static class SocietyViewCount {
+    public static class SocietyViewCount implements Serializable {
 
         private String societyName;
         private long views;
 
+        private byte[] societyPicture;
+        private String societyPictureContentType;
+
         public SocietyViewCount() {}
 
-        public SocietyViewCount(String societyName, long views) {
+        public SocietyViewCount(String societyName, long views, byte[] societyPicture, String societyPictureContentType) {
             this.societyName = societyName;
             this.views = views;
+            this.societyPicture = societyPicture;
+            this.societyPictureContentType = societyPictureContentType;
         }
 
         public String getSocietyName() {
@@ -53,6 +56,28 @@ public class TopSocietiesByViewsDTO {
 
         public void setViews(long views) {
             this.views = views;
+        }
+
+        public byte[] getSocietyPicture() {
+            return societyPicture;
+        }
+
+        public void setSocietyPicture(byte[] societyPicture) {
+            this.societyPicture = societyPicture;
+        }
+
+        public String getSocietyPictureContentType() {
+            return societyPictureContentType;
+        }
+
+        public void setSocietyPictureContentType(String contentType) {
+            this.societyPictureContentType = contentType;
+        }
+
+        // Optional helper for the frontend
+        public String getSocietyPictureBase64() {
+            if (societyPicture == null || societyPictureContentType == null) return null;
+            return "data:" + societyPictureContentType + ";base64," + Base64.getEncoder().encodeToString(societyPicture);
         }
     }
 }
