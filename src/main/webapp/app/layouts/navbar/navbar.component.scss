@@ -18,8 +18,8 @@
 .navbar {
   position: relative;
   min-height: 60px;
-  border-bottom: 1px solid #ddd;
   font-family: sans-serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 .navbar-left {
   position: absolute;
@@ -144,12 +144,12 @@ nav > div > h1.uooble-logo {
     transform 0.6s ease;
   z-index: 999;
 }
-.user-dropdown-toggle:focus + .user-menu,
-.user-dropdown-toggle:active + .user-menu,
-.user-dropdown-toggle:hover + .user-menu,
-.user-dropdown-toggle:focus-within + .user-menu,
+.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
 .user-menu:hover,
-.profile-circle:hover {
+.dropdown-wrapper:hover .user-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -414,8 +414,8 @@ nav > div > h1.uooble-logo {
   transition: stroke-dashoffset 0.5s ease-out;
 }
 
-.user-dropdown-toggle:hover ~ .profile-circle circle,
-.user-menu:hover ~ .profile-circle circle,
+.user-dropdown-toggle:hover ~ .dropdown-wrapper > .profile-circle circle,
+.dropdown-wrapper:hover > .profile-circle circle,
 .profile-circle:hover circle {
   stroke-dashoffset: 0;
 }
