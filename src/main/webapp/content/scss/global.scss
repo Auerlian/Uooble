@@ -230,3 +230,21 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
 .card {
   box-shadow: none;
 }
+
+@media (min-width: 768px) {
+  .container-fluid {
+    z-index: 100;
+    position: relative;
+  }
+
+  jhi-main > div:has(.navbar) {
+    z-index: 999;
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    margin-top: 57px;
+  }
+}
