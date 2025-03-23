@@ -1,7 +1,7 @@
 <nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
   <!-- Left Section: Logo (hidden on home page) -->
   <div class="navbar-left" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
-    <h1 class="uooble-logo" aria-label="Uooble">
+    <h1 class="uooble-logo" routerLink="/" aria-label="Uooble">
       <span class="letter u">U</span>
       <span class="letter o1">o</span>
       <span class="letter o2">o</span>
@@ -17,7 +17,7 @@
       <label for="nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
         <input id="nav-search-input" type="search" placeholder="Search..." aria-label="Search" required />
-        <span class="search-icon" aria-hidden="true">🔍</span>
+        <span class="search-icon" aria-hidden="true" [routerLink]="'/search-engine'">🔍</span>
       </div>
     </form>
   </div>
@@ -25,7 +25,7 @@
   <!-- Right Section: Settings and either User Dropdown or Sign In -->
   <div class="navbar-right">
     <!-- Settings Button (always visible) -->
-    <button class="settings-btn btn-light" (click)="openSettings()">
+    <button class="settings-btn btn-light" routerLink="/accessibility/1/view'">
       <span class="icon" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 45.973 45.973" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
           <path
