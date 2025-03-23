@@ -1,4 +1,5 @@
 import { ITag } from 'app/entities/tag/tag.model';
+import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
 import { SocietyCategory } from 'app/entities/enumerations/society-category.model';
 
 export interface ISocialProfile {
@@ -28,6 +29,7 @@ export interface ISociety {
   category?: keyof typeof SocietyCategory | null;
   keywords?: string | null;
   tags?: ITag[] | null;
+  favoritebyusers?: ITeamProUser[] | null;
 
   socialMediaProfiles?: ISocialProfile[] | null;
   societyFeedbacks?: ISocietyFeedback[] | null;

@@ -33,6 +33,7 @@ describe('Society Form Service', () => {
             category: expect.any(Object),
             keywords: expect.any(Object),
             tags: expect.any(Object),
+            favoritebyusers: expect.any(Object),
           }),
         );
       });
@@ -56,6 +57,7 @@ describe('Society Form Service', () => {
             category: expect.any(Object),
             keywords: expect.any(Object),
             tags: expect.any(Object),
+            favoritebyusers: expect.any(Object),
           }),
         );
       });

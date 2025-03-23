@@ -14,7 +14,7 @@ type PartialWithRequiredKeyOf<T extends { id: unknown }> = Partial<Omit<T, 'id'>
  */
 type SocietyFormGroupInput = ISociety | PartialWithRequiredKeyOf<NewSociety>;
 
-type SocietyFormDefaults = Pick<NewSociety, 'id' | 'active' | 'tags'>;
+type SocietyFormDefaults = Pick<NewSociety, 'id' | 'active' | 'tags' | 'favoritebyusers'>;
 
 type SocietyFormGroupContent = {
   id: FormControl<ISociety['id'] | NewSociety['id']>;
@@ -33,6 +33,7 @@ type SocietyFormGroupContent = {
   category: FormControl<ISociety['category']>;
   keywords: FormControl<ISociety['keywords']>;
   tags: FormControl<ISociety['tags']>;
+  favoritebyusers: FormControl<ISociety['favoritebyusers']>;
 };
 
 export type SocietyFormGroup = FormGroup<SocietyFormGroupContent>;
@@ -71,6 +72,7 @@ export class SocietyFormService {
       category: new FormControl(societyRawValue.category),
       keywords: new FormControl(societyRawValue.keywords),
       tags: new FormControl(societyRawValue.tags ?? []),
+      favoritebyusers: new FormControl(societyRawValue.favoritebyusers ?? []),
     });
   }
 
@@ -93,6 +95,7 @@ export class SocietyFormService {
       id: null,
       active: false,
       tags: [],
+      favoritebyusers: [],
     };
   }
 }
