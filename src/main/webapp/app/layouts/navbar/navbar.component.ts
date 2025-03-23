@@ -16,17 +16,16 @@ import NavbarItem from './navbar-item.model';
   selector: 'jhi-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
-  imports: [RouterModule, SharedModule, HasAnyAuthorityDirective],
+  imports: [RouterModule, SharedModule],
 })
 export default class NavbarComponent implements OnInit {
+  currentUrl = '';
   inProduction?: boolean;
   isNavbarCollapsed = signal(true);
   openAPIEnabled?: boolean;
   version = '';
-  // using a signal to track the current account
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
-  // New property to track if we're on the home page.
   isHomePage = false;
 
   private readonly loginService = inject(LoginService);
@@ -45,10 +44,20 @@ export default class NavbarComponent implements OnInit {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
     });
-    // Listen for navigation events to determine if the current route is the home page.
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: NavigationEnd) => {
-      this.isHomePage = event.urlAfterRedirects === '/' || event.urlAfterRedirects === '/home';
+    this.currentUrl = this.router.url;
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.currentUrl = event.urlAfterRedirects;
+      }
     });
+  }
+
+  isActivePage(paths: string | string[]): boolean {
+    if (typeof paths === 'string') {
+      return paths === '/' ? this.currentUrl === '/' : this.currentUrl.includes(paths);
+    } else {
+      return paths.some(path => (path === '/' ? this.currentUrl === '/' : this.currentUrl.includes(path)));
+    }
   }
 
   collapseNavbar(): void {

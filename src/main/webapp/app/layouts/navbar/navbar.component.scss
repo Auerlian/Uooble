@@ -331,13 +331,16 @@ nav > div > h1.uooble-logo {
     opacity: 0;
     transform: rotate(0deg);
   }
-  .nav-button:hover .home-icon {
+  .nav-button:hover .home-icon,
+  .active .home-icon {
     transform: rotate(180deg);
   }
-  .nav-button:hover .home-icon .home-default {
+  .nav-button:hover .home-icon .home-default,
+  .active .home-icon .home-default {
     opacity: 0;
   }
-  .nav-button:hover .home-icon .home-u {
+  .nav-button:hover .home-icon .home-u,
+  .active .home-icon .home-u {
     opacity: 1;
     transform: rotate(180deg);
   }
@@ -369,23 +372,28 @@ nav > div > h1.uooble-logo {
     transform-origin: center;
     transform: translate(-50%, -50%) scaleX(0);
   }
-  .nav-button:hover .societies-icon .line-1 {
+  .nav-button:hover .societies-icon .line-1,
+  .active .societies-icon .line-1 {
     opacity: 1;
     transform: translate(160%, -600%) rotate(-30deg) scaleX(0.5);
   }
-  .nav-button:hover .societies-icon .line-2 {
+  .nav-button:hover .societies-icon .line-2,
+  .active .societies-icon .line-2 {
     opacity: 1;
     transform: translate(-52%, -1250%) rotate(90deg) scaleX(0.6);
   }
-  .nav-button:hover .societies-icon .line-3 {
+  .nav-button:hover .societies-icon .line-3,
+  .active .societies-icon .line-3 {
     opacity: 1;
     transform: translate(-250%, -500%) rotate(20deg) scaleX(0.5);
   }
-  .nav-button:hover .societies-icon .line-4 {
+  .nav-button:hover .societies-icon .line-4,
+  .active .societies-icon .line-4 {
     opacity: 1;
     transform: translate(70%, -1100%) rotate(120deg) scaleX(0.55);
   }
-  .nav-button:hover .societies-icon .line-5 {
+  .nav-button:hover .societies-icon .line-5,
+  .active .societies-icon .line-5 {
     opacity: 1;
     transform: translate(-170%, -1100%) rotate(60deg) scaleX(0.55);
   }
@@ -400,12 +408,14 @@ nav > div > h1.uooble-logo {
   .profile-circle circle {
     transition: stroke-dashoffset 0.5s ease-out;
   }
-  .nav-button:hover .profile-icon .profile-circle circle {
+  .nav-button:hover .profile-icon .profile-circle circle,
+  .active .profile-icon .profile-circle circle {
     stroke-dashoffset: 0;
   }
 
   /* --- Additional Mobile Hover Effects --- */
-  .mobile-nav__bottom button[aria-label='Events']:hover svg {
+  .mobile-nav__bottom button[aria-label='Events']:hover svg,
+  .active button[aria-label='Events'] svg {
     transform: rotate(144deg);
   }
 }
@@ -418,4 +428,27 @@ nav > div > h1.uooble-logo {
 .dropdown-wrapper:hover > .profile-circle circle,
 .profile-circle:hover circle {
   stroke-dashoffset: 0;
+}
+
+body.home-page .navbar-left,
+body.home-page .navbar-center {
+  display: none;
+}
+
+.displayNone {
+  display: none;
+}
+
+.boxShadowNone {
+  box-shadow: none;
+}
+
+.force-left {
+  position: absolute;
+  right: 8px;
+  top: 4px;
+}
+
+.active {
+  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
 }
