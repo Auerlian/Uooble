@@ -52,12 +52,37 @@
     <ng-container *ngIf="account() !== null; else signIn">
       <!-- Signed In: Show the user dropdown -->
       <div class="user-dropdown">
-        <button class="user-dropdown-toggle btn-light" (click)="toggleUserMenu()">Hello {{ account()?.firstName || 'User' }}</button>
+        <button class="user-dropdown-toggle btn-light" (click)="toggleUserMenu()">
+          <span class="icon profile-icon">
+            <svg
+              class="profile-default"
+              version="1.0"
+              xmlns="http://www.w3.org/2000/svg"
+              width="36"
+              height="36"
+              viewBox="50 25 200 200"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <g transform="translate(0,229) scale(0.1,-0.1)" fill="#000000" stroke="none">
+                <path
+                  d="M1403 1726 c-96 -31 -178 -110 -214 -205 -29 -77 -23 -184 14 -257 34 -67 119 -144 186 -168 74 -26 187 -19 256 16 61 32 129 103 158 166 32 68 31 199 -2 264 -58 120 -160 188 -286 195 -41 1 -87 -3 -112 -11z"
+                />
+                <path
+                  d="M1207 1016 c-120 -50 -205 -136 -249 -250 -21 -57 -23 -76 -23 -281 l0 -220 65 -18 c36 -10 121 -30 190 -45 113 -23 146 -26 340 -26 198 0 224 2 325 26 61 14 132 36 158 47 l48 21 -3 233 -3 233 -33 67 c-43 86 -113 156 -199 199 l-67 33 -246 3 c-239 2 -246 1 -303 -22z"
+                />
+              </g>
+            </svg>
+          </span>
+          Profile
+        </button>
         <div class="user-menu">
           <button class="btn-light" (click)="goToProfile()">Profile</button>
           <button class="btn-light" (click)="logout()">Sign Out</button>
           <button class="btn-light">GDPR</button>
         </div>
+        <svg class="profile-circle" width="18" height="17" viewBox="0 0 36 36" style="position: absolute; top: 11px; left: 16px">
+          <circle cx="18" cy="18" r="16" stroke="#000" stroke-width="2" fill="none" stroke-dasharray="100" stroke-dashoffset="100" />
+        </svg>
       </div>
     </ng-container>
     <ng-template #signIn>
@@ -139,7 +164,6 @@
           viewBox="20 0 160.000000 200.000000"
           preserveAspectRatio="xMidYMid meet"
         >
-          <metadata>Created by potrace 1.10, written by Peter Selinger 2001-2011</metadata>
           <g transform="translate(0.000000,200.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
             <path
               d="M247 1723 l-29 -5 6 -446 c10 -720 15 -753 135 -884 100 -109 216
@@ -163,7 +187,6 @@
           viewBox="25 0 250 229"
           preserveAspectRatio="xMidYMid meet"
         >
-          <!-- (Existing SVG paths for Societies) -->
           <g transform="translate(0,229) scale(0.1,-0.1)" fill="#000000" stroke="none">
             <path
               d="M849 2080 c-143 -24 -256 -154 -266 -309 -10 -146 92 -294 231 -333 69 -19 170 -13 224 14 39 19 49 30 58 64 18 64 52 123 101 175 45 48 46 50 40 102 -19 187 -196 317 -388 287z"
@@ -185,7 +208,6 @@
             />
           </g>
         </svg>
-        <!-- Three animated lines that will emerge on hover -->
         <span class="societies-line line-1"></span>
         <span class="societies-line line-2"></span>
         <span class="societies-line line-3"></span>
@@ -223,7 +245,6 @@
             />
           </g>
         </svg>
-        <!-- Overlaid SVG circle for tracing animation -->
         <svg class="profile-circle" width="36" height="36" viewBox="0 0 36 36" style="position: absolute; top: 0; left: 0">
           <circle cx="18" cy="18" r="16" stroke="#000" stroke-width="2" fill="none" stroke-dasharray="100" stroke-dashoffset="100" />
         </svg>

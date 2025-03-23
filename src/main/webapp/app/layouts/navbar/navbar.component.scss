@@ -44,7 +44,6 @@
   align-items: center;
   gap: 1rem;
   padding-right: 1rem;
-  padding-top: 8px;
 }
 
 /* --- Logo Styling --- */
@@ -52,6 +51,7 @@ nav > div > h1.uooble-logo {
   margin: 0;
   font-size: 1.6em;
   font-weight: bold;
+  letter-spacing: -3px;
 }
 
 /* --- Navbar Search --- */
@@ -124,7 +124,6 @@ nav > div > h1.uooble-logo {
 }
 .user-dropdown-toggle {
   margin-bottom: 0;
-  margin-top: -12px;
 }
 .user-menu {
   position: absolute;
@@ -149,7 +148,8 @@ nav > div > h1.uooble-logo {
 .user-dropdown-toggle:active + .user-menu,
 .user-dropdown-toggle:hover + .user-menu,
 .user-dropdown-toggle:focus-within + .user-menu,
-.user-menu:hover {
+.user-menu:hover,
+.profile-circle:hover {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -410,20 +410,12 @@ nav > div > h1.uooble-logo {
   }
 }
 
-/* Ensure the user menu is absolutely positioned and has a high z-index */
-.user-menu {
-  position: absolute;
-  z-index: 9999; /* something high */
-  /* also make sure no transform or overflow hidden is on parent */
+.profile-circle circle {
+  transition: stroke-dashoffset 0.5s ease-out;
 }
 
-/* If .container-fluid or a parent sets position, transform, or overflow, remove or change it: */
-.container-fluid {
-  z-index: 100;
-  position: relative;
-}
-
-div:has(.navbar) {
-  z-index: 9999;
-  position: relative;
+.user-dropdown-toggle:hover ~ .profile-circle circle,
+.user-menu:hover ~ .profile-circle circle,
+.profile-circle:hover circle {
+  stroke-dashoffset: 0;
 }
