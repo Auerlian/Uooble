@@ -17,9 +17,11 @@ import org.springframework.stereotype.Service;
 public class RecommendationService {
 
     private final SocietyRepository societyRepository;
+    private final UserPreferencesRepository userPreferencesRepository;
 
     public RecommendationService(UserPreferencesRepository userPreferencesRepository, SocietyRepository societyRepository) {
         this.societyRepository = societyRepository;
+        this.userPreferencesRepository = userPreferencesRepository;
     }
 
     public List<SocietyDTO> recommend(UserPreferences prefs) {
@@ -43,5 +45,14 @@ public class RecommendationService {
             .collect(Collectors.toList());
 
         return matched.stream().map(SocietyDTO::new).toList();
+    }
+
+    public List<SocietyDTO> getRecommendationsForLatestUser() {
+        Optional<UserPreferences> latest = userPreferencesRepository
+            .findAll()
+            .stream()
+            .max(Comparator.comparing(UserPreferences::getCreatedAt));
+
+        return latest.map(this::recommend).orElse(Collections.emptyList());
     }
 }
