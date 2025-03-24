@@ -14,56 +14,14 @@ Most endpoints require the user to be authenticated. Some endpoints (like `/anal
 
 | Endpoint                                 | Access Required |
 | ---------------------------------------- | --------------- |
-| `GET /analytics`                         | `ROLE_ADMIN`    |
-| `GET /analytics/{id}`                    | `ROLE_USER`     |
 | `POST /analytics/session-track`          | `ROLE_USER`     |
 | `GET /analytics/society-statistics/{id}` | `ROLE_USER`     |
 | `GET /analytics/leaderboard-statistics`  | `ROLE_USER`     |
+| `GET /analytics/admin-statistics`        | `ROLE_ADMIN`    |
 
 ---
 
 ## 📘 Endpoints
-
----
-
-### 1. `GET /api/analytics`
-
-Retrieve all analytics entries (if any exist in the database).
-
-> ⚠️ This endpoint is only available to users with the `ADMIN` role.
-
-#### 🔁 Response
-
-```json
-[
-  {
-    "id": 1
-  },
-  {
-    "id": 2
-  }
-]
-```
-
----
-
-### 2. `GET /api/analytics/{id}`
-
-Retrieve a specific analytics entry by ID.
-
-#### 🔁 Response
-
-```json
-{
-  "id": 1
-}
-```
-
-#### 🔁 Error Response
-
-- `404 Not Found` – if the analytics record does not exist.
-
----
 
 ### 3. `POST /api/analytics/session-track`
 
@@ -150,7 +108,41 @@ Returns the top 5 societies by total page views, along with a catch-all `"Other"
 }
 ```
 
-This is ideal for rendering **leaderboards** and **visual comparisons** in the UI.
+---
+
+### 6. `GET /api/analytics/admin-statistics`
+
+Returns **site-wide analytics** for admins. Includes:
+
+- Browser usage distribution
+- Device usage distribution
+- Number of unique visitors (based on IP) in the past 7 days
+- Views per day for the last 7 days
+
+#### 🔁 Response (SiteWideAnalyticsDTO)
+
+```json
+{
+  "browserDistribution": {
+    "Chrome": 12,
+    "Firefox": 5
+  },
+  "deviceDistribution": {
+    "DESKTOP": 10,
+    "MOBILE": 7
+  },
+  "uniqueVisitorsLast7Days": 14,
+  "last7DaysViews": [
+    { "label": "2025-03-14", "count": 2 },
+    { "label": "2025-03-15", "count": 0 },
+    { "label": "2025-03-16", "count": 1 },
+    { "label": "2025-03-17", "count": 3 },
+    { "label": "2025-03-18", "count": 2 },
+    { "label": "2025-03-19", "count": 4 },
+    { "label": "2025-03-20", "count": 1 }
+  ]
+}
+```
 
 ---
 

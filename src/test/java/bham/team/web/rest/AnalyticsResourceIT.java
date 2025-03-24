@@ -229,6 +229,33 @@ class AnalyticsResourceIT {
             .andExpect(jsonPath("$.other.views").isNumber());
     }
 
+    @Test
+    @Transactional
+    void getSiteWideStatistics_shouldReturnValidData() throws Exception {
+        // Add dummy sessions for testing
+        for (int i = 0; i < 3; i++) {
+            Page page = new Page().pageURL("/sitewide-test/" + i).title("Sitewide Page " + i);
+            page = pageRepository.saveAndFlush(page);
+
+            Session session = new Session()
+                .startTime(Instant.now().minus((i + 1), ChronoUnit.DAYS))
+                .endTime(Instant.now().minus(i, ChronoUnit.DAYS))
+                .browser(i % 2 == 0 ? "Chrome" : "Firefox")
+                .deviceType(i % 2 == 0 ? DeviceType.DESKTOP : DeviceType.MOBILE)
+                .ipAddress("192.168.0." + i)
+                .page(page);
+            sessionRepository.saveAndFlush(session);
+        }
+
+        restAnalyticsMockMvc
+            .perform(get("/api/analytics/admin-statistics"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.browserDistribution.Chrome").exists())
+            .andExpect(jsonPath("$.deviceDistribution.DESKTOP").exists())
+            .andExpect(jsonPath("$.uniqueVisitorsLast7Days").isNumber())
+            .andExpect(jsonPath("$.last7DaysViews").isArray());
+    }
+
     protected long getRepositoryCount() {
         return analyticsRepository.count();
     }
