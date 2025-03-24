@@ -445,10 +445,24 @@ body.home-page .navbar-center {
 
 .force-left {
   position: absolute;
-  right: 8px;
-  top: 4px;
+  right: 16px;
+  top: 8px;
 }
 
 .active {
   filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}
+
+.navbar .active {
+  filter: none;
+  color: #4285f4;
+}
+
+.navbar .active span {
+  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}
+
+.sign-out {
+  color: #ea4335;
+  font-weight: 600;
 }

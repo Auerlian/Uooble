@@ -239,7 +239,8 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
 
   jhi-main > div:has(.navbar) {
     z-index: 999;
-    position: relative;
+    position: sticky;
+    top: 0;
   }
 }
 
