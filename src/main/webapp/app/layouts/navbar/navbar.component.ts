@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import HasAnyAuthorityDirective from 'app/shared/auth/has-any-authority.directive';
@@ -14,16 +15,18 @@ import NavbarItem from './navbar-item.model';
   standalone: true,
   selector: 'jhi-navbar',
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
-  imports: [RouterModule, SharedModule, HasAnyAuthorityDirective],
+  styleUrls: ['./navbar.component.scss'],
+  imports: [RouterModule, SharedModule],
 })
 export default class NavbarComponent implements OnInit {
+  currentUrl = '';
   inProduction?: boolean;
   isNavbarCollapsed = signal(true);
   openAPIEnabled?: boolean;
   version = '';
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
+  isHomePage = false;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
@@ -41,6 +44,20 @@ export default class NavbarComponent implements OnInit {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
     });
+    this.currentUrl = this.router.url;
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.currentUrl = event.urlAfterRedirects;
+      }
+    });
+  }
+
+  isActivePage(paths: string | string[]): boolean {
+    if (typeof paths === 'string') {
+      return paths === '/' ? this.currentUrl === '/' : this.currentUrl.includes(paths);
+    } else {
+      return paths.some(path => (path === '/' ? this.currentUrl === '/' : this.currentUrl.includes(path)));
+    }
   }
 
   collapseNavbar(): void {
@@ -59,5 +76,17 @@ export default class NavbarComponent implements OnInit {
 
   toggleNavbar(): void {
     this.isNavbarCollapsed.update(isNavbarCollapsed => !isNavbarCollapsed);
+  }
+
+  goToProfile(): void {
+    this.router.navigate(['/account']);
+  }
+
+  openSettings(): void {
+    this.router.navigate(['/settings']);
+  }
+
+  toggleUserMenu(): void {
+    // Optionally implement logic to toggle the user menu manually if not relying solely on CSS.
   }
 }
