@@ -7,7 +7,7 @@ import UserPreferencesResolve from './route/user-preferences-routing-resolve.ser
 const userPreferencesRoute: Routes = [
   {
     path: '',
-    loadComponent: () => import('./list/user-preferences.component').then(m => m.UserPreferencesComponent),
+    loadComponent: () => import('./quiz/quiz.component').then(m => m.QuizComponent),
     data: {
       defaultSort: `id,${ASC}`,
     },
@@ -36,6 +36,10 @@ const userPreferencesRoute: Routes = [
       userPreferences: UserPreferencesResolve,
     },
     canActivate: [UserRouteAccessService],
+  },
+  {
+    path: 'quiz-result',
+    loadComponent: () => import('./quiz-result/quiz-result.component').then(m => m.QuizResultComponent),
   },
 ];
 
