@@ -10,6 +10,7 @@ import { ProfileService } from 'app/layouts/profiles/profile.service';
 import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 import NavbarItem from './navbar-item.model';
 import { UserService } from 'app/entities/user/service/user.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   standalone: true,
@@ -25,14 +26,17 @@ export default class NavbarComponent implements OnInit {
   version = '';
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
-  userId: number | null = null;
+  userId?: string;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
   private readonly userService = inject(UserService); // Inject UserService
 
-  constructor(private accountService: AccountService) {}
+  constructor(
+    private accountService: AccountService,
+    private http: HttpClient,
+  ) {}
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
@@ -41,24 +45,9 @@ export default class NavbarComponent implements OnInit {
       this.openAPIEnabled = profileInfo.openAPIEnabled;
     });
 
-    effect(() => {
-      const account = this.account();
-      if (account) {
-        this.userService.findByLogin(account.login).subscribe(userResponse => {
-          const user = userResponse.body;
-          if (user) {
-            this.userId = user.id; // Assuming the User entity has an id property
-            // eslint-disable-next-line no-console
-            console.log('User ID:', this.userId);
-          } else {
-            // eslint-disable-next-line no-console
-            console.log('Account not found');
-          }
-        });
-      } else {
-        // eslint-disable-next-line no-console
-        console.log('Account not found');
-      }
+    this.http.get<any>('/api/admin/users/current').subscribe(user => {
+      // console.log('user object:', user);
+      this.userId = user.getLogin();
     });
   }
 
