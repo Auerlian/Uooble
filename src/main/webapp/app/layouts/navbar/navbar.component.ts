@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, effect } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
@@ -9,6 +9,7 @@ import { LoginService } from 'app/login/login.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
 import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 import NavbarItem from './navbar-item.model';
+import { UserService } from 'app/entities/user/service/user.service';
 
 @Component({
   standalone: true,
@@ -24,22 +25,40 @@ export default class NavbarComponent implements OnInit {
   version = '';
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
+  userId: number | null = null;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
+  private readonly userService = inject(UserService); // Inject UserService
 
-  constructor() {
-    if (VERSION) {
-      this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
-    }
-  }
+  constructor(private accountService: AccountService) {}
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.inProduction = profileInfo.inProduction;
       this.openAPIEnabled = profileInfo.openAPIEnabled;
+    });
+
+    effect(() => {
+      const account = this.account();
+      if (account) {
+        this.userService.findByLogin(account.login).subscribe(userResponse => {
+          const user = userResponse.body;
+          if (user) {
+            this.userId = user.id; // Assuming the User entity has an id property
+            // eslint-disable-next-line no-console
+            console.log('User ID:', this.userId);
+          } else {
+            // eslint-disable-next-line no-console
+            console.log('Account not found');
+          }
+        });
+      } else {
+        // eslint-disable-next-line no-console
+        console.log('Account not found');
+      }
     });
   }
 

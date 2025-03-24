@@ -268,7 +268,7 @@
                   <a
                     class="dropdown-item"
                     style="color: black"
-                    routerLink="/team-pro-user/1/view"
+                    [routerLink]="['/team-pro-user', userId, 'view']"
                     routerLinkActive="active"
                     (click)="collapseNavbar()"
                     data-cy="passwordItem"

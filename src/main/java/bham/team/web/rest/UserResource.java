@@ -15,7 +15,6 @@ import jakarta.validation.constraints.Pattern;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.*;
-import java.util.Collections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -209,5 +208,19 @@ public class UserResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createAlert(applicationName, "A user is deleted with identifier " + login, login))
             .build();
+    }
+
+    /**
+     * {@code GET  /users/by-login/:login} : get the "login" user.
+     *
+     * @param login the login of the user to retrieve.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the user, or with status {@code 404 (Not Found)}.
+     */
+    @GetMapping("/users/by-login/{login}")
+    @PreAuthorize("hasAuthority(\"" + AuthoritiesConstants.ADMIN + "\")")
+    public ResponseEntity<User> getUserByLogin(@PathVariable String login) {
+        LOG.debug("REST request to get User by login : {}", login);
+        Optional<User> user = userService.getUserWithAuthoritiesByLogin(login);
+        return ResponseUtil.wrapOrNotFound(user);
     }
 }

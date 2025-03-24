@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 import { isPresent } from 'app/core/util/operators';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
@@ -19,6 +20,10 @@ export class UserService {
 
   find(id: number): Observable<EntityResponseType> {
     return this.http.get<IUser>(`${this.resourceUrl}/${id}`, { observe: 'response' });
+  }
+
+  findByLogin(login: string): Observable<EntityResponseType> {
+    return this.http.get<IUser>(`${this.resourceUrl}/by-login/${login}`, { observe: 'response' });
   }
 
   query(req?: any): Observable<EntityArrayResponseType> {
