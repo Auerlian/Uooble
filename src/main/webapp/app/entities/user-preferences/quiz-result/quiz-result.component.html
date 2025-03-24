@@ -4,7 +4,7 @@
 
 <div *ngIf="!isLoading && recommendations.length > 0">
   <h2>🎯 Recommended Societies for You</h2>
-  <div *ngFor="let society of recommendations" class="society-card">
+  <div *ngFor="let society of recommendations" class="society-card" (click)="goToSociety(society.id)" title="Click to view society">
     <h3>{{ society.title }}</h3>
     <p>{{ society.tagline }}</p>
     <p><strong>Email:</strong> {{ society.email }}</p>

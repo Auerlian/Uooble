@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { NewUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
@@ -15,7 +16,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   standalone: true,
   imports: [QuizQuestionComponent, CommonModule],
 })
-export class QuizComponent {
+export class QuizComponent implements OnInit {
   questions = QUIZ_QUESTIONS;
   currentQuestionIndex = 0;
   userResponses: Record<number, Set<string>> = {};

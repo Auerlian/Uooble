@@ -5,6 +5,7 @@ import bham.team.domain.UserPreferences;
 import bham.team.repository.SocietyRepository;
 import bham.team.repository.UserPreferencesRepository;
 import bham.team.service.RecommendationService;
+import bham.team.service.dto.SocietyDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -180,8 +181,8 @@ public class UserPreferencesResource {
     }
 
     @GetMapping("/recommendations")
-    public ResponseEntity<List<Society>> getRecommendations() {
-        List<Society> recommendations = recommendationService.getRecommendationsForLatestUser();
+    public ResponseEntity<List<SocietyDTO>> getRecommendations() {
+        List<SocietyDTO> recommendations = recommendationService.getRecommendationsForLatestUser();
         return ResponseEntity.ok(recommendations);
     }
 

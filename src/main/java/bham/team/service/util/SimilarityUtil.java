@@ -1,9 +1,13 @@
 package bham.team.service.util;
 
 import java.util.Arrays;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class SimilarityUtil {
 
+    // Jaro-Winkler 字符串相似度算法
     public static double jaroWinklerSimilarity(String s1, String s2) {
         if (s1 == null || s2 == null) return 0.0;
 
@@ -30,7 +34,7 @@ public class SimilarityUtil {
         int range = Math.max(max.length() / 2 - 1, 0);
         int[] matchIndexes = new int[min.length()];
         boolean[] matchFlags = new boolean[max.length()];
-        java.util.Arrays.fill(matchIndexes, -1);
+        Arrays.fill(matchIndexes, -1);
 
         int matches = 0;
         for (int mi = 0; mi < min.length(); mi++) {
@@ -74,6 +78,7 @@ public class SimilarityUtil {
         return new int[] { matches, transpositions / 2, prefix, max.length() };
     }
 
+    // 单词级模糊匹配（更精准）
     public static double tokenToTokenSimilarity(String query, String field) {
         if (query == null || field == null) return 0.0;
 
@@ -86,6 +91,25 @@ public class SimilarityUtil {
             total += best;
         }
 
-        return total / queryWords.length; // average score per query word
+        return total / queryWords.length;
+    }
+
+    // 简单的 Jaccard 相似度
+    public static double jaccardSimilarity(String a, String b) {
+        if (a == null || b == null) return 0.0;
+
+        a = a.toLowerCase();
+        b = b.toLowerCase();
+
+        Set<String> tokensA = new HashSet<>(Arrays.asList(a.split("\\s+")));
+        Set<String> tokensB = new HashSet<>(Arrays.asList(b.split("\\s+")));
+
+        Set<String> intersection = new HashSet<>(tokensA);
+        intersection.retainAll(tokensB);
+
+        Set<String> union = new HashSet<>(tokensA);
+        union.addAll(tokensB);
+
+        return union.isEmpty() ? 0.0 : (double) intersection.size() / union.size();
     }
 }

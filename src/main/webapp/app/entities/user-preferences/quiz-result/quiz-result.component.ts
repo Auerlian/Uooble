@@ -1,4 +1,6 @@
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { inject } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { UserPreferencesService } from '../service/user-preferences.service'; // Adjust the path if needed
 
@@ -12,6 +14,7 @@ import { UserPreferencesService } from '../service/user-preferences.service'; //
 export class QuizResultComponent implements OnInit {
   isLoading = false;
   recommendations: any[] = [];
+  private router = inject(Router); // 使用 inject API
 
   constructor(private userPreferencesService: UserPreferencesService) {}
 
@@ -28,5 +31,8 @@ export class QuizResultComponent implements OnInit {
         this.isLoading = false;
       },
     });
+  }
+  goToSociety(id: number): void {
+    this.router.navigate([`/society/${id}/view`]);
   }
 }

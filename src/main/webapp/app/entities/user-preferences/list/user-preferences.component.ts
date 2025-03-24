@@ -38,7 +38,7 @@ export class UserPreferencesComponent implements OnInit {
   sortState = sortStateSignal({});
   userResponses: Record<number, Set<string>> = {};
   questions = [
-    { id: 0, title: 'Social Club', options: ['Sports', 'Entertainment', 'Technology', 'Academia', 'Arts', 'International'] },
+    { id: 0, title: 'Social Club', options: ['Sports', 'Entertainment', 'Technology', 'Academic', 'Arts', 'International'] },
     { id: 1, title: 'Events', options: ['Club Nights', 'Housing', 'International', 'Social/Mixer', 'Campaigns', 'Group events'] },
     { id: 2, title: 'Interests', options: ['Social Work', 'Sports', 'Technology', 'Arts', 'Academic', 'Gaming'] },
     { id: 3, title: 'Meeting type', options: ['Online', 'Offline'] },
