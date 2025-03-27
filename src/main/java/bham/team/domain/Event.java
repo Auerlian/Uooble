@@ -56,7 +56,10 @@ public class Event implements Serializable {
     private String eventPosterContentType;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags", "favoritebyusers" },
+        allowSetters = true
+    )
     private Society society;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

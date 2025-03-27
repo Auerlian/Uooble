@@ -35,6 +35,7 @@ type TagFormGroupContent = {
   label: FormControl<TagFormRawValue['label']>;
   createdAt: FormControl<TagFormRawValue['createdAt']>;
   lastUpdatedAt: FormControl<TagFormRawValue['lastUpdatedAt']>;
+  question: FormControl<TagFormRawValue['question']>;
   societies: FormControl<TagFormRawValue['societies']>;
 };
 
@@ -62,6 +63,7 @@ export class TagFormService {
         validators: [Validators.required],
       }),
       lastUpdatedAt: new FormControl(tagRawValue.lastUpdatedAt),
+      question: new FormControl(tagRawValue.question),
       societies: new FormControl(tagRawValue.societies ?? []),
     });
   }

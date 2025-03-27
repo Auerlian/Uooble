@@ -43,6 +43,9 @@ class TagResourceIT {
     private static final Instant DEFAULT_LAST_UPDATED_AT = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_LAST_UPDATED_AT = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
+    private static final Integer DEFAULT_QUESTION = 1;
+    private static final Integer UPDATED_QUESTION = 2;
+
     private static final String ENTITY_API_URL = "/api/tags";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
 
@@ -72,7 +75,11 @@ class TagResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Tag createEntity() {
-        return new Tag().label(DEFAULT_LABEL).createdAt(DEFAULT_CREATED_AT).lastUpdatedAt(DEFAULT_LAST_UPDATED_AT);
+        return new Tag()
+            .label(DEFAULT_LABEL)
+            .createdAt(DEFAULT_CREATED_AT)
+            .lastUpdatedAt(DEFAULT_LAST_UPDATED_AT)
+            .question(DEFAULT_QUESTION);
     }
 
     /**
@@ -82,7 +89,11 @@ class TagResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Tag createUpdatedEntity() {
-        return new Tag().label(UPDATED_LABEL).createdAt(UPDATED_CREATED_AT).lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+        return new Tag()
+            .label(UPDATED_LABEL)
+            .createdAt(UPDATED_CREATED_AT)
+            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT)
+            .question(UPDATED_QUESTION);
     }
 
     @BeforeEach
@@ -183,7 +194,8 @@ class TagResourceIT {
             .andExpect(jsonPath("$.[*].id").value(hasItem(tag.getId().intValue())))
             .andExpect(jsonPath("$.[*].label").value(hasItem(DEFAULT_LABEL)))
             .andExpect(jsonPath("$.[*].createdAt").value(hasItem(DEFAULT_CREATED_AT.toString())))
-            .andExpect(jsonPath("$.[*].lastUpdatedAt").value(hasItem(DEFAULT_LAST_UPDATED_AT.toString())));
+            .andExpect(jsonPath("$.[*].lastUpdatedAt").value(hasItem(DEFAULT_LAST_UPDATED_AT.toString())))
+            .andExpect(jsonPath("$.[*].question").value(hasItem(DEFAULT_QUESTION)));
     }
 
     @Test
@@ -200,7 +212,8 @@ class TagResourceIT {
             .andExpect(jsonPath("$.id").value(tag.getId().intValue()))
             .andExpect(jsonPath("$.label").value(DEFAULT_LABEL))
             .andExpect(jsonPath("$.createdAt").value(DEFAULT_CREATED_AT.toString()))
-            .andExpect(jsonPath("$.lastUpdatedAt").value(DEFAULT_LAST_UPDATED_AT.toString()));
+            .andExpect(jsonPath("$.lastUpdatedAt").value(DEFAULT_LAST_UPDATED_AT.toString()))
+            .andExpect(jsonPath("$.question").value(DEFAULT_QUESTION));
     }
 
     @Test
@@ -222,7 +235,7 @@ class TagResourceIT {
         Tag updatedTag = tagRepository.findById(tag.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedTag are not directly saved in db
         em.detach(updatedTag);
-        updatedTag.label(UPDATED_LABEL).createdAt(UPDATED_CREATED_AT).lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+        updatedTag.label(UPDATED_LABEL).createdAt(UPDATED_CREATED_AT).lastUpdatedAt(UPDATED_LAST_UPDATED_AT).question(UPDATED_QUESTION);
 
         restTagMockMvc
             .perform(
@@ -296,7 +309,11 @@ class TagResourceIT {
         Tag partialUpdatedTag = new Tag();
         partialUpdatedTag.setId(tag.getId());
 
-        partialUpdatedTag.label(UPDATED_LABEL).createdAt(UPDATED_CREATED_AT).lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+        partialUpdatedTag
+            .label(UPDATED_LABEL)
+            .createdAt(UPDATED_CREATED_AT)
+            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT)
+            .question(UPDATED_QUESTION);
 
         restTagMockMvc
             .perform(
@@ -324,7 +341,11 @@ class TagResourceIT {
         Tag partialUpdatedTag = new Tag();
         partialUpdatedTag.setId(tag.getId());
 
-        partialUpdatedTag.label(UPDATED_LABEL).createdAt(UPDATED_CREATED_AT).lastUpdatedAt(UPDATED_LAST_UPDATED_AT);
+        partialUpdatedTag
+            .label(UPDATED_LABEL)
+            .createdAt(UPDATED_CREATED_AT)
+            .lastUpdatedAt(UPDATED_LAST_UPDATED_AT)
+            .question(UPDATED_QUESTION);
 
         restTagMockMvc
             .perform(

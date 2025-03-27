@@ -17,6 +17,11 @@
     {
       "fieldName": "lastUpdatedAt",
       "fieldType": "Instant"
+    },
+    {
+      "fieldName": "question",
+      "fieldType": "Integer",
+      "fieldValidateRules": []
     }
   ],
   "name": "Tag",

@@ -7,6 +7,7 @@ import static bham.team.domain.SocietyFeedbackTestSamples.*;
 import static bham.team.domain.SocietyMembershipTestSamples.*;
 import static bham.team.domain.SocietyTestSamples.*;
 import static bham.team.domain.TagTestSamples.*;
+import static bham.team.domain.TeamProUserTestSamples.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import bham.team.web.rest.TestUtil;
@@ -156,5 +157,27 @@ class SocietyTest {
 
         society.setTags(new HashSet<>());
         assertThat(society.getTags()).doesNotContain(tagBack);
+    }
+
+    @Test
+    void favoritebyuserTest() {
+        Society society = getSocietyRandomSampleGenerator();
+        TeamProUser teamProUserBack = getTeamProUserRandomSampleGenerator();
+
+        society.addFavoritebyuser(teamProUserBack);
+        assertThat(society.getFavoritebyusers()).containsOnly(teamProUserBack);
+        assertThat(teamProUserBack.getFavorites()).containsOnly(society);
+
+        society.removeFavoritebyuser(teamProUserBack);
+        assertThat(society.getFavoritebyusers()).doesNotContain(teamProUserBack);
+        assertThat(teamProUserBack.getFavorites()).doesNotContain(society);
+
+        society.favoritebyusers(new HashSet<>(Set.of(teamProUserBack)));
+        assertThat(society.getFavoritebyusers()).containsOnly(teamProUserBack);
+        assertThat(teamProUserBack.getFavorites()).containsOnly(society);
+
+        society.setFavoritebyusers(new HashSet<>());
+        assertThat(society.getFavoritebyusers()).doesNotContain(teamProUserBack);
+        assertThat(teamProUserBack.getFavorites()).doesNotContain(society);
     }
 }

@@ -111,6 +111,14 @@ public class Society implements Serializable {
     @JsonIgnoreProperties(value = { "societies" }, allowSetters = true)
     private Set<Tag> tags = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "favorites")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "favorites", "admin", "teamAdmin" },
+        allowSetters = true
+    )
+    private Set<TeamProUser> favoritebyusers = new HashSet<>();
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -483,6 +491,37 @@ public class Society implements Serializable {
 
     public Society removeTags(Tag tag) {
         this.tags.remove(tag);
+        return this;
+    }
+
+    public Set<TeamProUser> getFavoritebyusers() {
+        return this.favoritebyusers;
+    }
+
+    public void setFavoritebyusers(Set<TeamProUser> teamProUsers) {
+        if (this.favoritebyusers != null) {
+            this.favoritebyusers.forEach(i -> i.removeFavorite(this));
+        }
+        if (teamProUsers != null) {
+            teamProUsers.forEach(i -> i.addFavorite(this));
+        }
+        this.favoritebyusers = teamProUsers;
+    }
+
+    public Society favoritebyusers(Set<TeamProUser> teamProUsers) {
+        this.setFavoritebyusers(teamProUsers);
+        return this;
+    }
+
+    public Society addFavoritebyuser(TeamProUser teamProUser) {
+        this.favoritebyusers.add(teamProUser);
+        teamProUser.getFavorites().add(this);
+        return this;
+    }
+
+    public Society removeFavoritebyuser(TeamProUser teamProUser) {
+        this.favoritebyusers.remove(teamProUser);
+        teamProUser.getFavorites().remove(this);
         return this;
     }
 

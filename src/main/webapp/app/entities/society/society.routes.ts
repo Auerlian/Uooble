@@ -11,7 +11,7 @@ const societyRoute: Routes = [
     data: {
       defaultSort: `id,${ASC}`,
     },
-    // canActivate: [UserRouteAccessService],
+    canActivate: [UserRouteAccessService],
   },
   {
     path: ':id/view',
@@ -19,7 +19,7 @@ const societyRoute: Routes = [
     resolve: {
       society: SocietyResolve,
     },
-    // canActivate: [UserRouteAccessService],
+    canActivate: [UserRouteAccessService],
   },
   {
     path: 'new',

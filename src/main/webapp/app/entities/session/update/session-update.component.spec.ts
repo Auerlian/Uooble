@@ -75,10 +75,10 @@ describe('Session Management Update Component', () => {
 
     it('Should call TeamProUser query and add missing value', () => {
       const session: ISession = { id: 456 };
-      const user: ITeamProUser = { id: 32318 };
+      const user: ITeamProUser = { id: 26577 };
       session.user = user;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 5855 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 30525 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const additionalTeamProUsers = [user];
       const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
@@ -99,7 +99,7 @@ describe('Session Management Update Component', () => {
       const session: ISession = { id: 456 };
       const page: IPage = { id: 7313 };
       session.page = page;
-      const user: ITeamProUser = { id: 612 };
+      const user: ITeamProUser = { id: 8543 };
       session.user = user;
 
       activatedRoute.data = of({ session });
