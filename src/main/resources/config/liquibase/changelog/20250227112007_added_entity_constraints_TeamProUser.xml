@@ -23,5 +23,19 @@
                                  referencedColumnNames="id"
                                  referencedTableName="user_preferences"
                                  />
+
+        <addForeignKeyConstraint baseColumnNames="team_pro_user_id"
+                                 baseTableName="rel_team_pro_user__favorite"
+                                 constraintName="fk_rel_team_pro_user__favorite__team_pro_user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="team_pro_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="favorite_id"
+                                 baseTableName="rel_team_pro_user__favorite"
+                                 constraintName="fk_rel_team_pro_user__favorite__favorite_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="society"
+                                 />
     </changeSet>
 </databaseChangeLog>

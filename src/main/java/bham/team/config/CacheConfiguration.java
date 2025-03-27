@@ -75,6 +75,9 @@ public class CacheConfiguration {
             createCache(cm, bham.team.domain.SearchEngine.class.getName());
             createCache(cm, bham.team.domain.Analytics.class.getName());
             createCache(cm, bham.team.domain.TeamAdmin.class.getName());
+            createCache(cm, bham.team.domain.Society.class.getName() + ".favoritebyusers");
+            createCache(cm, bham.team.domain.TeamProUser.class.getName() + ".favorites");
+            createCache(cm, bham.team.domain.Admin.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

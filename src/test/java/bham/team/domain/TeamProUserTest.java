@@ -1,9 +1,11 @@
 package bham.team.domain;
 
 import static bham.team.domain.AccessibilityTestSamples.*;
+import static bham.team.domain.AdminTestSamples.*;
 import static bham.team.domain.SearchEngineTestSamples.*;
 import static bham.team.domain.SessionTestSamples.*;
 import static bham.team.domain.SocietyMembershipTestSamples.*;
+import static bham.team.domain.SocietyTestSamples.*;
 import static bham.team.domain.TeamAdminTestSamples.*;
 import static bham.team.domain.TeamProUserTestSamples.*;
 import static bham.team.domain.UserPreferencesTestSamples.*;
@@ -118,6 +120,38 @@ class TeamProUserTest {
         teamProUser.setMemberships(new HashSet<>());
         assertThat(teamProUser.getMemberships()).doesNotContain(societyMembershipBack);
         assertThat(societyMembershipBack.getUser()).isNull();
+    }
+
+    @Test
+    void favoriteTest() {
+        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
+        Society societyBack = getSocietyRandomSampleGenerator();
+
+        teamProUser.addFavorite(societyBack);
+        assertThat(teamProUser.getFavorites()).containsOnly(societyBack);
+
+        teamProUser.removeFavorite(societyBack);
+        assertThat(teamProUser.getFavorites()).doesNotContain(societyBack);
+
+        teamProUser.favorites(new HashSet<>(Set.of(societyBack)));
+        assertThat(teamProUser.getFavorites()).containsOnly(societyBack);
+
+        teamProUser.setFavorites(new HashSet<>());
+        assertThat(teamProUser.getFavorites()).doesNotContain(societyBack);
+    }
+
+    @Test
+    void adminTest() {
+        TeamProUser teamProUser = getTeamProUserRandomSampleGenerator();
+        Admin adminBack = getAdminRandomSampleGenerator();
+
+        teamProUser.setAdmin(adminBack);
+        assertThat(teamProUser.getAdmin()).isEqualTo(adminBack);
+        assertThat(adminBack.getTeamProUser()).isEqualTo(teamProUser);
+
+        teamProUser.admin(null);
+        assertThat(teamProUser.getAdmin()).isNull();
+        assertThat(adminBack.getTeamProUser()).isNull();
     }
 
     @Test

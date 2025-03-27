@@ -6,6 +6,7 @@ export interface ITag {
   label?: string | null;
   createdAt?: dayjs.Dayjs | null;
   lastUpdatedAt?: dayjs.Dayjs | null;
+  question?: number | null;
   societies?: ISociety[] | null;
 }
 

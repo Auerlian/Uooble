@@ -76,6 +76,7 @@ public class SocietyAsserts {
     public static void assertSocietyUpdatableRelationshipsEquals(Society expected, Society actual) {
         assertThat(expected)
             .as("Verify Society relationships")
-            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()));
+            .satisfies(e -> assertThat(e.getTags()).as("check tags").isEqualTo(actual.getTags()))
+            .satisfies(e -> assertThat(e.getFavoritebyusers()).as("check favoritebyusers").isEqualTo(actual.getFavoritebyusers()));
     }
 }

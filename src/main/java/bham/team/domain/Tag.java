@@ -38,9 +38,15 @@ public class Tag implements Serializable {
     @Column(name = "last_updated_at")
     private Instant lastUpdatedAt;
 
+    @Column(name = "question")
+    private Integer question;
+
     @ManyToMany(fetch = FetchType.LAZY, mappedBy = "tags")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-    @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags", "favoritebyusers" },
+        allowSetters = true
+    )
     private Set<Society> societies = new HashSet<>();
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
@@ -95,6 +101,19 @@ public class Tag implements Serializable {
 
     public void setLastUpdatedAt(Instant lastUpdatedAt) {
         this.lastUpdatedAt = lastUpdatedAt;
+    }
+
+    public Integer getQuestion() {
+        return this.question;
+    }
+
+    public Tag question(Integer question) {
+        this.setQuestion(question);
+        return this;
+    }
+
+    public void setQuestion(Integer question) {
+        this.question = question;
     }
 
     public Set<Society> getSocieties() {
@@ -155,6 +174,7 @@ public class Tag implements Serializable {
             ", label='" + getLabel() + "'" +
             ", createdAt='" + getCreatedAt() + "'" +
             ", lastUpdatedAt='" + getLastUpdatedAt() + "'" +
+            ", question=" + getQuestion() +
             "}";
     }
 }
