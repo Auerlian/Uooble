@@ -12,6 +12,7 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { IEvent } from '../event.model';
 import { EntityArrayResponseType, EventService } from '../service/event.service';
 import { EventDeleteDialogComponent } from '../delete/event-delete-dialog.component';
+import dayjs from 'dayjs/esm';
 
 @Component({
   standalone: true,
@@ -33,6 +34,8 @@ export class EventComponent implements OnInit {
   subscription: Subscription | null = null;
   events?: IEvent[];
   selectedEvent?: IEvent;
+  selectedDate?: string;
+  showDateInput = false;
   isLoading = false;
 
   sortState = sortStateSignal({});
@@ -105,6 +108,23 @@ export class EventComponent implements OnInit {
 
   getEventPosterUrl(base64String: string): string {
     return `data:image/jpeg;base64,${base64String}`;
+  }
+
+  toggleDateInput(): void {
+    this.showDateInput = !this.showDateInput;
+  }
+
+  filterByDate(): void {
+    if (!this.selectedDate) {
+      this.load();
+      return;
+    }
+
+    const selected = dayjs(this.selectedDate);
+
+    this.events = this.events?.filter(event => {
+      return event.date?.isSame(selected, 'day');
+    });
   }
 
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
