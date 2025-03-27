@@ -13,6 +13,8 @@ import { IEvent } from '../event.model';
 import { EntityArrayResponseType, EventService } from '../service/event.service';
 import { EventDeleteDialogComponent } from '../delete/event-delete-dialog.component';
 import dayjs from 'dayjs/esm';
+import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   standalone: true,
@@ -28,13 +30,14 @@ import dayjs from 'dayjs/esm';
     DurationPipe,
     FormatMediumDatetimePipe,
     FormatMediumDatePipe,
+    NgbDatepickerModule,
   ],
 })
 export class EventComponent implements OnInit {
   subscription: Subscription | null = null;
   events?: IEvent[];
   selectedEvent?: IEvent;
-  selectedDate?: string;
+  selectedDate?: dayjs.Dayjs | null = null;
   showDateInput = false;
   isLoading = false;
 
@@ -114,6 +117,14 @@ export class EventComponent implements OnInit {
     this.showDateInput = !this.showDateInput;
   }
 
+  onDateSelect(selected: NgbDateStruct): void {
+    const month = String(selected.month).padStart(2, '0');
+    const day = String(selected.day).padStart(2, '0');
+    this.selectedDate = dayjs(`${selected.year}-${month}-${day}`);
+    this.showDateInput = false; // Close the datepicker popup
+    this.filterByDate(); // Filter the event list
+  }
+
   filterByDate(): void {
     if (!this.selectedDate) {
       this.load();
@@ -125,6 +136,12 @@ export class EventComponent implements OnInit {
     this.events = this.events?.filter(event => {
       return event.date?.isSame(selected, 'day');
     });
+  }
+
+  resetDateFilter(): void {
+    this.selectedDate = null;
+    this.showDateInput = false;
+    this.load(); // Reload full event list
   }
 
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
