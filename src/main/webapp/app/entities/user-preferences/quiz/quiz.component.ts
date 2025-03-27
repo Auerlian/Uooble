@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { NewUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { dayjs } from 'app/config/dayjs';
-import { QUIZ_QUESTIONS } from './quiz.constants';
+import { QUIZ_QUESTIONS, QuizQuestionMetadata } from './quiz.constants';
 import { CommonModule } from '@angular/common';
 import { QuizQuestionComponent } from '../quiz-question/quiz-question.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
+interface QuizQuestion extends QuizQuestionMetadata {
+  options: string[];
+}
 
 @Component({
   selector: 'jhi-quiz',
@@ -17,15 +19,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   imports: [QuizQuestionComponent, CommonModule],
 })
 export class QuizComponent implements OnInit {
-  questions = QUIZ_QUESTIONS;
+  questions: QuizQuestion[] = [];
   currentQuestionIndex = 0;
-  userResponses: Record<number, Set<string>> = {};
+  userResponses: Partial<Record<number, Set<string>>> = {};
   isMobile = false;
 
   constructor(
     private userPreferencesService: UserPreferencesService,
     private router: Router,
-    private modalService: NgbModal,
   ) {}
 
   ngOnInit(): void {
@@ -33,15 +34,28 @@ export class QuizComponent implements OnInit {
     window.addEventListener('resize', () => {
       this.isMobile = window.innerWidth <= 768;
     });
+
+    this.userPreferencesService.getQuizTagsGroupedByQuestion().subscribe({
+      next: tagGroups => {
+        this.questions = QUIZ_QUESTIONS.map(meta => {
+          const tags = tagGroups[meta.id] ?? [];
+          return {
+            ...meta,
+            options: tags.map(tag => tag.label),
+          };
+        });
+      },
+      error(err) {
+        console.error('Failed to load tag options:', err);
+        alert('Failed to load quiz questions.');
+      },
+    });
   }
 
-  getSelectedOptions(index: number): Set<string> {
-    return this.userResponses[index] ?? new Set<string>();
-  }
+  getSelectedOptions = (index: number): Set<string> => this.userResponses[index] ?? new Set<string>();
 
-  onOptionToggled(event: { index: number; option: string }): void {
-    const { index, option } = event;
-    if (!Object.prototype.hasOwnProperty.call(this.userResponses, index)) {
+  onOptionToggled = ({ index, option }: { index: number; option: string }): void => {
+    if (!this.userResponses[index]) {
       this.userResponses[index] = new Set<string>();
     }
     const selected = this.userResponses[index];
@@ -50,32 +64,23 @@ export class QuizComponent implements OnInit {
     } else {
       selected.add(option);
     }
-  }
+  };
 
-  isSelected(index: number, option: string): boolean {
-    return this.userResponses[index].has(option);
-  }
+  isSelected = (index: number, option: string): boolean => this.userResponses[index]?.has(option) ?? false;
 
-  hasSelection(index: number): boolean {
-    return Object.prototype.hasOwnProperty.call(this.userResponses, index) && this.userResponses[index].size > 0;
-  }
+  hasSelection = (index: number): boolean => (this.userResponses[index]?.size ?? 0) > 0;
 
-  goToQuestion(index: number): void {
+  goToQuestion = (index: number): void => {
     if (index >= 0 && index < this.questions.length) {
       this.currentQuestionIndex = index;
     }
-  }
+  };
 
-  getAnswer(index: number): string {
-    return Array.from(this.userResponses[index] ?? []).join(', ');
-  }
+  getAnswer = (index: number): string => Array.from(this.userResponses[index] ?? []).join(', ');
 
-  canNavigateTo(index: number): boolean {
-    // Allow navigating to current question or any previously answered one
-    return index === this.currentQuestionIndex || this.hasSelection(index);
-  }
+  canNavigateTo = (index: number): boolean => index === this.currentQuestionIndex || this.hasSelection(index);
 
-  submitPreferences(): void {
+  submitPreferences = (): void => {
     const getAnswer = (i: number): string => Array.from(this.userResponses[i] ?? []).join(',');
 
     const prefs: NewUserPreferences = {
@@ -92,12 +97,10 @@ export class QuizComponent implements OnInit {
       next: () => {
         void this.router.navigate(['/user-preferences/quiz-result']);
       },
-      error: this.handleSaveError,
+      error(err) {
+        console.error('Failed to save preferences:', err);
+        alert('Failed to save preferences.');
+      },
     });
-  }
-
-  private handleSaveError(err: unknown): void {
-    console.error('Failed to save preferences:', err);
-    alert('Failed to save preferences.');
-  }
+  };
 }
