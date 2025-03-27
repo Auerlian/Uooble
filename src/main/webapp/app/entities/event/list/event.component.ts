@@ -36,6 +36,7 @@ import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap';
 export class EventComponent implements OnInit {
   subscription: Subscription | null = null;
   events?: IEvent[];
+  allEvents: IEvent[] = [];
   selectedEvent?: IEvent;
   selectedDate?: dayjs.Dayjs | null = null;
   showDateInput = false;
@@ -127,13 +128,13 @@ export class EventComponent implements OnInit {
 
   filterByDate(): void {
     if (!this.selectedDate) {
-      this.load();
+      this.events = [...this.allEvents];
       return;
     }
 
     const selected = dayjs(this.selectedDate);
 
-    this.events = this.events?.filter(event => {
+    this.events = this.allEvents.filter(event => {
       return event.date?.isSame(selected, 'day');
     });
   }
@@ -141,7 +142,7 @@ export class EventComponent implements OnInit {
   resetDateFilter(): void {
     this.selectedDate = null;
     this.showDateInput = false;
-    this.load(); // Reload full event list
+    this.events = [...this.allEvents];
   }
 
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
@@ -150,7 +151,8 @@ export class EventComponent implements OnInit {
 
   protected onResponseSuccess(response: EntityArrayResponseType): void {
     const dataFromBody = this.fillComponentAttributesFromResponseBody(response.body);
-    this.events = this.refineData(dataFromBody);
+    this.allEvents = this.refineData(dataFromBody); // save full list
+    this.events = [...this.allEvents]; // display full list
   }
 
   protected refineData(data: IEvent[]): IEvent[] {

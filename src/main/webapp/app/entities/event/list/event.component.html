@@ -40,30 +40,32 @@
               <div class="d-flex justify-content-between align-items-center">
                 <div class="d-flex">
                   <button id="filterButton" class="btn btn-light me-2">Filter</button>
-                  <!-- Button to toggle date picker -->
-                  <button class="btn btn-outline-primary" (click)="toggleDateInput()">
-                    <span *ngIf="!showDateInput">Select Date</span>
-                    <span *ngIf="showDateInput">Close Calendar</span>
-                  </button>
+                  <div class="position-relative">
+                    <!-- Button to toggle date picker -->
+                    <button class="btn btn-outline-primary" (click)="toggleDateInput()">
+                      <span *ngIf="!showDateInput">Select Date</span>
+                      <span *ngIf="showDateInput">Close Calendar</span>
+                    </button>
 
-                  <!-- Show selected date -->
-                  <span *ngIf="selectedDate" class="ms-3 align-self-center">
-                    <strong>Selected:</strong> {{ selectedDate.format('YYYY-MM-DD') }}
-                  </span>
+                    <!-- Show selected date -->
+                    <span *ngIf="selectedDate" class="ms-3 align-self-center">
+                      <strong>Selected:</strong> {{ selectedDate.format('YYYY-MM-DD') }}
+                    </span>
 
-                  <!-- Reset button -->
-                  <button *ngIf="selectedDate" class="btn btn-outline-secondary ms-2" (click)="resetDateFilter()">Clear Date</button>
+                    <!-- Reset button -->
+                    <button *ngIf="selectedDate" class="btn btn-outline-secondary ms-2" (click)="resetDateFilter()">Clear Date</button>
 
-                  <!-- Conditionally show the date picker as a pop-up -->
-                  <div *ngIf="showDateInput" class="calendar-container">
-                    <ngb-datepicker
-                      (dateSelect)="onDateSelect($event)"
-                      outsideDays="hidden"
-                      [displayMonths]="1"
-                      [navigation]="'select'"
-                      [showWeekNumbers]="false"
-                    >
-                    </ngb-datepicker>
+                    <!-- Calendar pop-up -->
+                    <div *ngIf="showDateInput" class="calendar-container position-absolute mt-2">
+                      <ngb-datepicker
+                        (dateSelect)="onDateSelect($event)"
+                        outsideDays="hidden"
+                        [displayMonths]="1"
+                        [navigation]="'select'"
+                        [showWeekNumbers]="false"
+                      >
+                      </ngb-datepicker>
+                    </div>
                   </div>
                 </div>
               </div>
