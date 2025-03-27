@@ -4,6 +4,7 @@
   --t41-red: #f44336;
   --t41-green: #34a853;
   --t41-background-color: #f5f5f5;
+  --t41-box-background: #ffffff;
   --t41-inverted-background: #2f343b;
   --t41-shadow-color: rgba(0, 0, 0, 0.1);
   --t41-text-color: #000000;
@@ -14,6 +15,7 @@
 .dark-theme {
   --t41-background-color: #2f343b;
   --t41-inverted-background: #f5f5f5;
+  --t41-box-background: #242424;
   --t41-shadow-color: rgba(255, 255, 255, 0.1);
   --t41-text-color: #e0e0e0;
 }
