@@ -77,7 +77,9 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/account/reset-password/init")).permitAll()
                     .requestMatchers(mvc.pattern("/api/account/reset-password/finish")).permitAll()
                     // Allow public access for user-preferences
-                    .requestMatchers(mvc.pattern("/api/user-preferences")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/user-preferences/**")).permitAll()
+                    // Allow public access for tags
+                    .requestMatchers(mvc.pattern("/api/tag/**")).permitAll()
                     // Allow public access for societies
                     .requestMatchers(mvc.pattern("/api/societies")).permitAll()
                     .requestMatchers(mvc.pattern("/api/societies/*")).permitAll()
