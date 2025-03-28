@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { inject } from '@angular/core';
-import { Component, OnInit } from '@angular/core';
-import { UserPreferencesService } from '../service/user-preferences.service'; // Adjust the path if needed
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'jhi-quiz-result',
@@ -12,27 +10,19 @@ import { UserPreferencesService } from '../service/user-preferences.service'; //
   imports: [CommonModule],
 })
 export class QuizResultComponent implements OnInit {
-  isLoading = false;
-  recommendations: any[] = [];
-  private router = inject(Router); // 使用 inject API
+  tagIds: number[] = [];
+  filterType: string | null = null;
 
-  constructor(private userPreferencesService: UserPreferencesService) {}
+  private route = inject(ActivatedRoute);
 
   ngOnInit(): void {
-    this.isLoading = true;
-
-    this.userPreferencesService.getRecommendations().subscribe({
-      next: data => {
-        this.recommendations = data;
-        this.isLoading = false;
-      },
-      error: err => {
-        console.error('Failed to load recommendations:', err);
-        this.isLoading = false;
-      },
+    this.route.queryParamMap.subscribe(params => {
+      const raw = params.getAll('filter');
+      this.filterType = params.get('filterType');
+      this.tagIds = raw
+        .flatMap(val => val.split(','))
+        .map(id => Number(id))
+        .filter(id => !isNaN(id));
     });
-  }
-  goToSociety(id: number): void {
-    this.router.navigate([`/society/${id}/view`]);
   }
 }

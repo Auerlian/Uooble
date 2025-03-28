@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
+import { ITag, UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { NewUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { dayjs } from 'app/config/dayjs';
 import { QUIZ_QUESTIONS, QuizQuestionMetadata } from './quiz.constants';
 import { CommonModule } from '@angular/common';
 import { QuizQuestionComponent } from '../quiz-question/quiz-question.component';
+import { filter } from 'rxjs';
 
 interface QuizQuestion extends QuizQuestionMetadata {
-  options: string[];
+  options: ITag[];
 }
 
 @Component({
@@ -21,7 +22,7 @@ interface QuizQuestion extends QuizQuestionMetadata {
 export class QuizComponent implements OnInit {
   questions: QuizQuestion[] = [];
   currentQuestionIndex = 0;
-  userResponses: Partial<Record<number, Set<string>>> = {};
+  userResponses: Partial<Record<number, Set<number>>> = {};
   isMobile = false;
 
   constructor(
@@ -41,7 +42,7 @@ export class QuizComponent implements OnInit {
           const tags = tagGroups[meta.id] ?? [];
           return {
             ...meta,
-            options: tags.map(tag => tag.label),
+            options: tags,
           };
         });
       },
@@ -52,21 +53,21 @@ export class QuizComponent implements OnInit {
     });
   }
 
-  getSelectedOptions = (index: number): Set<string> => this.userResponses[index] ?? new Set<string>();
+  getSelectedOptions = (index: number): Set<number> => this.userResponses[index] ?? new Set<number>();
 
-  onOptionToggled = ({ index, option }: { index: number; option: string }): void => {
+  onOptionToggled = ({ index, tag }: { index: number; tag: ITag }): void => {
     if (!this.userResponses[index]) {
-      this.userResponses[index] = new Set<string>();
+      this.userResponses[index] = new Set<number>();
     }
     const selected = this.userResponses[index];
-    if (selected.has(option)) {
-      selected.delete(option);
+    if (selected.has(tag.id)) {
+      selected.delete(tag.id);
     } else {
-      selected.add(option);
+      selected.add(tag.id);
     }
   };
 
-  isSelected = (index: number, option: string): boolean => this.userResponses[index]?.has(option) ?? false;
+  isSelected = (index: number, tag: ITag): boolean => this.userResponses[index]?.has(tag.id) ?? false;
 
   hasSelection = (index: number): boolean => (this.userResponses[index]?.size ?? 0) > 0;
 
@@ -81,26 +82,12 @@ export class QuizComponent implements OnInit {
   canNavigateTo = (index: number): boolean => index === this.currentQuestionIndex || this.hasSelection(index);
 
   submitPreferences = (): void => {
-    const getAnswer = (i: number): string => Array.from(this.userResponses[i] ?? []).join(',');
+    const selectedTagIds: number[] = Object.values(this.userResponses)
+      .flatMap(set => Array.from(set ?? []))
+      .filter(Boolean);
 
-    const prefs: NewUserPreferences = {
-      id: null,
-      preferredCategories: getAnswer(0),
-      eventPreference: getAnswer(1),
-      availableDays: getAnswer(4),
-      selectionFactors: getAnswer(5),
-      createdAt: dayjs(),
-      lastUpdatedAt: dayjs(),
-    };
-
-    this.userPreferencesService.create(prefs).subscribe({
-      next: () => {
-        void this.router.navigate(['/user-preferences/quiz-result']);
-      },
-      error(err) {
-        console.error('Failed to save preferences:', err);
-        alert('Failed to save preferences.');
-      },
+    void this.router.navigate(['/user-preferences/quiz-result'], {
+      queryParams: { filter: selectedTagIds, filterType: 'quizResults' },
     });
   };
 }

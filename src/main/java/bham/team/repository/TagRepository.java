@@ -2,6 +2,7 @@ package bham.team.repository;
 
 import bham.team.domain.Tag;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
@@ -12,4 +13,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TagRepository extends JpaRepository<Tag, Long> {
     List<Tag> findAllByOrderByQuestionAsc();
+    Optional<Tag> findByLabelIgnoreCase(String label);
+    boolean existsByLabelIgnoreCase(String label);
 }
