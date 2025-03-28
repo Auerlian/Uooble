@@ -214,11 +214,11 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
 
 /* navbar.component.scss */
 .navbar {
-  background-color: white !important;
+  background-color: var(--t41-background-color) !important;
   ul.navbar-nav {
-    color: black !important;
+    color: var(--t41-text-color) !important;
     .nav-item {
-      color: black !important;
+      color: var(--t41-text-color) !important;
       margin-left: 0.5em;
     }
   }
@@ -248,4 +248,8 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
   body {
     margin-top: 57px;
   }
+}
+
+body {
+  background-color: var(--t41-background-color) !important;
 }

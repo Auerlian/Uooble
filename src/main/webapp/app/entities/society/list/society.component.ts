@@ -17,6 +17,7 @@ import { SocietyDeleteDialogComponent } from '../delete/society-delete-dialog.co
   standalone: true,
   selector: 'jhi-society',
   templateUrl: './society.component.html',
+  styleUrls: ['./society.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
