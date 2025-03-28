@@ -11,11 +11,14 @@ import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigati
 import { IUserPreferences } from '../user-preferences.model';
 import { EntityArrayResponseType, UserPreferencesService } from '../service/user-preferences.service';
 import { UserPreferencesDeleteDialogComponent } from '../delete/user-preferences-delete-dialog.component';
+import { dayjs } from 'app/config/dayjs';
+import { NewUserPreferences } from '../user-preferences.model';
 
 @Component({
   standalone: true,
   selector: 'jhi-user-preferences',
   templateUrl: './user-preferences.component.html',
+  styleUrls: ['./user-preferences.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
@@ -33,6 +36,17 @@ export class UserPreferencesComponent implements OnInit {
   isLoading = false;
 
   sortState = sortStateSignal({});
+  userResponses: Record<number, Set<string>> = {};
+  questions = [
+    { id: 0, title: 'Social Club', options: ['Sports', 'Entertainment', 'Technology', 'Academic', 'Arts', 'International'] },
+    { id: 1, title: 'Events', options: ['Club Nights', 'Housing', 'International', 'Social/Mixer', 'Campaigns', 'Group events'] },
+    { id: 2, title: 'Interests', options: ['Social Work', 'Sports', 'Technology', 'Arts', 'Academic', 'Gaming'] },
+    { id: 3, title: 'Meeting type', options: ['Online', 'Offline'] },
+    { id: 4, title: 'Availability', options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] },
+    { id: 5, title: 'Factors', options: ['Activities', 'Society Size', 'Atmosphere', 'Other'] },
+  ];
+
+  currentQuestion = 0;
 
   public readonly router = inject(Router);
   protected readonly userPreferencesService = inject(UserPreferencesService);
@@ -42,7 +56,6 @@ export class UserPreferencesComponent implements OnInit {
   protected ngZone = inject(NgZone);
 
   trackId = (item: IUserPreferences): number => this.userPreferencesService.getUserPreferencesIdentifier(item);
-
   ngOnInit(): void {
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
@@ -54,6 +67,50 @@ export class UserPreferencesComponent implements OnInit {
         }),
       )
       .subscribe();
+  }
+  showQuestion(index: number): void {
+    if (index < 0 || index >= this.questions.length) return;
+    this.currentQuestion = index;
+  }
+  toggleOption(questionIndex: number, option: string): void {
+    if (!Object.prototype.hasOwnProperty.call(this.userResponses, questionIndex)) {
+      this.userResponses[questionIndex] = new Set();
+    }
+
+    const selectedOptions = this.userResponses[questionIndex];
+
+    if (selectedOptions.has(option)) {
+      selectedOptions.delete(option);
+    } else {
+      selectedOptions.add(option);
+    }
+  }
+
+  isSelected(questionIndex: number, option: string): boolean {
+    return this.userResponses[questionIndex].has(option) || false;
+  }
+  submitQuiz(): void {
+    const getAnswer = (index: number): string =>
+      Object.prototype.hasOwnProperty.call(this.userResponses, index) ? Array.from(this.userResponses[index]).join(',') : '';
+    const preferences: NewUserPreferences = {
+      id: null,
+      preferredCategories: getAnswer(0),
+      eventPreference: getAnswer(1),
+      availableDays: getAnswer(4),
+      selectionFactors: getAnswer(5),
+      createdAt: dayjs(),
+      lastUpdatedAt: dayjs(),
+    };
+    this.userPreferencesService.create(preferences).subscribe({
+      next: () => {
+        alert('Your Preferences are saved！🎉');
+        this.router.navigate(['/user-preferences/quiz-result']);
+      },
+      error(err) {
+        console.error('Failed to save:', err);
+        alert('Fail to save, try again later');
+      },
+    });
   }
 
   delete(userPreferences: IUserPreferences): void {

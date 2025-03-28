@@ -17,6 +17,7 @@ import { EventDeleteDialogComponent } from '../delete/event-delete-dialog.compon
   standalone: true,
   selector: 'jhi-event',
   templateUrl: './event.component.html',
+  styleUrl: './event.component.scss',
   imports: [
     RouterModule,
     FormsModule,

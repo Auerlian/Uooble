@@ -43,7 +43,7 @@ public class SearchEngine implements Serializable {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(
-        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "favorites", "admin", "teamAdmin" },
         allowSetters = true
     )
     private TeamProUser user;

@@ -1,0 +1,62 @@
+<div class="quiz-container">
+  <!-- Left Side: Question Navigation -->
+  <div class="question-list">
+    <h3>Questions</h3>
+    <button
+      *ngFor="let q of questions; let i = index"
+      (click)="goToQuestion(i)"
+      [disabled]="!canNavigateTo(i)"
+      [class.active]="i === currentQuestionIndex"
+    >
+      {{ q.title }}
+    </button>
+  </div>
+
+  <!-- ✅ Mobile progress bar -->
+  <div class="progress-bar-wrapper" *ngIf="isMobile">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" [style.width.%]="((currentQuestionIndex + 1) / questions.length) * 100"></div>
+    </div>
+    <div class="progress-bar-label">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</div>
+  </div>
+
+  <!-- Right Side: Slideable Question Panels -->
+  <div class="question-wrapper">
+    <div
+      class="question-slide"
+      [style.transform]="'translateX(-' + (100 / questions.length) * currentQuestionIndex + '%)'"
+      [style.width.%]="questions.length * 100"
+    >
+      <div class="question-panel" *ngFor="let question of questions; let i = index" [style.width.%]="100 / questions.length">
+        <jhi-quiz-question
+          [question]="question"
+          [questionIndex]="i"
+          [selectedOptions]="getSelectedOptions(i)"
+          (toggleOption)="onOptionToggled($event)"
+        ></jhi-quiz-question>
+      </div>
+    </div>
+
+    <!-- Nav Buttons -->
+    <!-- Nav Buttons -->
+    <div class="nav-buttons">
+      <button *ngIf="currentQuestionIndex > 0" (click)="goToQuestion(currentQuestionIndex - 1)">Previous</button>
+
+      <button
+        *ngIf="currentQuestionIndex < questions.length - 1"
+        (click)="goToQuestion(currentQuestionIndex + 1)"
+        [disabled]="!hasSelection(currentQuestionIndex)"
+      >
+        Next
+      </button>
+
+      <button
+        *ngIf="currentQuestionIndex === questions.length - 1"
+        (click)="submitPreferences()"
+        [disabled]="!hasSelection(currentQuestionIndex)"
+      >
+        Finish
+      </button>
+    </div>
+  </div>
+</div>

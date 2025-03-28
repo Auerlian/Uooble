@@ -29,17 +29,16 @@ public class TopSocietiesByViewsDTO {
 
         private String societyName;
         private long views;
-
-        private byte[] societyPicture;
-        private String societyPictureContentType;
+        private byte[] logo;
+        private String logoContentType;
 
         public SocietyViewCount() {}
 
-        public SocietyViewCount(String societyName, long views, byte[] societyPicture, String societyPictureContentType) {
+        public SocietyViewCount(String societyName, long views, byte[] logo, String logoContentType) {
             this.societyName = societyName;
             this.views = views;
-            this.societyPicture = societyPicture;
-            this.societyPictureContentType = societyPictureContentType;
+            this.logo = logo;
+            this.logoContentType = logoContentType;
         }
 
         public String getSocietyName() {
@@ -59,25 +58,25 @@ public class TopSocietiesByViewsDTO {
         }
 
         public byte[] getSocietyPicture() {
-            return societyPicture;
+            return logo;
         }
 
-        public void setSocietyPicture(byte[] societyPicture) {
-            this.societyPicture = societyPicture;
+        public void setSocietyPicture(byte[] logo) {
+            this.logo = logo;
         }
 
         public String getSocietyPictureContentType() {
-            return societyPictureContentType;
+            return logoContentType;
         }
 
         public void setSocietyPictureContentType(String contentType) {
-            this.societyPictureContentType = contentType;
+            this.logoContentType = contentType;
         }
 
         // Optional helper for the frontend
         public String getSocietyPictureBase64() {
-            if (societyPicture == null || societyPictureContentType == null) return null;
-            return "data:" + societyPictureContentType + ";base64," + Base64.getEncoder().encodeToString(societyPicture);
+            if (logo == null || logoContentType == null) return null;
+            return "data:" + logoContentType + ";base64," + Base64.getEncoder().encodeToString(logo);
         }
     }
 }

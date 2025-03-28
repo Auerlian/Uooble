@@ -102,6 +102,10 @@ export class UserPreferencesService {
     return userPreferencesCollection;
   }
 
+  getRecommendations(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.resourceUrl}/recommendations`);
+  }
+
   protected convertDateFromClient<T extends IUserPreferences | NewUserPreferences | PartialUpdateUserPreferences>(
     userPreferences: T,
   ): RestOf<T> {

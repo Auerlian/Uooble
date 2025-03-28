@@ -49,7 +49,8 @@ public class TagAsserts {
             .as("Verify Tag relevant properties")
             .satisfies(e -> assertThat(e.getLabel()).as("check label").isEqualTo(actual.getLabel()))
             .satisfies(e -> assertThat(e.getCreatedAt()).as("check createdAt").isEqualTo(actual.getCreatedAt()))
-            .satisfies(e -> assertThat(e.getLastUpdatedAt()).as("check lastUpdatedAt").isEqualTo(actual.getLastUpdatedAt()));
+            .satisfies(e -> assertThat(e.getLastUpdatedAt()).as("check lastUpdatedAt").isEqualTo(actual.getLastUpdatedAt()))
+            .satisfies(e -> assertThat(e.getQuestion()).as("check question").isEqualTo(actual.getQuestion()));
     }
 
     /**

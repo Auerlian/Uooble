@@ -16,6 +16,7 @@ This application was generated using JHipster 8.7.3 for the team project 2024-20
 # API documentation
 
 - [Analytics API](./docs/analytics.md)
+- [Society API](./docs/society.md)
 
 # Required software
 

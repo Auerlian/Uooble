@@ -1,0 +1,28 @@
+package bham.team.service.mapper;
+
+import bham.team.domain.Society;
+import bham.team.service.dto.SocietyDTO;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.springframework.stereotype.Component;
+
+@Component
+public class SocietyMapper {
+
+    public SocietyDTO toDto(Society society) {
+        if (society == null) return null;
+
+        SocietyDTO dto = new SocietyDTO();
+        dto.setId(society.getId());
+        dto.setTitle(society.getTitle());
+        dto.setTagline(society.getTagline());
+        dto.setEmail(society.getEmail());
+
+        // 你也可以添加更多字段：logo, website, category 等
+        return dto;
+    }
+
+    public List<SocietyDTO> toDto(List<Society> entities) {
+        return entities.stream().map(this::toDto).collect(Collectors.toList());
+    }
+}

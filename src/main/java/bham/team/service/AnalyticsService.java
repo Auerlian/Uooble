@@ -121,12 +121,7 @@ public class AnalyticsService {
 
             if (i < 5) {
                 top5.add(
-                    new TopSocietiesByViewsDTO.SocietyViewCount(
-                        society.getTitle(),
-                        views,
-                        society.getSocietyPicture(),
-                        society.getSocietyPictureContentType()
-                    )
+                    new TopSocietiesByViewsDTO.SocietyViewCount(society.getTitle(), views, society.getLogo(), society.getLogoContentType())
                 );
             } else {
                 otherTotal += views;

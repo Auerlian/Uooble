@@ -128,6 +128,9 @@ public class TagResource {
                 if (tag.getLastUpdatedAt() != null) {
                     existingTag.setLastUpdatedAt(tag.getLastUpdatedAt());
                 }
+                if (tag.getQuestion() != null) {
+                    existingTag.setQuestion(tag.getQuestion());
+                }
 
                 return existingTag;
             })

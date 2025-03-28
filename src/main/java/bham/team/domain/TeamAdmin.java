@@ -44,7 +44,7 @@ public class TeamAdmin implements Serializable {
     private Instant createdAt;
 
     @JsonIgnoreProperties(
-        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "favorites", "admin", "teamAdmin" },
         allowSetters = true
     )
     @OneToOne(fetch = FetchType.LAZY)
