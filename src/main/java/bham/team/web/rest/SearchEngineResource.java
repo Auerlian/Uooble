@@ -194,4 +194,17 @@ public class SearchEngineResource {
     public List<SocietySearchResultDTO> searchSocieties(@RequestParam("q") String query) {
         return societySearchService.search(query);
     }
+
+    /**
+     * {@code POST /search-engines/quiz} : Search societies based on quiz tag IDs.
+     *
+     * @param tagIds the list of tag IDs selected in the quiz.
+     * @return the {@link ResponseEntity} with the sorted list of matching societies.
+     */
+    @PostMapping("/quiz")
+    public ResponseEntity<List<SocietySearchResultDTO>> searchSocietiesByQuizTags(@RequestBody List<Long> tagIds) {
+        LOG.debug("REST request to search societies by quiz tag IDs: {}", tagIds);
+        List<SocietySearchResultDTO> results = societySearchService.searchByQuizTags(tagIds);
+        return ResponseEntity.ok(results);
+    }
 }

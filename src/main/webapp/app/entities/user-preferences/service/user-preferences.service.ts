@@ -16,6 +16,13 @@ type RestOf<T extends IUserPreferences | NewUserPreferences> = Omit<T, 'createdA
   lastUpdatedAt?: string | null;
 };
 
+export interface ITag {
+  id: number;
+  label: string;
+  question: number;
+  // Include other fields if needed
+}
+
 export type RestUserPreferences = RestOf<IUserPreferences>;
 
 export type NewRestUserPreferences = RestOf<NewUserPreferences>;
@@ -104,6 +111,10 @@ export class UserPreferencesService {
 
   getRecommendations(): Observable<any[]> {
     return this.http.get<any[]>(`${this.resourceUrl}/recommendations`);
+  }
+
+  getQuizTagsGroupedByQuestion(): Observable<Record<number, ITag[]>> {
+    return this.http.get<Record<number, ITag[]>>('/api/tags/by-question');
   }
 
   protected convertDateFromClient<T extends IUserPreferences | NewUserPreferences | PartialUpdateUserPreferences>(

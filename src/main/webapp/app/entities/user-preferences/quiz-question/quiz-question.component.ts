@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { ITag } from '../service/user-preferences.service';
+
 @Component({
   selector: 'jhi-quiz-question',
   standalone: true,
@@ -9,17 +11,17 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./quiz-question.component.scss'],
 })
 export class QuizQuestionComponent {
-  @Input() question!: { title: string; description: string; options: string[] };
+  @Input() question!: { title: string; description: string; options: ITag[] };
   @Input() questionIndex!: number;
-  @Input() selectedOptions!: Set<string>;
-  @Output() toggleOption = new EventEmitter<{ index: number; option: string }>();
+  @Input() selectedOptions!: Set<number>; // tag IDs
+  @Output() toggleOption = new EventEmitter<{ index: number; tag: ITag }>();
 
-  onToggle(option: string): void {
-    this.toggleOption.emit({ index: this.questionIndex, option });
+  onToggle(tag: ITag): void {
+    this.toggleOption.emit({ index: this.questionIndex, tag });
   }
 
-  isSelected(option: string): boolean {
-    return this.selectedOptions.has(option);
+  isSelected(tag: ITag): boolean {
+    return this.selectedOptions.has(tag.id);
   }
 
   isFullWidth(i: number): boolean {

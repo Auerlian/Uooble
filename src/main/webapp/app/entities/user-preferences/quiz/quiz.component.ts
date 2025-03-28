@@ -1,13 +1,16 @@
-import { Component } from '@angular/core';
-import { OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
+import { ITag, UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { NewUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { dayjs } from 'app/config/dayjs';
-import { QUIZ_QUESTIONS } from './quiz.constants';
+import { QUIZ_QUESTIONS, QuizQuestionMetadata } from './quiz.constants';
 import { CommonModule } from '@angular/common';
 import { QuizQuestionComponent } from '../quiz-question/quiz-question.component';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { filter } from 'rxjs';
+
+interface QuizQuestion extends QuizQuestionMetadata {
+  options: ITag[];
+}
 
 @Component({
   selector: 'jhi-quiz',
@@ -17,15 +20,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
   imports: [QuizQuestionComponent, CommonModule],
 })
 export class QuizComponent implements OnInit {
-  questions = QUIZ_QUESTIONS;
+  questions: QuizQuestion[] = [];
   currentQuestionIndex = 0;
-  userResponses: Record<number, Set<string>> = {};
+  userResponses: Partial<Record<number, Set<number>>> = {};
   isMobile = false;
 
   constructor(
     private userPreferencesService: UserPreferencesService,
     private router: Router,
-    private modalService: NgbModal,
   ) {}
 
   ngOnInit(): void {
@@ -33,71 +35,59 @@ export class QuizComponent implements OnInit {
     window.addEventListener('resize', () => {
       this.isMobile = window.innerWidth <= 768;
     });
-  }
 
-  getSelectedOptions(index: number): Set<string> {
-    return this.userResponses[index] ?? new Set<string>();
-  }
-
-  onOptionToggled(event: { index: number; option: string }): void {
-    const { index, option } = event;
-    if (!Object.prototype.hasOwnProperty.call(this.userResponses, index)) {
-      this.userResponses[index] = new Set<string>();
-    }
-    const selected = this.userResponses[index];
-    if (selected.has(option)) {
-      selected.delete(option);
-    } else {
-      selected.add(option);
-    }
-  }
-
-  isSelected(index: number, option: string): boolean {
-    return this.userResponses[index].has(option);
-  }
-
-  hasSelection(index: number): boolean {
-    return Object.prototype.hasOwnProperty.call(this.userResponses, index) && this.userResponses[index].size > 0;
-  }
-
-  goToQuestion(index: number): void {
-    if (index >= 0 && index < this.questions.length) {
-      this.currentQuestionIndex = index;
-    }
-  }
-
-  getAnswer(index: number): string {
-    return Array.from(this.userResponses[index] ?? []).join(', ');
-  }
-
-  canNavigateTo(index: number): boolean {
-    // Allow navigating to current question or any previously answered one
-    return index === this.currentQuestionIndex || this.hasSelection(index);
-  }
-
-  submitPreferences(): void {
-    const getAnswer = (i: number): string => Array.from(this.userResponses[i] ?? []).join(',');
-
-    const prefs: NewUserPreferences = {
-      id: null,
-      preferredCategories: getAnswer(0),
-      eventPreference: getAnswer(1),
-      availableDays: getAnswer(4),
-      selectionFactors: getAnswer(5),
-      createdAt: dayjs(),
-      lastUpdatedAt: dayjs(),
-    };
-
-    this.userPreferencesService.create(prefs).subscribe({
-      next: () => {
-        void this.router.navigate(['/user-preferences/quiz-result']);
+    this.userPreferencesService.getQuizTagsGroupedByQuestion().subscribe({
+      next: tagGroups => {
+        this.questions = QUIZ_QUESTIONS.map(meta => {
+          const tags = tagGroups[meta.id] ?? [];
+          return {
+            ...meta,
+            options: tags,
+          };
+        });
       },
-      error: this.handleSaveError,
+      error(err) {
+        console.error('Failed to load tag options:', err);
+        alert('Failed to load quiz questions.');
+      },
     });
   }
 
-  private handleSaveError(err: unknown): void {
-    console.error('Failed to save preferences:', err);
-    alert('Failed to save preferences.');
-  }
+  getSelectedOptions = (index: number): Set<number> => this.userResponses[index] ?? new Set<number>();
+
+  onOptionToggled = ({ index, tag }: { index: number; tag: ITag }): void => {
+    if (!this.userResponses[index]) {
+      this.userResponses[index] = new Set<number>();
+    }
+    const selected = this.userResponses[index];
+    if (selected.has(tag.id)) {
+      selected.delete(tag.id);
+    } else {
+      selected.add(tag.id);
+    }
+  };
+
+  isSelected = (index: number, tag: ITag): boolean => this.userResponses[index]?.has(tag.id) ?? false;
+
+  hasSelection = (index: number): boolean => (this.userResponses[index]?.size ?? 0) > 0;
+
+  goToQuestion = (index: number): void => {
+    if (index >= 0 && index < this.questions.length) {
+      this.currentQuestionIndex = index;
+    }
+  };
+
+  getAnswer = (index: number): string => Array.from(this.userResponses[index] ?? []).join(', ');
+
+  canNavigateTo = (index: number): boolean => index === this.currentQuestionIndex || this.hasSelection(index);
+
+  submitPreferences = (): void => {
+    const selectedTagIds: number[] = Object.values(this.userResponses)
+      .flatMap(set => Array.from(set ?? []))
+      .filter(Boolean);
+
+    void this.router.navigate(['/search-engine'], {
+      queryParams: { filter: selectedTagIds, filterType: 'quizResults' },
+    });
+  };
 }
