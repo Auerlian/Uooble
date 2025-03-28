@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, NgZone, OnInit, inject, ChangeDetectorRef, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
 import { Observable, Subscription, combineLatest, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -43,6 +43,8 @@ export class EventComponent implements OnInit {
   isLoading = false;
 
   sortState = sortStateSignal({});
+
+  @ViewChild('calendarWrapper') calendarWrapper!: ElementRef;
 
   public readonly router = inject(Router);
   protected readonly eventService = inject(EventService);
@@ -143,6 +145,13 @@ export class EventComponent implements OnInit {
     this.selectedDate = null;
     this.showDateInput = false;
     this.events = [...this.allEvents];
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    if (this.showDateInput && !this.calendarWrapper.nativeElement.contains(event.target)) {
+      this.showDateInput = false;
+    }
   }
 
   protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {

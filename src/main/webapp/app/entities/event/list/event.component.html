@@ -41,9 +41,9 @@
                 <div class="d-flex">
                   <button id="filterButton" class="btn btn-light me-2">Filter</button>
                   <div class="calendar-wrapper">
-                    <div class="calendar-toggle-wrapper">
+                    <div class="calendar-toggle-wrapper" #calendarWrapper>
                       <!-- Button to toggle date picker -->
-                      <button id="calendarButton" class="btn btn-outline-primary" (click)="toggleDateInput()">
+                      <button id="calendarButton" class="btn btn-outline-primary" (click)="toggleDateInput(); $event.stopPropagation()">
                         <span *ngIf="!showDateInput">Select Date</span>
                         <span *ngIf="showDateInput">Close Calendar</span>
                       </button>
