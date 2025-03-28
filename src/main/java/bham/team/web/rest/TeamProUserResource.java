@@ -239,8 +239,7 @@ public class TeamProUserResource {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        String userId = currentUser.get().getId().toString();
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findByUserID(userId);
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
         return ResponseUtil.wrapOrNotFound(teamProUser);
     }
 }
