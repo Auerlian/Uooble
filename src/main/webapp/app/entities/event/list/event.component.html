@@ -40,9 +40,9 @@
               <div class="d-flex justify-content-between align-items-center">
                 <div class="d-flex">
                   <button id="filterButton" class="btn btn-light me-2">Filter</button>
-                  <div class="position-relative">
+                  <div class="calendar-wrapper">
                     <!-- Button to toggle date picker -->
-                    <button class="btn btn-outline-primary" (click)="toggleDateInput()">
+                    <button id="calendarButton" class="btn btn-outline-primary" (click)="toggleDateInput()">
                       <span *ngIf="!showDateInput">Select Date</span>
                       <span *ngIf="showDateInput">Close Calendar</span>
                     </button>
@@ -56,7 +56,7 @@
                     <button *ngIf="selectedDate" class="btn btn-outline-secondary ms-2" (click)="resetDateFilter()">Clear Date</button>
 
                     <!-- Calendar pop-up -->
-                    <div *ngIf="showDateInput" class="calendar-container position-absolute mt-2">
+                    <div class="calendar-container position-absolute mt-2" [ngClass]="{ hidden: !showDateInput }">
                       <ngb-datepicker
                         (dateSelect)="onDateSelect($event)"
                         outsideDays="hidden"
