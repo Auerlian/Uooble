@@ -27,7 +27,7 @@ header {
 
 .header-center .breadcrumb {
   font-size: 36px;
-  color: #000;
+  color: var(--t41-text-color);
   padding-left: 32px;
 }
 
@@ -36,7 +36,7 @@ header {
 }
 
 .breadcrumb a {
-  color: #000;
+  color: var(--t41-text-color);
   text-decoration: none;
   margin: 0 0.4rem;
 }
@@ -82,7 +82,7 @@ header {
 }
 
 .main-nav {
-  background-color: #fff;
+  background-color: var(--t41-box-background);
   padding: 0 20px;
 }
 
@@ -136,6 +136,7 @@ section .content-right h2 {
 
 #calendar-section:not(.hidden),
 #reviews-section:not(.hidden) {
+  background-color: var(--t41-box-background);
   display: block;
 }
 
@@ -149,4 +150,14 @@ section .content-right h2 {
 
 a.member-tabs {
   display: none;
+}
+
+.review-form-container {
+  background-color: var(--t41-background-color) !important;
+  border-color: var(--t41-text-color) !important;
+}
+
+.review-textarea {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-text-color) !important;
 }

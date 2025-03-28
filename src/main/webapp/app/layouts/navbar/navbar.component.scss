@@ -19,7 +19,7 @@
   position: relative;
   min-height: 60px;
   font-family: sans-serif;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px var(--t41-shadow-color);
 }
 .navbar-left {
   position: absolute;
@@ -83,8 +83,8 @@ nav > div > h1.uooble-logo {
   border-radius: 4px;
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
-  background-color: #fff;
-  color: #444;
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -95,9 +95,9 @@ nav > div > h1.uooble-logo {
     box-shadow 0.2s;
 }
 .btn-light:hover:not(.user-dropdown-toggle) {
-  background-color: #f8f9fa;
+  background-color: var(--t41-background-color);
   transform: translateY(-2px);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 6px var(--t41-shadow-color);
 }
 .btn-light:active:not(.user-dropdown-toggle) {
   transform: scale(0.95);
@@ -132,11 +132,11 @@ nav > div > h1.uooble-logo {
   top: calc(100% - 10px); /* flush with the bottom edge of the button */
   left: 0;
   min-width: 80px;
-  background: #fff;
+  background: var(--t41-background-color);
   border: 1px solid #dadce0;
   border-top: none;
   border-radius: 0 0 4px 4px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px var(--t41-shadow-color);
   padding: 0.5rem;
   opacity: 0;
   visibility: hidden;
@@ -169,7 +169,7 @@ nav > div > h1.uooble-logo {
   justify-content: flex-start;
 }
 .user-menu .btn-light:hover:not(.user-dropdown-toggle) {
-  background-color: #f2f2f2;
+  background-color: var(--t41-background-color);
   transform: none;
   box-shadow: none;
 }
@@ -213,8 +213,8 @@ nav > div > h1.uooble-logo {
     align-items: center;
     justify-content: space-between;
     padding: 0.5rem 1rem;
-    background-color: #fff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: var(--t41-background-color);
+    box-shadow: 0 1px 3px var(--t41-shadow-color);
     position: fixed;
     top: 0;
     left: 0;
@@ -266,8 +266,8 @@ nav > div > h1.uooble-logo {
     justify-content: space-around;
     align-items: center;
     padding: 0.5rem 1rem 2rem;
-    background-color: #fff;
-    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+    background-color: var(--t41-background-color);
+    box-shadow: 0 -1px 3px var(--t41-shadow-color);
     position: fixed;
     bottom: 0;
     left: 0;
