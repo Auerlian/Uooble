@@ -264,19 +264,27 @@
             </a>
             @if (accountRef !== null) {
               <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
-                <li>
+                <li *ngIf="userId; else noProfile">
                   <a
                     class="dropdown-item"
                     style="color: black"
-                    routerLink="/team-pro-user/1/view"
+                    [routerLink]="'/team-pro-user/' + userId + '/view'"
                     routerLinkActive="active"
                     (click)="collapseNavbar()"
-                    data-cy="passwordItem"
+                    data-cy="profileItem"
                   >
                     <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
-                    <span>Profile</span>
+                    <span>My Profile</span>
                   </a>
                 </li>
+                <ng-template #noProfile>
+                  <li>
+                    <a class="dropdown-item disabled" style="color: gray" href="javascript:void(0);">
+                      <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
+                      <span>No profile</span>
+                    </a>
+                  </li>
+                </ng-template>
                 <li>
                   <a
                     class="dropdown-item"
