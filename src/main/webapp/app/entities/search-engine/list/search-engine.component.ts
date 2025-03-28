@@ -3,6 +3,9 @@ import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router'
 import { Observable, Subscription, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
+import { ISociety } from 'app/entities/society/society.model';
+import { SocietyService } from 'app/entities/society/service/society.service';
+
 import SharedModule from 'app/shared/shared.module';
 import { SortByDirective, SortDirective, SortService, type SortState, sortStateSignal } from 'app/shared/sort';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
@@ -43,6 +46,7 @@ export class SearchEngineComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+  protected readonly societyService = inject(SocietyService);
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
@@ -50,27 +54,52 @@ export class SearchEngineComponent implements OnInit {
       const filterParams = params.getAll('filter');
       const query = params.get('q');
 
-      this.searchTerm = query ?? ''; // ✅ assign it before checking
+      this.searchTerm = query ?? '';
 
-      if (!this.searchTerm && filterType === 'quizResults' && filterParams.length > 0) {
+      if (filterType === 'quizResults' && filterParams.length > 0) {
         const tagIds: number[] = filterParams.map(Number).filter(id => !isNaN(id));
-        // prettier-ignore
-        // eslint-disable-next-line no-console
-        console.log('🔍 Running quiz-based search with tag IDs:', tagIds);
         this.handleQuizResultSearch(tagIds);
-      } else {
+      } else if (this.searchTerm) {
         this.doSearch();
-        // prettier-ignore
-        // eslint-disable-next-line no-console
-        console.log('🔍 Running regular search with term:', this.searchTerm);
+      } else {
+        this.loadAllSocieties(); // 👈 NEW FUNCTION
       }
     });
   }
 
   handleQuizResultSearch(tagIds: number[]): void {
-    // eslint-disable-next-line no-console
-    console.log('🔍 Running quiz-based search with tag IDs:', tagIds);
-    this.results = []; // clear results for now
+    if (!tagIds.length) {
+      this.results = [];
+      return;
+    }
+    this.isLoading = true;
+    this.searchEngineService.searchByQuizTags(tagIds).subscribe({
+      next: res => {
+        this.results = res;
+        this.isLoading = false;
+      },
+      error: err => {
+        // eslint-disable-next-line no-console
+        console.error('❌ Failed to run quiz-based search:', err);
+        this.results = [];
+        this.isLoading = false;
+      },
+    });
+  }
+
+  loadAllSocieties(): void {
+    this.isLoading = true;
+    this.societyService.query({ eagerload: true }).subscribe({
+      next: res => {
+        this.results = res.body ?? [];
+        this.isLoading = false;
+      },
+      error: err => {
+        console.error('❌ Failed to load societies:', err);
+        this.results = [];
+        this.isLoading = false;
+      },
+    });
   }
 
   doSearch(): void {

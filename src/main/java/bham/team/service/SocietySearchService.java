@@ -55,4 +55,36 @@ public class SocietySearchService {
         results.sort((a, b) -> Double.compare(b.getScore(), a.getScore()));
         return results;
     }
+
+    public List<SocietySearchResultDTO> searchByQuizTags(List<Long> tagIds) {
+        List<Society> societies = societyRepository.findAll();
+        Set<Long> tagIdSet = new HashSet<>(tagIds); // faster lookup
+        int totalTags = tagIds.size() > 0 ? tagIds.size() : 1; // avoid division by zero
+
+        List<SocietySearchResultDTO> results = new ArrayList<>();
+
+        for (Society society : societies) {
+            long matchCount = 0;
+
+            if (society.getTags() != null) {
+                matchCount = society.getTags().stream().map(Tag::getId).filter(Objects::nonNull).filter(tagIdSet::contains).count();
+            }
+
+            double score = matchCount / (double) totalTags; // Normalised score ∈ [0,1]
+
+            results.add(
+                new SocietySearchResultDTO(
+                    society.getId(),
+                    society.getTitle(),
+                    society.getTagline(),
+                    score,
+                    society.getLogo(),
+                    society.getLogoContentType()
+                )
+            );
+        }
+
+        results.sort((a, b) -> Double.compare(b.getScore(), a.getScore())); // highest match score first
+        return results;
+    }
 }
