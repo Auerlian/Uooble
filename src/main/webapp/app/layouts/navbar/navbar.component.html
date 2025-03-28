@@ -13,11 +13,19 @@
 
   <!-- Center Section: Search -->
   <div class="navbar-center" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
-    <form class="navbar-search" role="search">
+    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()">
       <label for="nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
-        <input id="nav-search-input" type="search" placeholder="Search..." aria-label="Search" required />
-        <span class="search-icon" aria-hidden="true" [routerLink]="'/search-engine'">🔍</span>
+        <input
+          id="nav-search-input"
+          type="search"
+          placeholder="Search..."
+          aria-label="Search"
+          [(ngModel)]="searchQuery"
+          name="searchQuery"
+          required
+        />
+        <button type="submit" class="search-icon" aria-label="Submit search">🔍</button>
       </div>
     </form>
   </div>
@@ -129,11 +137,19 @@
 <nav class="mobile-nav">
   <!-- Mobile Top Section: Search & Settings -->
   <div class="mobile-nav__top" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
-    <form class="navbar-search" role="search" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
+    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
       <label for="mobile-nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
-        <input id="mobile-nav-search-input" type="search" placeholder="Search..." aria-label="Search" required />
-        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="mobile-nav-search-input"
+          type="search"
+          placeholder="Search..."
+          aria-label="Search"
+          [(ngModel)]="searchQuery"
+          name="searchQueryMobile"
+          required
+        />
+        <button type="submit" class="search-icon" aria-label="Submit search">🔍</button>
       </div>
     </form>
     <button

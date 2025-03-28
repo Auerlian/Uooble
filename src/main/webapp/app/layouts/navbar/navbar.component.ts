@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
 
 import SharedModule from 'app/shared/shared.module';
 import HasAnyAuthorityDirective from 'app/shared/auth/has-any-authority.directive';
@@ -16,9 +17,10 @@ import NavbarItem from './navbar-item.model';
   selector: 'jhi-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
-  imports: [RouterModule, SharedModule],
+  imports: [RouterModule, SharedModule, FormsModule],
 })
 export default class NavbarComponent implements OnInit {
+  searchQuery = '';
   currentUrl = '';
   inProduction?: boolean;
   isNavbarCollapsed = signal(true);
@@ -50,6 +52,14 @@ export default class NavbarComponent implements OnInit {
         this.currentUrl = event.urlAfterRedirects;
       }
     });
+  }
+
+  submitSearch(): void {
+    const trimmedQuery = this.searchQuery.trim();
+    if (trimmedQuery) {
+      this.router.navigate(['/search-engine'], { queryParams: { q: trimmedQuery } });
+      this.searchQuery = ''; // Optional: reset field
+    }
   }
 
   isActivePage(paths: string | string[]): boolean {
