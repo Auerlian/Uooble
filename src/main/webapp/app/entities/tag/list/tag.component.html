@@ -63,6 +63,13 @@
                 <fa-icon class="p-1" icon="sort"></fa-icon>
               </div>
             </th>
+            <th scope="col" jhiSortBy="question">
+              <div class="d-flex">
+                <span>Question</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
             <th scope="col" jhiSortBy="societies.id">
               <div class="d-flex">
                 <span>Societies</span>
@@ -81,6 +88,7 @@
               <td>{{ tag.label }}</td>
               <td>{{ tag.createdAt | formatMediumDatetime }}</td>
               <td>{{ tag.lastUpdatedAt | formatMediumDatetime }}</td>
+              <td>{{ tag.question }}</td>
               <td>
                 @for (societies of tag.societies; track $index; let last = $last) {
                   <span>

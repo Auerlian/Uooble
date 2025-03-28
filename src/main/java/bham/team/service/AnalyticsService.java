@@ -2,6 +2,7 @@ package bham.team.service;
 
 import bham.team.domain.Page;
 import bham.team.domain.Session;
+import bham.team.domain.Society;
 import bham.team.repository.AnalyticsRepository;
 import bham.team.repository.PageRepository;
 import bham.team.repository.SessionRepository;
@@ -93,39 +94,44 @@ public class AnalyticsService {
         // Fetch all sessions
         List<Session> allSessions = sessionRepository.findAll();
 
-        // Map societyName → view count
-        Map<String, Long> viewCounts = new HashMap<>();
+        // Map Society entity → view count
+        Map<Society, Long> viewCounts = new HashMap<>();
         for (Session session : allSessions) {
             Page page = session.getPage();
             if (page != null && page.getSociety() != null) {
-                String societyName = page.getSociety().getTitle(); // or .getId() if preferred
-                viewCounts.merge(societyName, 1L, Long::sum);
+                Society society = page.getSociety();
+                viewCounts.merge(society, 1L, Long::sum);
             }
         }
 
-        // Sort entries by view count (descending)
-        List<Map.Entry<String, Long>> sorted = viewCounts
+        // Sort by descending view count
+        List<Map.Entry<Society, Long>> sorted = viewCounts
             .entrySet()
             .stream()
-            .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+            .sorted(Map.Entry.<Society, Long>comparingByValue().reversed())
             .toList();
 
-        // Extract top 5
         List<TopSocietiesByViewsDTO.SocietyViewCount> top5 = new ArrayList<>();
         long otherTotal = 0;
 
         for (int i = 0; i < sorted.size(); i++) {
-            Map.Entry<String, Long> entry = sorted.get(i);
+            Map.Entry<Society, Long> entry = sorted.get(i);
+            Society society = entry.getKey();
+            long views = entry.getValue();
+
             if (i < 5) {
-                top5.add(new TopSocietiesByViewsDTO.SocietyViewCount(entry.getKey(), entry.getValue()));
+                top5.add(
+                    new TopSocietiesByViewsDTO.SocietyViewCount(society.getTitle(), views, society.getLogo(), society.getLogoContentType())
+                );
             } else {
-                otherTotal += entry.getValue();
+                otherTotal += views;
             }
         }
 
-        TopSocietiesByViewsDTO.SocietyViewCount other = new TopSocietiesByViewsDTO.SocietyViewCount("Other", otherTotal);
+        // "Other" category (aggregated)
+        TopSocietiesByViewsDTO.SocietyViewCount other = new TopSocietiesByViewsDTO.SocietyViewCount("Other", otherTotal, null, null);
 
-        // Build result DTO
+        // Build response DTO
         TopSocietiesByViewsDTO result = new TopSocietiesByViewsDTO();
         result.setTop5Societies(top5);
         result.setOther(other);

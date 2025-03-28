@@ -3,34 +3,34 @@ import dayjs from 'dayjs/esm';
 import { IAdmin, NewAdmin } from './admin.model';
 
 export const sampleWithRequiredData: IAdmin = {
-  id: 20509,
-  adminName: 'modulo',
-  role: 'SUPER_ADMIN',
-  email: 'Jacynthe84@hotmail.com',
-  createdAt: dayjs('2025-02-26T21:06'),
+  id: 32699,
+  adminName: 'gullible',
+  role: 'ADMIN',
+  email: 'Rosie.Kuphal@hotmail.com',
+  createdAt: dayjs('2025-02-26T17:06'),
 };
 
 export const sampleWithPartialData: IAdmin = {
-  id: 19879,
-  adminName: 'huzzah misguided',
-  role: 'ADMIN',
-  email: 'Bill73@gmail.com',
-  createdAt: dayjs('2025-02-26T17:15'),
+  id: 705,
+  adminName: 'woot yum',
+  role: 'STUDENT',
+  email: 'Ruth.Cummerata94@hotmail.com',
+  createdAt: dayjs('2025-02-26T17:17'),
 };
 
 export const sampleWithFullData: IAdmin = {
-  id: 28480,
-  adminName: 'throughout past',
-  role: 'STUDENT',
-  email: 'Celestine_Kautzer86@hotmail.com',
-  createdAt: dayjs('2025-02-27T05:56'),
+  id: 23296,
+  adminName: 'giving',
+  role: 'ADMIN',
+  email: 'Darryl59@hotmail.com',
+  createdAt: dayjs('2025-02-26T13:04'),
 };
 
 export const sampleWithNewData: NewAdmin = {
-  adminName: 'restfully whoever',
+  adminName: 'bewail',
   role: 'ADMIN',
-  email: 'Ernie_Kovacek-Wolf@gmail.com',
-  createdAt: dayjs('2025-02-26T18:34'),
+  email: 'Kenyatta22@hotmail.com',
+  createdAt: dayjs('2025-02-26T20:02'),
   id: null,
 };
 

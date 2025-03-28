@@ -1,0 +1,138 @@
+.quiz-container {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.question-list {
+  max-width: 220px;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+
+  button {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    border: none;
+    border-radius: 5px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &.active {
+      background: #007bff;
+      color: white;
+    }
+
+    &:hover {
+      background: #e0e0e0;
+    }
+  }
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.question-wrapper {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.question-slide {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.question-panel {
+  flex-shrink: 0;
+  padding: 1rem;
+}
+
+.nav-buttons {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+
+  button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.question-list button:disabled {
+  background-color: #f0f0f0;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.progress-bar-wrapper {
+  margin-bottom: 1rem;
+  padding-inline: 1rem;
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
+
+.progress-bar-track {
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-label {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #555;
+}

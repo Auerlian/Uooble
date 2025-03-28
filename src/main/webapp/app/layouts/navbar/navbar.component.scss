@@ -2,90 +2,467 @@
 @import 'bootswatch/dist/materia/variables';
 @import 'bootstrap/scss/variables';
 
-/* ==========================================================================
-Navbar
-========================================================================== */
-
-.navbar-version {
-  font-size: 0.65em;
-  color: $navbar-dark-color;
+/* --- Utility: Visually Hidden (for labels) --- */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
 }
 
-.profile-image {
-  height: 1.75em;
-  width: 1.75em;
-}
-
+/* --- Desktop Navigation --- */
 .navbar {
-  padding: 0.2rem 1rem;
-  .dropdown-item.active,
-  .dropdown-item.active:focus,
-  .dropdown-item.active:hover {
-    background-color: $dark;
-  }
-
-  a.nav-link {
-    font-weight: 400;
-  }
-
-  .navbar-toggler {
-    &:hover {
-      color: $navbar-dark-hover-color;
-    }
-  }
+  position: relative;
+  min-height: 60px;
+  font-family: sans-serif;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
-
-/* ==========================================================================
-Logo styles
-========================================================================== */
-.logo-img {
-  height: 45px;
-  width: 45px;
-  display: inline-block;
-  vertical-align: middle;
-  background: url('/content/images/logo-jhipster.png') no-repeat center center;
-  background-size: contain;
-}
-
-.search-container {
+.navbar-left {
   position: absolute;
-  top: 10px; /* 适当调整位置 */
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  padding-left: 1rem;
+}
+.navbar-center {
+  position: absolute;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  width: 33%; /* occupies one-third of the page width */
+  transform: translate(-50%, -50%);
+}
+.navbar-right {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
-  width: 400px;
-  height: 40px;
-  background: #ffffff;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+/* --- Logo Styling --- */
+nav > div > h1.uooble-logo {
+  margin: 0;
+  font-size: 1.6em;
+  font-weight: bold;
+  letter-spacing: -3px;
+}
+
+/* --- Navbar Search --- */
+.navbar-search .search-wrapper {
+  position: relative;
+  width: 100%; /* fills the center container */
+}
+.search-wrapper input[type='search'] {
+  width: 100%;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid #ccc;
   border-radius: 20px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  padding: 5px 10px;
+  font-size: 0.9rem;
+}
+.search-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+  pointer-events: none;
 }
 
-.search-bar {
-  flex: 1;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  padding: 8px 12px;
-  border-radius: 20px;
-  background: transparent; /* 让输入框和背景融合 */
-  color: #333 !important; /* 保证文本可见 */
-}
-
-.search-bar::placeholder {
-  color: #aaa; /* 使占位符颜色更柔和 */
-}
-
-.search-button {
-  background: none;
-  border: none;
+/* --- Button Styles (.btn-light) --- */
+.btn-light {
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  color: #444;
   cursor: pointer;
-  font-size: 18px;
-  padding: 5px;
-  transition: transform 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn-light:hover:not(.user-dropdown-toggle) {
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+.btn-light:active:not(.user-dropdown-toggle) {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+.btn-light .icon svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+.settings-btn:hover .icon svg {
+  transform: rotate(120deg);
+}
+.arrow {
+  transform: translateX(-6px);
+  transition: transform 0.3s ease;
+}
+.signin-btn:hover .arrow {
+  transform: translateX(2px);
 }
 
-.search-button:hover {
-  transform: scale(1.1);
+/* --- User Dropdown --- */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.user-dropdown-toggle {
+  margin-bottom: 0;
+}
+.user-menu {
+  position: absolute;
+  top: calc(100% - 10px); /* flush with the bottom edge of the button */
+  left: 0;
+  min-width: 80px;
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  z-index: 999;
+}
+.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
+.user-menu:hover,
+.dropdown-wrapper:hover .user-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.user-dropdown:not(hover) .user-menu {
+  transition-delay: 0.2s;
+}
+.user-menu button.btn-light {
+  margin-top: 8px;
+}
+.user-menu .btn-light {
+  width: 100%;
+  margin: 0;
+  justify-content: flex-start;
+}
+.user-menu .btn-light:hover:not(.user-dropdown-toggle) {
+  background-color: #f2f2f2;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Mobile Navigation (Default Hidden) --- */
+.mobile-nav__top,
+.mobile-nav__bottom {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  /* When user is signed in, show the signed-in navbar only */
+  .user-signed-in .navbar.signed-in {
+    display: flex;
+  }
+  .user-signed-in .navbar.signed-out {
+    display: none;
+  }
+  /* When user is signed out, show the signed-out navbar only */
+  .user-signed-out .navbar.signed-out {
+    display: flex;
+  }
+  .user-signed-out .navbar.signed-in {
+    display: none;
+  }
+}
+
+/* --- Mobile Navigation (Applied Only on Small Screens) --- */
+@media (max-width: 768px) {
+  /* Mobile container & hide desktop nav */
+  .mobile-nav {
+    width: 100%;
+  }
+  .navbar {
+    display: none;
+  }
+
+  /* Fixed Top Bar */
+  .mobile-nav__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  .mobile-nav__top .navbar-search {
+    flex: 1;
+    margin-right: 0.5rem;
+    position: relative;
+  }
+  .mobile-nav__top .search-wrapper {
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .mobile-nav__top .search-wrapper .search-icon {
+    margin-left: 0;
+    opacity: 0.7;
+    pointer-events: auto;
+  }
+  .mobile-nav__top .navbar-search input {
+    padding: 0.5rem;
+    width: 100%;
+  }
+  .mobile-nav__top .navbar-search input:focus {
+    outline: none;
+  }
+  .mobile-nav__top .search-icon {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+  }
+  .mobile-nav__top .settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  .mobile-nav__top .settings-btn:hover svg {
+    transform: rotate(120deg);
+  }
+
+  /* Fixed Bottom Bar */
+  .mobile-nav__bottom {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.5rem 1rem 2rem;
+    background-color: #fff;
+    box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  .mobile-nav__bottom .nav-button {
+    background: none;
+    border: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #333;
+    padding: 0.5rem 0;
+    cursor: pointer;
+  }
+  .mobile-nav__bottom .nav-button svg {
+    margin-bottom: 0.25rem;
+  }
+  .mobile-nav button svg {
+    transition:
+      transform 0.3s ease,
+      fill 0.3s ease;
+  }
+  .mobile-nav button:hover svg {
+    transform: scale(1.1);
+  }
+  .mobile-nav__bottom .nav-button.selected {
+    color: #007bff;
+    border-top: 2px solid #007bff;
+  }
+  .mobile-nav__bottom .nav-button.selected svg {
+    fill: #007bff;
+  }
+  body {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  /* --- Home Button Animation --- */
+  .home-icon {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    transition: transform 0.6s ease;
+  }
+  .home-icon svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition:
+      opacity 1s ease,
+      transform 0.6s ease;
+  }
+  .home-icon .home-default {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  .home-icon .home-u {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  .nav-button:hover .home-icon,
+  .active .home-icon {
+    transform: rotate(180deg);
+  }
+  .nav-button:hover .home-icon .home-default,
+  .active .home-icon .home-default {
+    opacity: 0;
+  }
+  .nav-button:hover .home-icon .home-u,
+  .active .home-icon .home-u {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+
+  /* --- Societies Button Animation --- */
+  .societies-icon {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+  }
+  .societies-line {
+    position: absolute;
+    background-color: currentColor;
+    height: 2px;
+    width: 12px;
+    opacity: 0;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+  .societies-icon .line-1,
+  .societies-icon .line-2,
+  .societies-icon .line-3,
+  .societies-icon .line-4,
+  .societies-icon .line-5 {
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    transform: translate(-50%, -50%) scaleX(0);
+  }
+  .nav-button:hover .societies-icon .line-1,
+  .active .societies-icon .line-1 {
+    opacity: 1;
+    transform: translate(160%, -600%) rotate(-30deg) scaleX(0.5);
+  }
+  .nav-button:hover .societies-icon .line-2,
+  .active .societies-icon .line-2 {
+    opacity: 1;
+    transform: translate(-52%, -1250%) rotate(90deg) scaleX(0.6);
+  }
+  .nav-button:hover .societies-icon .line-3,
+  .active .societies-icon .line-3 {
+    opacity: 1;
+    transform: translate(-250%, -500%) rotate(20deg) scaleX(0.5);
+  }
+  .nav-button:hover .societies-icon .line-4,
+  .active .societies-icon .line-4 {
+    opacity: 1;
+    transform: translate(70%, -1100%) rotate(120deg) scaleX(0.55);
+  }
+  .nav-button:hover .societies-icon .line-5,
+  .active .societies-icon .line-5 {
+    opacity: 1;
+    transform: translate(-170%, -1100%) rotate(60deg) scaleX(0.55);
+  }
+
+  /* --- Profile Button Animation --- */
+  .profile-icon {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+  }
+  .profile-circle circle {
+    transition: stroke-dashoffset 0.5s ease-out;
+  }
+  .nav-button:hover .profile-icon .profile-circle circle,
+  .active .profile-icon .profile-circle circle {
+    stroke-dashoffset: 0;
+  }
+
+  /* --- Additional Mobile Hover Effects --- */
+  .mobile-nav__bottom button[aria-label='Events']:hover svg,
+  .active button[aria-label='Events'] svg {
+    transform: rotate(144deg);
+  }
+}
+
+.profile-circle circle {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.user-dropdown-toggle:hover ~ .dropdown-wrapper > .profile-circle circle,
+.dropdown-wrapper:hover > .profile-circle circle,
+.profile-circle:hover circle {
+  stroke-dashoffset: 0;
+}
+
+body.home-page .navbar-left,
+body.home-page .navbar-center {
+  display: none;
+}
+
+.displayNone {
+  display: none;
+}
+
+.boxShadowNone {
+  box-shadow: none;
+}
+
+.force-left {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+}
+
+.active {
+  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}
+
+.navbar .active {
+  filter: none;
+  color: #4285f4;
+}
+
+.navbar .active span {
+  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}
+
+.sign-out {
+  color: #ea4335;
+  font-weight: 600;
 }

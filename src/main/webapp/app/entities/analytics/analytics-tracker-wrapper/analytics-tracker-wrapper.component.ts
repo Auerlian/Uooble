@@ -34,6 +34,9 @@ export class AnalyticsTrackerWrapperComponent implements OnInit, OnDestroy {
       pageId: this.pageId,
     };
 
+    // eslint-disable-next-line no-console
+    console.log('session', session);
+
     if (this.pageId === undefined) return;
 
     this.analyticsService.recordSession(session).subscribe();

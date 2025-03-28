@@ -35,6 +35,8 @@ export class AnalyticsService {
   }
 
   recordSession(sessionData: any): Observable<any> {
+    // eslint-disable-next-line no-console
+    console.log('sessionData', sessionData);
     return this.http.post('api/analytics/session-track', sessionData);
   }
 

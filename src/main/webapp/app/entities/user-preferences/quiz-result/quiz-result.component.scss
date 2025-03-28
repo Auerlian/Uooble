@@ -1,0 +1,23 @@
+.society-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.society-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.society-card h3 {
+  color: #ff5733;
+  margin-bottom: 8px;
+}
+
+.society-card p {
+  margin: 4px 0;
+}

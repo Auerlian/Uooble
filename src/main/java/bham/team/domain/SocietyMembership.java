@@ -38,12 +38,15 @@ public class SocietyMembership implements Serializable {
     private UserSocietyAuthorityType societyrank;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JsonIgnoreProperties(value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags" }, allowSetters = true)
+    @JsonIgnoreProperties(
+        value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags", "favoritebyusers" },
+        allowSetters = true
+    )
     private Society society;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(
-        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "admin", "teamAdmin" },
+        value = { "accessibility", "preferences", "sessions", "searches", "memberships", "favorites", "admin", "teamAdmin" },
         allowSetters = true
     )
     private TeamProUser user;

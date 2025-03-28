@@ -88,6 +88,23 @@ public class TeamProUser implements Serializable {
     @JsonIgnoreProperties(value = { "society", "user" }, allowSetters = true)
     private Set<SocietyMembership> memberships = new HashSet<>();
 
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "rel_team_pro_user__favorite",
+        joinColumns = @JoinColumn(name = "team_pro_user_id"),
+        inverseJoinColumns = @JoinColumn(name = "favorite_id")
+    )
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
+    @JsonIgnoreProperties(
+        value = { "socialMediaProfiles", "feedbacks", "events", "pages", "memberships", "tags", "favoritebyusers" },
+        allowSetters = true
+    )
+    private Set<Society> favorites = new HashSet<>();
+
+    @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
+    @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
+    private Admin admin;
+
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
     private TeamAdmin teamAdmin;
@@ -340,6 +357,48 @@ public class TeamProUser implements Serializable {
     public TeamProUser removeMemberships(SocietyMembership societyMembership) {
         this.memberships.remove(societyMembership);
         societyMembership.setUser(null);
+        return this;
+    }
+
+    public Set<Society> getFavorites() {
+        return this.favorites;
+    }
+
+    public void setFavorites(Set<Society> societies) {
+        this.favorites = societies;
+    }
+
+    public TeamProUser favorites(Set<Society> societies) {
+        this.setFavorites(societies);
+        return this;
+    }
+
+    public TeamProUser addFavorite(Society society) {
+        this.favorites.add(society);
+        return this;
+    }
+
+    public TeamProUser removeFavorite(Society society) {
+        this.favorites.remove(society);
+        return this;
+    }
+
+    public Admin getAdmin() {
+        return this.admin;
+    }
+
+    public void setAdmin(Admin admin) {
+        if (this.admin != null) {
+            this.admin.setTeamProUser(null);
+        }
+        if (admin != null) {
+            admin.setTeamProUser(this);
+        }
+        this.admin = admin;
+    }
+
+    public TeamProUser admin(Admin admin) {
+        this.setAdmin(admin);
         return this;
     }
 

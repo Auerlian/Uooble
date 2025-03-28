@@ -45,6 +45,7 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
         return entityManager
             .createQuery(
                 "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favoriteds where teamProUser.id = :id",
+
                 TeamProUser.class
             )
             .setParameter(ID_PARAMETER, result.getId())

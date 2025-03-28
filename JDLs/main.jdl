@@ -120,8 +120,7 @@ entity UserPreferences {
 
 entity Tag {
   label String required
-  createdAt Instant required
-  lastUpdatedAt Instant
+  question Integer required
 }
 
 entity SearchEngine {

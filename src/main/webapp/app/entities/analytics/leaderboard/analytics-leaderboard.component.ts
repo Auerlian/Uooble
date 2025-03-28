@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AnalyticsService } from '../service/analytics.service'; // Adjust path if needed
+import { AnalyticsService } from '../service/analytics.service';
 
 import * as echarts from 'echarts/core';
 import { PieChart } from 'echarts/charts';
@@ -13,6 +13,7 @@ echarts.use([PieChart, TitleComponent, TooltipComponent, LegendComponent, Canvas
 export interface Society {
   name: string;
   views: number;
+  profilePicture?: string; // Base64 image
 }
 
 @Component({
@@ -37,10 +38,18 @@ export class AnalyticsLeaderboardComponent implements OnInit {
       const top5 = response.top5Societies || [];
       const other = response.other;
 
-      // Combine top 5 and 'Other'
+      // Map data to Society objects with profile pictures
       this.societies = [
-        ...top5.map((s: any) => ({ name: s.societyName, views: s.views })),
-        { name: other.societyName, views: other.views },
+        ...top5.map((s: any) => ({
+          name: s.societyName,
+          views: s.views,
+          profilePicture: s.societyPictureBase64 || undefined,
+        })),
+        {
+          name: other.societyName,
+          views: other.views,
+          profilePicture: other.societyPictureBase64 || undefined,
+        },
       ];
 
       // Podium logic
