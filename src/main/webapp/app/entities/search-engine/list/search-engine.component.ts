@@ -45,10 +45,32 @@ export class SearchEngineComponent implements OnInit {
   protected ngZone = inject(NgZone);
 
   ngOnInit(): void {
-    this.activatedRoute.queryParams.subscribe(params => {
-      this.searchTerm = params['q'] || '';
-      this.doSearch();
+    this.activatedRoute.queryParamMap.subscribe(params => {
+      const filterType = params.get('filterType');
+      const filterParams = params.getAll('filter');
+      const query = params.get('q');
+
+      this.searchTerm = query ?? ''; // ✅ assign it before checking
+
+      if (!this.searchTerm && filterType === 'quizResults' && filterParams.length > 0) {
+        const tagIds: number[] = filterParams.map(Number).filter(id => !isNaN(id));
+        // prettier-ignore
+        // eslint-disable-next-line no-console
+        console.log('🔍 Running quiz-based search with tag IDs:', tagIds);
+        this.handleQuizResultSearch(tagIds);
+      } else {
+        this.doSearch();
+        // prettier-ignore
+        // eslint-disable-next-line no-console
+        console.log('🔍 Running regular search with term:', this.searchTerm);
+      }
     });
+  }
+
+  handleQuizResultSearch(tagIds: number[]): void {
+    // eslint-disable-next-line no-console
+    console.log('🔍 Running quiz-based search with tag IDs:', tagIds);
+    this.results = []; // clear results for now
   }
 
   doSearch(): void {

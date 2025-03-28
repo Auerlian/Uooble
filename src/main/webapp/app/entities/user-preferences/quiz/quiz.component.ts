@@ -86,7 +86,7 @@ export class QuizComponent implements OnInit {
       .flatMap(set => Array.from(set ?? []))
       .filter(Boolean);
 
-    void this.router.navigate(['/user-preferences/quiz-result'], {
+    void this.router.navigate(['/search-engine'], {
       queryParams: { filter: selectedTagIds, filterType: 'quizResults' },
     });
   };
