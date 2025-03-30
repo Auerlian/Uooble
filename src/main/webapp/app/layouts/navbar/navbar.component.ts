@@ -37,16 +37,15 @@ export default class NavbarComponent implements OnInit {
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
-  private readonly userService = inject(UserService); // Inject UserService
+  private readonly userService = inject(UserService);
 
   constructor(
     private accountService: AccountService,
     private http: HttpClient,
-    private teamProUserService: TeamProUserService, // 加这一项
+    private teamProUserService: TeamProUserService,
   ) {}
-  /* eslint-disable object-shorthand*/
-  // prettier-ignore
-  ngOnInit = (): void => {
+
+  ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
     this.profileService.getProfileInfo().subscribe(profileInfo => {
       this.inProduction = profileInfo.inProduction;
@@ -73,8 +72,6 @@ export default class NavbarComponent implements OnInit {
         this.userId = null;
       },
     });
-  };
-  /* eslint-enable object-shorthand */
   }
 
   submitSearch(): void {
