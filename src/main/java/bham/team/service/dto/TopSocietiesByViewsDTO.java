@@ -29,7 +29,6 @@ public class TopSocietiesByViewsDTO {
 
         private String societyName;
         private long views;
-
         private byte[] logo;
         private String logoContentType;
 

@@ -103,6 +103,10 @@ export class SearchEngineService {
     return this.http.get<any[]>(`${this.resourceUrl}/search`, { params: { q: query } });
   }
 
+  searchByQuizTags(tagIds: number[]): Observable<any[]> {
+    return this.http.post<any[]>('/api/search-engines/quiz', tagIds);
+  }
+
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {
     return {
       ...searchEngine,

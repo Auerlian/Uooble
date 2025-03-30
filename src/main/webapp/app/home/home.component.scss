@@ -5,28 +5,30 @@
   letter-spacing: -6px;
   margin-bottom: -8px !important;
 }
-
+p {
+  color: var(--t41-text-color);
+}
 .uooble-logo .letter {
   display: inline-block;
 }
 
 .uooble-logo .u {
-  color: #4285f4;
+  color: var(--t41-blue);
 }
 .uooble-logo .o1 {
-  color: #ea4335;
+  color: var(--t41-red);
 }
 .uooble-logo .o2 {
-  color: #fbbc05;
+  color: var(--t41-orange);
 }
 .uooble-logo .b {
-  color: #4285f4;
+  color: var(--t41-blue);
 }
 .uooble-logo .l {
-  color: #34a853;
+  color: var(--t41-green);
 }
 .uooble-logo .e {
-  color: #ea4335;
+  color: var(--t41-red);
 }
 
 .search-bar {
@@ -47,14 +49,17 @@
 
 .btn-light {
   border: 1px solid #dadce0;
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
   border-radius: 4px;
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
+  box-shadow: 0 4px 8px var(--t41-shadow-color);
 }
 
 .btn-light:hover {
-  background-color: #f8f9fa;
+  background-color: var(--t41-background-color) !important;
 }
 
 .card {
@@ -63,7 +68,7 @@
   overflow: hidden;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px var(--t41-shadow-color);
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -85,7 +90,7 @@
 .card-body {
   position: relative;
   height: 130px;
-  background-color: #fff;
+  background-color: var(--t41-background-color);
   color: inherit;
   padding-top: 1rem;
 }
@@ -137,10 +142,10 @@
 }
 
 .events {
-  color: #ff9800;
+  color: var(--t41-orange);
 }
 .events .card-header {
-  background-color: #ff9800;
+  background-color: var(--t41-orange);
 }
 .events .icon-1 {
   left: 10%;
@@ -172,10 +177,10 @@
 }
 
 .societies {
-  color: #2196f3;
+  color: var(--t41-blue);
 }
 .societies .card-header {
-  background-color: #2196f3;
+  background-color: var(--t41-blue);
 }
 .societies .icon-1 {
   left: 20%;
@@ -202,10 +207,10 @@
 }
 
 .quiz {
-  color: #f44336;
+  color: var(--t41-red);
 }
 .quiz .card-header {
-  background-color: #f44336;
+  background-color: var(--t41-red);
 }
 .quiz .icon-1 {
   left: 10%;
@@ -284,6 +289,7 @@
   border-radius: 24px;
   padding: 0.6rem 1.2rem;
   font-size: 1rem;
+  color: var(--t41-text-color) !important;
   border: 1px solid #ddd;
   background: url('data:image/svg+xml,%3Csvg ...') no-repeat 12px center;
   background-size: 18px 18px;
@@ -291,6 +297,10 @@
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: var(--t41-text-color) !important;
 }
 
 /* On hover/focus, give the search box a highlight */
@@ -350,6 +360,8 @@
 
 /* The magnifying glass icon */
 .search-icon {
+  background: none;
+  border: none;
   position: absolute;
   left: 0.75rem;
   top: 50%;
@@ -375,4 +387,8 @@
   border-color: #4285f4; /* or a brand color you prefer */
   box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
   outline: none;
+}
+
+.container {
+  background-color: var(--t41-background-color);
 }

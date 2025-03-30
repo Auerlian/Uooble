@@ -1,3 +1,7 @@
+* {
+  color: var(--t41-text-color);
+}
+
 .analytics-wrapper {
   padding: 2rem;
   display: flex;
@@ -11,7 +15,7 @@
 }
 
 .stat-card {
-  background-color: #f5f5f5;
+  background-color: var(--t41-box-background);
   padding: 1rem;
   border-radius: 8px;
   text-align: center;

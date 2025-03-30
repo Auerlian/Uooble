@@ -8,8 +8,11 @@ import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -179,5 +182,17 @@ public class TagResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @GetMapping("/by-question")
+    public ResponseEntity<Map<Integer, List<Tag>>> getTagsGroupedByQuestion() {
+        LOG.debug("REST request to get Tags grouped by question");
+        List<Tag> tags = tagRepository.findAll(); // or findAllByOrderByQuestionAsc()
+        Map<Integer, List<Tag>> grouped = tags
+            .stream()
+            .filter(tag -> tag.getQuestion() != null)
+            .collect(Collectors.groupingBy(Tag::getQuestion, TreeMap::new, Collectors.toList()));
+
+        return ResponseEntity.ok(grouped);
     }
 }

@@ -6,13 +6,13 @@
 
   <div class="options-grid">
     <button
-      *ngFor="let option of question.options; let i = index"
-      class="option-btn"
+      *ngFor="let tag of question.options; let i = index"
+      (click)="onToggle(tag)"
+      [class.selected]="isSelected(tag)"
       [class.full-width]="isFullWidth(i)"
-      (click)="onToggle(option)"
-      [class.selected]="isSelected(option)"
+      class="option-btn"
     >
-      {{ option }}
+      {{ tag.label }}
     </button>
   </div>
 </div>
