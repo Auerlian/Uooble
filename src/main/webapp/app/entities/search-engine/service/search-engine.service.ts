@@ -113,6 +113,10 @@ export class SearchEngineService {
     return this.http.get<SearchResultDTO[]>('api/search-engines/societies');
   }
 
+  queryAllEvents(): Observable<SearchResultDTO[]> {
+    return this.http.get<SearchResultDTO[]>('api/search-engines/events');
+  }
+
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {
     return {
       ...searchEngine,

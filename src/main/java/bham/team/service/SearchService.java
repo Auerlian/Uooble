@@ -155,4 +155,27 @@ public class SearchService {
             )
             .collect(Collectors.toList());
     }
+
+    public List<SearchResultDTO> getAllEventsAsSearchResults() {
+        return eventRepository
+            .findAll()
+            .stream()
+            .map(event ->
+                new SearchResultDTO(
+                    SearchResultType.EVENT,
+                    event.getId(),
+                    event.getTitle(),
+                    event.getLocation(), // subtitle
+                    0.0, // default score for unsorted results
+                    event.getEventPoster(),
+                    event.getEventPosterContentType(),
+                    event.getSociety() != null ? event.getSociety().getId() : null,
+                    event.getSociety() != null ? event.getSociety().getTitle() : null,
+                    event.getDate() != null ? event.getDate().toString() : null,
+                    event.getDuration(),
+                    event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null
+                )
+            )
+            .collect(Collectors.toList());
+    }
 }

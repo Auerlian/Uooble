@@ -120,6 +120,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  navigateToSearch(filterType: 'societies' | 'events'): void {
+    this.router.navigate(['/search-engine'], {
+      queryParams: { filterType },
+    });
+  }
+
   // Dynamically changes the search bar's border color.
   private randomizeSearchBarBorderColor(): void {
     const randomColor = this.UOOBLE_COLORS[Math.floor(Math.random() * this.UOOBLE_COLORS.length)];

@@ -51,14 +51,18 @@ export class SearchEngineComponent implements OnInit {
       const query = params.get('q');
 
       this.searchTerm = query ?? '';
+      this.isLoading = true;
 
       if (filterType === 'quizResults' && filterParams.length > 0) {
         const tagIds: number[] = filterParams.map(Number).filter(id => !isNaN(id));
         this.handleQuizResultSearch(tagIds);
       } else if (this.searchTerm) {
         this.doSearch();
+      } else if (filterType === 'events') {
+        this.loadAllEvents();
       } else {
-        this.loadAllSocieties(); // 👈 NEW FUNCTION
+        // Default to loading all societies
+        this.loadAllSocieties();
       }
     });
   }
@@ -92,6 +96,21 @@ export class SearchEngineComponent implements OnInit {
       },
       error: err => {
         console.error('❌ Failed to load societies:', err);
+        this.results = [];
+        this.isLoading = false;
+      },
+    });
+  }
+
+  loadAllEvents(): void {
+    this.isLoading = true;
+    this.searchEngineService.queryAllEvents().subscribe({
+      next: res => {
+        this.results = res;
+        this.isLoading = false;
+      },
+      error: err => {
+        console.error('❌ Failed to load events:', err);
         this.results = [];
         this.isLoading = false;
       },

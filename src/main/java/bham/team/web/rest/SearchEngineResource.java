@@ -165,4 +165,16 @@ public class SearchEngineResource {
         List<SearchResultDTO> results = searchService.getAllAsSearchResults();
         return ResponseEntity.ok(results);
     }
+
+    /**
+     * {@code GET /search-engines/events} : Get all events as search-style results.
+     *
+     * @return the {@link ResponseEntity} with the list of event-style SearchResultDTOs.
+     */
+    @GetMapping("/events")
+    public ResponseEntity<List<SearchResultDTO>> getAllEventsAsSearchResults() {
+        LOG.debug("REST request to get all Events as SearchResultDTOs");
+        List<SearchResultDTO> results = searchService.getAllEventsAsSearchResults();
+        return ResponseEntity.ok(results);
+    }
 }
