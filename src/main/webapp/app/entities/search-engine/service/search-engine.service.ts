@@ -9,6 +9,8 @@ import { ApplicationConfigService } from 'app/core/config/application-config.ser
 import { createRequestOption } from 'app/core/request/request-util';
 import { ISearchEngine, NewSearchEngine } from '../search-engine.model';
 
+import { SearchResultDTO } from '../search-engine.model';
+
 export type PartialUpdateSearchEngine = Partial<ISearchEngine> & Pick<ISearchEngine, 'id'>;
 
 type RestOf<T extends ISearchEngine | NewSearchEngine> = Omit<T, 'searchTime'> & {
@@ -105,6 +107,10 @@ export class SearchEngineService {
 
   searchByQuizTags(tagIds: number[]): Observable<any[]> {
     return this.http.post<any[]>('/api/search-engines/quiz', tagIds);
+  }
+
+  queryAllSocieties(): Observable<SearchResultDTO[]> {
+    return this.http.get<SearchResultDTO[]>('api/search-engines/societies');
   }
 
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {

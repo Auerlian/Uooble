@@ -10,4 +10,18 @@ export interface ISearchEngine {
   user?: ITeamProUser | null;
 }
 
+export interface SearchResultDTO {
+  id: number;
+  type: 'SOCIETY' | 'EVENT';
+  title: string;
+  subtitle: string;
+  description?: string | null;
+  score: number;
+  image?: string | null;
+  imageContentType?: string | null;
+  societyId?: number | null;
+  societyTitle?: string | null;
+  date?: string | null;
+}
+
 export type NewSearchEngine = Omit<ISearchEngine, 'id'> & { id: null };
