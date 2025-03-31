@@ -338,7 +338,6 @@ class AdminResourceIT {
 
         partialUpdatedAdmin.adminName(UPDATED_ADMIN_NAME).role(UPDATED_ROLE);
 
-
         restAdminMockMvc
             .perform(
                 patch(ENTITY_API_URL_ID, partialUpdatedAdmin.getId())

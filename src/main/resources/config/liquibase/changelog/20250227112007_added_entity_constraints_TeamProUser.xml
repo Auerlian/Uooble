@@ -24,23 +24,16 @@
                                  referencedTableName="user_preferences"
                                  />
 
-        <addForeignKeyConstraint baseColumnNames="sysuser_id"
-                                 baseTableName="team_pro_user"
-                                 constraintName="fk_team_pro_user__sysuser_id"
-                                 referencedColumnNames="id"
-                                 referencedTableName="jhi_user"
-                                 />
-
         <addForeignKeyConstraint baseColumnNames="team_pro_user_id"
-                                 baseTableName="rel_team_pro_user__favorited"
-                                 constraintName="fk_rel_team_pro_user__favorited__team_pro_user_id"
+                                 baseTableName="rel_team_pro_user__favorite"
+                                 constraintName="fk_rel_team_pro_user__favorite__team_pro_user_id"
                                  referencedColumnNames="id"
                                  referencedTableName="team_pro_user"
                                  />
 
-        <addForeignKeyConstraint baseColumnNames="favorited_id"
-                                 baseTableName="rel_team_pro_user__favorited"
-                                 constraintName="fk_rel_team_pro_user__favorited__favorited_id"
+        <addForeignKeyConstraint baseColumnNames="favorite_id"
+                                 baseTableName="rel_team_pro_user__favorite"
+                                 constraintName="fk_rel_team_pro_user__favorite__favorite_id"
                                  referencedColumnNames="id"
                                  referencedTableName="society"
                                  />

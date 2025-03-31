@@ -53,10 +53,10 @@ describe('SocietyMembership Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call Society query and add missing value', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const society: ISociety = { id: 18898 };
+      const society: ISociety = { id: 19481 };
       societyMembership.society = society;
 
-      const societyCollection: ISociety[] = [{ id: 30637 }];
+      const societyCollection: ISociety[] = [{ id: 28401 }];
       jest.spyOn(societyService, 'query').mockReturnValue(of(new HttpResponse({ body: societyCollection })));
       const additionalSocieties = [society];
       const expectedCollection: ISociety[] = [...additionalSocieties, ...societyCollection];
@@ -75,10 +75,10 @@ describe('SocietyMembership Management Update Component', () => {
 
     it('Should call TeamProUser query and add missing value', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const user: ITeamProUser = { id: 20481 };
+      const user: ITeamProUser = { id: 3748 };
       societyMembership.user = user;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 12821 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 9668 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const additionalTeamProUsers = [user];
       const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
@@ -97,9 +97,9 @@ describe('SocietyMembership Management Update Component', () => {
 
     it('Should update editForm', () => {
       const societyMembership: ISocietyMembership = { id: 456 };
-      const society: ISociety = { id: 29079 };
+      const society: ISociety = { id: 9281 };
       societyMembership.society = society;
-      const user: ITeamProUser = { id: 29197 };
+      const user: ITeamProUser = { id: 18365 };
       societyMembership.user = user;
 
       activatedRoute.data = of({ societyMembership });

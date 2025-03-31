@@ -61,13 +61,6 @@
       "relationshipType": "one-to-one"
     },
     {
-      "otherEntityName": "user",
-      "relationshipName": "sysuser",
-      "relationshipSide": "left",
-      "relationshipType": "one-to-one",
-      "relationshipWithBuiltInEntity": true
-    },
-    {
       "otherEntityName": "session",
       "otherEntityRelationshipName": "user",
       "relationshipName": "sessions",
@@ -91,7 +84,7 @@
     {
       "otherEntityName": "society",
       "otherEntityRelationshipName": "favoritebyuser",
-      "relationshipName": "favorited",
+      "relationshipName": "favorite",
       "relationshipSide": "left",
       "relationshipType": "many-to-many"
     }
