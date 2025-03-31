@@ -14,6 +14,7 @@ import NavbarItem from './navbar-item.model';
 import { UserService } from 'app/entities/user/service/user.service';
 import { HttpClient } from '@angular/common/http';
 import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
+import { NavbarService } from './navbar.service';
 
 @Component({
   standalone: true,
@@ -33,6 +34,7 @@ export default class NavbarComponent implements OnInit {
   entitiesNavbarItems: NavbarItem[] = [];
   userId?: number | null;
   isHomePage = false;
+  visible$ = this.navbarService.visible$;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
@@ -40,10 +42,13 @@ export default class NavbarComponent implements OnInit {
   private readonly userService = inject(UserService);
 
   constructor(
+    private navbarService: NavbarService,
     private accountService: AccountService,
     private http: HttpClient,
     private teamProUserService: TeamProUserService,
-  ) {}
+  ) if (VERSION) {
+      this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
+    }
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
