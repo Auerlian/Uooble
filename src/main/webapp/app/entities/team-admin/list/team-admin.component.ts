@@ -11,6 +11,7 @@ import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigati
 import { ITeamAdmin } from '../team-admin.model';
 import { EntityArrayResponseType, TeamAdminService } from '../service/team-admin.service';
 import { TeamAdminDeleteDialogComponent } from '../delete/team-admin-delete-dialog.component';
+import { DatePipe } from '@angular/common';
 
 @Component({
   standalone: true,
@@ -25,97 +26,64 @@ import { TeamAdminDeleteDialogComponent } from '../delete/team-admin-delete-dial
     DurationPipe,
     FormatMediumDatetimePipe,
     FormatMediumDatePipe,
+    DatePipe,
   ],
 })
 export class TeamAdminComponent implements OnInit {
-  subscription: Subscription | null = null;
   teamAdmins?: ITeamAdmin[];
-  isLoading = false;
+  filteredAdmins: ITeamAdmin[] = [];
+  searchTerm = '';
+  currentTab = 'user';
 
-  sortState = sortStateSignal({});
-
-  public readonly router = inject(Router);
-  protected readonly teamAdminService = inject(TeamAdminService);
-  protected readonly activatedRoute = inject(ActivatedRoute);
-  protected readonly sortService = inject(SortService);
-  protected modalService = inject(NgbModal);
-  protected ngZone = inject(NgZone);
-
-  trackId = (item: ITeamAdmin): number => this.teamAdminService.getTeamAdminIdentifier(item);
+  private router = inject(Router);
+  private teamAdminService = inject(TeamAdminService);
+  private modalService = inject(NgbModal);
 
   ngOnInit(): void {
-    this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
-      .pipe(
-        tap(([params, data]) => this.fillComponentAttributeFromRoute(params, data)),
-        tap(() => {
-          if (!this.teamAdmins || this.teamAdmins.length === 0) {
-            this.load();
-          }
-        }),
-      )
-      .subscribe();
+    this.loadAdmins();
   }
 
-  delete(teamAdmin: ITeamAdmin): void {
-    const modalRef = this.modalService.open(TeamAdminDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
-    modalRef.componentInstance.teamAdmin = teamAdmin;
-    // unsubscribe not needed because closed completes on modal close
-    modalRef.closed
-      .pipe(
-        filter(reason => reason === ITEM_DELETED_EVENT),
-        tap(() => this.load()),
-      )
-      .subscribe();
-  }
-
-  load(): void {
-    this.queryBackend().subscribe({
-      next: (res: EntityArrayResponseType) => {
-        this.onResponseSuccess(res);
-      },
+  loadAdmins(): void {
+    this.teamAdminService.query().subscribe(response => {
+      this.teamAdmins = response.body ?? [];
+      this.filteredAdmins = [...(this.teamAdmins ?? [])];
     });
   }
 
-  navigateToWithComponentValues(event: SortState): void {
-    this.handleNavigation(event);
+  filterAdmins(): void {
+    if (this.searchTerm.trim() === '') {
+      this.filteredAdmins = [...(this.teamAdmins ?? [])];
+    } else {
+      const term = this.searchTerm.toLowerCase();
+      this.filteredAdmins = (this.teamAdmins ?? []).filter(admin => admin.adminName?.toLowerCase().includes(term));
+    }
   }
 
-  protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
-    this.sortState.set(this.sortService.parseSortParam(params.get(SORT) ?? data[DEFAULT_SORT_DATA]));
+  showTab(tabName: string): void {
+    this.currentTab = tabName;
+    this.searchTerm = '';
+    if (tabName === 'user') {
+      this.loadAdmins();
+    }
+    // 如果有society和events数据，调用对应load方法加载数据
   }
 
-  protected onResponseSuccess(response: EntityArrayResponseType): void {
-    const dataFromBody = this.fillComponentAttributesFromResponseBody(response.body);
-    this.teamAdmins = this.refineData(dataFromBody);
+  confirmDelete(id: number | undefined): void {
+    if (id == null || !this.teamAdmins) {
+      return;
+    }
+    const teamAdminToDelete = this.teamAdmins.find(admin => admin.id === id);
+    if (teamAdminToDelete) {
+      const modalRef = this.modalService.open(TeamAdminDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
+      modalRef.componentInstance.teamAdmin = teamAdminToDelete;
+      modalRef.closed.subscribe(() => this.loadAdmins());
+    }
   }
 
-  protected refineData(data: ITeamAdmin[]): ITeamAdmin[] {
-    const { predicate, order } = this.sortState();
-    return predicate && order ? data.sort(this.sortService.startSort({ predicate, order })) : data;
-  }
-
-  protected fillComponentAttributesFromResponseBody(data: ITeamAdmin[] | null): ITeamAdmin[] {
-    return data ?? [];
-  }
-
-  protected queryBackend(): Observable<EntityArrayResponseType> {
-    this.isLoading = true;
-    const queryObject: any = {
-      sort: this.sortService.buildSortParam(this.sortState()),
-    };
-    return this.teamAdminService.query(queryObject).pipe(tap(() => (this.isLoading = false)));
-  }
-
-  protected handleNavigation(sortState: SortState): void {
-    const queryParamsObj = {
-      sort: this.sortService.buildSortParam(sortState),
-    };
-
-    this.ngZone.run(() => {
-      this.router.navigate(['./'], {
-        relativeTo: this.activatedRoute,
-        queryParams: queryParamsObj,
-      });
-    });
+  editAdmin(id: number | undefined): void {
+    if (id == null) {
+      return;
+    }
+    this.router.navigate(['/team-admin', id, 'edit']);
   }
 }
