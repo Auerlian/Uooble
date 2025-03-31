@@ -9,6 +9,8 @@
     <p>No results found.</p>
   </div>
 
+  <p *ngIf="!isLoading && results.length > 0">{{ resultCount }} results found in {{ elapsedMs }} ms</p>
+
   <div class="search-results" *ngIf="results.length > 0">
     <ng-container *ngFor="let result of results">
       <!-- SOCIETY CARD -->
@@ -27,12 +29,7 @@
       </div>
 
       <!-- EVENT CARD -->
-      <div
-        *ngIf="result.type === 'EVENT'"
-        class="event-card"
-        (click)="result.societyId != null ? goToEvent(result.id) : null"
-        title="Click to view event"
-      >
+      <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
         <img
           *ngIf="result.image && result.imageContentType"
           [src]="'data:' + result.imageContentType + ';base64,' + result.image"

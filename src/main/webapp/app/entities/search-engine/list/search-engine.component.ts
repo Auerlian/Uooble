@@ -33,6 +33,8 @@ export class SearchEngineComponent implements OnInit {
   searchTerm = '';
   results: SearchResultDTO[] = [];
   isLoading = false;
+  resultCount = 0;
+  elapsedMs = 0;
 
   sortState = sortStateSignal({});
 
@@ -89,14 +91,21 @@ export class SearchEngineComponent implements OnInit {
 
   loadAllSocieties(): void {
     this.isLoading = true;
+    const start = performance.now();
+
     this.searchEngineService.queryAllSocieties().subscribe({
       next: res => {
+        const end = performance.now();
         this.results = res;
+        this.resultCount = res.length;
+        this.elapsedMs = Math.round(end - start);
         this.isLoading = false;
       },
       error: err => {
         console.error('❌ Failed to load societies:', err);
         this.results = [];
+        this.resultCount = 0;
+        this.elapsedMs = 0;
         this.isLoading = false;
       },
     });
@@ -104,14 +113,21 @@ export class SearchEngineComponent implements OnInit {
 
   loadAllEvents(): void {
     this.isLoading = true;
+    const start = performance.now();
+
     this.searchEngineService.queryAllEvents().subscribe({
       next: res => {
+        const end = performance.now();
         this.results = res;
+        this.resultCount = res.length;
+        this.elapsedMs = Math.round(end - start);
         this.isLoading = false;
       },
       error: err => {
         console.error('❌ Failed to load events:', err);
         this.results = [];
+        this.resultCount = 0;
+        this.elapsedMs = 0;
         this.isLoading = false;
       },
     });
@@ -120,17 +136,26 @@ export class SearchEngineComponent implements OnInit {
   doSearch(): void {
     if (!this.searchTerm) {
       this.results = [];
+      this.resultCount = 0;
+      this.elapsedMs = 0;
       return;
     }
 
     this.isLoading = true;
+    const start = performance.now();
+
     this.searchEngineService.searchSocieties(this.searchTerm).subscribe({
       next: res => {
+        const end = performance.now();
         this.results = res;
+        this.resultCount = res.length;
+        this.elapsedMs = Math.round(end - start);
         this.isLoading = false;
       },
       error: () => {
         this.results = [];
+        this.resultCount = 0;
+        this.elapsedMs = 0;
         this.isLoading = false;
       },
     });
