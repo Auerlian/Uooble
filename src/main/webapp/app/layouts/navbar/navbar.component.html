@@ -1,4 +1,4 @@
-<nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
+<nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }" *ngIf="visible$ | async">
   <!-- Left Section: Logo (hidden on home page) -->
   <div class="navbar-left" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
     <h1 class="uooble-logo" routerLink="/" aria-label="Uooble">
