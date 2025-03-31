@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, effect } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
@@ -11,9 +11,6 @@ import { LoginService } from 'app/login/login.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
 import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 import NavbarItem from './navbar-item.model';
-import { UserService } from 'app/entities/user/service/user.service';
-import { HttpClient } from '@angular/common/http';
-import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 import { NavbarService } from './navbar.service';
 
 @Component({
@@ -32,21 +29,17 @@ export default class NavbarComponent implements OnInit {
   version = '';
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
-  userId?: number | null;
-  isHomePage = false;
   visible$ = this.navbarService.visible$;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
-  private readonly userService = inject(UserService);
 
-  constructor(
-    private navbarService: NavbarService,
-    private accountService: AccountService,
-    private http: HttpClient,
-    private teamProUserService: TeamProUserService,
-  ) {}
+  constructor(private navbarService: NavbarService) {
+    if (VERSION) {
+      this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
+    }
+  }
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
@@ -59,21 +52,6 @@ export default class NavbarComponent implements OnInit {
       if (event instanceof NavigationEnd) {
         this.currentUrl = event.urlAfterRedirects;
       }
-    });
-    this.teamProUserService.getCurrentUserTeamPro().subscribe({
-      next: res => {
-        const id = res.body?.id;
-        if (id) {
-          this.userId = id;
-        } else {
-          console.warn('No TeamProUser entity');
-          this.userId = null;
-        }
-      },
-      error: err => {
-        console.warn('TeamProUser status error', err);
-        this.userId = null;
-      },
     });
   }
 

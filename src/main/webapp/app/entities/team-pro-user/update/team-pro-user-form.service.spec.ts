@@ -30,8 +30,6 @@ describe('TeamProUser Form Service', () => {
             authority: expect.any(Object),
             accessibility: expect.any(Object),
             preferences: expect.any(Object),
-            sysuser: expect.any(Object),
-            favoriteds: expect.any(Object),
           }),
         );
       });
@@ -52,8 +50,6 @@ describe('TeamProUser Form Service', () => {
             authority: expect.any(Object),
             accessibility: expect.any(Object),
             preferences: expect.any(Object),
-            sysuser: expect.any(Object),
-            favoriteds: expect.any(Object),
           }),
         );
       });
