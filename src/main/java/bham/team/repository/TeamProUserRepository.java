@@ -27,4 +27,6 @@ public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelat
     default Page<TeamProUser> findAllWithEagerRelationships(Pageable pageable) {
         return this.fetchBagRelationships(this.findAll(pageable));
     }
+
+    Optional<TeamProUser> findBySysuser(bham.team.domain.User user);
 }

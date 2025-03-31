@@ -43,23 +43,53 @@
             </div>
           </div>
 
-          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite society</h2>
+          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite Societies</h2>
+          <div class="row align-items-start" *ngIf="teamProUserRef.favoriteds && teamProUserRef.favoriteds.length > 0">
+            <div
+              *ngFor="let society of teamProUserRef.favoriteds"
+              class="society-card"
+              (click)="goToSociety(society.id)"
+              title="Click to view society"
+            >
+              <img
+                *ngIf="society.logo && society.logoContentType"
+                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+                alt="Society Logo"
+                class="society-logo"
+              />
+              <div class="society-info">
+                <h4>{{ society.title }}</h4>
+                <p>{{ society.tagline }}</p>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!teamProUserRef.favoriteds || teamProUserRef.favoriteds.length === 0">
+            <a [routerLink]="['/society']" class="btn btn-primary">Try to find an interesting Society</a>
+          </div>
 
-          <!--          <div class="row align-items-start" *ngIf="favorited.length > 0">-->
-          <!--            <div *ngFor="let society of favorited" class="society-card" (click)="goToSociety(society.id)" title="Click to view society">-->
-          <!--              <img-->
-          <!--                *ngIf="society.logo && society.logoContentType"-->
-          <!--                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"-->
-          <!--                alt="Society Logo"-->
-          <!--                class="society-logo"-->
-          <!--              />-->
-          <!--              <div class="society-info">-->
-          <!--                <h4>{{ society.title }}</h4>-->
-          <!--                <p>{{ society.tagline }}</p>-->
-          <!--                <p class="similarity-score">Similarity Score: {{ society.score | number: '1.2-2' }}</p>-->
-          <!--              </div>-->
-          <!--            </div>-->
-          <!--          </div>-->
+          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Joined Societies</h2>
+          <div class="row align-items-start" *ngIf="teamProUserRef.favoriteds && teamProUserRef.favoriteds.length > 0">
+            <div
+              *ngFor="let society of teamProUserRef.favoriteds"
+              class="society-card"
+              (click)="goToSociety(society.id)"
+              title="Click to view society"
+            >
+              <img
+                *ngIf="society.logo && society.logoContentType"
+                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+                alt="Society Logo"
+                class="society-logo"
+              />
+              <div class="society-info">
+                <h4>{{ society.title }}</h4>
+                <p>{{ society.tagline }}</p>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!teamProUserRef.favoriteds || teamProUserRef.favoriteds.length === 0">
+            <a [routerLink]="['/society']" class="btn btn-primary">Want to be a member?</a>
+          </div>
 
           <!-- 按钮组 -->
           <div class="d-flex justify-content-between mt-4">
@@ -76,3 +106,25 @@
     }
   </div>
 </div>
+
+<!-- <dt><span>Preferences</span></dt>
+          <dd>
+            @if (teamProUser()!.preferences) {
+              <div>
+                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span>Sysuser</span></dt>
+          <dd>
+            <span>{{ teamProUserRef.sysuser?.id }}</span>
+          </dd>
+          <dt><span>Favorited</span></dt>
+          <dd>
+            @for (favorited of teamProUserRef.favoriteds; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/society', favorited.id, 'view']">{{ favorited?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd> -->

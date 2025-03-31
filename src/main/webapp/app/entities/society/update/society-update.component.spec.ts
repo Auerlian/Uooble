@@ -6,8 +6,10 @@ import { Subject, from, of } from 'rxjs';
 
 import { ITag } from 'app/entities/tag/tag.model';
 import { TagService } from 'app/entities/tag/service/tag.service';
-import { SocietyService } from '../service/society.service';
+import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
+import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 import { ISociety } from '../society.model';
+import { SocietyService } from '../service/society.service';
 import { SocietyFormService } from './society-form.service';
 
 import { SocietyUpdateComponent } from './society-update.component';
@@ -19,6 +21,7 @@ describe('Society Management Update Component', () => {
   let societyFormService: SocietyFormService;
   let societyService: SocietyService;
   let tagService: TagService;
+  let teamProUserService: TeamProUserService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -42,6 +45,7 @@ describe('Society Management Update Component', () => {
     societyFormService = TestBed.inject(SocietyFormService);
     societyService = TestBed.inject(SocietyService);
     tagService = TestBed.inject(TagService);
+    teamProUserService = TestBed.inject(TeamProUserService);
 
     comp = fixture.componentInstance;
   });
@@ -66,15 +70,40 @@ describe('Society Management Update Component', () => {
       expect(comp.tagsSharedCollection).toEqual(expectedCollection);
     });
 
+    it('Should call TeamProUser query and add missing value', () => {
+      const society: ISociety = { id: 456 };
+      const favoritebyusers: ITeamProUser[] = [{ id: 32318 }];
+      society.favoritebyusers = favoritebyusers;
+
+      const teamProUserCollection: ITeamProUser[] = [{ id: 5855 }];
+      jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
+      const additionalTeamProUsers = [...favoritebyusers];
+      const expectedCollection: ITeamProUser[] = [...additionalTeamProUsers, ...teamProUserCollection];
+      jest.spyOn(teamProUserService, 'addTeamProUserToCollectionIfMissing').mockReturnValue(expectedCollection);
+
+      activatedRoute.data = of({ society });
+      comp.ngOnInit();
+
+      expect(teamProUserService.query).toHaveBeenCalled();
+      expect(teamProUserService.addTeamProUserToCollectionIfMissing).toHaveBeenCalledWith(
+        teamProUserCollection,
+        ...additionalTeamProUsers.map(expect.objectContaining),
+      );
+      expect(comp.teamProUsersSharedCollection).toEqual(expectedCollection);
+    });
+
     it('Should update editForm', () => {
       const society: ISociety = { id: 456 };
       const tags: ITag = { id: 14027 };
       society.tags = [tags];
+      const favoritebyuser: ITeamProUser = { id: 612 };
+      society.favoritebyusers = [favoritebyuser];
 
       activatedRoute.data = of({ society });
       comp.ngOnInit();
 
       expect(comp.tagsSharedCollection).toContain(tags);
+      expect(comp.teamProUsersSharedCollection).toContain(favoritebyuser);
       expect(comp.society).toEqual(society);
     });
   });
@@ -155,6 +184,16 @@ describe('Society Management Update Component', () => {
         jest.spyOn(tagService, 'compareTag');
         comp.compareTag(entity, entity2);
         expect(tagService.compareTag).toHaveBeenCalledWith(entity, entity2);
+      });
+    });
+
+    describe('compareTeamProUser', () => {
+      it('Should forward to teamProUserService', () => {
+        const entity = { id: 123 };
+        const entity2 = { id: 456 };
+        jest.spyOn(teamProUserService, 'compareTeamProUser');
+        comp.compareTeamProUser(entity, entity2);
+        expect(teamProUserService.compareTeamProUser).toHaveBeenCalledWith(entity, entity2);
       });
     });
   });

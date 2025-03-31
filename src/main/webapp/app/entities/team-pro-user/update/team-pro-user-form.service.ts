@@ -27,7 +27,7 @@ type TeamProUserFormRawValue = FormValueOf<ITeamProUser>;
 
 type NewTeamProUserFormRawValue = FormValueOf<NewTeamProUser>;
 
-type TeamProUserFormDefaults = Pick<NewTeamProUser, 'id' | 'creationtime' | 'activated'>;
+type TeamProUserFormDefaults = Pick<NewTeamProUser, 'id' | 'creationtime' | 'activated' | 'favoriteds'>;
 
 type TeamProUserFormGroupContent = {
   id: FormControl<TeamProUserFormRawValue['id'] | NewTeamProUser['id']>;
@@ -42,6 +42,8 @@ type TeamProUserFormGroupContent = {
   authority: FormControl<TeamProUserFormRawValue['authority']>;
   accessibility: FormControl<TeamProUserFormRawValue['accessibility']>;
   preferences: FormControl<TeamProUserFormRawValue['preferences']>;
+  sysuser: FormControl<TeamProUserFormRawValue['sysuser']>;
+  favoriteds: FormControl<TeamProUserFormRawValue['favoriteds']>;
 };
 
 export type TeamProUserFormGroup = FormGroup<TeamProUserFormGroupContent>;
@@ -84,6 +86,8 @@ export class TeamProUserFormService {
       }),
       accessibility: new FormControl(teamProUserRawValue.accessibility),
       preferences: new FormControl(teamProUserRawValue.preferences),
+      sysuser: new FormControl(teamProUserRawValue.sysuser),
+      favoriteds: new FormControl(teamProUserRawValue.favoriteds ?? []),
     });
   }
 
@@ -108,6 +112,7 @@ export class TeamProUserFormService {
       id: null,
       creationtime: currentTime,
       activated: false,
+      favoriteds: [],
     };
   }
 
@@ -126,6 +131,7 @@ export class TeamProUserFormService {
     return {
       ...teamProUser,
       creationtime: teamProUser.creationtime ? teamProUser.creationtime.format(DATE_TIME_FORMAT) : undefined,
+      favoriteds: teamProUser.favoriteds ?? [],
     };
   }
 }

@@ -14,6 +14,10 @@ import { IAccessibility } from 'app/entities/accessibility/accessibility.model';
 import { AccessibilityService } from 'app/entities/accessibility/service/accessibility.service';
 import { IUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
 import { UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
+import { IUser } from 'app/entities/user/user.model';
+import { UserService } from 'app/entities/user/service/user.service';
+import { ISociety } from 'app/entities/society/society.model';
+import { SocietyService } from 'app/entities/society/service/society.service';
 import { UserAuthorityType } from 'app/entities/enumerations/user-authority-type.model';
 import { TeamProUserService } from '../service/team-pro-user.service';
 import { ITeamProUser } from '../team-pro-user.model';
@@ -32,6 +36,8 @@ export class TeamProUserUpdateComponent implements OnInit {
 
   accessibilitiesCollection: IAccessibility[] = [];
   preferencesCollection: IUserPreferences[] = [];
+  usersSharedCollection: IUser[] = [];
+  societiesSharedCollection: ISociety[] = [];
 
   protected dataUtils = inject(DataUtils);
   protected eventManager = inject(EventManager);
@@ -39,6 +45,8 @@ export class TeamProUserUpdateComponent implements OnInit {
   protected teamProUserFormService = inject(TeamProUserFormService);
   protected accessibilityService = inject(AccessibilityService);
   protected userPreferencesService = inject(UserPreferencesService);
+  protected userService = inject(UserService);
+  protected societyService = inject(SocietyService);
   protected elementRef = inject(ElementRef);
   protected activatedRoute = inject(ActivatedRoute);
 
@@ -50,6 +58,10 @@ export class TeamProUserUpdateComponent implements OnInit {
 
   compareUserPreferences = (o1: IUserPreferences | null, o2: IUserPreferences | null): boolean =>
     this.userPreferencesService.compareUserPreferences(o1, o2);
+
+  compareUser = (o1: IUser | null, o2: IUser | null): boolean => this.userService.compareUser(o1, o2);
+
+  compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
 
   ngOnInit(): void {
     this.activatedRoute.data.subscribe(({ teamProUser }) => {
@@ -132,6 +144,11 @@ export class TeamProUserUpdateComponent implements OnInit {
       this.preferencesCollection,
       teamProUser.preferences,
     );
+    this.usersSharedCollection = this.userService.addUserToCollectionIfMissing<IUser>(this.usersSharedCollection, teamProUser.sysuser);
+    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing<ISociety>(
+      this.societiesSharedCollection,
+      ...(teamProUser.favoriteds ?? []),
+    );
   }
 
   protected loadRelationshipsOptions(): void {
@@ -157,5 +174,21 @@ export class TeamProUserUpdateComponent implements OnInit {
         ),
       )
       .subscribe((userPreferences: IUserPreferences[]) => (this.preferencesCollection = userPreferences));
+
+    this.userService
+      .query()
+      .pipe(map((res: HttpResponse<IUser[]>) => res.body ?? []))
+      .pipe(map((users: IUser[]) => this.userService.addUserToCollectionIfMissing<IUser>(users, this.teamProUser?.sysuser)))
+      .subscribe((users: IUser[]) => (this.usersSharedCollection = users));
+
+    this.societyService
+      .query()
+      .pipe(map((res: HttpResponse<ISociety[]>) => res.body ?? []))
+      .pipe(
+        map((societies: ISociety[]) =>
+          this.societyService.addSocietyToCollectionIfMissing<ISociety>(societies, ...(this.teamProUser?.favoriteds ?? [])),
+        ),
+      )
+      .subscribe((societies: ISociety[]) => (this.societiesSharedCollection = societies));
   }
 }

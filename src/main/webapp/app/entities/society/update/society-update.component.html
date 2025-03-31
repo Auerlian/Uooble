@@ -212,6 +212,23 @@
             }
           </select>
         </div>
+
+        <div class="mb-3">
+          <label for="field_favoritebyusers">Favoritebyuser</label>
+          <select
+            class="form-control"
+            id="field_favoritebyusers"
+            data-cy="favoritebyuser"
+            multiple
+            name="favoritebyusers"
+            formControlName="favoritebyusers"
+            [compareWith]="compareTeamProUser"
+          >
+            @for (teamProUserOption of teamProUsersSharedCollection; track $index) {
+              <option [ngValue]="teamProUserOption">{{ teamProUserOption.id }}</option>
+            }
+          </select>
+        </div>
       </div>
 
       <div>

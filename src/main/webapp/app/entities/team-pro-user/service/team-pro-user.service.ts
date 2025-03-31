@@ -58,6 +58,12 @@ export class TeamProUserService {
       .pipe(map(res => this.convertResponseFromServer(res)));
   }
 
+  getCurrentUserTeamPro(): Observable<EntityResponseType> {
+    return this.http
+      .get<RestTeamProUser>(`${this.resourceUrl}/me`, { observe: 'response' })
+      .pipe(map(res => this.convertResponseFromServer(res)));
+  }
+
   query(req?: any): Observable<EntityArrayResponseType> {
     const options = createRequestOption(req);
     return this.http

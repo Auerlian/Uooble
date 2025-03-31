@@ -49,10 +49,10 @@ describe('Admin Management Update Component', () => {
   describe('ngOnInit', () => {
     it('Should call teamProUser query and add missing value', () => {
       const admin: IAdmin = { id: 456 };
-      const teamProUser: ITeamProUser = { id: 28949 };
+      const teamProUser: ITeamProUser = { id: 14111 };
       admin.teamProUser = teamProUser;
 
-      const teamProUserCollection: ITeamProUser[] = [{ id: 26180 }];
+      const teamProUserCollection: ITeamProUser[] = [{ id: 29397 }];
       jest.spyOn(teamProUserService, 'query').mockReturnValue(of(new HttpResponse({ body: teamProUserCollection })));
       const expectedCollection: ITeamProUser[] = [teamProUser, ...teamProUserCollection];
       jest.spyOn(teamProUserService, 'addTeamProUserToCollectionIfMissing').mockReturnValue(expectedCollection);
@@ -67,7 +67,7 @@ describe('Admin Management Update Component', () => {
 
     it('Should update editForm', () => {
       const admin: IAdmin = { id: 456 };
-      const teamProUser: ITeamProUser = { id: 23832 };
+      const teamProUser: ITeamProUser = { id: 7062 };
       admin.teamProUser = teamProUser;
 
       activatedRoute.data = of({ admin });
