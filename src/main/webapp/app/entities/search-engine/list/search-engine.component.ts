@@ -121,8 +121,8 @@ export class SearchEngineComponent implements OnInit {
     this.router.navigate([`/society/${id}/view`]);
   }
 
-  goToEvent(eventId: number, societyId: number): void {
-    this.router.navigate([`/society/${societyId}/event/${eventId}`]);
+  goToEvent(eventId: number): void {
+    this.router.navigate([`/event/${eventId}/view`]);
   }
 
   byteSize(base64String: string): string {

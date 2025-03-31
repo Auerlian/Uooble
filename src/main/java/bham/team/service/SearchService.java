@@ -1,7 +1,9 @@
 package bham.team.service;
 
+import bham.team.domain.Event;
 import bham.team.domain.Society;
 import bham.team.domain.Tag;
+import bham.team.repository.EventRepository;
 import bham.team.repository.SocietyRepository;
 import bham.team.service.dto.SearchResultDTO;
 import bham.team.service.dto.SearchResultDTO.SearchResultType;
@@ -14,19 +16,20 @@ import org.springframework.stereotype.Service;
 public class SearchService {
 
     private final SocietyRepository societyRepository;
+    private final EventRepository eventRepository;
 
-    public SearchService(SocietyRepository societyRepository) {
+    public SearchService(SocietyRepository societyRepository, EventRepository eventRepository) {
         this.societyRepository = societyRepository;
+        this.eventRepository = eventRepository;
     }
 
     public List<SearchResultDTO> search(String query) {
-        List<Society> societies = societyRepository.findAll();
-
-        Map<String, Double> weights = Map.of("title", 0.4, "tagline", 0.15, "description", 0.15, "keywords", 0.1, "tags", 0.2);
-
         List<SearchResultDTO> results = new ArrayList<>();
 
-        for (Society society : societies) {
+        // === Search Societies ===
+        Map<String, Double> weights = Map.of("title", 0.4, "tagline", 0.15, "description", 0.15, "keywords", 0.1, "tags", 0.2);
+
+        for (Society society : societyRepository.findAll()) {
             double score = 0.0;
 
             score += weights.get("title") * SimilarityUtil.tokenToTokenSimilarity(query, society.getTitle());
@@ -39,25 +42,55 @@ public class SearchService {
                 score += weights.get("tags") * SimilarityUtil.tokenToTokenSimilarity(query, combinedTags);
             }
 
+            results.add(
+                new SearchResultDTO(
+                    SearchResultType.SOCIETY,
+                    society.getId(),
+                    society.getTitle(),
+                    society.getTagline(), // subtitle
+                    score,
+                    society.getLogo(),
+                    society.getLogoContentType(),
+                    null, // societyId (not relevant for SOCIETY result)
+                    null, // societyTitle (same)
+                    null, // date
+                    null, // duration
+                    null // price
+                )
+            );
+        }
+
+        // === Search Events ===
+        Map<String, Double> eventWeights = Map.of("title", 0.5, "description", 0.3, "location", 0.2);
+
+        for (Event event : eventRepository.findAll()) {
+            double score = 0.0;
+
+            score += eventWeights.get("title") * SimilarityUtil.tokenToTokenSimilarity(query, event.getTitle());
+            score += eventWeights.get("description") * SimilarityUtil.tokenToTokenSimilarity(query, event.getDescription());
+            score += eventWeights.get("location") * SimilarityUtil.tokenToTokenSimilarity(query, event.getLocation());
+
             if (score > 0.1) {
                 results.add(
                     new SearchResultDTO(
-                        SearchResultType.SOCIETY,
-                        society.getId(),
-                        society.getTitle(),
-                        society.getTagline(), // subtitle
-                        null, // description (not used for society)
+                        SearchResultType.EVENT,
+                        event.getId(),
+                        event.getTitle(),
+                        event.getLocation(),
                         score,
-                        society.getLogo(),
-                        society.getLogoContentType(),
-                        null, // societyId (not used here)
-                        null, // societyTitle (not used here)
-                        null // date
+                        event.getEventPoster(),
+                        event.getEventPosterContentType(),
+                        event.getSociety() != null ? event.getSociety().getId() : null,
+                        event.getSociety() != null ? event.getSociety().getTitle() : null,
+                        event.getDate() != null ? event.getDate().toString() : null,
+                        event.getDuration(),
+                        event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null
                     )
                 );
             }
         }
 
+        // === Sort all results by score descending ===
         results.sort((a, b) -> Double.compare(b.getScore(), a.getScore()));
         return results;
     }
@@ -84,10 +117,11 @@ public class SearchService {
                     society.getId(),
                     society.getTitle(),
                     society.getTagline(),
-                    null,
                     score,
                     society.getLogo(),
                     society.getLogoContentType(),
+                    null,
+                    null,
                     null,
                     null,
                     null
@@ -109,10 +143,11 @@ public class SearchService {
                     society.getId(),
                     society.getTitle(),
                     society.getTagline(),
-                    null,
                     0.0,
                     society.getLogo(),
                     society.getLogoContentType(),
+                    null,
+                    null,
                     null,
                     null,
                     null
