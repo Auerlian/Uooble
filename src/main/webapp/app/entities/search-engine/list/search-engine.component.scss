@@ -45,3 +45,46 @@
   color: #666;
   margin-top: 4px;
 }
+
+.event-card {
+  display: flex;
+  align-items: center;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.event-card:hover {
+  background: #ececec;
+}
+
+.event-poster {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.event-info h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.event-info p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+.event-date,
+.event-location,
+.event-description,
+.event-society {
+  font-size: 0.9rem;
+  color: #555;
+}

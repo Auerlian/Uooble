@@ -37,9 +37,9 @@
         tabindex="0"
         role="button"
         aria-label="View upcoming events"
-        [routerLink]="'/event'"
-        (keydown.enter)="onCardActivate('/event')"
-        (keydown.space)="onCardActivate('/event')"
+        (click)="navigateToSearch('events')"
+        (keydown.enter)="navigateToSearch('events')"
+        (keydown.space)="navigateToSearch('events')"
       >
         <div class="card-header">
           <h3>Upcoming Events</h3>
@@ -62,9 +62,9 @@
         tabindex="0"
         role="button"
         aria-label="View societies"
-        [routerLink]="'/search-engine'"
-        (keydown.enter)="onCardActivate('/search-engine')"
-        (keydown.space)="onCardActivate('/search-engine')"
+        (click)="navigateToSearch('societies')"
+        (keydown.enter)="navigateToSearch('societies')"
+        (keydown.space)="navigateToSearch('societies')"
       >
         <div class="card-header">
           <h3>Societies</h3>
