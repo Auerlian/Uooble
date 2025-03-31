@@ -45,10 +45,12 @@ export default class NavbarComponent implements OnInit {
     private navbarService: NavbarService,
     private accountService: AccountService,
     private http: HttpClient,
-    private teamProUserService: TeamProUserService,
-  ) if (VERSION) {
-      this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
+    private teamProUserService: TeamProUserService
+  ) {
+    if (VERSION) {
+      console.log(`Application version: ${VERSION}`);
     }
+  }
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
