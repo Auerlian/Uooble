@@ -74,11 +74,44 @@ export class AccessibilityUpdateComponent implements OnInit {
     return rest;
   }
 
+  setCookie(name: string, value: string, days: number): void {
+    const date = new Date();
+    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+    const expires = `expires=${date.toUTCString()}`;
+    document.cookie = `${name}=${value};${expires};path=/`;
+  }
+
+  getCookie(name: string): string | null {
+    const nameEQ = `${name}=`;
+    const cookies = document.cookie.split(';');
+    for (const cookie of cookies) {
+      const trimmedCookie = cookie.trim();
+      if (trimmedCookie.indexOf(nameEQ) === 0) {
+        return trimmedCookie.substring(nameEQ.length, trimmedCookie.length);
+      }
+    }
+    return null;
+  }
+
+  deleteCookie(name: string): void {
+    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/`;
+  }
+
   save(): void {
     this.isSaving = true;
     const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
     if (accessibility.id !== null) {
       this.subscribeToSaveResponse(this.accessibilityService.update(accessibility));
+      // eslint-disable-next-line no-console
+      console.log('Accessibility updated:', accessibility);
+      // eslint-disable-next-line no-console
+      console.log(accessibility.darkMode);
+      this.setCookie('darkMode', accessibility.darkMode ? 'true' : 'false', 30);
+      this.setCookie('highContrast', accessibility.highContrast ? 'true' : 'false', 30);
+      this.setCookie('reducedMotion', accessibility.reducedMotion ? 'true' : 'false', 30);
+      this.setCookie('landingPage', accessibility.landingPage ?? '', 30);
+      this.setCookie('language', accessibility.language ?? '', 30);
+      this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
     } else {
       this.subscribeToSaveResponse(this.accessibilityService.create(accessibility));
     }
