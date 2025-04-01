@@ -7,6 +7,7 @@ import { finalize } from 'rxjs/operators';
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
+import { ThemeService } from '../service/accessibility.service';
 import { LandingPage } from 'app/entities/enumerations/landing-page.model';
 import { Language } from 'app/entities/enumerations/language.model';
 import { FontSize } from 'app/entities/enumerations/font-size.model';
@@ -40,6 +41,7 @@ export class AccessibilityUpdateComponent implements OnInit {
   // eslint-disable-next-line @typescript-eslint/member-ordering
   editForm: AccessibilityFormGroup = this.accessibilityFormService.createAccessibilityFormGroup();
 
+  constructor(private themeService: ThemeService) {}
   gohome(): void {
     this.router.navigate(['/']);
   }
@@ -97,6 +99,16 @@ export class AccessibilityUpdateComponent implements OnInit {
     document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/`;
   }
 
+  applyCookies(): void {
+    const darkMode = this.getCookie('darkMode') === 'true';
+    const highContrast = this.getCookie('highContrast') === 'true';
+    const reducedMotion = this.getCookie('reducedMotion') === 'true';
+    const landingPage = this.getCookie('landingPage');
+    const language = this.getCookie('language');
+    const fontSize = this.getCookie('fontSize');
+    this.themeService.setTheme(darkMode ? 'dark' : 'light');
+  }
+
   save(): void {
     this.isSaving = true;
     const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
@@ -108,6 +120,7 @@ export class AccessibilityUpdateComponent implements OnInit {
       this.setCookie('landingPage', accessibility.landingPage ?? '', 30);
       this.setCookie('language', accessibility.language ?? '', 30);
       this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
+      this.applyCookies();
     } else {
       this.subscribeToSaveResponse(this.accessibilityService.create(accessibility));
     }

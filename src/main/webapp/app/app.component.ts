@@ -5,6 +5,7 @@ import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { NgbDatepickerConfig } from '@ng-bootstrap/ng-bootstrap';
 import locale from '@angular/common/locales/en';
 import { Location } from '@angular/common';
+import { AccessibilityInitService } from './entities/accessibility/accessibility.initService';
 import { NavbarService } from './layouts/navbar/navbar.service';
 // jhipster-needle-angular-add-module-import JHipster will add new module here
 
@@ -29,6 +30,7 @@ export default class AppComponent {
   constructor(
     private location: Location,
     private navbarService: NavbarService,
+    private accessibilityInitService: AccessibilityInitService,
   ) {
     this.applicationConfigService.setEndpointPrefix(SERVER_API_URL);
     registerLocaleData(locale);
