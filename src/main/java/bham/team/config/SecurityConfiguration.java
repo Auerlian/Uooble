@@ -79,14 +79,15 @@ public class SecurityConfiguration {
                     // Allow public access for user-preferences
                     .requestMatchers(mvc.pattern("/api/user-preferences/")).permitAll()
                     // Allow public access for societies
-                    .requestMatchers(mvc.pattern("/api/societies")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/societies/*")).permitAll()
+                    .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/societies/**")).permitAll()
                     // Allow public access for events
-                    .requestMatchers(mvc.pattern("/api/events")).permitAll()
+                    .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/events/**")).permitAll()
                     // Allow public access for accessibility
                     .requestMatchers(mvc.pattern("/api/accessibility")).permitAll()
                     // Allow public access for search engine
-                    .requestMatchers(mvc.pattern("/api/search-engines")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/search-engines/**")).permitAll()
+                    // Allow public access for tags
+                    .requestMatchers(mvc.pattern("/api/tags/by-question")).permitAll()
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/api/**")).authenticated()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
