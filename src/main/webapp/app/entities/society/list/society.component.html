@@ -1,80 +1,46 @@
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 id="page-heading" data-cy="SocietyHeading">
-          <span>Societies</span>
-        </h2>
-        <div class="d-flex">
-          <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-            <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-            <span>Refresh list</span>
-          </button>
-          <button
-            id="jh-create-entity"
-            data-cy="entityCreateButton"
-            class="btn btn-primary jh-create-entity create-society"
-            [routerLink]="['/society/new']"
-          >
-            <fa-icon icon="plus"></fa-icon>
-            <span>Create a new Society</span>
-          </button>
-        </div>
-      </div>
-
-      <jhi-alert-error></jhi-alert-error>
-      <jhi-alert></jhi-alert>
-
-      <div class="row">
-        <div class="col-md-8" style="width: 100%">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="d-flex">
-              <input type="text" placeholder="Society Name" class="form-control me-2" />
-              <input type="date" class="form-control" />
-            </div>
-          </div>
-
-          <div class="card" style="width: 100%">
-            <div class="card-header">
-              <div class="d-flex justify-content-between align-items-center">
-                <span>Societies</span>
-                <div class="d-flex">
-                  <button class="btn btn-light me-2"><fa-icon icon="filter"></fa-icon></button>
-                  <button class="btn btn-light"><fa-icon icon="calendar"></fa-icon></button>
-                </div>
-              </div>
-            </div>
-            <div class="card-body">
-              @if (societies?.length === 0) {
-                <div class="alert alert-warning" id="no-result">
-                  <span>No Socieites found</span>
-                </div>
-              }
-              @if (societies && societies.length > 0) {
-                <div class="list-group">
-                  @for (society of societies; track trackId(society)) {
-                    <a class="list-group-item list-group-item-action" [routerLink]="['/society', society.id, 'view']">
-                      <div class="d-flex w-100">
-                        <img
-                          *ngIf="society.societyPicture"
-                          [src]="getSocietyPosterUrl(society.societyPicture)"
-                          alt="Society Poster"
-                          class="img-fluid"
-                          style="width: auto; max-height: 128px"
-                        />
-                        <div class="d-flex flex-column justify-content-center">
-                          <h5 class="mb-1" style="font-size: 30px">{{ society.title }}</h5>
-                          <h5 class="mb-1">{{ society.tagline }}</h5>
-                        </div>
-                      </div>
-                    </a>
-                  }
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="toolbar d-flex justify-content-between align-items-center mb-3">
+  <div class="button-group">
+    <button class="btn btn-secondary" (click)="load()" [disabled]="isLoading">
+      <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+      Refresh
+    </button>
+    <button class="btn btn-primary" [routerLink]="['/society/new']">
+      <fa-icon icon="plus"></fa-icon>
+      Create New Society
+    </button>
   </div>
 </div>
+
+<ng-container *ngIf="societies.length === 0">
+  <div class="alert alert-warning" id="no-result">No societies found</div>
+</ng-container>
+
+<ng-container *ngIf="societies.length > 0">
+  <div class="table-responsive">
+    <table class="table admin-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th class="d-none d-md-table-cell">Email</th>
+          <th class="d-none d-md-table-cell">Active</th>
+          <th>Category</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let society of societies; trackBy: trackId">
+          <td>{{ society.title }}</td>
+          <td class="d-none d-md-table-cell">{{ society.email }}</td>
+          <td class="d-none d-md-table-cell">{{ society.active ? 'Yes' : 'No' }}</td>
+          <td>{{ society.category }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button type="button" [routerLink]="['/society', society.id, 'edit']" class="btn btn-edit">EDIT</button>
+              <button type="button" (click)="delete(society)" class="btn btn-delete">DELETE</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</ng-container>

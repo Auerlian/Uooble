@@ -1,128 +1,46 @@
-<div class="container-fluid">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 id="page-heading" data-cy="EventHeading">
-          <span>Events</span>
-        </h2>
-        <div class="d-flex">
-          <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
-            <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
-            <span>Refresh list</span>
-          </button>
-          <button
-            id="jh-create-entity"
-            data-cy="entityCreateButton"
-            class="btn btn-primary jh-create-entity create-event"
-            [routerLink]="['/event/new']"
-          >
-            <fa-icon icon="plus"></fa-icon>
-            <span>Create a new Event</span>
-          </button>
-        </div>
-      </div>
-
-      <jhi-alert-error></jhi-alert-error>
-      <jhi-alert></jhi-alert>
-
-      <div class="row">
-        <div class="col-md-8">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="d-flex">
-              <input type="text" placeholder="Society Name" class="form-control me-2" />
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="d-flex justify-content-between align-items-center">
-                <div class="d-flex">
-                  <button id="filterButton" class="btn btn-light me-2">Filter</button>
-                  <div class="calendar-wrapper">
-                    <div class="calendar-toggle-wrapper" #calendarWrapper>
-                      <!-- Button to toggle date picker -->
-                      <button id="calendarButton" class="btn btn-outline-primary" (click)="toggleDateInput(); $event.stopPropagation()">
-                        <span *ngIf="!showDateInput">Select Date</span>
-                        <span *ngIf="showDateInput">Close Calendar</span>
-                      </button>
-
-                      <!-- Calendar pop-up -->
-                      <div class="calendar-container position-absolute mt-2" [ngClass]="{ hidden: !showDateInput }">
-                        <ngb-datepicker
-                          (dateSelect)="onDateSelect($event)"
-                          outsideDays="hidden"
-                          [displayMonths]="1"
-                          [navigation]="'select'"
-                          [showWeekNumbers]="false"
-                        >
-                        </ngb-datepicker>
-                      </div>
-                    </div>
-
-                    <!-- Show selected date -->
-                    <span *ngIf="selectedDate" class="ms-3 align-self-center">
-                      <strong>Selected:</strong> {{ selectedDate.format('YYYY-MM-DD') }}
-                    </span>
-
-                    <!-- Reset button -->
-                    <button *ngIf="selectedDate" class="btn btn-outline-secondary ms-2" (click)="resetDateFilter()">Clear Date</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="card-body">
-              @if (events?.length === 0) {
-                <div class="alert alert-warning" id="no-result">
-                  <span>No Events found</span>
-                </div>
-              }
-              @if (events && events.length > 0) {
-                <div class="list-group">
-                  @for (event of events; track trackId(event)) {
-                    <a href="javascript:void(0);" class="list-group-item list-group-item-action" (click)="changeSelectedEvent(event)">
-                      <div class="d-flex w-100 justify-content-between">
-                        <h5 class="mb-1">{{ event.title }}</h5>
-                        <small>{{ event.ticketPrice ? '£' + event.ticketPrice : 'FREE' }}</small>
-                      </div>
-                      <small>
-                        {{ event.date | formatMediumDatetime }} - {{ event.duration }}<br />
-                        Location: {{ event.location }}
-                      </small>
-                    </a>
-                  }
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-4" *ngIf="selectedEvent">
-          <div class="card">
-            <div class="card-header">
-              <div class="d-flex justify-content-between align-items-center">
-                <span>{{ selectedEvent.title }}</span>
-                <button class="btn btn-light btn-sm" (click)="clearSelectedEvent()"><fa-icon icon="times"></fa-icon></button>
-              </div>
-              <small>{{ selectedEvent.date | formatMediumDatetime }}</small>
-            </div>
-            <div class="card-body">
-              <div class="text-center">
-                <img
-                  *ngIf="selectedEvent.eventPoster"
-                  [src]="getEventPosterUrl(selectedEvent.eventPoster)"
-                  alt="Event Poster"
-                  class="img-fluid"
-                />
-                <fa-icon *ngIf="!selectedEvent.eventPoster" icon="image" size="5x"></fa-icon>
-                <p *ngIf="!selectedEvent.eventPoster" class="mt-2">No Image Available</p>
-              </div>
-              <p>Location: {{ selectedEvent.location }}</p>
-              <p>Ticket Price: {{ selectedEvent.ticketPrice ? '£' + selectedEvent.ticketPrice : 'FREE' }}</p>
-              <p>Event Description: {{ selectedEvent.description }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="admin-event-management">
+  <div class="toolbar d-flex justify-content-between align-items-center mb-3">
+    <div class="button-group">
+      <button class="btn btn-secondary" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        Refresh
+      </button>
+      <button class="btn btn-primary" [routerLink]="['/event/new']">
+        <fa-icon icon="plus"></fa-icon>
+        Create New Event
+      </button>
     </div>
   </div>
+
+  <ng-container *ngIf="events.length === 0">
+    <div class="alert alert-warning" id="no-result">No events found</div>
+  </ng-container>
+
+  <ng-container *ngIf="events.length > 0">
+    <div class="table-responsive">
+      <table class="table admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th class="d-none d-md-table-cell">Location</th>
+            <th>Date</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of events; trackBy: trackId">
+            <td>{{ event.title }}</td>
+            <td class="d-none d-md-table-cell">{{ event.location }}</td>
+            <td>{{ event.date | formatMediumDatetime }}</td>
+            <td class="text-end">
+              <div class="btn-group">
+                <button type="button" [routerLink]="['/event', event.id, 'edit']" class="btn btn-edit">EDIT</button>
+                <button type="button" (click)="delete(event)" class="btn btn-delete">DELETE</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
 </div>
