@@ -102,10 +102,6 @@ export class AccessibilityUpdateComponent implements OnInit {
     const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
     if (accessibility.id !== null) {
       this.subscribeToSaveResponse(this.accessibilityService.update(accessibility));
-      // eslint-disable-next-line no-console
-      console.log('Accessibility updated:', accessibility);
-      // eslint-disable-next-line no-console
-      console.log(accessibility.darkMode);
       this.setCookie('darkMode', accessibility.darkMode ? 'true' : 'false', 30);
       this.setCookie('highContrast', accessibility.highContrast ? 'true' : 'false', 30);
       this.setCookie('reducedMotion', accessibility.reducedMotion ? 'true' : 'false', 30);
