@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, AfterViewInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -14,7 +14,7 @@ import { Account } from 'app/core/auth/account.model';
   styleUrls: ['./home.component.scss'],
   imports: [SharedModule, RouterModule, FormsModule],
 })
-export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy {
   searchTerm = ''; // added
   private readonly _accountSignal = signal<Account | null>(null);
   private readonly destroy$ = new Subject<void>();
@@ -37,30 +37,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.router.navigate(['/search-engine'], {
       queryParams: { q: this.searchTerm },
     });
-  }
-
-  ngAfterViewInit(): void {
-    // Run the logo animation after the view is initialized
-    this.animateLetters();
-
-    // Wire up the "I'm Feeling Lucky" button to re-run the animation
-    const luckyBtn = document.getElementById('lucky-btn');
-    if (luckyBtn) {
-      luckyBtn.addEventListener('click', () => this.animateLetters());
-    }
-
-    // Set up search input event listeners for dynamic border color changes
-    const searchInput = document.getElementById('search-input');
-    if (searchInput) {
-      searchInput.addEventListener('mouseover', () => this.randomizeSearchBarBorderColor());
-      searchInput.addEventListener('focus', () => this.randomizeSearchBarBorderColor());
-      searchInput.addEventListener('input', () => this.randomizeSearchBarBorderColor());
-      searchInput.addEventListener('blur', () => {
-        // Revert to default styling on blur
-        searchInput.style.borderColor = '#ddd';
-        searchInput.style.boxShadow = 'none';
-      });
-    }
   }
 
   async login(): Promise<void> {
@@ -91,33 +67,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
    */
   onCardActivate(route: string): void {
     this.router.navigate([route]);
-  }
-
-  // Returns a random RGB color string.
-  getRandomColor(): string {
-    const r = Math.floor(Math.random() * 256);
-    const g = Math.floor(Math.random() * 256);
-    const b = Math.floor(Math.random() * 256);
-    return `rgb(${r}, ${g}, ${b})`;
-  }
-
-  // Animates each letter of the logo with random colors, then sets it to a final color.
-  animateLetters(): void {
-    const letters = document.querySelectorAll<HTMLSpanElement>('.uooble-logo .letter');
-    const finalColors: string[] = ['#4285F4', '#EA4335', '#FBBC05', '#4285F4', '#34A853', '#EA4335'];
-
-    letters.forEach((letter, i) => {
-      const times = 6 + Math.floor(Math.random() * 5);
-      let count = 0;
-      const interval = window.setInterval(() => {
-        letter.style.color = this.getRandomColor();
-        count++;
-        if (count === times) {
-          clearInterval(interval);
-          letter.style.color = finalColors[i];
-        }
-      }, 150);
-    });
   }
 
   navigateToSearch(filterType: 'societies' | 'events'): void {

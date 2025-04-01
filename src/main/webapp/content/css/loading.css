@@ -20,28 +20,39 @@
   animation: flicker 1.5s forwards;
 }
 
+.uooble-logo:hover .letter {
+  display: inline-block;
+  animation: flicker 1.5s infinite;
+}
+
 /* Final colours and staggered delays for each letter */
-.uooble-logo .u {
+.uooble-logo .u,
+.uooble-logo:hover .u {
   --final-color: #4285f4;
   animation-delay: 0s;
 }
-.uooble-logo .o1 {
+.uooble-logo .o1,
+.uooble-logo:hover .o1 {
   --final-color: #ea4335;
   animation-delay: 0.1s;
 }
-.uooble-logo .o2 {
+.uooble-logo .o2,
+.uooble-logo:hover .o2 {
   --final-color: #fbbc05;
   animation-delay: 0.2s;
 }
-.uooble-logo .b {
+.uooble-logo .b,
+.uooble-logo:hover .b {
   --final-color: #4285f4;
   animation-delay: 0.3s;
 }
-.uooble-logo .l {
+.uooble-logo .l,
+.uooble-logo:hover .l {
   --final-color: #34a853;
   animation-delay: 0.4s;
 }
-.uooble-logo .e {
+.uooble-logo .e,
+.uooble-logo:hover .e {
   --final-color: #ea4335;
   animation-delay: 0.5s;
 }

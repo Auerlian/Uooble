@@ -224,12 +224,11 @@
     <button
       class="nav-button"
       aria-label="Societies"
-      [ngClass]="{ active: isActivePage(['/search-engine']) }"
+      [ngClass]="{ active: isActivePage(['/search-engine?filterType=societies']) }"
       [routerLink]="['/search-engine']"
       [queryParams]="{ filterType: 'societies' }"
       routerLinkActive="active"
     >
-      >
       <span class="icon societies-icon">
         <svg
           version="1.0"
@@ -271,7 +270,7 @@
     <button
       class="nav-button"
       aria-label="Events"
-      [ngClass]="{ active: isActivePage(['/search-engine']) }"
+      [ngClass]="{ active: isActivePage(['/search-engine?filterType=events']) }"
       [routerLink]="['/search-engine']"
       [queryParams]="{ filterType: 'events' }"
       routerLinkActive="active"
