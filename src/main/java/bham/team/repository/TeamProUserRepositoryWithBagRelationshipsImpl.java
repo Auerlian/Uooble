@@ -11,9 +11,6 @@ import java.util.stream.IntStream;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
-/**
- * Utility repository to load bag relationships based on https://vladmihalcea.com/hibernate-multiplebagfetchexception/
- */
 public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUserRepositoryWithBagRelationships {
 
     private static final String ID_PARAMETER = "id";
@@ -61,7 +58,7 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
             )
             .setParameter(TEAMPROUSERS_PARAMETER, teamProUsers)
             .getResultList();
-        Collections.sort(result, (o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));
+        result.sort((o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));
         return result;
     }
 }

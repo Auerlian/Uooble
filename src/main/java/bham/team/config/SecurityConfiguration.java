@@ -88,6 +88,8 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/search-engines/**")).permitAll()
                     // Allow public access for tags
                     .requestMatchers(mvc.pattern("/api/tags/by-question")).permitAll()
+                    // Allow public access for team-pro-user
+                    .requestMatchers(mvc.pattern("/api/team-pro-users/**")).permitAll()
                     .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/api/**")).authenticated()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
@@ -96,6 +98,7 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/management/info")).permitAll()
                     .requestMatchers(mvc.pattern("/management/prometheus")).permitAll()
                     .requestMatchers(mvc.pattern("/management/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+                    .requestMatchers(mvc.pattern("/api/admin/users/current")).permitAll()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(exceptions ->

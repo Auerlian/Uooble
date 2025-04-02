@@ -1,0 +1,13 @@
+<changeSet id="20250402-1" author="alexburnet">
+    <addColumn tableName="team_pro_user">
+        <column name="sysuser_id" type="bigint"/>
+    </addColumn>
+
+    <addUniqueConstraint columnNames="sysuser_id" tableName="team_pro_user" constraintName="uc_team_pro_user_sysuser_id"/>
+
+    <addForeignKeyConstraint baseTableName="team_pro_user"
+                             baseColumnNames="sysuser_id"
+                             referencedTableName="jhi_user"
+                             referencedColumnNames="id"
+                             constraintName="fk_team_prouser_sysuser"/>
+</changeSet>

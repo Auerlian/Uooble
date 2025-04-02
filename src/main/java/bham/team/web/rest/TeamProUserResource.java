@@ -165,11 +165,22 @@ public class TeamProUserResource {
     /**
      * {@code GET  /team-pro-users} : get all the teamProUsers.
      *
+     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @param filter the filter of the request.
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of teamProUsers in body.
      */
     @GetMapping("")
-    public List<TeamProUser> getAllTeamProUsers(@RequestParam(name = "filter", required = false) String filter) {
+    public List<TeamProUser> getAllTeamProUsers(
+        @RequestParam(name = "filter", required = false) String filter,
+        @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
+    ) {
+        if ("admin-is-null".equals(filter)) {
+            LOG.debug("REST request to get all TeamProUsers where admin is null");
+            return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
+                .filter(teamProUser -> teamProUser.getAdmin() == null)
+                .toList();
+        }
+
         if ("teamadmin-is-null".equals(filter)) {
             LOG.debug("REST request to get all TeamProUsers where teamAdmin is null");
             return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
@@ -177,7 +188,11 @@ public class TeamProUserResource {
                 .toList();
         }
         LOG.debug("REST request to get all TeamProUsers");
-        return teamProUserRepository.findAll();
+        if (eagerload) {
+            return teamProUserRepository.findAllWithEagerRelationships();
+        } else {
+            return teamProUserRepository.findAll();
+        }
     }
 
     /**
@@ -189,7 +204,7 @@ public class TeamProUserResource {
     @GetMapping("/{id}")
     public ResponseEntity<TeamProUser> getTeamProUser(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TeamProUser : {}", id);
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findById(id);
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findOneWithEagerRelationships(id);
         return ResponseUtil.wrapOrNotFound(teamProUser);
     }
 

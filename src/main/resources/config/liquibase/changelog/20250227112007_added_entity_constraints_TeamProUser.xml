@@ -37,5 +37,12 @@
                                  referencedColumnNames="id"
                                  referencedTableName="society"
                                  />
+
+        <addForeignKeyConstraint baseColumnNames="sysuser_id"
+                                 baseTableName="team_pro_user"
+                                 constraintName="fk_team_pro_user__sysuser_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
     </changeSet>
 </databaseChangeLog>

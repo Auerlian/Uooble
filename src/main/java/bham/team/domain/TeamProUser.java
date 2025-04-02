@@ -101,6 +101,11 @@ public class TeamProUser implements Serializable {
     )
     private Set<Society> favorites = new HashSet<>();
 
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @NotNull
+    @JoinColumn(unique = true)
+    private User sysuser;
+
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
     private Admin admin;
@@ -380,6 +385,19 @@ public class TeamProUser implements Serializable {
 
     public TeamProUser removeFavorite(Society society) {
         this.favorites.remove(society);
+        return this;
+    }
+
+    public User getSysuser() {
+        return this.sysuser;
+    }
+
+    public void setSysuser(User user) {
+        this.sysuser = user;
+    }
+
+    public TeamProUser sysuser(User user) {
+        this.setSysuser(user);
         return this;
     }
 
