@@ -1,0 +1,22 @@
+<!-- Tabs -->
+<div class="tabs">
+  <button (click)="setTab('user')" [class.active]="activeTab === 'user'">User</button>
+  <button (click)="setTab('society')" [class.active]="activeTab === 'society'">Society</button>
+  <button (click)="setTab('events')" [class.active]="activeTab === 'events'">Events</button>
+</div>
+
+<!-- Tab Content -->
+<div class="tab-content">
+  <div *ngIf="activeTab === 'user'">
+    <!-- User tab content goes here -->
+    <jhi-user-mgmt></jhi-user-mgmt>
+  </div>
+  <div *ngIf="activeTab === 'society'">
+    <!-- Society tab content goes here -->
+    <jhi-society></jhi-society>
+  </div>
+  <div *ngIf="activeTab === 'events'">
+    <!-- Events tab content goes here -->
+    <jhi-event></jhi-event>
+  </div>
+</div>

@@ -7,7 +7,7 @@ import TeamAdminResolve from './route/team-admin-routing-resolve.service';
 const teamAdminRoute: Routes = [
   {
     path: '',
-    loadComponent: () => import('./list/team-admin.component').then(m => m.TeamAdminComponent),
+    loadComponent: () => import('./page/team-admin-page.component').then(m => m.AdminPageComponent),
     data: {
       defaultSort: `id,${ASC}`,
     },

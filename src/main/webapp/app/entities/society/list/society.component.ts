@@ -17,7 +17,6 @@ import { SocietyDeleteDialogComponent } from '../delete/society-delete-dialog.co
   standalone: true,
   selector: 'jhi-society',
   templateUrl: './society.component.html',
-  styleUrls: ['./society.component.scss'],
   imports: [
     RouterModule,
     FormsModule,
@@ -28,10 +27,11 @@ import { SocietyDeleteDialogComponent } from '../delete/society-delete-dialog.co
     FormatMediumDatetimePipe,
     FormatMediumDatePipe,
   ],
+  styleUrls: ['./society.component.scss'],
 })
 export class SocietyComponent implements OnInit {
   subscription: Subscription | null = null;
-  societies?: ISociety[];
+  societies: ISociety[] = [];
   isLoading = false;
 
   sortState = sortStateSignal({});
@@ -44,14 +44,14 @@ export class SocietyComponent implements OnInit {
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
 
-  trackId = (item: ISociety): number => this.societyService.getSocietyIdentifier(item);
+  trackId = (_index: number, item: ISociety): number => this.societyService.getSocietyIdentifier(item);
 
   ngOnInit(): void {
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
         tap(([params, data]) => this.fillComponentAttributeFromRoute(params, data)),
         tap(() => {
-          if (!this.societies || this.societies.length === 0) {
+          if (this.societies.length === 0) {
             this.load();
           }
         }),
@@ -65,10 +65,6 @@ export class SocietyComponent implements OnInit {
 
   openFile(base64String: string, contentType: string | null | undefined): void {
     return this.dataUtils.openFile(base64String, contentType);
-  }
-
-  getSocietyPosterUrl(base64String: string): string {
-    return `data:image/jpeg;base64,${base64String}`;
   }
 
   delete(society: ISociety): void {
