@@ -3,6 +3,7 @@ import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 
+import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 import SharedModule from 'app/shared/shared.module';
 import HasAnyAuthorityDirective from 'app/shared/auth/has-any-authority.directive';
 import { VERSION } from 'app/app.constants';
@@ -36,6 +37,7 @@ export default class NavbarComponent implements OnInit {
   userId?: number | null;
   isAdmin = signal(false);
 
+  private readonly teamProUserService = inject(TeamProUserService);
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
@@ -119,6 +121,36 @@ export default class NavbarComponent implements OnInit {
     this.collapseNavbar();
     this.loginService.logout();
     this.router.navigate(['']);
+  }
+
+  navigateToUsersAccessibility(): void {
+    // get ID of the current signed in user
+    const user = this.account() as { id: number } | null;
+    if (user !== null) {
+      // eslint-disable-next-line no-console
+      console.log(user.id);
+      // At this point we should lookup TeamProUser to see which userID matched
+      this.teamProUserService.query().subscribe({
+        next(response) {
+          const teamProUsers = response.body || [];
+          const matchingUser = teamProUsers.find(teamProUser => teamProUser.userID?.toString() === user.id.toString());
+          if (matchingUser) {
+            // eslint-disable-next-line no-console
+            console.log('Matching TeamProUser:', matchingUser);
+          } else {
+            // eslint-disable-next-line no-console
+            console.log('No matching TeamProUser found');
+          }
+        },
+        error(err) {
+          // eslint-disable-next-line no-console
+          console.error('Error fetching TeamProUsers:', err);
+        },
+      });
+    } else {
+      // eslint-disable-next-line no-console
+      console.log('User not found');
+    }
   }
 
   toggleNavbar(): void {
