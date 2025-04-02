@@ -29,6 +29,8 @@ public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelat
         return this.fetchBagRelationships(this.findAllWithToOneRelationships(pageable));
     }
 
+    Optional<TeamProUser> findBySysuser(bham.team.domain.User user);
+
     @Query(
         value = "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser",
         countQuery = "select count(teamProUser) from TeamProUser teamProUser"
