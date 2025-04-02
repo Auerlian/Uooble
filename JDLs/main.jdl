@@ -198,5 +198,9 @@ relationship OneToOne {
 
 // update: add relationship for favorite
 relationship ManyToMany {
-  TeamProUser{favorite} to Society{favoritebyuser}
+  TeamProUser{favoriteds} to Society{favoritebyuser}
+}
+// update: add relationship for default user
+relationship OneToOne{
+  TeamProUser{sysuser} to User with builtInEntity
 }

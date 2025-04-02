@@ -24,7 +24,7 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
 
     @Override
     public Optional<TeamProUser> fetchBagRelationships(Optional<TeamProUser> teamProUser) {
-        return teamProUser.map(this::fetchFavorites);
+        return teamProUser.map(this::fetchFavoriteds);
     }
 
     @Override
@@ -38,25 +38,25 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
 
     @Override
     public List<TeamProUser> fetchBagRelationships(List<TeamProUser> teamProUsers) {
-        return Optional.of(teamProUsers).map(this::fetchFavorites).orElse(Collections.emptyList());
+        return Optional.of(teamProUsers).map(this::fetchFavoriteds).orElse(Collections.emptyList());
     }
 
-    TeamProUser fetchFavorites(TeamProUser result) {
+    TeamProUser fetchFavoriteds(TeamProUser result) {
         return entityManager
             .createQuery(
-                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favorites where teamProUser.id = :id",
+                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favoriteds where teamProUser.id = :id",
                 TeamProUser.class
             )
             .setParameter(ID_PARAMETER, result.getId())
             .getSingleResult();
     }
 
-    List<TeamProUser> fetchFavorites(List<TeamProUser> teamProUsers) {
+    List<TeamProUser> fetchFavoriteds(List<TeamProUser> teamProUsers) {
         HashMap<Object, Integer> order = new HashMap<>();
         IntStream.range(0, teamProUsers.size()).forEach(index -> order.put(teamProUsers.get(index).getId(), index));
         List<TeamProUser> result = entityManager
             .createQuery(
-                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favorites where teamProUser in :teamProUsers",
+                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favoriteds where teamProUser in :teamProUsers",
                 TeamProUser.class
             )
             .setParameter(TEAMPROUSERS_PARAMETER, teamProUsers)

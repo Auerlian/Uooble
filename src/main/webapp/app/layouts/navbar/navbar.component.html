@@ -1,4 +1,4 @@
-<nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }" *ngIf="visible$ | async">
+<nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
   <!-- Left Section: Logo (hidden on home page) -->
   <div class="navbar-left" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
     <h1 class="uooble-logo" routerLink="/" aria-label="Uooble">
@@ -89,11 +89,16 @@
               </g>
             </svg>
           </span>
-          Profile
+          Options
         </button>
         <div class="dropdown-wrapper">
           <div class="user-menu">
-            <button class="btn-light" routerLink="/team-pro-user" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <button
+              class="btn-light"
+              [routerLink]="'/team-pro-user/' + userId + '/view'"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+            >
               Profile
             </button>
             <button class="btn-light" routerLink="/gdpr-policy" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
@@ -224,10 +229,10 @@
     <button
       class="nav-button"
       aria-label="Societies"
-      [ngClass]="{ active: isActivePage(['/search-engine?filterType=societies']) }"
-      [routerLink]="['/search-engine']"
-      [queryParams]="{ filterType: 'societies' }"
+      [ngClass]="{ active: isActivePage(['/society']) }"
+      routerLink="/society"
       routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
     >
       <span class="icon societies-icon">
         <svg
@@ -270,10 +275,10 @@
     <button
       class="nav-button"
       aria-label="Events"
-      [ngClass]="{ active: isActivePage(['/search-engine?filterType=events']) }"
-      [routerLink]="['/search-engine']"
-      [queryParams]="{ filterType: 'events' }"
+      [ngClass]="{ active: isActivePage(['/event']) }"
+      routerLink="/event"
       routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
     >
       <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -287,7 +292,7 @@
       class="nav-button"
       aria-label="Profile"
       [ngClass]="{ active: isActivePage(['/profile']) }"
-      routerLink="/team-pro-user"
+      [routerLink]="'/team-pro-user/' + userId + '/view'"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
     >

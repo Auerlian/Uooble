@@ -2,8 +2,11 @@ package bham.team.service;
 
 import bham.team.config.Constants;
 import bham.team.domain.Authority;
+import bham.team.domain.TeamProUser;
 import bham.team.domain.User;
+import bham.team.domain.enumeration.UserAuthorityType;
 import bham.team.repository.AuthorityRepository;
+import bham.team.repository.TeamProUserRepository;
 import bham.team.repository.UserRepository;
 import bham.team.security.AuthoritiesConstants;
 import bham.team.security.SecurityUtils;
@@ -41,16 +44,20 @@ public class UserService {
 
     private final CacheManager cacheManager;
 
+    private final TeamProUserRepository teamProUserRepository;
+
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         AuthorityRepository authorityRepository,
-        CacheManager cacheManager
+        CacheManager cacheManager,
+        TeamProUserRepository teamProUserRepository // <--- 加上这个
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authorityRepository = authorityRepository;
         this.cacheManager = cacheManager;
+        this.teamProUserRepository = teamProUserRepository; // <---
     }
 
     public Optional<User> activateRegistration(String key) {
@@ -123,13 +130,23 @@ public class UserService {
         newUser.setImageUrl(userDTO.getImageUrl());
         newUser.setLangKey(userDTO.getLangKey());
         // new user is not active
-        newUser.setActivated(false);
+        newUser.setActivated(true);
         // new user gets registration key
-        newUser.setActivationKey(RandomUtil.generateActivationKey());
+        newUser.setActivationKey(null);
         Set<Authority> authorities = new HashSet<>();
         authorityRepository.findById(AuthoritiesConstants.USER).ifPresent(authorities::add);
         newUser.setAuthorities(authorities);
         userRepository.save(newUser);
+        TeamProUser teamProUser = new TeamProUser();
+        teamProUser.setUserID(newUser.getId().toString()); // user id 需要在 user 保存后才生成，建议放在 userRepository.save(newUser)
+        teamProUser.setUsername(newUser.getLogin());
+        teamProUser.setEmail(newUser.getEmail());
+        teamProUser.setPassword(newUser.getPassword()); // 注意保存加密密码
+        teamProUser.setCreationtime(Instant.now());
+        teamProUser.setActivated(true); // 或 newUser.isActivated()
+        teamProUser.setAuthority(UserAuthorityType.NORMAL); // 枚举不能为 null
+        teamProUser.setSysuser(newUser);
+        teamProUserRepository.save(teamProUser);
         this.clearUserCaches(newUser);
         LOG.debug("Created Information for User: {}", newUser);
         return newUser;
@@ -229,7 +246,8 @@ public class UserService {
     }
 
     /**
-     * Update basic information (first name, last name, email, language) for the current user.
+     * Update basic information (first name, last name, email, language) for the
+     * current user.
      *
      * @param firstName first name of user.
      * @param lastName  last name of user.
@@ -308,6 +326,7 @@ public class UserService {
 
     /**
      * Gets a list of all the authorities.
+     *
      * @return a list of all the authorities.
      */
     @Transactional(readOnly = true)
