@@ -1,10 +1,7 @@
 package bham.team.web.rest;
 
 import bham.team.domain.TeamProUser;
-import bham.team.domain.User;
 import bham.team.repository.TeamProUserRepository;
-import bham.team.repository.UserRepository;
-import bham.team.security.SecurityUtils;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +14,6 @@ import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -41,20 +37,15 @@ public class TeamProUserResource {
 
     private final TeamProUserRepository teamProUserRepository;
 
-    private final UserRepository userRepository; // 新增
-
-    public TeamProUserResource(TeamProUserRepository teamProUserRepository, UserRepository userRepository) {
+    public TeamProUserResource(TeamProUserRepository teamProUserRepository) {
         this.teamProUserRepository = teamProUserRepository;
-        this.userRepository = userRepository;
     }
 
     /**
      * {@code POST  /team-pro-users} : Create a new teamProUser.
      *
      * @param teamProUser the teamProUser to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with
-     *         body the new teamProUser, or with status {@code 400 (Bad Request)} if
-     *         the teamProUser has already an ID.
+     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new teamProUser, or with status {@code 400 (Bad Request)} if the teamProUser has already an ID.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
@@ -72,14 +63,11 @@ public class TeamProUserResource {
     /**
      * {@code PUT  /team-pro-users/:id} : Updates an existing teamProUser.
      *
-     * @param id          the id of the teamProUser to save.
+     * @param id the id of the teamProUser to save.
      * @param teamProUser the teamProUser to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body
-     *         the updated teamProUser,
-     *         or with status {@code 400 (Bad Request)} if the teamProUser is not
-     *         valid,
-     *         or with status {@code 500 (Internal Server Error)} if the teamProUser
-     *         couldn't be updated.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated teamProUser,
+     * or with status {@code 400 (Bad Request)} if the teamProUser is not valid,
+     * or with status {@code 500 (Internal Server Error)} if the teamProUser couldn't be updated.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
@@ -106,19 +94,14 @@ public class TeamProUserResource {
     }
 
     /**
-     * {@code PATCH  /team-pro-users/:id} : Partial updates given fields of an
-     * existing teamProUser, field will ignore if it is null
+     * {@code PATCH  /team-pro-users/:id} : Partial updates given fields of an existing teamProUser, field will ignore if it is null
      *
-     * @param id          the id of the teamProUser to save.
+     * @param id the id of the teamProUser to save.
      * @param teamProUser the teamProUser to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body
-     *         the updated teamProUser,
-     *         or with status {@code 400 (Bad Request)} if the teamProUser is not
-     *         valid,
-     *         or with status {@code 404 (Not Found)} if the teamProUser is not
-     *         found,
-     *         or with status {@code 500 (Internal Server Error)} if the teamProUser
-     *         couldn't be updated.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated teamProUser,
+     * or with status {@code 400 (Bad Request)} if the teamProUser is not valid,
+     * or with status {@code 404 (Not Found)} if the teamProUser is not found,
+     * or with status {@code 500 (Internal Server Error)} if the teamProUser couldn't be updated.
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
@@ -182,12 +165,22 @@ public class TeamProUserResource {
     /**
      * {@code GET  /team-pro-users} : get all the teamProUsers.
      *
+     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
      * @param filter the filter of the request.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list
-     *         of teamProUsers in body.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of teamProUsers in body.
      */
     @GetMapping("")
-    public List<TeamProUser> getAllTeamProUsers(@RequestParam(name = "filter", required = false) String filter) {
+    public List<TeamProUser> getAllTeamProUsers(
+        @RequestParam(name = "filter", required = false) String filter,
+        @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
+    ) {
+        if ("admin-is-null".equals(filter)) {
+            LOG.debug("REST request to get all TeamProUsers where admin is null");
+            return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
+                .filter(teamProUser -> teamProUser.getAdmin() == null)
+                .toList();
+        }
+
         if ("teamadmin-is-null".equals(filter)) {
             LOG.debug("REST request to get all TeamProUsers where teamAdmin is null");
             return StreamSupport.stream(teamProUserRepository.findAll().spliterator(), false)
@@ -195,20 +188,23 @@ public class TeamProUserResource {
                 .toList();
         }
         LOG.debug("REST request to get all TeamProUsers");
-        return teamProUserRepository.findAll();
+        if (eagerload) {
+            return teamProUserRepository.findAllWithEagerRelationships();
+        } else {
+            return teamProUserRepository.findAll();
+        }
     }
 
     /**
      * {@code GET  /team-pro-users/:id} : get the "id" teamProUser.
      *
      * @param id the id of the teamProUser to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body
-     *         the teamProUser, or with status {@code 404 (Not Found)}.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the teamProUser, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
     public ResponseEntity<TeamProUser> getTeamProUser(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TeamProUser : {}", id);
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findById(id);
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findOneWithEagerRelationships(id);
         return ResponseUtil.wrapOrNotFound(teamProUser);
     }
 
@@ -225,21 +221,5 @@ public class TeamProUserResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
-    }
-
-    @GetMapping("/me")
-    public ResponseEntity<TeamProUser> getCurrentTeamProUser() {
-        String login = SecurityUtils.getCurrentUserLogin().orElse(null);
-        if (login == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
-
-        Optional<User> currentUser = userRepository.findOneByLogin(login);
-        if (currentUser.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
-        return ResponseUtil.wrapOrNotFound(teamProUser);
     }
 }

@@ -1,21 +1,15 @@
 package bham.team.web.rest;
 
-import bham.team.domain.Society;
 import bham.team.domain.UserPreferences;
-import bham.team.repository.SocietyRepository;
 import bham.team.repository.UserPreferencesRepository;
-import bham.team.service.RecommendationService;
-import bham.team.service.dto.SocietyDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.util.*;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,11 +36,9 @@ public class UserPreferencesResource {
     private String applicationName;
 
     private final UserPreferencesRepository userPreferencesRepository;
-    private final RecommendationService recommendationService;
 
-    public UserPreferencesResource(UserPreferencesRepository userPreferencesRepository, RecommendationService recommendationService) {
+    public UserPreferencesResource(UserPreferencesRepository userPreferencesRepository) {
         this.userPreferencesRepository = userPreferencesRepository;
-        this.recommendationService = recommendationService;
     }
 
     /**
@@ -178,12 +170,6 @@ public class UserPreferencesResource {
         }
         LOG.debug("REST request to get all UserPreferences");
         return userPreferencesRepository.findAll();
-    }
-
-    @GetMapping("/recommendations")
-    public ResponseEntity<List<SocietyDTO>> getRecommendations() {
-        List<SocietyDTO> recommendations = recommendationService.getRecommendationsForLatestUser();
-        return ResponseEntity.ok(recommendations);
     }
 
     /**

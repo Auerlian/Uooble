@@ -87,6 +87,16 @@
       "relationshipName": "favorite",
       "relationshipSide": "left",
       "relationshipType": "many-to-many"
+    },
+    {
+      "id": false,
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "otherEntityRelationshipName": "teamProUser",
+      "relationshipName": "sysuser",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": ["required"]
     }
   ],
   "searchEngine": "no"

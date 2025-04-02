@@ -101,6 +101,11 @@ public class TeamProUser implements Serializable {
     )
     private Set<Society> favorites = new HashSet<>();
 
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @NotNull
+    @JoinColumn(unique = true)
+    private User sysuser;
+
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
     private Admin admin;
@@ -108,24 +113,6 @@ public class TeamProUser implements Serializable {
     @JsonIgnoreProperties(value = { "teamProUser" }, allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY, mappedBy = "teamProUser")
     private TeamAdmin teamAdmin;
-
-    @OneToOne
-    @JoinColumn(name = "sysuser_id", unique = true, nullable = false)
-    @NotNull
-    private User sysuser;
-
-    public User getSysuser() {
-        return this.sysuser;
-    }
-
-    public void setSysuser(User sysuser) {
-        this.sysuser = sysuser;
-    }
-
-    public TeamProUser sysuser(User sysuser) {
-        this.setSysuser(sysuser);
-        return this;
-    }
 
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
@@ -398,6 +385,19 @@ public class TeamProUser implements Serializable {
 
     public TeamProUser removeFavorite(Society society) {
         this.favorites.remove(society);
+        return this;
+    }
+
+    public User getSysuser() {
+        return this.sysuser;
+    }
+
+    public void setSysuser(User user) {
+        this.sysuser = user;
+    }
+
+    public TeamProUser sysuser(User user) {
+        this.setSysuser(user);
         return this;
     }
 

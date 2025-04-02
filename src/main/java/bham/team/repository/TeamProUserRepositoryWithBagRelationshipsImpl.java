@@ -11,9 +11,6 @@ import java.util.stream.IntStream;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 
-/**
- * Utility repository to load bag relationships based on https://vladmihalcea.com/hibernate-multiplebagfetchexception/
- */
 public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUserRepositoryWithBagRelationships {
 
     private static final String ID_PARAMETER = "id";
@@ -24,7 +21,7 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
 
     @Override
     public Optional<TeamProUser> fetchBagRelationships(Optional<TeamProUser> teamProUser) {
-        return teamProUser.map(this::fetchFavoriteds);
+        return teamProUser.map(this::fetchFavorites);
     }
 
     @Override
@@ -38,30 +35,30 @@ public class TeamProUserRepositoryWithBagRelationshipsImpl implements TeamProUse
 
     @Override
     public List<TeamProUser> fetchBagRelationships(List<TeamProUser> teamProUsers) {
-        return Optional.of(teamProUsers).map(this::fetchFavoriteds).orElse(Collections.emptyList());
+        return Optional.of(teamProUsers).map(this::fetchFavorites).orElse(Collections.emptyList());
     }
 
-    TeamProUser fetchFavoriteds(TeamProUser result) {
+    TeamProUser fetchFavorites(TeamProUser result) {
         return entityManager
             .createQuery(
-                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favoriteds where teamProUser.id = :id",
+                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favorites where teamProUser.id = :id",
                 TeamProUser.class
             )
             .setParameter(ID_PARAMETER, result.getId())
             .getSingleResult();
     }
 
-    List<TeamProUser> fetchFavoriteds(List<TeamProUser> teamProUsers) {
+    List<TeamProUser> fetchFavorites(List<TeamProUser> teamProUsers) {
         HashMap<Object, Integer> order = new HashMap<>();
         IntStream.range(0, teamProUsers.size()).forEach(index -> order.put(teamProUsers.get(index).getId(), index));
         List<TeamProUser> result = entityManager
             .createQuery(
-                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favoriteds where teamProUser in :teamProUsers",
+                "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.favorites where teamProUser in :teamProUsers",
                 TeamProUser.class
             )
             .setParameter(TEAMPROUSERS_PARAMETER, teamProUsers)
             .getResultList();
-        Collections.sort(result, (o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));
+        result.sort((o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));
         return result;
     }
 }

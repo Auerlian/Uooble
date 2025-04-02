@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -17,16 +18,26 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelationships, JpaRepository<TeamProUser, Long> {
     default Optional<TeamProUser> findOneWithEagerRelationships(Long id) {
-        return this.fetchBagRelationships(this.findById(id));
+        return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));
     }
 
     default List<TeamProUser> findAllWithEagerRelationships() {
-        return this.fetchBagRelationships(this.findAll());
+        return this.fetchBagRelationships(this.findAllWithToOneRelationships());
     }
 
     default Page<TeamProUser> findAllWithEagerRelationships(Pageable pageable) {
-        return this.fetchBagRelationships(this.findAll(pageable));
+        return this.fetchBagRelationships(this.findAllWithToOneRelationships(pageable));
     }
 
-    Optional<TeamProUser> findBySysuser(bham.team.domain.User user);
+    @Query(
+        value = "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser",
+        countQuery = "select count(teamProUser) from TeamProUser teamProUser"
+    )
+    Page<TeamProUser> findAllWithToOneRelationships(Pageable pageable);
+
+    @Query("select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser")
+    List<TeamProUser> findAllWithToOneRelationships();
+
+    @Query("select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser where teamProUser.id =:id")
+    Optional<TeamProUser> findOneWithToOneRelationships(@Param("id") Long id);
 }
