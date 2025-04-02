@@ -2,7 +2,9 @@
   <div class="col-8">
     @if (event(); as eventRef) {
       <div>
-        <h2 data-cy="eventDetailsHeading"><span>Event</span></h2>
+        <h2 data-cy="eventDetailsHeading">
+          <span>{{ eventRef.title }}</span>
+        </h2>
 
         <hr />
 
@@ -11,21 +13,13 @@
         <jhi-alert></jhi-alert>
 
         <dl class="row-md jh-entity-details">
-          <dt><span>ID</span></dt>
+          <dt><span>Society</span></dt>
           <dd>
-            <span>{{ eventRef.id }}</span>
-          </dd>
-          <dt><span>Title</span></dt>
-          <dd>
-            <span>{{ eventRef.title }}</span>
-          </dd>
-          <dt><span>Description</span></dt>
-          <dd>
-            <span>{{ eventRef.description }}</span>
-          </dd>
-          <dt><span>Location</span></dt>
-          <dd>
-            <span>{{ eventRef.location }}</span>
+            @if (event()!.society) {
+              <div>
+                <a [routerLink]="['/society', event()!.society?.id, 'view']">{{ eventRef.society?.id }}</a>
+              </div>
+            }
           </dd>
           <dt><span>Date</span></dt>
           <dd>
@@ -34,10 +28,6 @@
           <dt><span>Duration</span></dt>
           <dd>
             <span>{{ eventRef.duration }}</span>
-          </dd>
-          <dt><span>Ticket Price</span></dt>
-          <dd>
-            <span>{{ eventRef.ticketPrice }}</span>
           </dd>
           <dt><span>Event Poster</span></dt>
           <dd>
@@ -50,17 +40,20 @@
                     alt="event"
                   />
                 </a>
-                {{ eventRef.eventPosterContentType }}, {{ byteSize(eventRef.eventPoster) }}
               </div>
             }
           </dd>
-          <dt><span>Society</span></dt>
+          <dt><span>Location</span></dt>
           <dd>
-            @if (event()!.society) {
-              <div>
-                <a [routerLink]="['/society', event()!.society?.id, 'view']">{{ eventRef.society?.id }}</a>
-              </div>
-            }
+            <span>{{ eventRef.location }}</span>
+          </dd>
+          <dt><span>Ticket Price</span></dt>
+          <dd>
+            <span>{{ eventRef.ticketPrice }}</span>
+          </dd>
+          <dt><span>Description</span></dt>
+          <dd>
+            <span>{{ eventRef.description }}</span>
           </dd>
         </dl>
 
