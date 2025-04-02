@@ -6,6 +6,11 @@ import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'ap
 import { DataUtils } from 'app/core/util/data-util.service';
 import { IEvent } from '../event.model';
 
+import dayjs from 'dayjs';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
+
+dayjs.extend(customParseFormat);
+
 @Component({
   standalone: true,
   selector: 'jhi-event-detail',

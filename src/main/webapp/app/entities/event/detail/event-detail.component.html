@@ -23,23 +23,21 @@
           </dd>
           <dt><span>Date</span></dt>
           <dd>
-            <span>{{ eventRef.date | formatMediumDatetime }}</span>
+            <span>{{ eventRef.date?.format('dddd D MMMM YYYY - HH:mm') }}</span>
           </dd>
           <dt><span>Duration</span></dt>
           <dd>
-            <span>{{ eventRef.duration }}</span>
+            <span>{{ eventRef.duration }} hr</span>
           </dd>
           <dt><span>Event Poster</span></dt>
           <dd>
             @if (eventRef.eventPoster) {
               <div>
-                <a (click)="openFile(eventRef.eventPoster, eventRef.eventPosterContentType)">
-                  <img
-                    [src]="'data:' + eventRef.eventPosterContentType + ';base64,' + eventRef.eventPoster"
-                    style="max-width: 100%"
-                    alt="event"
-                  />
-                </a>
+                <img
+                  [src]="'data:' + eventRef.eventPosterContentType + ';base64,' + eventRef.eventPoster"
+                  style="max-width: 100%"
+                  alt="event"
+                />
               </div>
             }
           </dd>
