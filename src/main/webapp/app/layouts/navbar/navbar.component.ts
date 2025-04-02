@@ -64,12 +64,12 @@ export default class NavbarComponent implements OnInit {
           this.userId = id;
         } else {
           console.warn('No TeamProUser entity');
-          this.userId = 1;
+          this.userId = -1;
         }
       },
       error: err => {
         console.warn('TeamProUser status error', err);
-        this.userId = 2;
+        this.userId = -2;
       },
     });
   }
