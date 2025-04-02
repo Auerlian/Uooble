@@ -19,8 +19,7 @@
       }
 
       body {
-        font-family: sans-serif;
-        color: #333;
+        overflow: hidden;
       }
 
       .container {
@@ -34,7 +33,7 @@
 
       /* Error content styling */
       .error-content {
-        background: #fff;
+        background: var(--t41-background-color);
         border-radius: 8px;
         margin-top: 40px;
         text-align: center;
@@ -43,7 +42,7 @@
       .uooble-logo {
         font-size: 4rem;
         font-weight: bold;
-        margin-bottom: 20px;
+        margin: 40px 0 8px;
       }
 
       .uooble-logo .letter {
@@ -157,16 +156,6 @@
         margin: 20px;
       }
 
-      /* Alert styling (if errorMessage exists) */
-      .alert.alert-danger {
-        background: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-        border-radius: 4px;
-        padding: 10px;
-        margin: 10px 0;
-      }
-
       .btn-light:hover {
         animation: flicker2 4s infinite;
         font-weight: bolder;
@@ -210,7 +199,7 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        margin-top: 20px;
+        margin-top: -400px;
         position: relative;
       }
       .game-wrapper {
@@ -233,7 +222,6 @@
           <span class="letter l" aria-hidden="true">l</span>
           <span class="letter e" aria-hidden="true">e</span>
         </h1>
-        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
         <p>
           Looks like you're looking for a society that we don't know about. If you want to see the societies we do know about click below to
           return home.

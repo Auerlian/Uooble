@@ -848,8 +848,8 @@
           ),
         ) * window.devicePixelRatio;
 
-      const cssScale = scale;
-      //this.containerEl.style.transform = 'scale(' + cssScale + ') translateY(' + translateY + 'px)';
+      //this.containerEl.style.transform = 'scale(' + (scale - 10) + ') translateY(' + (translateY + 20) + 'px)';
+      document.getElementsByClassName('game-container')[0].style.marginTop = '20px';
     },
 
     /**

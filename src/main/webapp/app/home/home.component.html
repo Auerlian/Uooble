@@ -30,78 +30,80 @@
       I'm Feeling Lucky
     </button>
   </div>
-  <div class="row g-4 justify-content-center">
-    <div class="col-12 col-md-4 col-lg-3">
-      <div
-        class="card events"
-        tabindex="0"
-        role="button"
-        aria-label="View upcoming events"
-        (click)="navigateToSearch('events')"
-        (keydown.enter)="navigateToSearch('events')"
-        (keydown.space)="navigateToSearch('events')"
-      >
-        <div class="card-header">
-          <h3>Upcoming Events</h3>
-        </div>
-        <div class="card-body">
-          <span class="icon icon-1 rot-1" aria-hidden="true">⭐</span>
-          <span class="icon icon-2 rot-2" aria-hidden="true">⭐</span>
-          <span class="icon icon-center" aria-hidden="true">⭐</span>
-          <span class="icon icon-4 rot-3" aria-hidden="true">⭐</span>
-          <span class="icon icon-5 rot-4" aria-hidden="true">⭐</span>
-          <span class="icon icon-6 rot-1" aria-hidden="true">⭐</span>
-          <span class="icon icon-7 rot-2" aria-hidden="true">⭐</span>
-        </div>
-      </div>
-    </div>
-    <div class="col-12 col-md-4 col-lg-3">
-      <!-- Societies Card: Made focusable, interactive and accessible -->
-      <div
-        class="card societies"
-        tabindex="0"
-        role="button"
-        aria-label="View societies"
-        (click)="navigateToSearch('societies')"
-        (keydown.enter)="navigateToSearch('societies')"
-        (keydown.space)="navigateToSearch('societies')"
-      >
-        <div class="card-header">
-          <h3>Societies</h3>
-        </div>
-        <div class="card-body">
-          <span class="icon icon-1" aria-hidden="true">👤</span>
-          <span class="icon icon-5" aria-hidden="true">👤</span>
-          <span class="icon icon-2" aria-hidden="true">👤</span>
-          <span class="icon icon-4" aria-hidden="true">👤</span>
-          <span class="icon icon-center" aria-hidden="true">👤</span>
+  <div class="card-container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-md-4 col-lg-3">
+        <div
+          class="card events"
+          tabindex="0"
+          role="button"
+          aria-label="View upcoming events"
+          (click)="navigateToSearch('events')"
+          (keydown.enter)="navigateToSearch('events')"
+          (keydown.space)="navigateToSearch('events')"
+        >
+          <div class="card-header">
+            <h3>Upcoming Events</h3>
+          </div>
+          <div class="card-body">
+            <span class="icon icon-1 rot-1" aria-hidden="true">⭐</span>
+            <span class="icon icon-2 rot-2" aria-hidden="true">⭐</span>
+            <span class="icon icon-center" aria-hidden="true">⭐</span>
+            <span class="icon icon-4 rot-3" aria-hidden="true">⭐</span>
+            <span class="icon icon-5 rot-4" aria-hidden="true">⭐</span>
+            <span class="icon icon-6 rot-1" aria-hidden="true">⭐</span>
+            <span class="icon icon-7 rot-2" aria-hidden="true">⭐</span>
+          </div>
         </div>
       </div>
-    </div>
+      <div class="col-12 col-md-4 col-lg-3">
+        <!-- Societies Card: Made focusable, interactive and accessible -->
+        <div
+          class="card societies"
+          tabindex="0"
+          role="button"
+          aria-label="View societies"
+          (click)="navigateToSearch('societies')"
+          (keydown.enter)="navigateToSearch('societies')"
+          (keydown.space)="navigateToSearch('societies')"
+        >
+          <div class="card-header">
+            <h3>Societies</h3>
+          </div>
+          <div class="card-body">
+            <span class="icon icon-1" aria-hidden="true">👤</span>
+            <span class="icon icon-5" aria-hidden="true">👤</span>
+            <span class="icon icon-2" aria-hidden="true">👤</span>
+            <span class="icon icon-4" aria-hidden="true">👤</span>
+            <span class="icon icon-center" aria-hidden="true">👤</span>
+          </div>
+        </div>
+      </div>
 
-    <!-- Quiz Card -->
-    <div class="col-12 col-md-4 col-lg-3">
-      <!-- Quiz Card: Made focusable, interactive and accessible -->
-      <div
-        class="card quiz"
-        tabindex="0"
-        role="button"
-        aria-label="Take a quiz"
-        [routerLink]="'/user-preferences'"
-        (keydown.enter)="onCardActivate('/user-preferences')"
-        (keydown.space)="onCardActivate('/user-preferences')"
-      >
-        <div class="card-header">
-          <h3>Take a quiz?</h3>
-        </div>
-        <div class="card-body">
-          <span class="icon icon-1 rot-1" aria-hidden="true">?</span>
-          <span class="icon icon-2 rot-2" aria-hidden="true">?</span>
-          <span class="icon icon-center" aria-hidden="true">?</span>
-          <span class="icon icon-4 rot-3" aria-hidden="true">?</span>
-          <span class="icon icon-5 rot-4" aria-hidden="true">?</span>
-          <span class="icon icon-6 rot-1" aria-hidden="true">?</span>
-          <span class="icon icon-7 rot-3" aria-hidden="true">?</span>
+      <!-- Quiz Card -->
+      <div class="col-12 col-md-4 col-lg-3">
+        <!-- Quiz Card: Made focusable, interactive and accessible -->
+        <div
+          class="card quiz"
+          tabindex="0"
+          role="button"
+          aria-label="Take a quiz"
+          [routerLink]="'/user-preferences'"
+          (keydown.enter)="onCardActivate('/user-preferences')"
+          (keydown.space)="onCardActivate('/user-preferences')"
+        >
+          <div class="card-header">
+            <h3>Take a quiz?</h3>
+          </div>
+          <div class="card-body">
+            <span class="icon icon-1 rot-1" aria-hidden="true">?</span>
+            <span class="icon icon-2 rot-2" aria-hidden="true">?</span>
+            <span class="icon icon-center" aria-hidden="true">?</span>
+            <span class="icon icon-4 rot-3" aria-hidden="true">?</span>
+            <span class="icon icon-5 rot-4" aria-hidden="true">?</span>
+            <span class="icon icon-6 rot-1" aria-hidden="true">?</span>
+            <span class="icon icon-7 rot-3" aria-hidden="true">?</span>
+          </div>
         </div>
       </div>
     </div>
