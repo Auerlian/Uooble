@@ -15,7 +15,6 @@ import NavbarItem from './navbar-item.model';
 import { NavbarService } from './navbar.service';
 import { UserService } from 'app/entities/user/service/user.service';
 import { HttpClient } from '@angular/common/http';
-import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 
 @Component({
   standalone: true,
@@ -37,7 +36,6 @@ export default class NavbarComponent implements OnInit {
   userId?: number | null;
   isAdmin = signal(false);
 
-  private readonly teamProUserService = inject(TeamProUserService);
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
@@ -132,8 +130,11 @@ export default class NavbarComponent implements OnInit {
       // At this point we should lookup TeamProUser to see which userID matched
       this.teamProUserService.query().subscribe({
         next(response) {
-          const teamProUsers = response.body || [];
-          const matchingUser = teamProUsers.find(teamProUser => teamProUser.userID?.toString() === user.id.toString());
+          const teamProUsers = response.body ?? [];
+          // iterate through all team pro users, printing each one individually
+          // eslint-disable-next-line no-console
+          console.log('TeamProUsers:', teamProUsers);
+          const matchingUser = teamProUsers.find(teamProUser => teamProUser.sysuser?.id.toString() === user.id.toString());
           if (matchingUser) {
             // eslint-disable-next-line no-console
             console.log('Matching TeamProUser:', matchingUser);
