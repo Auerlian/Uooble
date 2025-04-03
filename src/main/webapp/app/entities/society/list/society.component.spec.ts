@@ -84,7 +84,7 @@ describe('Society Management Component', () => {
 
     // THEN
     expect(service.query).toHaveBeenCalled();
-    expect(comp.societies?.[0]).toEqual(expect.objectContaining({ id: 123 }));
+    expect(comp.societies[0]).toEqual(expect.objectContaining({ id: 123 }));
   });
 
   describe('trackId', () => {

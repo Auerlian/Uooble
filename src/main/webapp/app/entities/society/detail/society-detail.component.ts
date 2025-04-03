@@ -16,6 +16,8 @@ import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analyti
 import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
 import { PageService } from 'app/entities/page/service/page.service';
 
+import { HttpClient } from '@angular/common/http';
+
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
@@ -40,8 +42,11 @@ export class SocietyDetailComponent {
 
   society = input<ISociety | null>(null);
   pageId?: number;
+  isFavorite = false;
 
   protected dataUtils = inject(DataUtils);
+
+  private readonly http = inject(HttpClient);
 
   constructor(protected pageService: PageService) {
     // 👇 react to input signal updates
@@ -53,6 +58,16 @@ export class SocietyDetailComponent {
           if (detailPage) {
             this.pageId = detailPage.id;
           }
+        });
+        // 获取收藏状态
+        this.http.get<any[]>('/api/team-pro-users/me/favorites').subscribe({
+          next: favorites => {
+            this.isFavorite = favorites.some(fav => fav.id === soc.id);
+          },
+          error: err => {
+            console.warn('fail to get favorite status', err);
+            this.isFavorite = false;
+          },
         });
       }
     });
@@ -100,5 +115,29 @@ export class SocietyDetailComponent {
     const sum = feedbacks.reduce((acc: number, curr: { rating: number }) => acc + curr.rating, 0);
     const avg = sum / feedbacks.length;
     return Math.round(avg * 10) / 10;
+  }
+
+  toggleFavorite(): void {
+    const society = this.society();
+    if (!society?.id) return;
+    /* 从前端获取当前 TeamProUser 主键 ID 的逻辑 */
+    const userId = 1;
+    const url = `/api/team-pro-users/${userId}/favorites/${society.id}`;
+
+    if (!this.isFavorite) {
+      this.http.post(url, {}).subscribe({
+        next: () => {
+          this.isFavorite = true;
+        },
+        error: err => console.error('收藏失败', err),
+      });
+    } else {
+      this.http.delete(url).subscribe({
+        next: () => {
+          this.isFavorite = false;
+        },
+        error: err => console.error('取消收藏失败', err),
+      });
+    }
   }
 }
