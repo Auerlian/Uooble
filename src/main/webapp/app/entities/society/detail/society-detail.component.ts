@@ -43,6 +43,7 @@ export class SocietyDetailComponent {
   society = input<ISociety | null>(null);
   pageId?: number;
   isFavorite = false;
+  userId = -1;
 
   protected dataUtils = inject(DataUtils);
 
@@ -60,7 +61,7 @@ export class SocietyDetailComponent {
           }
         });
         // 获取收藏状态
-        this.http.get<ISociety[]>(`/api/team-pro-users/1/favorites`).subscribe({
+        this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
           next: favorites => {
             this.isFavorite = favorites.some(fav => fav.id === soc.id);
           },
@@ -70,6 +71,15 @@ export class SocietyDetailComponent {
           },
         });
       }
+    });
+    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
+      next: res => {
+        this.userId = res.id;
+      },
+      error: err => {
+        console.warn('获取用户ID失败', err);
+        this.userId = -1;
+      },
     });
   }
 
@@ -121,8 +131,7 @@ export class SocietyDetailComponent {
     const society = this.society();
     if (!society?.id) return;
     /* 从前端获取当前 TeamProUser 主键 ID 的逻辑 */
-    const userId = 1;
-    const url = `/api/team-pro-users/${userId}/favorites/${society.id}`;
+    const url = `/api/team-pro-users/${this.userId}/favorites/${society.id}`;
 
     if (!this.isFavorite) {
       this.http.post(url, {}).subscribe({
