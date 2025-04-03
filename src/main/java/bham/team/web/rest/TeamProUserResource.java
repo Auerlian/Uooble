@@ -269,4 +269,65 @@ public class TeamProUserResource {
     public ResponseEntity<Set<Society>> getFavorites(@PathVariable Long id) {
         return ResponseEntity.of(teamProUserService.getFavorites(id));
     }
+
+    // 获取当前用户收藏的所有社团
+    @GetMapping("/me/favorites")
+    public ResponseEntity<Set<Society>> getCurrentUserFavorites() {
+        String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+        if (login == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        Optional<User> currentUser = userRepository.findOneByLogin(login);
+        if (currentUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        return teamProUser.map(user -> ResponseEntity.ok(user.getFavorites())).orElse(ResponseEntity.notFound().build());
+    }
+
+    // 添加收藏
+    @PostMapping("/me/favorites/{societyId}")
+    public ResponseEntity<Void> addCurrentUserFavorite(@PathVariable Long societyId) {
+        String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+        if (login == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        Optional<User> currentUser = userRepository.findOneByLogin(login);
+        if (currentUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        if (teamProUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        teamProUserService.addFavorite(teamProUser.get().getId(), societyId);
+        return ResponseEntity.ok().build();
+    }
+
+    // 移除收藏
+    @DeleteMapping("/me/favorites/{societyId}")
+    public ResponseEntity<Void> removeCurrentUserFavorite(@PathVariable Long societyId) {
+        String login = SecurityUtils.getCurrentUserLogin().orElse(null);
+        if (login == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        Optional<User> currentUser = userRepository.findOneByLogin(login);
+        if (currentUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        if (teamProUser.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        teamProUserService.removeFavorite(teamProUser.get().getId(), societyId);
+        return ResponseEntity.ok().build();
+    }
 }
