@@ -60,14 +60,23 @@ export class SocietyDetailComponent {
             this.pageId = detailPage.id;
           }
         });
-        // 获取收藏状态
-        this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
-          next: favorites => {
-            this.isFavorite = favorites.some(fav => fav.id === soc.id);
+        // 获取用户ID并获取收藏状态
+        this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
+          next: res => {
+            this.userId = res.id;
+            this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
+              next: favorites => {
+                this.isFavorite = favorites.some(fav => fav.id === soc.id);
+              },
+              error: err => {
+                console.warn('获取收藏列表失败', err);
+                this.isFavorite = false;
+              },
+            });
           },
           error: err => {
-            console.warn('获取收藏列表失败', err);
-            this.isFavorite = false;
+            console.warn('获取用户ID失败', err);
+            this.userId = -1;
           },
         });
       }
