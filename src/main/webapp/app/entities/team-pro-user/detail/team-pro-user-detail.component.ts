@@ -5,6 +5,9 @@ import SharedModule from 'app/shared/shared.module';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { ITeamProUser } from '../team-pro-user.model';
+import { HttpClient } from '@angular/common/http';
+import { ISociety } from 'app/entities/society/society.model';
+import { effect } from '@angular/core';
 
 @Component({
   standalone: true,
@@ -14,9 +17,23 @@ import { ITeamProUser } from '../team-pro-user.model';
 })
 export class TeamProUserDetailComponent {
   teamProUser = input<ITeamProUser | null>(null);
+  favoriteSocieties: ISociety[] = [];
 
   protected dataUtils = inject(DataUtils);
   private router = inject(Router);
+  private readonly http = inject(HttpClient);
+
+  constructor() {
+    effect(() => {
+      const user = this.teamProUser();
+      if (user?.id) {
+        this.http.get<ISociety[]>(`/api/team-pro-users/${user.id}/favorites`).subscribe({
+          next: favs => (this.favoriteSocieties = favs),
+          error: err => console.warn('加载收藏失败', err),
+        });
+      }
+    });
+  }
 
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);

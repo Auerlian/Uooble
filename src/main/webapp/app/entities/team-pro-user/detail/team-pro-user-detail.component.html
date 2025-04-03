@@ -46,9 +46,10 @@
           </div>
 
           <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite Societies</h2>
-          <div class="row align-items-start" *ngIf="teamProUserRef.favoriteds && teamProUserRef.favoriteds.length > 0">
+
+          <div class="row align-items-start" *ngIf="favoriteSocieties && favoriteSocieties.length > 0">
             <div
-              *ngFor="let society of teamProUserRef.favoriteds"
+              *ngFor="let society of favoriteSocieties"
               class="society-card"
               (click)="goToSociety(society.id)"
               title="Click to view society"
@@ -65,8 +66,11 @@
               </div>
             </div>
           </div>
-          <div *ngIf="!teamProUserRef.favoriteds || teamProUserRef.favoriteds.length === 0">
-            <a [routerLink]="['/society']" class="btn btn-primary">Try to find an interesting Society</a>
+
+          <div *ngIf="!favoriteSocieties || favoriteSocieties.length === 0">
+            <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-primary">
+              Try to find an interesting Society
+            </a>
           </div>
 
           <!-- <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Joined Societies</h2>
