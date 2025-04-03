@@ -1,10 +1,12 @@
 package bham.team.web.rest;
 
+import bham.team.domain.Society;
 import bham.team.domain.TeamProUser;
 import bham.team.domain.User;
 import bham.team.repository.TeamProUserRepository;
 import bham.team.repository.UserRepository;
 import bham.team.security.SecurityUtils;
+import bham.team.service.TeamProUserService;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -13,6 +15,7 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,9 +46,16 @@ public class TeamProUserResource {
 
     private final UserRepository userRepository; // 新增
 
-    public TeamProUserResource(TeamProUserRepository teamProUserRepository, UserRepository userRepository) {
+    private final TeamProUserService teamProUserService;
+
+    public TeamProUserResource(
+        TeamProUserRepository teamProUserRepository,
+        UserRepository userRepository,
+        TeamProUserService teamProUserService
+    ) {
         this.teamProUserRepository = teamProUserRepository;
         this.userRepository = userRepository;
+        this.teamProUserService = teamProUserService;
     }
 
     /**
@@ -241,5 +251,22 @@ public class TeamProUserResource {
 
         Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
         return ResponseUtil.wrapOrNotFound(teamProUser);
+    }
+
+    @PostMapping("/{id}/favorites/{societyId}")
+    public ResponseEntity<Void> addFavorite(@PathVariable Long id, @PathVariable Long societyId) {
+        teamProUserService.addFavorite(id, societyId);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/{id}/favorites/{societyId}")
+    public ResponseEntity<Void> removeFavorite(@PathVariable Long id, @PathVariable Long societyId) {
+        teamProUserService.removeFavorite(id, societyId);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/favorites")
+    public ResponseEntity<Set<Society>> getFavorites(@PathVariable Long id) {
+        return ResponseEntity.of(teamProUserService.getFavorites(id));
     }
 }
