@@ -60,12 +60,12 @@ export class SocietyDetailComponent {
           }
         });
         // 获取收藏状态
-        this.http.get<any[]>('/api/team-pro-users/me/favorites').subscribe({
+        this.http.get<ISociety[]>(`/api/team-pro-users/1/favorites`).subscribe({
           next: favorites => {
             this.isFavorite = favorites.some(fav => fav.id === soc.id);
           },
           error: err => {
-            console.warn('fail to get favorite status', err);
+            console.warn('获取收藏列表失败', err);
             this.isFavorite = false;
           },
         });
