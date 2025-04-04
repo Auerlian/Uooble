@@ -11,6 +11,7 @@ import { LoginService } from 'app/login/login.service';
 import { ProfileService } from 'app/layouts/profiles/profile.service';
 import { EntityNavbarItems } from 'app/entities/entity-navbar-items';
 import NavbarItem from './navbar-item.model';
+import { NavbarService } from './navbar.service';
 import { UserService } from 'app/entities/user/service/user.service';
 import { HttpClient } from '@angular/common/http';
 import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
@@ -31,8 +32,8 @@ export default class NavbarComponent implements OnInit {
   version = '';
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
+  visible$ = this.navbarService.visible$;
   userId?: number | null;
-  isHomePage = false;
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
@@ -43,7 +44,12 @@ export default class NavbarComponent implements OnInit {
     private accountService: AccountService,
     private http: HttpClient,
     private teamProUserService: TeamProUserService,
-  ) {}
+    private navbarService: NavbarService,
+  ) {
+    if (VERSION) {
+      this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
+    }
+  }
 
   ngOnInit(): void {
     this.entitiesNavbarItems = EntityNavbarItems;
