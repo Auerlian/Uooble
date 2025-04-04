@@ -81,7 +81,6 @@ export class SearchEngineComponent implements OnInit {
         this.isLoading = false;
       },
       error: err => {
-        // eslint-disable-next-line no-console
         console.error('❌ Failed to run quiz-based search:', err);
         this.results = [];
         this.isLoading = false;

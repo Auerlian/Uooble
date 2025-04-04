@@ -16,6 +16,8 @@ import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analyti
 import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
 import { PageService } from 'app/entities/page/service/page.service';
 
+import { HttpClient } from '@angular/common/http';
+
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
@@ -40,8 +42,12 @@ export class SocietyDetailComponent {
 
   society = input<ISociety | null>(null);
   pageId?: number;
+  isFavorite = false;
+  userId = -1;
 
   protected dataUtils = inject(DataUtils);
+
+  private readonly http = inject(HttpClient);
 
   constructor(protected pageService: PageService) {
     // 👇 react to input signal updates
@@ -54,7 +60,35 @@ export class SocietyDetailComponent {
             this.pageId = detailPage.id;
           }
         });
+        // 获取用户ID并获取收藏状态
+        this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
+          next: res => {
+            this.userId = res.id;
+            this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
+              next: favorites => {
+                this.isFavorite = favorites.some(fav => fav.id === soc.id);
+              },
+              error: err => {
+                console.warn('获取收藏列表失败', err);
+                this.isFavorite = false;
+              },
+            });
+          },
+          error: err => {
+            console.warn('获取用户ID失败', err);
+            this.userId = -1;
+          },
+        });
       }
+    });
+    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
+      next: res => {
+        this.userId = res.id;
+      },
+      error: err => {
+        console.warn('获取用户ID失败', err);
+        this.userId = -1;
+      },
     });
   }
 
@@ -100,5 +134,28 @@ export class SocietyDetailComponent {
     const sum = feedbacks.reduce((acc: number, curr: { rating: number }) => acc + curr.rating, 0);
     const avg = sum / feedbacks.length;
     return Math.round(avg * 10) / 10;
+  }
+
+  toggleFavorite(): void {
+    const society = this.society();
+    if (!society?.id) return;
+    /* 从前端获取当前 TeamProUser 主键 ID 的逻辑 */
+    const url = `/api/team-pro-users/${this.userId}/favorites/${society.id}`;
+
+    if (!this.isFavorite) {
+      this.http.post(url, {}).subscribe({
+        next: () => {
+          this.isFavorite = true;
+        },
+        error: err => console.error('收藏失败', err),
+      });
+    } else {
+      this.http.delete(url).subscribe({
+        next: () => {
+          this.isFavorite = false;
+        },
+        error: err => console.error('取消收藏失败', err),
+      });
+    }
   }
 }

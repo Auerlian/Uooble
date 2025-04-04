@@ -25,6 +25,9 @@
           <button id="membership-time" class="membership-btn">You've been a member for 15 weeks!</button>
           <button id="cancel-btn" class="cancel-btn">Get Membership</button>
         </div>
+        <button class="membership-btn" (click)="toggleFavorite()">
+          {{ isFavorite ? 'Remove from favorite' : 'Add to favorite' }}
+        </button>
       </div>
     </header>
 
