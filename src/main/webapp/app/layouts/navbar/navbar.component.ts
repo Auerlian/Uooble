@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, effect } from '@angular/core';
+import { Component, OnInit, inject, runInInjectionContext, signal, effect } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
@@ -34,11 +34,27 @@ export default class NavbarComponent implements OnInit {
   entitiesNavbarItems: NavbarItem[] = [];
   visible$ = this.navbarService.visible$;
   userId?: number | null;
+  isAdmin = signal(false);
 
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
   private readonly userService = inject(UserService);
+
+  private readonly adminEffect = effect(
+    () => {
+      const account = this.account();
+      if (account?.authorities) {
+        const isAdmin =
+          Array.isArray(account.authorities) &&
+          account.authorities.some((auth: any) => (typeof auth === 'string' ? auth === 'ROLE_ADMIN' : auth.name === 'ROLE_ADMIN'));
+        this.isAdmin.set(isAdmin);
+      } else {
+        this.isAdmin.set(false);
+      }
+    },
+    { allowSignalWrites: true }, // ✅ this is the key
+  );
 
   constructor(
     private accountService: AccountService,
@@ -66,12 +82,7 @@ export default class NavbarComponent implements OnInit {
     this.teamProUserService.getCurrentUserTeamPro().subscribe({
       next: res => {
         const id = res.body?.id;
-        if (id) {
-          this.userId = id;
-        } else {
-          console.warn('No TeamProUser entity');
-          this.userId = -1;
-        }
+        this.userId = id ?? -1;
       },
       error: err => {
         console.warn('TeamProUser status error', err);
