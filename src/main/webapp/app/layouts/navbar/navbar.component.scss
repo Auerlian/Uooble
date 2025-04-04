@@ -68,13 +68,121 @@ nav > div > h1.uooble-logo {
 }
 .search-icon {
   position: absolute;
-  right: 0.75rem;
+  left: 0.5rem;
   top: 50%;
   transform: translateY(-50%);
   opacity: 0.5;
   pointer-events: none;
   background: none;
   border: none;
+}
+
+@keyframes flicker2 {
+  0% {
+    box-shadow: 0 0 14px #f44336;
+  }
+  10% {
+    box-shadow: 0 0 16px #9c27b0;
+  }
+  20% {
+    box-shadow: 0 0 18px #3f51b5;
+  }
+  30% {
+    box-shadow: 0 0 16px #2196f3;
+  }
+  40% {
+    box-shadow: 0 0 10px #00bcd4;
+  }
+  50% {
+    box-shadow: 0 0 16px #009688;
+  }
+  60% {
+    box-shadow: 0 0 18px #4caf50;
+  }
+  70% {
+    box-shadow: 0 0 16px #ffeb3b;
+  }
+  80% {
+    box-shadow: 0 0 10px #ff9800;
+  }
+  90% {
+    box-shadow: 0 0 18px #e64a19;
+  }
+  100% {
+    box-shadow: 0 0 16px #ea4335;
+  }
+}
+
+@keyframes flicker3 {
+  0% {
+    border-color: #f44336;
+  }
+  10% {
+    border-color: #9c27b0;
+  }
+  20% {
+    border-color: #3f51b5;
+  }
+  30% {
+    border-color: #2196f3;
+  }
+  40% {
+    border-color: #00bcd4;
+  }
+  50% {
+    border-color: #009688;
+  }
+  60% {
+    border-color: #4caf50;
+  }
+  70% {
+    border-color: #ffeb3b;
+  }
+  80% {
+    border-color: #ff9800;
+  }
+  90% {
+    border-color: #e64a19;
+  }
+  100% {
+    border-color: #ea4335;
+  }
+}
+
+#nav-search-input,
+#mobile-nav-search-input {
+  padding-left: 3rem;
+  padding-right: 0.5rem;
+}
+
+#nav-search-input:hover,
+#nav-search-input:focus {
+  animation: flicker2 4s infinite;
+}
+
+#mobile-nav-search-input:hover,
+#mobile-nav-search-input:focus {
+  animation: flicker3 4s infinite;
+}
+
+#nav-search-input:focus-visible,
+#mobile-nav-search-input:focus-visible {
+  outline: none;
+}
+
+.search-icon {
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Hover/focus effect on the input triggers the icon animation */
+#nav-search-input:hover ~ .search-icon,
+#nav-search-input:focus ~ .search-icon,
+#mobile-nav-search-input:hover ~ .search-icon,
+#mobile-nav-search-input:focus ~ .search-icon {
+  transform: translateY(-50%) rotate(20deg) scale(1.1);
+  color: #4285f4;
 }
 
 /* --- Button Styles (.btn-light) --- */
@@ -207,6 +315,10 @@ nav > div > h1.uooble-logo {
     display: none;
   }
 
+  .mobile-nav {
+    margin-bottom: 60px;
+  }
+
   /* Fixed Top Bar */
   .mobile-nav__top {
     display: flex;
@@ -240,9 +352,6 @@ nav > div > h1.uooble-logo {
   .mobile-nav__top .navbar-search input {
     padding: 0.5rem;
     width: 100%;
-  }
-  .mobile-nav__top .navbar-search input:focus {
-    outline: none;
   }
   .mobile-nav__top .search-icon {
     background: none;
@@ -467,4 +576,9 @@ body.home-page .navbar-center {
 .sign-out {
   color: #ea4335;
   font-weight: 600;
+}
+
+button.btn-light.sign-out:hover {
+  background-color: var(--t41-red) !important;
+  color: var(--t41-background-color);
 }
