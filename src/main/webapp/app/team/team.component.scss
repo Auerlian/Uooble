@@ -1,0 +1,174 @@
+body {
+  background: #f5f5f5;
+}
+
+.team-page-container {
+  max-width: 1200px;
+  margin: 0 auto 8rem;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+}
+
+.uoble-logo {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.uoble-logo .color-blue {
+  color: #4285f4;
+}
+
+.uoble-logo .color-red {
+  color: #ea4335;
+}
+
+.uoble-logo .color-yellow {
+  color: #fbbc05;
+}
+
+.uoble-logo .color-green {
+  color: #34a853;
+}
+
+.team-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.team-intro {
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.team-member {
+  background-color: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.team-member:hover {
+  transform: translateY(-6px);
+  animation: flicker2 2s infinite;
+}
+
+@keyframes flicker2 {
+  0% {
+    box-shadow: 0 0 14px #f44336;
+  }
+  10% {
+    box-shadow: 0 0 16px #9c27b0;
+  }
+  20% {
+    box-shadow: 0 0 18px #3f51b5;
+  }
+  30% {
+    box-shadow: 0 0 16px #2196f3;
+  }
+  40% {
+    box-shadow: 0 0 10px #00bcd4;
+  }
+  50% {
+    box-shadow: 0 0 16px #009688;
+  }
+  60% {
+    box-shadow: 0 0 18px #4caf50;
+  }
+  70% {
+    box-shadow: 0 0 16px #ffeb3b;
+  }
+  80% {
+    box-shadow: 0 0 10px #ff9800;
+  }
+  90% {
+    box-shadow: 0 0 18px #e64a19;
+  }
+  100% {
+    box-shadow: 0 0 16px #ea4335;
+  }
+}
+
+.member-avatar {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid #4285f4;
+}
+
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.member-name {
+  margin: 0.5rem 0;
+  font-size: 1.3rem;
+  color: #4285f4;
+  transition: color 0.3s ease;
+}
+
+.role-tag {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.member-responsibility,
+.member-key-areas {
+  font-size: 1rem;
+  color: #555;
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.member-key-areas strong {
+  color: #333;
+}
+
+.member-skills {
+  list-style-type: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.member-skills li {
+  background: #4285f4;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}

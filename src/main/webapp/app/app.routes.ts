@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { Authority } from 'app/config/authority.constants';
-
+import { TeamComponent } from './team/team.component';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { errorRoute } from './layouts/error/error.route';
 
@@ -37,6 +37,10 @@ const routes: Routes = [
     path: 'login',
     loadComponent: () => import('./login/login.component'),
     title: 'login.title',
+  },
+  {
+    path: 'team',
+    component: TeamComponent,
   },
   {
     path: '',

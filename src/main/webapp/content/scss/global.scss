@@ -257,3 +257,104 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
 body {
   background-color: var(--t41-background-color) !important;
 }
+
+/* --- Button Styles (.btn-light) --- */
+.btn-light {
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn-light:hover:not(.user-dropdown-toggle) {
+  background-color: var(--t41-background-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px var(--t41-shadow-color);
+}
+.btn-light:active:not(.user-dropdown-toggle) {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+.btn-light .icon svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+.settings-btn:hover .icon svg {
+  transform: rotate(120deg);
+}
+.arrow {
+  transform: translateX(-6px);
+  transition: transform 0.3s ease;
+}
+.signin-btn:hover .arrow {
+  transform: translateX(2px);
+}
+
+/* --- User Dropdown --- */
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+}
+.user-dropdown-toggle {
+  margin-bottom: 0;
+}
+.user-menu {
+  position: absolute;
+  top: calc(100% - 10px); /* flush with the bottom edge of the button */
+  left: 0;
+  min-width: 80px;
+  background: var(--t41-background-color);
+  border: 1px solid #dadce0;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 6px var(--t41-shadow-color);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+  z-index: 999;
+}
+.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
+.user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
+.user-menu:hover,
+.dropdown-wrapper:hover .user-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+.user-dropdown:not(hover) .user-menu {
+  transition-delay: 0.2s;
+}
+.user-menu button.btn-light {
+  margin-top: 8px;
+}
+.user-menu .btn-light {
+  width: 100%;
+  margin: 0;
+  justify-content: flex-start;
+}
+.user-menu .btn-light:hover:not(.user-dropdown-toggle) {
+  background-color: var(--t41-background-color);
+  transform: none;
+  box-shadow: none;
+}
+
+div.container-fluid > div.jh-card {
+  margin-bottom: 60px;
+}
