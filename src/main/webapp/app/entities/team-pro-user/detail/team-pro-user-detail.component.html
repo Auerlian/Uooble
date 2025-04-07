@@ -8,8 +8,29 @@
           <jhi-alert-error></jhi-alert-error>
           <jhi-alert></jhi-alert>
 
-          <div class="row align-items-start">
-            <!-- 文本信息列 -->
+          <div class="row align-items-center">
+            <!-- 头像列：靠左 -->
+            <div class="col-md-4 text-center">
+              @if (teamProUserRef.avatar) {
+                <img
+                  [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
+                  class="img-fluid rounded-circle border"
+                  alt="User Avatar"
+                  style="max-height: 200px"
+                />
+                <small class="text-muted d-block mt-2">
+                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
+                </small>
+              } @else {
+                <div class="d-flex flex-column align-items-center">
+                  <span class="text-muted mb-2">No avatar yet!</span>
+                  <input type="file" (change)="onAvatarSelected($event)" accept="image/*" id="avatar-upload" hidden />
+                  <label for="avatar-upload" class="btn btn-outline-primary btn-sm"> Upload Avatar </label>
+                </div>
+              }
+            </div>
+
+            <!-- 文本信息列：靠右 -->
             <div class="col-md-8">
               <dl class="row">
                 <dt class="col-sm-4">Username</dt>
@@ -23,25 +44,6 @@
 
                 <dd class="col-sm-4">You are the {{ teamProUserRef.userID }}th user!</dd>
               </dl>
-            </div>
-
-            <!-- 头像图片列 -->
-            <div class="col-md-4 text-center">
-              @if (teamProUserRef.avatar) {
-                <a (click)="openFile(teamProUserRef.avatar, teamProUserRef.avatarContentType)">
-                  <img
-                    [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
-                    class="img-fluid rounded"
-                    alt="User Avatar"
-                    style="max-height: 250px"
-                  />
-                </a>
-                <small class="text-muted d-block mt-2">
-                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
-                </small>
-              } @else {
-                <span class="text-muted">Upload your Avatar!!!.</span>
-              }
             </div>
           </div>
 
