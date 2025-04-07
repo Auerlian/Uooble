@@ -11,23 +11,25 @@
           <div class="row align-items-center">
             <!-- 头像列：靠左 -->
             <div class="col-md-4 text-center">
-              @if (teamProUserRef.avatar) {
+              <div class="avatar-section text-center">
                 <img
-                  [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
-                  class="img-fluid rounded-circle border"
+                  [src]="
+                    teamProUserRef.avatar
+                      ? 'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar
+                      : 'content/images/default_avatar.png'
+                  "
+                  class="img-fluid rounded"
                   alt="User Avatar"
-                  style="max-height: 200px"
+                  style="max-height: 250px"
                 />
-                <small class="text-muted d-block mt-2">
-                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
-                </small>
-              } @else {
-                <div class="d-flex flex-column align-items-center">
-                  <span class="text-muted mb-2">No avatar yet!</span>
-                  <input type="file" (change)="onAvatarSelected($event)" accept="image/*" id="avatar-upload" hidden />
-                  <label for="avatar-upload" class="btn btn-outline-primary btn-sm"> Upload Avatar </label>
+                <!-- 上传按钮始终显示，不管有没有头像 -->
+                <div class="mt-2">
+                  <label class="btn btn-outline-primary btn-sm">
+                    Upload Avatar
+                    <input type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
+                  </label>
                 </div>
-              }
+              </div>
             </div>
 
             <!-- 文本信息列：靠右 -->
