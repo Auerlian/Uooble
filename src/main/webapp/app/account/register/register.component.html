@@ -5,7 +5,12 @@
       <h1 class="register-heading">Register<span class="cursor">_</span></h1>
 
       @if (success()) {
-        <div class="alert alert-success">🎉 Registration Successful!</div>
+        <div class="alert alert-success text-center">
+          <strong>🎉 Registration successful!</strong>
+          <div class="mt-2">
+            <a routerLink="/login" class="btn btn-primary btn-lg">Go to Login</a>
+          </div>
+        </div>
       }
 
       @if (error()) {
