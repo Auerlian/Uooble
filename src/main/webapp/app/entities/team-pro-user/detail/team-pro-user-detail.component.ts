@@ -50,4 +50,31 @@ export class TeamProUserDetailComponent {
   goToSociety(societyId: number): void {
     this.router.navigate(['/society', societyId, 'view']);
   }
+
+  onAvatarSelected(event: Event): void {
+    const inputa = event.target as HTMLInputElement;
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+    if (inputa.files?.[0] && this.teamProUser()) {
+      const file = inputa.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64Data = (reader.result as string).split(',')[1];
+        const user = this.teamProUser()!;
+        user.avatar = base64Data;
+        user.avatarContentType = file.type;
+        this.saveAvatarToServer(user);
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+  saveAvatarToServer(user: ITeamProUser): void {
+    this.http.put<ITeamProUser>(`/api/team-pro-users/${user.id}`, user).subscribe({
+      next() {
+        window.alert('头像更新成功');
+      },
+      error(err) {
+        console.error('头像更新失败', err);
+      },
+    });
+  }
 }

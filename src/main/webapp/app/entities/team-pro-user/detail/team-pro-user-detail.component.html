@@ -8,8 +8,29 @@
           <jhi-alert-error></jhi-alert-error>
           <jhi-alert></jhi-alert>
 
-          <div class="row align-items-start">
-            <!-- 文本信息列 -->
+          <div class="row align-items-center">
+            <!-- 头像列：靠左 -->
+            <div class="col-md-4 text-center">
+              @if (teamProUserRef.avatar) {
+                <img
+                  [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
+                  class="img-fluid rounded-circle border"
+                  alt="User Avatar"
+                  style="max-height: 200px"
+                />
+                <small class="text-muted d-block mt-2">
+                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
+                </small>
+              } @else {
+                <div class="d-flex flex-column align-items-center">
+                  <span class="text-muted mb-2">No avatar yet!</span>
+                  <input type="file" (change)="onAvatarSelected($event)" accept="image/*" id="avatar-upload" hidden />
+                  <label for="avatar-upload" class="btn btn-outline-primary btn-sm"> Upload Avatar </label>
+                </div>
+              }
+            </div>
+
+            <!-- 文本信息列：靠右 -->
             <div class="col-md-8">
               <dl class="row">
                 <dt class="col-sm-4">Username</dt>
@@ -23,25 +44,6 @@
 
                 <dd class="col-sm-4">You are the {{ teamProUserRef.userID }}th user!</dd>
               </dl>
-            </div>
-
-            <!-- 头像图片列 -->
-            <div class="col-md-4 text-center">
-              @if (teamProUserRef.avatar) {
-                <a (click)="openFile(teamProUserRef.avatar, teamProUserRef.avatarContentType)">
-                  <img
-                    [src]="'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar"
-                    class="img-fluid rounded"
-                    alt="User Avatar"
-                    style="max-height: 250px"
-                  />
-                </a>
-                <small class="text-muted d-block mt-2">
-                  {{ teamProUserRef.avatarContentType }}, {{ byteSize(teamProUserRef.avatar) }}
-                </small>
-              } @else {
-                <span class="text-muted">Upload your Avatar!!!.</span>
-              }
             </div>
           </div>
 
@@ -68,69 +70,12 @@
           </div>
 
           <div *ngIf="!favoriteSocieties || favoriteSocieties.length === 0">
-            <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-primary">
+            <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-outline-primary">
               Try to find an interesting Society
             </a>
           </div>
-
-          <!-- <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Joined Societies</h2>
-          <div class="row align-items-start" *ngIf="teamProUserRef.favoriteds && teamProUserRef.favoriteds.length > 0">
-            <div
-              *ngFor="let society of teamProUserRef.favoriteds"
-              class="society-card"
-              (click)="goToSociety(society.id)"
-              title="Click to view society"
-            >
-              <img
-                *ngIf="society.logo && society.logoContentType"
-                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
-                alt="Society Logo"
-                class="society-logo"
-              />
-              <div class="society-info">
-                <h4>{{ society.title }}</h4>
-                <p>{{ society.tagline }}</p>
-              </div>
-            </div>
-          </div>
-          <div *ngIf="!teamProUserRef.favoriteds || teamProUserRef.favoriteds.length === 0">
-            <a [routerLink]="['/society']" class="btn btn-primary">Want to be a member?</a>
-          </div> -->
-
-          <!-- 按钮组 -->
-          <!-- <div class="d-flex justify-content-between mt-4">
-            <button type="button" (click)="previousState()" class="btn btn-secondary" data-cy="entityDetailsBackButton">
-              <fa-icon icon="arrow-left"></fa-icon>&nbsp;Back
-            </button> -->
-
-          <!-- <button type="button" [routerLink]="['/team-pro-user', teamProUserRef.id, 'edit']" class="btn btn-primary">
-              <fa-icon icon="pencil-alt"></fa-icon>&nbsp;Edit
-            </button> -->
-          <!-- </div> -->
         </div>
       </div>
     }
   </div>
 </div>
-
-<!-- <dt><span>Preferences</span></dt>
-          <dd>
-            @if (teamProUser()!.preferences) {
-              <div>
-                <a [routerLink]="['/user-preferences', teamProUser()!.preferences?.id, 'view']">{{ teamProUserRef.preferences?.id }}</a>
-              </div>
-            }
-          </dd>
-          <dt><span>Sysuser</span></dt>
-          <dd>
-            <span>{{ teamProUserRef.sysuser?.id }}</span>
-          </dd>
-          <dt><span>Favorited</span></dt>
-          <dd>
-            @for (favorited of teamProUserRef.favoriteds; track $index; let last = $last) {
-              <span>
-                <a [routerLink]="['/society', favorited.id, 'view']">{{ favorited?.id }}</a
-                >{{ last ? '' : ', ' }}
-              </span>
-            }
-          </dd> -->

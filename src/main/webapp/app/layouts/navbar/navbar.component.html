@@ -94,7 +94,10 @@
         <div class="dropdown-wrapper">
           <div class="user-menu">
             <button
+              *ngIf="userId !== null && userId !== -1 && userId !== -2"
               class="btn-light"
+              aria-label="Profile"
+              [ngClass]="{ active: isActivePage(['/profile']) }"
               [routerLink]="'/team-pro-user/' + userId + '/view'"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"

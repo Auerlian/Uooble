@@ -1,0 +1,131 @@
+.login-page-white {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.login-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1000px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.login-box-white {
+  background-color: #ffffff; // ✅ 白色卡片
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 5px;
+    height: calc(100% - 2rem);
+    background: linear-gradient(to bottom, #58a6ff, #8b5cf6);
+    border-radius: 0 4px 4px 0;
+  }
+}
+
+.login-heading-white {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+  font-weight: 600;
+
+  .cursor {
+    animation: blink 1s steps(2, start) infinite;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-input {
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+
+  &:focus {
+    border-color: #58a6ff;
+    outline: none;
+  }
+}
+
+.login-button {
+  background: linear-gradient(to right, #58a6ff, #8b5cf6);
+  color: #ffffff;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 145, 255, 0.3);
+  }
+}
+
+.login-links {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #6c757d;
+
+  a {
+    color: #007bff;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .divider {
+    margin: 0 0.5rem;
+  }
+}
+
+.login-image-container {
+  text-align: center;
+
+  .login-logo {
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    transition: transform 3s ease-in-out;
+    animation: floatUpDown 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+  }
+}
+
+@keyframes floatUpDown {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
