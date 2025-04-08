@@ -192,6 +192,15 @@ public class SocietyMembershipResource {
             .build();
     }
 
+    @GetMapping("/status/{societyId}")
+    public ResponseEntity<Map<String, Object>> getCurrentUserMembershipStatus(@PathVariable Long societyId) {
+        Optional<SocietyMembership> membership = societyMembershipService.getCurrentUserMembership(societyId);
+        Map<String, Object> response = new HashMap<>();
+        response.put("membership", membership.map(SocietyMembership::getMembership).orElse(false));
+        membership.ifPresent(m -> response.put("joiningTime", m.getJoiningTime()));
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping("/toggle")
     public ResponseEntity<Map<String, Object>> toggleMembership(@RequestBody MembershipRequestDTO request) {
         SocietyMembership updated = societyMembershipService.toggleMembershipForCurrentUser(request.getSocietyId());
