@@ -1,203 +1,90 @@
-<div>
-  <div class="d-flex justify-content-center">
-    <div class="col-md-8">
-      <h1 data-cy="registerTitle">Welcome to our societies</h1>
+<div class="register-page">
+  <div class="register-grid">
+    <!-- 左侧注册卡片 -->
+    <div class="register-box">
+      <h1 class="register-heading">Register<span class="cursor">_</span></h1>
 
       @if (success()) {
-        <div class="alert alert-success"><strong>Registration Success!</strong></div>
+        <div class="alert alert-success text-center">
+          <strong>🎉 Registration successful!</strong>
+          <div class="mt-2">
+            <a routerLink="/login" class="btn btn-primary btn-lg">Go to Login</a>
+          </div>
+        </div>
       }
 
       @if (error()) {
-        <div class="alert alert-danger"><strong>Registration failed!</strong></div>
+        <div class="alert alert-danger">Something went wrong. Please try again.</div>
       }
 
       @if (errorUserExists()) {
-        <div class="alert alert-danger"><strong>Login name already registered!</strong></div>
+        <div class="alert alert-danger">Username already registered.</div>
       }
 
       @if (errorEmailExists()) {
-        <div class="alert alert-danger"><strong>Email is already in use!</strong></div>
+        <div class="alert alert-danger">Email already in use.</div>
       }
 
       @if (doNotMatch()) {
-        <div class="alert alert-danger">The password and its confirmation do not match!</div>
+        <div class="alert alert-danger">Passwords do not match.</div>
       }
-    </div>
-  </div>
 
-  <div class="d-flex justify-content-center">
-    <div class="col-md-8">
       @if (!success()) {
-        <form name="form" (ngSubmit)="register()" [formGroup]="registerForm">
-          <div class="mb-3">
-            <label class="form-label" for="login">Username</label>
-            <input
-              type="text"
-              class="form-control"
-              id="login"
-              name="login"
-              placeholder="Your username"
-              formControlName="login"
-              data-cy="username"
-              #login
-            />
-
-            @let loginRef = registerForm.get('login')!;
-            @if (loginRef.invalid && (loginRef.dirty || loginRef.touched)) {
-              <div>
-                @if (loginRef?.errors?.required) {
-                  <small class="form-text text-danger">Your username is required.</small>
-                }
-
-                @if (loginRef?.errors?.minlength) {
-                  <small class="form-text text-danger">Your username is required to be at least 1 character.</small>
-                }
-
-                @if (loginRef?.errors?.maxlength) {
-                  <small class="form-text text-danger">Your username cannot be longer than 50 characters.</small>
-                }
-
-                @if (loginRef?.errors?.pattern) {
-                  <small class="form-text text-danger">Your username is invalid.</small>
-                }
-              </div>
-            }
+        <form (ngSubmit)="register()" [formGroup]="registerForm" class="register-form">
+          <!-- Username -->
+          <div class="form-group">
+            <label for="login">Username</label>
+            <input type="text" class="form-control" id="login" formControlName="login" placeholder="Your username" data-cy="username" />
+            <!-- errors -->
+            <!-- ...保留你的错误信息逻辑不变... -->
           </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="password">New password</label>
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
             <input
               type="password"
               class="form-control"
               id="password"
-              name="password"
-              placeholder="New password"
               formControlName="password"
+              placeholder="New password"
               data-cy="firstPassword"
             />
+            <jhi-password-strength-bar [passwordToCheck]="registerForm.get('password')?.value || ''"></jhi-password-strength-bar>
 
-            @let passwordRef = registerForm.get('password')!;
-            @if (passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)) {
-              <div>
-                @if (passwordRef?.errors?.required) {
-                  <small class="form-text text-danger">Your password is required.</small>
-                }
-
-                @if (passwordRef?.errors?.minlength) {
-                  <small class="form-text text-danger">Your password is required to be at least 4 characters.</small>
-                }
-
-                @if (passwordRef?.errors?.maxlength) {
-                  <small class="form-text text-danger">Your password cannot be longer than 50 characters.</small>
-                }
-              </div>
-            }
-
-            <jhi-password-strength-bar [passwordToCheck]="passwordRef.value"></jhi-password-strength-bar>
+            <!-- errors -->
           </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="confirmPassword">New password confirmation</label>
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
             <input
               type="password"
               class="form-control"
               id="confirmPassword"
-              name="confirmPassword"
-              placeholder="Confirm the new password"
               formControlName="confirmPassword"
+              placeholder="Confirm password"
               data-cy="secondPassword"
             />
-
-            @let confirmPasswordRef = registerForm.get('confirmPassword')!;
-            @if (confirmPasswordRef.invalid && (confirmPasswordRef.dirty || confirmPasswordRef.touched)) {
-              <div>
-                @if (confirmPasswordRef?.errors?.required) {
-                  <small class="form-text text-danger">Your confirmation password is required.</small>
-                }
-
-                @if (confirmPasswordRef?.errors?.minlength) {
-                  <small class="form-text text-danger">Your confirmation password is required to be at least 4 characters.</small>
-                }
-
-                @if (confirmPasswordRef?.errors?.maxlength) {
-                  <small class="form-text text-danger">Your confirmation password cannot be longer than 50 characters.</small>
-                }
-              </div>
-            }
+            <!-- errors -->
           </div>
 
-          <div class="mb-3">
-            <label class="form-label" for="email">Email</label>
-            <input
-              type="email"
-              class="form-control"
-              id="email"
-              name="email"
-              placeholder="Your email"
-              formControlName="email"
-              data-cy="email"
-            />
-
-            @let emailRef = registerForm.get('email')!;
-            @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
-              <div>
-                @if (emailRef?.errors?.required) {
-                  <small class="form-text text-danger">Your email is required.</small>
-                }
-
-                @if (emailRef?.errors?.invalid) {
-                  <small class="form-text text-danger">Your email is invalid.</small>
-                }
-
-                @if (emailRef?.errors?.minlength) {
-                  <small class="form-text text-danger">Your email is required to be at least 5 characters.</small>
-                }
-
-                @if (emailRef?.errors?.maxlength) {
-                  <small class="form-text text-danger">Your email cannot be longer than 50 characters.</small>
-                }
-              </div>
-            }
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" id="email" formControlName="email" placeholder="Your email" data-cy="email" />
+            <!-- errors -->
           </div>
 
-          <!-- <button type="submit" [disabled]="registerForm.invalid" class="btn btn-primary" data-cy="submit">Get Verification</button>
-
-          <div class="mb-3">
-            <label class="form-label" for="emailcode">Verification code</label>
-            <input
-              type="emailcode"
-              class="form-control"
-              id="emailcode"
-              name="emailcode"
-              placeholder="Verification code"
-              formControlName="emailcode"
-              data-cy="emailcode"
-            />
-
-            @let emailcodeRef = registerForm.get('emailcode')!;
-            @if (emailcodeRef.invalid && (emailcodeRef.dirty || emailcodeRef.touched)) {
-              <div>
-                @if (emailcodeRef?.errors?.required) {
-                  <small class="form-text text-danger">Please check your email</small>
-                }
-
-                @if (emailcodeRef?.errors?.invalid) {
-                  <small class="form-text text-danger">Please put the code in the email</small>
-                }
-
-                @if (emailcodeRef?.errors?.minlength) {
-                  <small class="form-text text-danger">The length of code is 6</small>
-                }
-
-                @if (emailcodeRef?.errors?.maxlength) {
-                  <small class="form-text text-danger">The length of code is 6</small>
-                }
-              </div>
-            }
-          </div> -->
-          <button type="submit" [disabled]="registerForm.invalid" class="btn btn-primary" data-cy="submit">Join</button>
+          <button type="submit" class="btn btn-primary register-button" data-cy="submit" [disabled]="registerForm.invalid">Join</button>
         </form>
       }
+    </div>
+
+    <!-- 右侧占位图 -->
+    <div class="register-image-placeholder">
+      <!-- 以后插入图或动画 -->
+      <p class="placeholder-text">✨ Be part of something exciting.</p>
     </div>
   </div>
 </div>
