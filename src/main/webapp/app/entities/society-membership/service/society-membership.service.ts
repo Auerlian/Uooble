@@ -103,6 +103,16 @@ export class SocietyMembershipService {
     return societyMembershipCollection;
   }
 
+  // 获取当前社团 membership 状态
+  getMembershipStatus(societyId: number): Observable<{ membership: boolean; joiningTime?: string }> {
+    return this.http.get<{ membership: boolean; joiningTime?: string }>(`${this.resourceUrl}/status/${societyId}`);
+  }
+
+  // 切换 membership 状态（加入或退出
+  toggleMembership(societyId: number): Observable<{ membership: boolean; joiningTime?: string }> {
+    return this.http.post<{ membership: boolean; joiningTime?: string }>(`${this.resourceUrl}/toggle`, { societyId });
+  }
+
   protected convertDateFromClient<T extends ISocietyMembership | NewSocietyMembership | PartialUpdateSocietyMembership>(
     societyMembership: T,
   ): RestOf<T> {

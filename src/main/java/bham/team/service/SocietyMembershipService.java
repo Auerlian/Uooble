@@ -1,0 +1,66 @@
+package bham.team.service;
+
+import bham.team.domain.Society;
+import bham.team.domain.SocietyMembership;
+import bham.team.domain.TeamProUser;
+import bham.team.domain.enumeration.UserSocietyAuthorityType;
+import bham.team.repository.SocietyMembershipRepository;
+import bham.team.repository.SocietyRepository;
+import bham.team.repository.TeamProUserRepository;
+import bham.team.security.SecurityUtils;
+import java.time.Instant;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class SocietyMembershipService {
+
+    private final SocietyMembershipRepository societyMembershipRepository;
+    private final TeamProUserRepository teamProUserRepository;
+    private final SocietyRepository societyRepository;
+
+    public SocietyMembershipService(
+        SocietyMembershipRepository societyMembershipRepository,
+        TeamProUserRepository teamProUserRepository,
+        SocietyRepository societyRepository
+    ) {
+        this.societyMembershipRepository = societyMembershipRepository;
+        this.teamProUserRepository = teamProUserRepository;
+        this.societyRepository = societyRepository;
+    }
+
+    private TeamProUser getCurrentUser() {
+        String login = SecurityUtils.getCurrentUserLogin().orElseThrow();
+        return teamProUserRepository.findByUsername(login).orElseThrow();
+    }
+
+    public Optional<SocietyMembership> getCurrentUserMembership(Long societyId) {
+        TeamProUser currentUser = getCurrentUser();
+        return societyMembershipRepository.findByUserIdAndSocietyId(currentUser.getId(), societyId);
+    }
+
+    public SocietyMembership toggleMembershipForCurrentUser(Long societyId) {
+        TeamProUser currentUser = getCurrentUser();
+        Society society = societyRepository.findById(societyId).orElseThrow();
+
+        Optional<SocietyMembership> existing = societyMembershipRepository.findByUserIdAndSocietyId(currentUser.getId(), societyId);
+
+        SocietyMembership membership;
+        if (existing.isPresent()) {
+            membership = existing.get();
+            membership.setMembership(!membership.getMembership());
+        } else {
+            membership = new SocietyMembership();
+            membership.setUser(currentUser);
+            membership.setSociety(society);
+            membership.setJoiningTime(Instant.now());
+            membership.setMembership(true);
+            membership.setSocietyrank(UserSocietyAuthorityType.NORMAL);
+        }
+
+        return societyMembershipRepository.save(membership);
+    }
+}

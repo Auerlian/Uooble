@@ -44,6 +44,8 @@ export class SocietyDetailComponent {
   pageId?: number;
   isFavorite = false;
   userId = -1;
+  isMember = false;
+  membershipStartTime: string | null = null;
 
   protected dataUtils = inject(DataUtils);
 
@@ -59,6 +61,17 @@ export class SocietyDetailComponent {
           if (detailPage) {
             this.pageId = detailPage.id;
           }
+        });
+        this.http.get<{ membership: boolean; joiningTime?: string }>(`/api/society-memberships/status/${soc.id}`).subscribe({
+          next: res => {
+            this.isMember = res.membership;
+            this.membershipStartTime = res.joiningTime ?? null;
+          },
+          error: err => {
+            console.warn('获取membership状态失败', err);
+            this.isMember = false;
+            this.membershipStartTime = null;
+          },
         });
         // 获取用户ID并获取收藏状态
         this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
@@ -157,5 +170,18 @@ export class SocietyDetailComponent {
         error: err => console.error('取消收藏失败', err),
       });
     }
+  }
+
+  toggleMembership(): void {
+    const society = this.society();
+    if (!society?.id) return;
+
+    this.http.post<{ membership: boolean; joiningTime?: string }>(`/api/society-memberships/toggle`, { societyId: society.id }).subscribe({
+      next: res => {
+        this.isMember = res.membership;
+        this.membershipStartTime = res.joiningTime ?? null;
+      },
+      error: err => console.error('membership failed', err),
+    });
   }
 }

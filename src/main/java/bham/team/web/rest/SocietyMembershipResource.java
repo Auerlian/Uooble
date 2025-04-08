@@ -2,12 +2,15 @@ package bham.team.web.rest;
 
 import bham.team.domain.SocietyMembership;
 import bham.team.repository.SocietyMembershipRepository;
+import bham.team.service.dto.MembershipRequestDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import org.slf4j.Logger;
@@ -36,8 +39,14 @@ public class SocietyMembershipResource {
 
     private final SocietyMembershipRepository societyMembershipRepository;
 
-    public SocietyMembershipResource(SocietyMembershipRepository societyMembershipRepository) {
+    private final bham.team.service.SocietyMembershipService societyMembershipService;
+
+    public SocietyMembershipResource(
+        SocietyMembershipRepository societyMembershipRepository,
+        bham.team.service.SocietyMembershipService societyMembershipService
+    ) {
         this.societyMembershipRepository = societyMembershipRepository;
+        this.societyMembershipService = societyMembershipService;
     }
 
     /**
@@ -181,5 +190,14 @@ public class SocietyMembershipResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @PostMapping("/toggle")
+    public ResponseEntity<Map<String, Object>> toggleMembership(@RequestBody MembershipRequestDTO request) {
+        SocietyMembership updated = societyMembershipService.toggleMembershipForCurrentUser(request.getSocietyId());
+        Map<String, Object> response = new HashMap<>();
+        response.put("membership", updated.getMembership());
+        response.put("joiningTime", updated.getJoiningTime());
+        return ResponseEntity.ok(response);
     }
 }

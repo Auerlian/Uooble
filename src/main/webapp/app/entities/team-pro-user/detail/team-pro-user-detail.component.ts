@@ -53,7 +53,7 @@ export class TeamProUserDetailComponent {
 
   onAvatarSelected(event: Event): void {
     const inputa = event.target as HTMLInputElement;
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+
     if (inputa.files?.[0] && this.teamProUser()) {
       const file = inputa.files[0];
       const reader = new FileReader();
