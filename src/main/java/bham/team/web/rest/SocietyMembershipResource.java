@@ -193,11 +193,17 @@ public class SocietyMembershipResource {
     }
 
     @GetMapping("/status/{societyId}")
-    public ResponseEntity<Map<String, Object>> getCurrentUserMembershipStatus(@PathVariable Long societyId) {
-        Optional<SocietyMembership> membership = societyMembershipService.getCurrentUserMembership(societyId);
+    public ResponseEntity<Map<String, Object>> getMembershipStatus(@PathVariable Long societyId) {
+        Optional<SocietyMembership> optional = societyMembershipService.getMembershipForCurrentUser(societyId);
         Map<String, Object> response = new HashMap<>();
-        response.put("membership", membership.map(SocietyMembership::getMembership).orElse(false));
-        membership.ifPresent(m -> response.put("joiningTime", m.getJoiningTime()));
+        if (optional.isPresent()) {
+            SocietyMembership membership = optional.get();
+            response.put("id", membership.getId()); // ✅ 加上这行
+            response.put("membership", membership.getMembership());
+            response.put("joiningTime", membership.getJoiningTime());
+        } else {
+            response.put("membership", false);
+        }
         return ResponseEntity.ok(response);
     }
 

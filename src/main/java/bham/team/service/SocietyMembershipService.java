@@ -42,6 +42,12 @@ public class SocietyMembershipService {
         return societyMembershipRepository.findByUserIdAndSocietyId(currentUser.getId(), societyId);
     }
 
+    public Optional<SocietyMembership> getMembershipForCurrentUser(Long societyId) {
+        String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() -> new IllegalStateException("Current user not logged in"));
+        Long userId = teamProUserRepository.findByUsername(login).orElseThrow(() -> new IllegalStateException("User not found")).getId();
+        return societyMembershipRepository.findByUser_IdAndSociety_Id(userId, societyId);
+    }
+
     public SocietyMembership toggleMembershipForCurrentUser(Long societyId) {
         TeamProUser currentUser = getCurrentUser();
         Society society = societyRepository.findById(societyId).orElseThrow();
