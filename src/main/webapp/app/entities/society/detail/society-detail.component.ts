@@ -17,6 +17,7 @@ import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.comp
 import { PageService } from 'app/entities/page/service/page.service';
 
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   standalone: true,
@@ -46,10 +47,12 @@ export class SocietyDetailComponent {
   userId = -1;
   isMember = false;
   membershipStartTime: string | null = null;
+  membershipId: number | null = null;
 
   protected dataUtils = inject(DataUtils);
 
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router); // 注入 router
 
   constructor(protected pageService: PageService) {
     // 👇 react to input signal updates
@@ -175,13 +178,23 @@ export class SocietyDetailComponent {
   toggleMembership(): void {
     const society = this.society();
     if (!society?.id) return;
-    this.http.post<{ membership: boolean; joiningTime?: string }>(`/api/society-memberships/toggle`, { societyId: society.id }).subscribe({
-      next: res => {
-        this.isMember = res.membership;
-        // 👇 加入成功后，你可以选择立即跳转页面
-        // this.router.navigate(['/my-memberships']);
-      },
-      error: err => console.error('Failed to join society', err),
-    });
+    this.http
+      .post<{ id: number; membership: boolean; joiningTime?: string }>(`/api/society-memberships/toggle`, {
+        societyId: society.id,
+      })
+      .subscribe({
+        next: res => {
+          this.isMember = res.membership;
+          this.membershipStartTime = res.joiningTime ?? null;
+          this.membershipId = res.id; // 👈 保存返回的 ID
+        },
+        error: err => console.error('Failed to join society', err),
+      });
+  }
+
+  goToMembership(): void {
+    if (this.membershipId !== null) {
+      this.router.navigate(['/society-membership', this.membershipId, 'view']);
+    }
   }
 }

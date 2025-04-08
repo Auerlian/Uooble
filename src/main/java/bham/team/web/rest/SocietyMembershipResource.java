@@ -205,6 +205,7 @@ public class SocietyMembershipResource {
     public ResponseEntity<Map<String, Object>> toggleMembership(@RequestBody MembershipRequestDTO request) {
         SocietyMembership updated = societyMembershipService.toggleMembershipForCurrentUser(request.getSocietyId());
         Map<String, Object> response = new HashMap<>();
+        response.put("id", updated.getId());
         response.put("membership", updated.getMembership());
         response.put("joiningTime", updated.getJoiningTime());
         return ResponseEntity.ok(response);

@@ -21,7 +21,7 @@
         <!-- Not a member: show Join button -->
         <button class="membership-btn" *ngIf="!isMember" (click)="toggleMembership()">Join Society</button>
         <!-- Is a member: show View Memberships button -->
-        <a *ngIf="isMember" [routerLink]="['/society-membership']" class="membership-btn"> View Your Memberships </a>
+        <button *ngIf="isMember && membershipId" class="membership-btn" (click)="goToMembership()">View My Membership</button>
         <!-- Favorite toggle -->
         <button class="membership-btn" (click)="toggleFavorite()">
           {{ isFavorite ? 'Remove from Favorites' : 'Add to Favorites' }}
