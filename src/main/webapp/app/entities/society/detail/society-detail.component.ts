@@ -175,13 +175,13 @@ export class SocietyDetailComponent {
   toggleMembership(): void {
     const society = this.society();
     if (!society?.id) return;
-
     this.http.post<{ membership: boolean; joiningTime?: string }>(`/api/society-memberships/toggle`, { societyId: society.id }).subscribe({
       next: res => {
         this.isMember = res.membership;
-        this.membershipStartTime = res.joiningTime ?? null;
+        // 👇 加入成功后，你可以选择立即跳转页面
+        // this.router.navigate(['/my-memberships']);
       },
-      error: err => console.error('membership failed', err),
+      error: err => console.error('Failed to join society', err),
     });
   }
 }
