@@ -65,10 +65,11 @@ export class SocietyDetailComponent {
             this.pageId = detailPage.id;
           }
         });
-        this.http.get<{ membership: boolean; joiningTime?: string }>(`/api/society-memberships/status/${soc.id}`).subscribe({
+        this.http.get<{ id?: number; membership: boolean; joiningTime?: string }>(`/api/society-memberships/status/${soc.id}`).subscribe({
           next: res => {
             this.isMember = res.membership;
             this.membershipStartTime = res.joiningTime ?? null;
+            this.membershipId = res.id ?? null; // ✅ 这行加上就能保存 ID 了
           },
           error: err => {
             console.warn('获取membership状态失败', err);
