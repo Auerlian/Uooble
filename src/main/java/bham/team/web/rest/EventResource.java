@@ -2,6 +2,7 @@ package bham.team.web.rest;
 
 import bham.team.domain.Event;
 import bham.team.repository.EventRepository;
+import bham.team.service.EventService;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -36,8 +37,11 @@ public class EventResource {
 
     private final EventRepository eventRepository;
 
-    public EventResource(EventRepository eventRepository) {
+    private final EventService eventService;
+
+    public EventResource(EventRepository eventRepository, EventService eventService) {
         this.eventRepository = eventRepository;
+        this.eventService = eventService;
     }
 
     /**
@@ -175,8 +179,8 @@ public class EventResource {
      */
     @GetMapping("/{id}")
     public ResponseEntity<Event> getEvent(@PathVariable("id") Long id) {
-        LOG.debug("REST request to get Event : {}", id);
-        Optional<Event> event = eventRepository.findById(id);
+        LOG.debug("REST request to get Event with Society: {}", id);
+        Optional<Event> event = eventService.findOneWithSociety(id);
         return ResponseUtil.wrapOrNotFound(event);
     }
 
