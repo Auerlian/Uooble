@@ -26,4 +26,22 @@ export class SocietyMembershipDetailComponent {
       });
     }
   }
+  getIcon(platform: string): string {
+    switch (platform.toUpperCase()) {
+      case 'DISCORD':
+        return 'assets/icons/discord.png';
+      case 'INSTAGRAM':
+        return 'assets/icons/instagram.png';
+      case 'FACEBOOK':
+        return 'assets/icons/facebook.png';
+      case 'TWITTER':
+        return 'assets/icons/twitter.png';
+      case 'WHATSAPP':
+        return 'assets/icons/whatsapp.png';
+      case 'YOUTUBE':
+        return 'assets/icons/youtube.png';
+      default:
+        return 'assets/icons/other.png';
+    }
+  }
 }

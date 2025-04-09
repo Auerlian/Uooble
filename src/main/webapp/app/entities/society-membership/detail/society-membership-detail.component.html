@@ -1,25 +1,45 @@
-<div class="d-flex justify-content-center my-4" *ngIf="membership as mem">
-  <div class="col-md-8">
-    <div class="card shadow">
-      <div class="card-body">
-        <h1 class="card-title text-center mb-4">Society Membership</h1>
-
-        <div class="society-card">
-          <img
-            *ngIf="mem.society?.logo && mem.society?.logoContentType"
-            [src]="'data:' + mem.society?.logoContentType + ';base64,' + mem.society?.logo"
-            alt="Society Logo"
-            class="society-logo"
-          />
-          <div class="society-info">
-            <h4>{{ mem.society?.title }}</h4>
-            <p>{{ mem.society?.tagline }}</p>
-            <p>Joined on: {{ mem.joiningTime | formatMediumDatetime }}</p>
-            <p>Status: {{ mem.membership ? 'Active' : 'Inactive' }}</p>
-            <p>Rank: {{ mem.societyrank }}</p>
-          </div>
-        </div>
-      </div>
+<div class="membership-page" *ngIf="membership">
+  <!-- Header Section -->
+  <header class="membership-header">
+    <div class="header-left">
+      <img
+        *ngIf="membership.society?.logo"
+        [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
+        alt="Society Logo"
+        class="society-logo"
+      />
     </div>
-  </div>
+    <div class="header-center">
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a> &gt; <a routerLink="/society">Societies</a> &gt;
+        <a [routerLink]="['/society', membership.society?.id, 'view']">{{ membership.society?.title }}</a> &gt;
+        <span>My Membership</span>
+      </nav>
+    </div>
+    <div class="header-right">
+      <span class="badge bg-success" *ngIf="membership.membership">Active</span>
+    </div>
+  </header>
+
+  <!-- Main Info Section -->
+  <section class="membership-info">
+    <div class="info-left">
+      <h1>{{ membership.society?.title }}</h1>
+      <h2>{{ membership.society?.tagline }}</h2>
+      <p>{{ membership.society?.description }}</p>
+
+      <dl class="row mt-4">
+        <dt class="col-sm-4">Membership Status</dt>
+        <dd class="col-sm-8">{{ membership.membership ? 'Active' : 'Inactive' }}</dd>
+
+        <dt class="col-sm-4">Joined On</dt>
+        <dd class="col-sm-8">{{ membership.joiningTime | formatMediumDatetime }}</dd>
+
+        <dt class="col-sm-4">Your Role</dt>
+        <dd class="col-sm-8">{{ membership.societyrank }}</dd>
+      </dl>
+
+      <a class="btn btn-outline-primary mt-3" [routerLink]="['/society', membership.society?.id, 'view']"> Back to Society Page </a>
+    </div>
+  </section>
 </div>
