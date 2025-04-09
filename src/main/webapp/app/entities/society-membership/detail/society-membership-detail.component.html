@@ -1,13 +1,23 @@
 <div class="membership-page" *ngIf="membership">
   <!-- Header Section -->
   <header class="membership-header d-flex justify-content-between align-items-center p-3 bg-light shadow-sm">
-    <a class="btn btn-outline-secondary" [routerLink]="['/society', membership.society?.id, 'view']">
-      ← Back to Society
-    </a>
-    <h1 class="text-center flex-grow-1 m-0" style="font-size: 2rem">My Membership</h1>
-    <a class="btn btn-outline-info" [routerLink]="['/team-pro-user', membership.user?.id, 'view']">
-      View My Profile →
-    </a>
+    <a class="btn btn-outline-secondary" [routerLink]="['/society', membership.society?.id, 'view']"> ← Back to Society </a>
+    <div class="header-left">
+      <img
+        *ngIf="membership.society?.logo"
+        [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
+        alt="Society Logo"
+        class="society-logo"
+      />
+    </div>
+    <div class="header-center">
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a> &gt; <a routerLink="/society">Societies</a> &gt;
+        <a [routerLink]="['/society', membership.society?.id, 'view']">{{ membership.society?.title }}</a> &gt;
+        <span>My Membership</span>
+      </nav>
+    </div>
+    <a class="btn btn-outline-info" [routerLink]="['/team-pro-user', membership.user?.id, 'view']"> View My Profile → </a>
   </header>
 
   <!-- Main Content -->
@@ -49,13 +59,6 @@
           <dt class="col-sm-4">Your Role</dt>
           <dd class="col-sm-8">{{ membership.societyrank }}</dd>
         </dl>
-
-        <!-- Back Button (Duplicate for bottom) -->
-        <div class="text-end mt-4">
-          <a class="btn btn-outline-primary" [routerLink]="['/society', membership.society?.id, 'view']">
-            Back to Society Page
-          </a>
-        </div>
       </div>
     </div>
   </section>
