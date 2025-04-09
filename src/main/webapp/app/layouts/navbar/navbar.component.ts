@@ -121,8 +121,13 @@ export default class NavbarComponent implements OnInit {
     this.router.navigate(['']);
   }
 
-  navigateToUsersAccessibility(): void {
+  routeToAccessibility(accessibilityid: number): void {
+    this.router.navigate(['/accessibility', accessibilityid]);
+  }
+
+  searchAndNavigateAcessibility(): void {
     // get ID of the current signed in user
+    let matchingUser = null;
     const user = this.account() as { id: number } | null;
     if (user !== null) {
       // eslint-disable-next-line no-console
@@ -132,15 +137,13 @@ export default class NavbarComponent implements OnInit {
         next(response) {
           const teamProUsers = response.body ?? [];
           // iterate through all team pro users, printing each one individually
-          // eslint-disable-next-line no-console
-          console.log('TeamProUsers:', teamProUsers);
-          const matchingUser = teamProUsers.find(teamProUser => teamProUser.sysuser?.id.toString() === user.id.toString());
+          matchingUser = teamProUsers.find(teamProUser => teamProUser.sysuser?.id.toString() === user.id.toString());
           if (matchingUser) {
             // eslint-disable-next-line no-console
-            console.log('Matching TeamProUser:', matchingUser);
+            console.log(matchingUser);
           } else {
             // eslint-disable-next-line no-console
-            console.log('No matching TeamProUser found');
+            console.log('No matching user found');
           }
         },
         error(err) {
