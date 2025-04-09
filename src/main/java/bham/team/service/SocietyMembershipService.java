@@ -67,6 +67,13 @@ public class SocietyMembershipService {
             membership.setSocietyrank(UserSocietyAuthorityType.NORMAL);
         }
 
-        return societyMembershipRepository.save(membership);
+        membership = societyMembershipRepository.save(membership);
+
+        // 👇👇 加这一行，强制加载 society 的 logo 和 title 字段，防止 lazy fetch 导致前端获取不到
+        membership.getSociety().getLogo();
+        membership.getSociety().getLogoContentType();
+        membership.getSociety().getTitle();
+
+        return membership;
     }
 }
