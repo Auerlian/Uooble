@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
@@ -14,7 +15,9 @@ import org.springframework.stereotype.Repository;
  *
  * When extending this class, extend TeamProUserRepositoryWithBagRelationships too.
  * For more information refer to https://github.com/jhipster/generator-jhipster/issues/17990.
+ *
  */
+
 @Repository
 public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelationships, JpaRepository<TeamProUser, Long> {
     default Optional<TeamProUser> findOneWithEagerRelationships(Long id) {
@@ -30,6 +33,8 @@ public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelat
     }
 
     Optional<TeamProUser> findBySysuser(bham.team.domain.User user);
+
+    Optional<TeamProUser> findByUsername(String username);
 
     @Query(
         value = "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser",

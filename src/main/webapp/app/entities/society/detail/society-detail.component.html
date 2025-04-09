@@ -18,15 +18,13 @@
         </nav>
       </div>
       <div class="header-right">
-        <div id="no-membership" class="no-membership">
-          <button id="membership-btn" class="membership-btn">Get Membership</button>
-        </div>
-        <div id="has-membership" class="membership hidden">
-          <button id="membership-time" class="membership-btn">You've been a member for 15 weeks!</button>
-          <button id="cancel-btn" class="cancel-btn">Get Membership</button>
-        </div>
+        <!-- Not a member: show Join button -->
+        <button class="membership-btn" *ngIf="!isMember" (click)="toggleMembership()">Join Society</button>
+        <!-- Is a member: show View Memberships button -->
+        <button *ngIf="isMember && membershipId" class="membership-btn" (click)="goToMembership()">View My Membership</button>
+        <!-- Favorite toggle -->
         <button class="membership-btn" (click)="toggleFavorite()">
-          {{ isFavorite ? 'Remove from favorite' : 'Add to favorite' }}
+          {{ isFavorite ? 'Remove from Favorites' : 'Add to Favorites' }}
         </button>
       </div>
     </header>
