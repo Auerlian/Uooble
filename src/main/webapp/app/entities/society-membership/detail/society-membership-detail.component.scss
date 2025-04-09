@@ -161,3 +161,28 @@ a.member-tabs {
   background-color: var(--t41-background-color) !important;
   color: var(--t41-text-color) !important;
 }
+.membership-page {
+  .membership-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .card {
+    border-radius: 1rem;
+    transition: box-shadow 0.3s ease-in-out;
+  }
+
+  .card:hover {
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.2);
+  }
+
+  .society-logo {
+    max-width: 120px;
+    border-radius: 0.5rem;
+  }
+
+  .btn-outline-info,
+  .btn-outline-secondary {
+    white-space: nowrap;
+  }
+}
