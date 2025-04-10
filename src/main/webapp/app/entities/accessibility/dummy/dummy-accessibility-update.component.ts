@@ -50,7 +50,7 @@ export class AccessibilityUpdateComponent implements OnInit {
     this.activeTab = tab;
   }
 
-  ngOnInit(): void {
+  loadCookies(): void {
     const allowedLandingPages = Object.values(LandingPage);
     const allowedLanguages = Object.values(Language);
     const allowedFontSizes = Object.values(FontSize);
@@ -66,7 +66,13 @@ export class AccessibilityUpdateComponent implements OnInit {
       language: allowedLanguages.includes(this.getCookie('language') as Language) ? (this.getCookie('language') as Language) : 'ENGLISH',
       fontSize: allowedFontSizes.includes(this.getCookie('fontSize') as FontSize) ? (this.getCookie('fontSize') as FontSize) : 'DEFAULT',
     };
-    this.updateForm(this.accessibility);
+  }
+
+  ngOnInit(): void {
+    this.loadCookies();
+    if (this.accessibility) {
+      this.updateForm(this.accessibility);
+    }
   }
 
   previousState(): void {
@@ -130,6 +136,7 @@ export class AccessibilityUpdateComponent implements OnInit {
     this.setCookie('language', accessibility.language ?? '', 30);
     this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
     this.applyCookies();
+    this.loadCookies();
     this.onSaveFinalize();
     this.onSaveSuccess();
   }
