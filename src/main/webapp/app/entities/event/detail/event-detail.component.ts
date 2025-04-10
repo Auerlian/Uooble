@@ -1,5 +1,5 @@
 import { Component, inject, input } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
@@ -23,6 +23,8 @@ export class EventDetailComponent {
 
   protected dataUtils = inject(DataUtils);
 
+  private readonly router = inject(Router);
+
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);
   }
@@ -33,5 +35,11 @@ export class EventDetailComponent {
 
   previousState(): void {
     window.history.back();
+  }
+
+  navigateToEventSearch(filterType: 'events'): void {
+    this.router.navigate(['/search-engine'], {
+      queryParams: { filterType },
+    });
   }
 }
