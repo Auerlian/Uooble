@@ -162,6 +162,7 @@ export default class NavbarComponent implements OnInit {
       // eslint-disable-next-line no-console
       console.log('User not found');
       // guest hitting button will end up here
+      this.router.navigate(['/accessibility', 'dummy']);
     }
   }
 

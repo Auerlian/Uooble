@@ -51,12 +51,22 @@ export class AccessibilityUpdateComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.activatedRoute.data.subscribe(({ accessibility }) => {
-      this.accessibility = accessibility;
-      if (accessibility) {
-        this.updateForm(accessibility);
-      }
-    });
+    const allowedLandingPages = Object.values(LandingPage);
+    const allowedLanguages = Object.values(Language);
+    const allowedFontSizes = Object.values(FontSize);
+    // create a new accessibility object with default values
+    this.accessibility = {
+      id: -1,
+      darkMode: this.getCookie('darkMode') === 'true' ? true : false,
+      highContrast: this.getCookie('highContrast') === 'true' ? true : false,
+      reducedMotion: this.getCookie('reducedMotion') === 'true' ? true : false,
+      landingPage: allowedLandingPages.includes(this.getCookie('landingPage') as LandingPage)
+        ? (this.getCookie('landingPage') as LandingPage)
+        : null,
+      language: allowedLanguages.includes(this.getCookie('language') as Language) ? (this.getCookie('language') as Language) : null,
+      fontSize: allowedFontSizes.includes(this.getCookie('fontSize') as FontSize) ? (this.getCookie('fontSize') as FontSize) : null,
+    };
+    this.updateForm(this.accessibility);
   }
 
   previousState(): void {
@@ -110,20 +120,18 @@ export class AccessibilityUpdateComponent implements OnInit {
   }
 
   save(): void {
+    // only save values to cookies
     this.isSaving = true;
     const accessibility = this.accessibilityFormService.getAccessibility(this.editForm);
-    if (accessibility.id !== null) {
-      this.subscribeToSaveResponse(this.accessibilityService.update(accessibility));
-      this.setCookie('darkMode', accessibility.darkMode ? 'true' : 'false', 30);
-      this.setCookie('highContrast', accessibility.highContrast ? 'true' : 'false', 30);
-      this.setCookie('reducedMotion', accessibility.reducedMotion ? 'true' : 'false', 30);
-      this.setCookie('landingPage', accessibility.landingPage ?? '', 30);
-      this.setCookie('language', accessibility.language ?? '', 30);
-      this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
-      this.applyCookies();
-    } else {
-      this.subscribeToSaveResponse(this.accessibilityService.create(accessibility));
-    }
+    this.setCookie('darkMode', accessibility.darkMode ? 'true' : 'false', 30);
+    this.setCookie('highContrast', accessibility.highContrast ? 'true' : 'false', 30);
+    this.setCookie('reducedMotion', accessibility.reducedMotion ? 'true' : 'false', 30);
+    this.setCookie('landingPage', accessibility.landingPage ?? '', 30);
+    this.setCookie('language', accessibility.language ?? '', 30);
+    this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
+    this.applyCookies();
+    this.onSaveFinalize();
+    this.onSaveSuccess();
   }
 
   protected subscribeToSaveResponse(result: Observable<HttpResponse<IAccessibility>>): void {
