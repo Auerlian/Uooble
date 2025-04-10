@@ -12,7 +12,9 @@
     <!-- Event Name and Society Name -->
     <div>
       <h2 class="fw-bold m-0">{{ event()?.title }}</h2>
-      <p class="text-muted mb-0">{{ event()?.society?.title }}</p>
+      <a *ngIf="event()?.society" [routerLink]="['/society', event()?.society?.id, 'view']" class="text-muted mb-0 text-decoration-none">
+        {{ event()?.society?.title }}
+      </a>
     </div>
   </div>
 
