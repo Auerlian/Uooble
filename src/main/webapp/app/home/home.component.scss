@@ -1,3 +1,6 @@
+/* home.component.scss */
+
+/* Logo Styling */
 .uooble-logo {
   font-family: Arial, sans-serif;
   font-size: 3rem;
@@ -7,19 +10,26 @@
   margin-bottom: -8px !important;
   width: 180px;
 }
+
 p {
   color: var(--t41-text-color);
 }
+
 .uooble-logo .letter {
   display: inline-block;
 }
 
+/* Headings */
 h3 {
-  color: var(--t41-background-color);
+  /* In this case the original design used the background colour as text—
+     if that’s intentional for an inversion effect, it will adjust with theme.
+     (Otherwise, you might change it to --t41-text-color) */
+  color: var(--t41-background-color) !important;
   font-size: 1.6rem;
   margin-bottom: 0;
 }
 
+/* Letter Colouring of the Logo */
 .uooble-logo .u {
   color: var(--t41-blue);
 }
@@ -39,62 +49,70 @@ h3 {
   color: var(--t41-red);
 }
 
+/* Search Bar Container */
 .search-bar {
   max-width: 500px;
 }
 
+/* Search Input Styling */
 input.search-input {
   border-radius: 24px;
   font-size: 1rem;
-  border: 1px solid #ddd;
+  /* Replace static border colour with a theme variable (fallback to #ddd) */
+  border: 1px solid var(--t41-border-color, #ddd);
   outline: none;
   background-size: 18px 18px;
   padding: 0.6rem 1.2rem 0.6rem 3rem;
 }
 
+/* When hovered/focused, start a flicker animation using theme‐reactive values */
 input.search-input:hover,
 input.search-input:focus {
   animation: flicker2 4s infinite;
 }
 
+/* Updated Flicker Animation for the Search Input */
+/* The flicker colours now use CSS variables (with fallback values) so that you can override them
+   in your theme settings if desired. */
 @keyframes flicker2 {
   0% {
-    box-shadow: 0 0 4px #f44336;
+    box-shadow: 0 0 4px var(--flicker-1, #f44336);
   }
   10% {
-    box-shadow: 0 0 6px #9c27b0;
+    box-shadow: 0 0 6px var(--flicker-2, #9c27b0);
   }
   20% {
-    box-shadow: 0 0 8px #3f51b5;
+    box-shadow: 0 0 8px var(--flicker-3, #3f51b5);
   }
   30% {
-    box-shadow: 0 0 6px #2196f3;
+    box-shadow: 0 0 6px var(--flicker-4, #2196f3);
   }
   40% {
-    box-shadow: 0 0 10px #00bcd4;
+    box-shadow: 0 0 10px var(--flicker-5, #00bcd4);
   }
   50% {
-    box-shadow: 0 0 6px #009688;
+    box-shadow: 0 0 6px var(--flicker-6, #009688);
   }
   60% {
-    box-shadow: 0 0 8px #4caf50;
+    box-shadow: 0 0 8px var(--flicker-7, #4caf50);
   }
   70% {
-    box-shadow: 0 0 6px #ffeb3b;
+    box-shadow: 0 0 6px var(--flicker-8, #ffeb3b);
   }
   80% {
-    box-shadow: 0 0 10px #ff9800;
+    box-shadow: 0 0 10px var(--flicker-9, #ff9800);
   }
   90% {
-    box-shadow: 0 0 8px #e64a19;
+    box-shadow: 0 0 8px var(--flicker-10, #e64a19);
   }
   100% {
-    box-shadow: 0 0 6px #ea4335;
+    box-shadow: 0 0 6px var(--flicker-11, #ea4335);
   }
 }
 
+/* Light Button Styling */
 .btn-light {
-  border: 1px solid #dadce0;
+  border: 1px solid var(--t41-border-color, #dadce0);
   background-color: var(--t41-background-color);
   color: var(--t41-text-color);
   border-radius: 4px;
@@ -108,6 +126,7 @@ input.search-input:focus {
   background-color: var(--t41-background-color) !important;
 }
 
+/* Card Styling */
 .card {
   border: none;
   border-radius: 10px;
@@ -122,17 +141,21 @@ input.search-input:focus {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  /* Make hover box-shadow reactive using a variable (fallback provided) */
+  box-shadow: 0 6px 12px var(--t41-shadow-hover, rgba(0, 0, 0, 0.15));
 }
 
+/* Card Header */
 .card-header {
   padding: 1rem;
-  color: #fff;
+  /* Use a variable for card header text – default to white */
+  color: var(--card-header-text, #fff);
   font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
+/* Card Body */
 .card-body {
   position: relative;
   height: 130px;
@@ -158,10 +181,12 @@ input.search-input:focus {
   transition: transform 0.5s ease;
 }
 
+/* Hide non-center icons when hovering a card */
 .card:hover .icon:not(.icon-center) {
   opacity: 0;
 }
 
+/* Rotation utility classes for icon effects */
 .rot-1 {
   transform: rotate(15deg);
 }
@@ -175,6 +200,7 @@ input.search-input:focus {
   transform: rotate(-20deg);
 }
 
+/* Adjust icon sizes */
 .icon-center {
   font-size: 4rem !important;
 }
@@ -187,6 +213,7 @@ input.search-input:focus {
   font-size: 2rem !important;
 }
 
+/* Event Card Specific Styles */
 .events {
   color: var(--t41-orange);
 }
@@ -222,6 +249,7 @@ input.search-input:focus {
   top: 50%;
 }
 
+/* Societies Card Specific Styles */
 .societies {
   color: var(--t41-blue);
 }
@@ -252,6 +280,7 @@ input.search-input:focus {
   transform: translateX(-50%);
 }
 
+/* Quiz Card Specific Styles */
 .quiz {
   color: var(--t41-red);
 }
@@ -286,6 +315,7 @@ input.search-input:focus {
   top: 20%;
 }
 
+/* Card Icon Hover Transformations */
 .card:hover .icon-1 {
   transform: translate(-100%, -100%) scale(0.6);
 }
@@ -309,6 +339,7 @@ input.search-input:focus {
   transform: translate(-50%, -50%) scale(1.5);
 }
 
+/* Footer Styles */
 .footer {
   position: fixed;
   bottom: 0;
@@ -328,6 +359,7 @@ input.search-input:focus {
   margin: 0;
 }
 
+/* Responsive Adjustments */
 @media (max-width: 767px) {
   .card-container {
     display: none;
@@ -344,14 +376,18 @@ input.search-input:focus {
   }
 }
 
-/* Make the search input a bit more interactive */
+/* ----------------------------- */
+/* Additional Search Input Styles */
+/* ----------------------------- */
+
+/* Make the search input interactive with a background icon */
 .search-input {
   border-radius: 24px;
   padding: 0.6rem 1.2rem;
   font-size: 1rem;
   color: var(--t41-text-color) !important;
-  border: 1px solid #ddd;
-  background: url('data:image/svg+xml,%3Csvg ...') no-repeat 12px center;
+  border: 1px solid var(--t41-border-color, #ddd);
+  background: url('data:image/svg+xml,%3Csvg ...%3E') no-repeat 12px center;
   background-size: 18px 18px;
   padding-left: 3rem;
   transition:
@@ -359,39 +395,40 @@ input.search-input:focus {
     box-shadow 0.3s ease;
 }
 
+/* Alternate flicker animation for text colour */
 @keyframes flicker {
   0% {
-    color: #f44336;
+    color: var(--flicker-text-1, #f44336);
   }
   10% {
-    color: #9c27b0;
+    color: var(--flicker-text-2, #9c27b0);
   }
   20% {
-    color: #3f51b5;
+    color: var(--flicker-text-3, #3f51b5);
   }
   30% {
-    color: #2196f3;
+    color: var(--flicker-text-4, #2196f3);
   }
   40% {
-    color: #00bcd4;
+    color: var(--flicker-text-5, #00bcd4);
   }
   50% {
-    color: #009688;
+    color: var(--flicker-text-6, #009688);
   }
   60% {
-    color: #4caf50;
+    color: var(--flicker-text-7, #4caf50);
   }
   70% {
-    color: #ffeb3b;
+    color: var(--flicker-text-8, #ffeb3b);
   }
   80% {
-    color: #ff9800;
+    color: var(--flicker-text-9, #ff9800);
   }
   90% {
-    color: #e64a19;
+    color: var(--flicker-text-10, #e64a19);
   }
   100% {
-    color: var(--final-color);
+    color: var(--final-color, var(--flicker-text-11, #ea4335));
   }
 }
 
@@ -403,41 +440,19 @@ input.search-input:focus {
   color: var(--t41-text-color) !important;
 }
 
-/* On hover/focus, give the search box a highlight */
+/* Highlight search input on hover/focus */
 .search-input:hover,
 .search-input:focus {
-  border-color: #4285f4; /* or another accent color */
+  border-color: var(--t41-blue);
   box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
-  outline: none; /* or use a custom focus style if you prefer */
+  outline: none;
 }
 
-/* Override button styling so text is not forced uppercase */
-.btn-light {
-  text-transform: none; /* Remove uppercase if Bootstrap or other styles enforce it */
-  border: 1px solid #dadce0;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  padding: 0.5rem 1rem;
-  transition: all 0.3s ease; /* Smooth animation */
-  margin-bottom: 0.5rem;
-}
-
-/* Add a hover effect to make the buttons more reactive */
-.btn-light:hover {
-  background-color: #f1f3f4; /* Slightly different from #f8f9fa */
-  transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Optional: Add an active state so the button feels clickable */
-.btn-light:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-
+/* Duplicate Search Bar block – ensure container background is reactive */
 .search-bar {
   max-width: 500px;
   margin: 0 auto;
+  position: relative;
 }
 
 .search-bar .position-relative {
@@ -448,10 +463,8 @@ input.search-input:focus {
   border-radius: 24px;
   padding: 0.6rem 1.2rem;
   font-size: 1rem;
-  border: 1px solid #ddd;
-  /* Remove the old background */
+  border: 1px solid var(--t41-border-color, #ddd);
   background: none;
-  /* Add extra left padding so text doesn't overlap icon */
   padding-left: 2.5rem;
   transition:
     border-color 0.3s ease,
@@ -465,28 +478,29 @@ input.search-input:focus {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  color: #666;
+  color: var(--t41-text-color);
   font-size: 1.2rem;
-  pointer-events: none; /* ensure clicks go through to the input */
+  pointer-events: none;
   transition:
     transform 0.3s ease,
     color 0.3s ease;
 }
 
-/* Hover/focus effect on the input triggers the icon animation */
+/* Hover/focus effect triggers icon animation */
 .search-input:hover ~ .search-icon,
 .search-input:focus ~ .search-icon {
   transform: translateY(-50%) rotate(20deg) scale(1.1);
-  color: #4285f4;
+  color: var(--t41-blue);
 }
 
-/* Also give the input a more obvious focus/hover state */
+/* Also, search input receives a focus/hover outline */
 .search-input:hover,
 .search-input:focus {
   box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
   outline: none;
 }
 
+/* Set the container background to the reactive background colour */
 .container {
   background-color: var(--t41-background-color);
 }

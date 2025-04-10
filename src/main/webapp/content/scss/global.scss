@@ -400,3 +400,59 @@ select {
     outline: 3px solid var(--t41-text-color);
   }
 }
+
+@media (max-width: 768px) {
+  .jh-card {
+    margin-bottom: 120px;
+  }
+
+  body:has(div.footer) {
+    overflow: hidden !important;
+  }
+
+  /* ===============================================
+   1) Dark Mode: Make bottom nav bar button SVGs white
+   =============================================== */
+  html.dark-theme .mobile-nav__bottom .nav-button svg {
+    /* More specific rule with !important to enforce the filter */
+    filter: invert(100%) brightness(200%) saturate(200%) !important;
+  }
+
+  /* ===============================================
+     2) High Contrast Mode: Make bottom nav bar button SVGs yellow
+     =============================================== */
+  html.high-contrast-theme .mobile-nav__bottom .nav-button svg {
+    /* This filter converts the icons to a bright yellow.
+       Adjust the values below as needed for your ideal look. */
+    filter: invert(73%) sepia(82%) saturate(5947%) hue-rotate(33deg) brightness(150%) contrast(120%);
+  }
+
+  /* ===============================================
+     3) Selected/Active State: More Dramatic Effect
+     =============================================== */
+  html.dark-theme .mobile-nav__bottom .nav-button.selected svg,
+  html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
+  .mobile-nav__bottom .nav-button.selected svg {
+    /* A dramatic double drop-shadow filter for a neon glow effect.
+       Feel free to experiment with the colours and shadow sizes. */
+    filter: drop-shadow(0 0 10px #ff00ff) drop-shadow(0 0 10px #ff00ff) !important;
+  }
+}
+
+.displayNone {
+  display: none;
+}
+
+.boxShadowNone {
+  box-shadow: none !important;
+}
+
+.force-left {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+}
+
+.active {
+  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}

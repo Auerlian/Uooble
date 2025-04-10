@@ -85,21 +85,21 @@ export class ThemeService {
 
   setTheme(theme: string): void {
     this.currentTheme = theme;
-    const body = document.body;
+    const html = document.documentElement;
 
     // Remove any existing theme class
-    body.classList.remove('light-theme', 'dark-theme', 'high-contrast-theme');
+    html.classList.remove('light-theme', 'dark-theme', 'high-contrast-theme');
 
     // Apply the selected theme
     switch (theme) {
       case 'dark':
-        body.classList.add('dark-theme');
+        html.classList.add('dark-theme');
         break;
       case 'high-contrast':
-        body.classList.add('high-contrast-theme');
+        html.classList.add('high-contrast-theme');
         break;
       default:
-        body.classList.add('light-theme');
+        html.classList.add('light-theme');
         break;
     }
   }
