@@ -62,9 +62,9 @@ export class AccessibilityUpdateComponent implements OnInit {
       reducedMotion: this.getCookie('reducedMotion') === 'true' ? true : false,
       landingPage: allowedLandingPages.includes(this.getCookie('landingPage') as LandingPage)
         ? (this.getCookie('landingPage') as LandingPage)
-        : null,
-      language: allowedLanguages.includes(this.getCookie('language') as Language) ? (this.getCookie('language') as Language) : null,
-      fontSize: allowedFontSizes.includes(this.getCookie('fontSize') as FontSize) ? (this.getCookie('fontSize') as FontSize) : null,
+        : 'HOME',
+      language: allowedLanguages.includes(this.getCookie('language') as Language) ? (this.getCookie('language') as Language) : 'ENGLISH',
+      fontSize: allowedFontSizes.includes(this.getCookie('fontSize') as FontSize) ? (this.getCookie('fontSize') as FontSize) : 'DEFAULT',
     };
     this.updateForm(this.accessibility);
   }
@@ -146,7 +146,7 @@ export class AccessibilityUpdateComponent implements OnInit {
   }
 
   protected onSaveError(): void {
-    // Api for inheritance.
+    // run when error occurs
   }
 
   protected onSaveFinalize(): void {

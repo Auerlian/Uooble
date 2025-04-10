@@ -138,13 +138,10 @@ export default class NavbarComponent implements OnInit {
       // eslint-disable-next-line object-shorthand
       this.teamProUserService.query().subscribe({
         next: response => {
-          // Use an arrow function here
           const teamProUsers = response.body ?? [];
-          // iterate through all team pro users, printing each one individually
+          // find matching tprouser
           matchingUser = teamProUsers.find(teamProUser => teamProUser.sysuser?.id.toString() === user.id.toString());
           if (matchingUser?.accessibility?.id) {
-            // eslint-disable-next-line no-console
-            console.log('Accesibility ID: ' + matchingUser.accessibility.id.toString());
             this.routeToAccessibility(matchingUser.accessibility.id); // Now `this` refers to the class
           } else {
             // eslint-disable-next-line no-console
@@ -153,14 +150,11 @@ export default class NavbarComponent implements OnInit {
         },
         // eslint-disable-next-line object-shorthand
         error: err => {
-          // Use an arrow function here as well
           // eslint-disable-next-line no-console
           console.error('Error fetching TeamProUsers:', err);
         },
       });
     } else {
-      // eslint-disable-next-line no-console
-      console.log('User not found');
       // guest hitting button will end up here
       this.router.navigate(['/accessibility', 'dummy']);
     }
