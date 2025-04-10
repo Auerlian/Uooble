@@ -1,90 +1,344 @@
+// global.scss
+
+// ========================================================
+// 1. Theme Color Definitions
+// ========================================================
+
+// Default Light Theme
+:root {
+  /* Base Backgrounds & Text */
+  --t41-background-color: #fffbf6; /* Warm ivory background */
+  --t41-box-background: #ffffff; /* White for boxes/cards */
+  --t41-inverted-background: #2f343b; /* For inversions if needed */
+  --t41-text-color: #333333; /* Dark text for good contrast */
+  --t41-shadow-color: rgba(0, 0, 0, 0.1);
+
+  /* Accent Colors for Light Mode */
+  --t41-blue: #2196f3;
+  --t41-blue-dark: #1976d2;
+  --t41-red: #f44336;
+  --t41-red-dark: #d32f2f;
+  --t41-green: #34a853;
+  --t41-green-dark: #2e7d32;
+  --t41-orange: #ff9800;
+  --t41-orange-dark: #f57c00;
+}
+
+// Dark Theme with Neon Accents
+.dark-theme {
+  --t41-background-color: #121212; /* Deep dark background */
+  --t41-box-background: #1e1e1e; /* Dark boxes/cards */
+  --t41-inverted-background: #f5f5f5; /* Inverted elements */
+  --t41-text-color: #e0e0e0; /* Soft light text */
+  --t41-shadow-color: rgba(0, 0, 0, 0.5);
+
+  /* Neon Accent Colors */
+  --t41-blue: #00e5ff; /* Bright neon blue */
+  --t41-blue-dark: #00b8d4;
+  --t41-red: #ff1744; /* Vivid neon red */
+  --t41-red-dark: #d50000;
+  --t41-green: #00e676; /* Neon green */
+  --t41-green-dark: #00c853;
+  --t41-orange: #ff9100; /* Neon orange */
+  --t41-orange-dark: #ff6d00;
+}
+
+// High Contrast Theme
+.high-contrast-theme {
+  /* Base Backgrounds & Text */
+  --t41-background-color: #000000; // Pure black background
+  --t41-box-background: #000000; // Boxes, cards, and form backgrounds are black
+  --t41-inverted-background: #000000; // Inversions remain black
+  --t41-text-color: #ffff00; // Bright yellow text for high visibility
+  --t41-shadow-color: rgba(255, 255, 0, 0.8); // Strong yellow-ish shadow
+
+  /* Accent Colors — All set to yellow for a unified look */
+  --t41-blue: #ffff00;
+  --t41-blue-dark: #cccc00; // Slightly darker yellow for hover effects
+  --t41-red: #ffff00;
+  --t41-red-dark: #cccc00;
+  --t41-green: #ffff00;
+  --t41-green-dark: #cccc00;
+  --t41-orange: #ffff00;
+  --t41-orange-dark: #cccc00;
+}
+
+// ========================================================
+// 2. Imports
+// ========================================================
 @import 'bootstrap-variables';
 @import 'bootstrap/scss/functions';
 @import 'bootswatch/dist/materia/variables';
 @import 'bootstrap/scss/variables';
-@import '../../app/entities/accessibility/themes';
+// Optionally, import additional theme files if needed:
+// @import 'themes.scss';
 
-/* ==============================================================
-Bootstrap tweaks
-===============================================================*/
+// ========================================================
+// 3. Base Reset & Global Styles
+// ========================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-body,
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ========================================================
+// 4. Typography
+// ========================================================
 h1,
 h2,
 h3,
-h4 {
+h4,
+h5,
+h6 {
+  margin: 0 0 0.75rem;
   font-weight: 600;
+  line-height: 1.2;
+  color: var(--t41-text-color);
 }
 
-a:hover {
-  /* make sure browsers use the pointer cursor for anchors, even with no href */
+p {
+  margin-bottom: 1rem;
+  color: var(--t41-text-color);
+}
+
+a {
+  color: var(--t41-blue);
+  text-decoration: none;
+  transition: color 0.3s;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ========================================================
+// 5. Containers & Layout Utilities
+// ========================================================
+.container,
+.container-fluid {
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: 1200px;
+}
+
+/* Optional Hero Section */
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+// ========================================================
+// 6. Buttons
+// ========================================================
+// Base button style for .btn and <button>
+.btn,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: none;
+  border-radius: 4px;
+  border: 1px solid #dadce0;
+  background-color: var(--t41-box-background);
+  color: var(--t41-text-color);
   cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(.user-dropdown-toggle):not(.search-icon) {
+    background-color: #f1f3f4;
+    box-shadow: none;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(.user-dropdown-toggle):not(.search-icon) {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
 }
 
-.dropdown-item:hover {
-  color: $dropdown-link-hover-color;
+// Accent Button Variants
+.btn-blue {
+  background-color: var(--t41-blue);
+  color: #fff;
+  border-color: var(--t41-blue);
+
+  &:hover {
+    background-color: var(--t41-blue-dark);
+    border-color: var(--t41-blue-dark);
+  }
 }
 
-/* ==========================================================================
-Browser Upgrade Prompt
-========================================================================== */
-.browserupgrade {
-  margin: 0.2em 0;
-  background: #ccc;
-  color: #000;
-  padding: 0.2em 0;
+.btn-red {
+  background-color: var(--t41-red);
+  color: #fff;
+  border-color: var(--t41-red);
+
+  &:hover {
+    background-color: var(--t41-red-dark);
+    border-color: var(--t41-red-dark);
+  }
 }
 
-/* ==========================================================================
-Generic styles
-========================================================================== */
+.btn-green {
+  background-color: var(--t41-green);
+  color: #fff;
+  border-color: var(--t41-green);
 
-/* other generic styles */
+  &:hover {
+    background-color: var(--t41-green-dark);
+    border-color: var(--t41-green-dark);
+  }
+}
 
-.jh-card {
-  padding: 1.5%;
-  margin-top: 20px;
+.btn-orange {
+  background-color: var(--t41-orange);
+  color: #fff;
+  border-color: var(--t41-orange);
+
+  &:hover {
+    background-color: var(--t41-orange-dark);
+    border-color: var(--t41-orange-dark);
+  }
+}
+
+/* Light Variant Button */
+.btn-light {
+  background-color: var(--t41-box-background);
+  color: var(--t41-text-color);
+  border-color: #dadce0;
+
+  &:hover:not(.user-dropdown-toggle) {
+    background-color: #eaeaea;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--t41-shadow-color);
+  }
+}
+
+// ========================================================
+// 7. Inputs & Forms
+// ========================================================
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 0.5rem;
+  color: var(--t41-text-color);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    border-color: var(--t41-blue);
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+  }
+}
+
+/* Search Bar Styling */
+.search-bar {
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+
+  .search-input {
+    font-size: 1rem;
+    border-radius: 24px;
+    padding: 0.6rem 1.2rem 0.6rem 3rem; // leave room for icon
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    background-color: var(--t41-box-background);
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 18px 18px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #666;
+    pointer-events: none;
+    transition:
+      transform 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .search-input:hover ~ .search-icon,
+  .search-input:focus ~ .search-icon {
+    transform: translateY(-50%) rotate(20deg) scale(1.1);
+    color: var(--t41-blue);
+  }
+}
+
+// ========================================================
+// 8. Cards
+// ========================================================
+.card {
   border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--t41-box-background);
+  box-shadow: none;
 }
 
-.error {
-  color: white;
-  background-color: red;
+/* Optional Card Hover Lift Utility */
+.card-lift {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: none;
+  }
 }
 
-.pad {
-  padding: 10px;
-}
-
-.w-40 {
-  width: 40% !important;
-}
-
-.w-60 {
-  width: 60% !important;
-}
-
-.break {
-  white-space: normal;
-  word-break: break-all;
-}
-
-.form-control {
-  background-color: #fff;
-}
-
-.readonly {
-  background-color: #eee;
-  opacity: 1;
-}
-
+// ========================================================
+// 9. Footer & Miscellaneous
+// ========================================================
 .footer {
   border-top: 1px solid rgba(0, 0, 0, 0.125);
-}
-
-.hand,
-[jhisortby] {
-  cursor: pointer;
+  padding: 0.5rem 1rem;
+  color: var(--t41-text-color);
+  background-color: var(--t41-background-color);
 }
 
 .visually-hidden {
@@ -99,262 +353,50 @@ Generic styles
   white-space: nowrap;
 }
 
-/* ==========================================================================
-Custom alerts for notification
-========================================================================== */
-.alerts {
-  .alert {
-    text-overflow: ellipsis;
-    pre {
-      background: none;
-      border: none;
-      font: inherit;
-      color: inherit;
-      padding: 0;
-      margin: 0;
-    }
-    .popover pre {
-      font-size: 10px;
-    }
-  }
-  .jhi-toast {
-    position: fixed;
-    width: 100%;
-    &.left {
-      left: 5px;
-    }
-    &.right {
-      right: 5px;
-    }
-    &.top {
-      top: 55px;
-    }
-    &.bottom {
-      bottom: 55px;
-    }
-  }
-}
-
-@media screen and (min-width: 480px) {
-  .alerts .jhi-toast {
-    width: 50%;
-  }
-}
-
-/* ==========================================================================
-entity list page css
-========================================================================== */
-
-.table-entities thead th .d-flex > * {
-  margin: auto 0;
-}
-
-/* ==========================================================================
-entity detail page css
-========================================================================== */
-.row-md.jh-entity-details {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 10px;
-  line-height: 1.5;
-}
-
-.goDown {
-  margin-top: 20px;
-}
-
-@media screen and (min-width: 768px) {
-  .row-md.jh-entity-details > {
-    dt {
-      float: left;
-      overflow: hidden;
-      clear: left;
-      text-align: right;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      padding: 0.5em 0;
-    }
-    dd {
-      border-bottom: 1px solid #eee;
-      padding: 0.5em 0;
-      margin-left: 0;
-    }
-  }
-}
-
-/* ==========================================================================
-ui bootstrap tweaks
-========================================================================== */
-.nav,
-.pagination,
-.carousel,
-.panel-title a {
-  cursor: pointer;
-}
-
-.thread-dump-modal-lock {
-  max-width: 450px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dropdown-menu {
-  padding-left: 0px;
-}
-
-/* ==========================================================================
-angular-cli removes postcss-rtl processed inline css, processed rules must be added here instead
-========================================================================== */
-/* page-ribbon.component.scss */
-.ribbon {
-  left: -3.5em;
-  -moz-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
-  transform: rotate(-45deg);
-}
-
-/* navbar.component.scss */
-.navbar {
-  background-color: var(--t41-background-color) !important;
-  ul.navbar-nav {
+// ========================================================
+// 10. High Contrast Enhancements
+// ========================================================
+.high-contrast-theme {
+  /* Force all primary typography to be bolder and larger for readability */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  label {
+    font-weight: 900;
     color: var(--t41-text-color) !important;
-    .nav-item {
-      color: var(--t41-text-color) !important;
-      margin-left: 0.5em;
-    }
-  }
-}
-/* jhipster-needle-scss-add-main JHipster will add new css style */
-
-//custom code
-
-.card {
-  box-shadow: none;
-}
-
-@media (min-width: 768px) {
-  .container-fluid {
-    z-index: 100;
-    position: relative;
   }
 
-  jhi-main > div:has(.navbar) {
-    z-index: 999;
-    position: sticky;
-    top: 0;
+  /* Increase form control borders and font weight */
+  input,
+  textarea,
+  select {
+    border: 2px solid var(--t41-text-color);
+    font-weight: 900;
+    background-color: var(--t41-box-background);
+    color: var(--t41-text-color);
   }
-}
 
-@media (max-width: 768px) {
-  body {
-    margin-top: 57px;
+  /* Buttons become bolder with thicker borders */
+  .btn,
+  button {
+    font-weight: 900;
+    border: 2px solid var(--t41-text-color);
+    background-color: var(--t41-box-background);
+    color: var(--t41-text-color);
   }
-}
 
-body {
-  background-color: var(--t41-background-color) !important;
-}
+  /* Underline links by default for extra clarity */
+  a {
+    text-decoration: underline;
+  }
 
-/* --- Button Styles (.btn-light) --- */
-.btn-light {
-  border: 1px solid #dadce0;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--t41-background-color);
-  color: var(--t41-text-color);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  transition:
-    background-color 0.2s,
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.btn-light:hover:not(.user-dropdown-toggle) {
-  background-color: var(--t41-background-color);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 6px var(--t41-shadow-color);
-}
-.btn-light:active:not(.user-dropdown-toggle) {
-  transform: scale(0.95);
-  box-shadow: none;
-}
-.btn-light .icon svg {
-  width: 16px;
-  height: 16px;
-  transition: transform 0.3s ease;
-}
-.settings-btn:hover .icon svg {
-  transform: rotate(120deg);
-}
-.arrow {
-  transform: translateX(-6px);
-  transition: transform 0.3s ease;
-}
-.signin-btn:hover .arrow {
-  transform: translateX(2px);
-}
-
-/* --- User Dropdown --- */
-.user-dropdown {
-  position: relative;
-  display: inline-block;
-}
-.user-dropdown-toggle {
-  margin-bottom: 0;
-}
-.user-menu {
-  position: absolute;
-  top: calc(100% - 10px); /* flush with the bottom edge of the button */
-  left: 0;
-  min-width: 80px;
-  background: var(--t41-background-color);
-  border: 1px solid #dadce0;
-  border-top: none;
-  border-radius: 0 0 4px 4px;
-  box-shadow: 0 4px 6px var(--t41-shadow-color);
-  padding: 0.5rem;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-10px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
-  z-index: 999;
-}
-.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
-.user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
-.user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
-.user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
-.user-menu:hover,
-.dropdown-wrapper:hover .user-menu {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  transition-delay: 0s;
-}
-.user-dropdown:not(hover) .user-menu {
-  transition-delay: 0.2s;
-}
-.user-menu button.btn-light {
-  margin-top: 8px;
-}
-.user-menu .btn-light {
-  width: 100%;
-  margin: 0;
-  justify-content: flex-start;
-}
-.user-menu .btn-light:hover:not(.user-dropdown-toggle) {
-  background-color: var(--t41-background-color);
-  transform: none;
-  box-shadow: none;
-}
-
-div.container-fluid > div.jh-card {
-  margin-bottom: 60px;
+  /* Optionally, add a focus outline using the bright yellow color */
+  :focus {
+    outline: 3px solid var(--t41-text-color);
+  }
 }

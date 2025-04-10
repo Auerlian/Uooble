@@ -3,13 +3,21 @@
   font-size: 3rem;
   font-weight: bold;
   letter-spacing: -6px;
+  margin: 0 auto;
   margin-bottom: -8px !important;
+  width: 180px;
 }
 p {
   color: var(--t41-text-color);
 }
 .uooble-logo .letter {
   display: inline-block;
+}
+
+h3 {
+  color: var(--t41-background-color);
+  font-size: 1.6rem;
+  margin-bottom: 0;
 }
 
 .uooble-logo .u {
@@ -328,10 +336,6 @@ input.search-input:focus {
   .footer {
     bottom: 115px;
   }
-
-  .container {
-    margin-top: 20%;
-  }
 }
 
 @media (min-width: 768px) and (max-width: 1200px) {
@@ -459,7 +463,6 @@ input.search-input:focus {
   background: none;
   border: none;
   position: absolute;
-  left: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
   color: #666;
