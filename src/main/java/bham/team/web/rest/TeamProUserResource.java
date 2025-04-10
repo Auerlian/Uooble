@@ -1,8 +1,10 @@
 package bham.team.web.rest;
 
 import bham.team.domain.Society;
+import bham.team.domain.SocietyMembership;
 import bham.team.domain.TeamProUser;
 import bham.team.domain.User;
+import bham.team.repository.SocietyMembershipRepository;
 import bham.team.repository.TeamProUserRepository;
 import bham.team.repository.UserRepository;
 import bham.team.security.SecurityUtils;
@@ -48,14 +50,18 @@ public class TeamProUserResource {
 
     private final TeamProUserService teamProUserService;
 
+    private final SocietyMembershipRepository societyMembershipRepository;
+
     public TeamProUserResource(
         TeamProUserRepository teamProUserRepository,
         UserRepository userRepository,
-        TeamProUserService teamProUserService
+        TeamProUserService teamProUserService,
+        SocietyMembershipRepository societyMembershipRepository
     ) {
         this.teamProUserRepository = teamProUserRepository;
         this.userRepository = userRepository;
         this.teamProUserService = teamProUserService;
+        this.societyMembershipRepository = societyMembershipRepository;
     }
 
     /**
@@ -329,5 +335,23 @@ public class TeamProUserResource {
 
         teamProUserService.removeFavorite(teamProUser.get().getId(), societyId);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/memberships")
+    public ResponseEntity<List<SocietyMembership>> getUserMemberships(@PathVariable Long id) {
+        Optional<TeamProUser> userOpt = teamProUserRepository.findById(id);
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        List<SocietyMembership> memberships = societyMembershipRepository.findByUserId(id);
+        // 强制加载 Society 信息
+        memberships.forEach(m -> {
+            if (m.getSociety() != null) {
+                m.getSociety().getTitle(); // lazy fetch 触发
+                m.getSociety().getLogo();
+                m.getSociety().getLogoContentType();
+            }
+        });
+        return ResponseEntity.ok(memberships);
     }
 }

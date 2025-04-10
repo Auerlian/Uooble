@@ -8,6 +8,7 @@ import { ITeamProUser } from '../team-pro-user.model';
 import { HttpClient } from '@angular/common/http';
 import { ISociety } from 'app/entities/society/society.model';
 import { effect } from '@angular/core';
+import { ISocietyMembership } from 'app/entities/society-membership/society-membership.model';
 
 @Component({
   standalone: true,
@@ -18,6 +19,7 @@ import { effect } from '@angular/core';
 export class TeamProUserDetailComponent {
   teamProUser = input<ITeamProUser | null>(null);
   favoriteSocieties: ISociety[] = [];
+  membershipList: ISocietyMembership[] = [];
 
   protected dataUtils = inject(DataUtils);
   private router = inject(Router);
@@ -30,6 +32,11 @@ export class TeamProUserDetailComponent {
         this.http.get<ISociety[]>(`/api/team-pro-users/${user.id}/favorites`).subscribe({
           next: favs => (this.favoriteSocieties = favs),
           error: err => console.warn('加载收藏失败', err),
+        });
+
+        this.http.get<ISocietyMembership[]>(`/api/team-pro-users/${user.id}/memberships`).subscribe({
+          next: res => (this.membershipList = res),
+          error: err => console.warn('加载 membership 失败', err),
         });
       }
     });
@@ -76,5 +83,8 @@ export class TeamProUserDetailComponent {
         console.error('头像更新失败', err);
       },
     });
+  }
+  goToMembership(membershipId: number): void {
+    this.router.navigate(['/society-membership', membershipId, 'view']); // 跳转到 membership 页面
   }
 }

@@ -76,6 +76,32 @@
               Try to find an interesting Society
             </a>
           </div>
+
+          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Your Memberships</h2>
+
+          <div class="row align-items-start" *ngIf="membershipList && membershipList.length > 0">
+            <div
+              *ngFor="let membership of membershipList"
+              class="society-card"
+              (click)="goToMembership(membership.id!)"
+              title="Click to view membership"
+            >
+              <img
+                *ngIf="membership.society?.logo && membership.society?.logoContentType"
+                [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
+                alt="Society Logo"
+                class="society-logo"
+              />
+              <div class="society-info">
+                <h4>{{ membership.society?.title }}</h4>
+                <p>{{ membership.society?.tagline }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="!membershipList || membershipList.length === 0">
+            <p>You are not a member of any societies yet.</p>
+          </div>
         </div>
       </div>
     }
