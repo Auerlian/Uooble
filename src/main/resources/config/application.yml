@@ -170,7 +170,7 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: UoobleSocietySearch@gmail.com
-    password: ${MAIL_PASSWORD}
+    password: 'unwq pfbt ieoc wzfx'
     protocol: smtp
     properties:
       mail:
