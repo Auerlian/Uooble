@@ -15,6 +15,7 @@ dayjs.extend(customParseFormat);
   standalone: true,
   selector: 'jhi-event-detail',
   templateUrl: './event-detail.component.html',
+  styleUrl: './event-detail.component.scss',
   imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe],
 })
 export class EventDetailComponent {
