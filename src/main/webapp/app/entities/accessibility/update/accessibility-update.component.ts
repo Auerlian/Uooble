@@ -134,7 +134,7 @@ export class AccessibilityUpdateComponent implements OnInit {
   }
 
   protected onSaveSuccess(): void {
-    this.previousState();
+    // run this function when the save is successful
   }
 
   protected onSaveError(): void {
