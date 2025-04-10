@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, signal, ViewChild } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -16,14 +16,18 @@ import { RegisterService } from './register.service';
   styleUrls: ['./register.component.scss'],
 })
 export default class RegisterComponent implements AfterViewInit {
-  login = viewChild.required<ElementRef>('login');
+  @ViewChild('login', { static: false })
+  login?: ElementRef;
 
+  // Signals for error states
   doNotMatch = signal(false);
   error = signal(false);
   errorEmailExists = signal(false);
   errorUserExists = signal(false);
+  errorInvalidUsername = signal(false); // New signal for invalid username (contains spaces)
   success = signal(false);
 
+  // Registration form group with validators
   registerForm = new FormGroup({
     login: new FormControl('', {
       nonNullable: true,
@@ -31,7 +35,8 @@ export default class RegisterComponent implements AfterViewInit {
         Validators.required,
         Validators.minLength(1),
         Validators.maxLength(50),
-        Validators.pattern('^[a-zA-Z0-9!$&*+=?^_`{|}~.-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$|^[_.@A-Za-z0-9-]+$'),
+        // Regex updated to disallow spaces: only allow a valid email pattern or a username without spaces.
+        Validators.pattern('^[a-zA-Z0-9!$&*+=?^_`{|}~.-]+$|^[_.@A-Za-z0-9-]+$'),
       ],
     }),
     email: new FormControl('', {
@@ -51,24 +56,42 @@ export default class RegisterComponent implements AfterViewInit {
   private readonly registerService = inject(RegisterService);
 
   ngAfterViewInit(): void {
-    this.login().nativeElement.focus();
+    // Focus the login input element if it exists.
+    if (this.login) {
+      this.login.nativeElement.focus();
+    }
   }
 
   register(): void {
+    // Reset all error signals before processing.
     this.doNotMatch.set(false);
     this.error.set(false);
     this.errorEmailExists.set(false);
     this.errorUserExists.set(false);
+    this.errorInvalidUsername.set(false);
 
-    const { password, confirmPassword } = this.registerForm.getRawValue();
+    const { login, email, password, confirmPassword } = this.registerForm.getRawValue();
+
+    // Check if the username contains any space(s)
+    if (/\s/.test(login)) {
+      this.errorInvalidUsername.set(true);
+      return;
+    }
+
+    // Check whether both password fields match
     if (password !== confirmPassword) {
       this.doNotMatch.set(true);
-    } else {
-      const { login, email } = this.registerForm.getRawValue();
-      this.registerService
-        .save({ login, email, password, langKey: 'en' })
-        .subscribe({ next: () => this.success.set(true), error: response => this.processError(response) });
+      return;
     }
+
+    // Proceed with registration. Assuming the back-end sends a confirmation email on success.
+    this.registerService.save({ login, email, password, langKey: 'en' }).subscribe({
+      next: () => {
+        // The back-end is expected to trigger an email to the user's email address here.
+        this.success.set(true);
+      },
+      error: (response: HttpErrorResponse) => this.processError(response),
+    });
   }
 
   private processError(response: HttpErrorResponse): void {

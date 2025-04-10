@@ -1,5 +1,4 @@
 .login-page-white {
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,30 +6,31 @@
 }
 
 .login-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
   max-width: 1000px;
   gap: 2rem;
   align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
 }
 
 .login-box-white {
-  background-color: #ffffff; // ✅ 白色卡片
+  flex: 1 1 300px;
+  background-color: #ffffff;
   padding: 2rem;
   border-radius: 10px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
   position: relative;
+  margin: 0 auto;
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 1rem;
-    left: 0;
-    width: 5px;
-    height: calc(100% - 2rem);
-    background: linear-gradient(to bottom, #58a6ff, #8b5cf6);
-    border-radius: 0 4px 4px 0;
+  @media (max-width: 768px) {
+    width: 100%;
   }
 }
 
@@ -108,6 +108,7 @@
 }
 
 .login-image-container {
+  flex: 1 1 300px;
   text-align: center;
 
   .login-logo {
@@ -117,6 +118,10 @@
     transition: transform 3s ease-in-out;
     animation: floatUpDown 5s ease-in-out infinite;
     filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+  }
+
+  @media (max-width: 768px) {
+    display: none;
   }
 }
 

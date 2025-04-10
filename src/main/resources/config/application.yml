@@ -166,6 +166,17 @@ spring:
   output:
     ansi:
       console-available: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: UoobleSocietySearch@gmail.com
+    password: jagjuq-qycso4-dorJyb
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
   servlet:
@@ -199,7 +210,7 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: teamproject24@localhost
+    from: 'Uooble <UoobleSocietySearch@gmail.com>'
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**

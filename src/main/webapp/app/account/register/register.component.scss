@@ -1,5 +1,4 @@
 .register-page {
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8,11 +7,15 @@
 
 .register-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr; /* Two columns for desktop */
   width: 100%;
   max-width: 1000px;
   gap: 2rem;
   align-items: center;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; /* Switch to one column on mobile */
+  }
 }
 
 .register-box {
@@ -21,17 +24,6 @@
   border-radius: 10px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
   position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 1rem;
-    left: 0;
-    width: 5px;
-    height: calc(100% - 2rem);
-    background: linear-gradient(to bottom, #58a6ff, #8b5cf6);
-    border-radius: 0 4px 4px 0;
-  }
 }
 
 .register-heading {
@@ -74,12 +66,30 @@
   }
 }
 
-.register-image-placeholder {
+/* Image container for the registration page */
+.login-image-container {
   text-align: center;
-  color: #ccc;
 
-  .placeholder-text {
-    font-size: 1.2rem;
-    font-style: italic;
+  .login-logo {
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    transition: transform 3s ease-in-out;
+    animation: floatUpDown 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+  }
+
+  @media (max-width: 768px) {
+    display: none; /* Hide the image container on mobile devices */
+  }
+}
+
+@keyframes floatUpDown {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }

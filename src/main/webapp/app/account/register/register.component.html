@@ -17,6 +17,10 @@
         <div class="alert alert-danger">Something went wrong. Please try again.</div>
       }
 
+      @if (errorInvalidUsername()) {
+        <div class="alert alert-danger">Username must be one word (no spaces).</div>
+      }
+
       @if (errorUserExists()) {
         <div class="alert alert-danger">Username already registered.</div>
       }
@@ -34,7 +38,15 @@
           <!-- Username -->
           <div class="form-group">
             <label for="login">Username</label>
-            <input type="text" class="form-control" id="login" formControlName="login" placeholder="Your username" data-cy="username" />
+            <input
+              #login
+              type="text"
+              class="form-control"
+              id="login"
+              formControlName="login"
+              placeholder="Your username"
+              data-cy="username"
+            />
             <!-- errors -->
             <!-- ...保留你的错误信息逻辑不变... -->
           </div>
@@ -76,15 +88,14 @@
             <!-- errors -->
           </div>
 
-          <button type="submit" class="btn btn-primary register-button" data-cy="submit" [disabled]="registerForm.invalid">Join</button>
+          <button type="submit" class="btn btn-primary register-button" data-cy="submit">Join</button>
         </form>
       }
     </div>
 
     <!-- 右侧占位图 -->
-    <div class="register-image-placeholder">
-      <!-- 以后插入图或动画 -->
-      <p class="placeholder-text">✨ Be part of something exciting.</p>
+    <div class="login-image-container">
+      <img src="../../../../content/images/logo-jhipster.png" alt="Project Logo" class="login-logo" />
     </div>
   </div>
 </div>
