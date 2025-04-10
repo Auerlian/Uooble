@@ -170,13 +170,13 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: UoobleSocietySearch@gmail.com
-    password: jagjuq-qycso4-dorJyb
+    password: ${MAIL_PASSWORD}
+    protocol: smtp
     properties:
       mail:
         smtp:
           auth: true
-          starttls:
-            enable: true
+          starttls.enable: true
 
 server:
   servlet:
@@ -210,7 +210,7 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: 'Uooble <UoobleSocietySearch@gmail.com>'
+    from: UoobleSocietySearch@gmail.com
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**
