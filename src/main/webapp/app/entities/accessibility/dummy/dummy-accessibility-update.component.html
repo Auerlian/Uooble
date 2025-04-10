@@ -1,0 +1,185 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div>
+      <span class="navtrail"><a (click)="gohome()">Home</a> > Settings</span>
+    </div>
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <div class="shadow-box">
+        <!--  Div for Tab Navigation  -->
+        <ul class="nav nav-tabs">
+          <li class="nav-item">
+            <a class="nav-link" [class.active]="activeTab === 'accessibility'" (click)="setActiveTab('accessibility')">Accessibility</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" [class.active]="activeTab === 'privacy'" (click)="setActiveTab('privacy')">Privacy Policy</a>
+          </li>
+        </ul>
+        <div *ngIf="activeTab === 'accessibility'">
+          <div class="form-wrapper">
+            <jhi-alert-error></jhi-alert-error>
+            <dl class="row-md jh-entity-details">
+              @if (editForm.controls.id.value !== null) {
+                <dt><span>ID</span></dt>
+                <dd>
+                  <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+                </dd>
+              }
+
+              @let darkModeRef = editForm.get('darkMode')!;
+              <dt><span>Dark Mode</span></dt>
+              <dd>
+                <label class="switch">
+                  <input type="checkbox" name="darkMode" id="field_darkMode" data-cy="darkMode" formControlName="darkMode" />
+                  <span class="slider round"></span>
+                </label>
+              </dd>
+              @if (darkModeRef.invalid && (darkModeRef.dirty || darkModeRef.touched)) {
+                <div>
+                  @if (editForm.get('darkMode')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                </div>
+              }
+
+              @let highContrastRef = editForm.get('highContrast')!;
+              <dt><span>High Contrast</span></dt>
+              <dd>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    name="highContrast"
+                    id="field_highContrast"
+                    data-cy="highContrast"
+                    formControlName="highContrast"
+                  />
+                  <span class="slider round"></span>
+                </label>
+              </dd>
+              @if (highContrastRef.invalid && (highContrastRef.dirty || highContrastRef.touched)) {
+                <div>
+                  @if (editForm.get('highContrast')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                </div>
+              }
+
+              @let reducedMotionRef = editForm.get('reducedMotion')!;
+              <dt><span>Reduced Motion</span></dt>
+              <dd>
+                <label class="switch">
+                  <input
+                    type="checkbox"
+                    name="reducedMotion"
+                    id="field_reducedMotion"
+                    data-cy="reducedMotion"
+                    formControlName="reducedMotion"
+                  />
+                  <span class="slider round"></span>
+                </label>
+              </dd>
+              @if (reducedMotionRef.invalid && (reducedMotionRef.dirty || reducedMotionRef.touched)) {
+                <div>
+                  @if (editForm.get('reducedMotion')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                </div>
+              }
+
+              @let landingPageRef = editForm.get('landingPage')!;
+              <dt><span>Landing Page</span></dt>
+              <dd>
+                <select class="form-control" name="landingPage" formControlName="landingPage" id="field_landingPage" data-cy="landingPage">
+                  <option [ngValue]="null"></option>
+                  @for (landingPage of landingPageValues; track $index) {
+                    <option [value]="landingPage">
+                      {{
+                        { null: '', HOME: 'HOME', SOCIETIES: 'SOCIETIES', QUIZ: 'QUIZ', ADMIN: 'ADMIN', ANALYTICS: 'ANALYTICS' }[
+                          landingPage
+                        ]
+                      }}
+                    </option>
+                  }
+                </select>
+
+                @if (landingPageRef.invalid && (landingPageRef.dirty || landingPageRef.touched)) {
+                  @if (editForm.get('landingPage')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                }
+              </dd>
+
+              @let languageRef = editForm.get('language')!;
+              <dt><span>Language</span></dt>
+              <dd>
+                <select class="form-control" name="language" formControlName="language" id="field_language" data-cy="language">
+                  <option [ngValue]="null"></option>
+                  @for (language of languageValues; track $index) {
+                    <option [value]="language">
+                      {{ { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[language] }}
+                    </option>
+                  }
+                </select>
+
+                @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
+                  @if (editForm.get('language')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                }
+              </dd>
+
+              @let fontSizeRef = editForm.get('fontSize')!;
+              <dt><span>Font Size</span></dt>
+              <dd>
+                <select class="form-control" name="fontSize" formControlName="fontSize" id="field_fontSize" data-cy="fontSize">
+                  <option [ngValue]="null"></option>
+                  @for (fontSize of fontSizeValues; track $index) {
+                    <option [value]="fontSize">{{ { null: '', SMALL: 'SMALL', DEFAULT: 'DEFAULT', LARGE: 'LARGE' }[fontSize] }}</option>
+                  }
+                </select>
+
+                @if (fontSizeRef.invalid && (fontSizeRef.dirty || fontSizeRef.touched)) {
+                  @if (editForm.get('fontSize')?.errors?.required) {
+                    <small class="form-text text-danger">This field is required.</small>
+                  }
+                }
+              </dd>
+            </dl>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              id="cancel-save"
+              data-cy="entityCreateCancelButton"
+              class="btn btn-secondary"
+              (click)="resetFormChanges()"
+            >
+              <fa-icon icon="ban"></fa-icon>&nbsp;<span>Reset</span>
+            </button>
+
+            <button
+              type="submit"
+              id="save-entity"
+              data-cy="entityCreateSaveButton"
+              [disabled]="editForm.invalid || isSaving"
+              class="btn btn-primary"
+            >
+              <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+            </button>
+          </div>
+        </div>
+        <div *ngIf="activeTab === 'privacy'">
+          <!-- Content for Privacy Policy tab -->
+          <div class="gdpr-wrapper">
+            <jhi-gdpr-policy></jhi-gdpr-policy>
+          </div>
+        </div>
+        @if (this.editForm.dirty) {
+          <div class="alert alert-warning" *ngIf="isFormChanged()">
+            <strong>Warning!</strong> The accessibility settings have changed. Please save your changes.
+          </div>
+        }
+      </div>
+    </form>
+  </div>
+</div>

@@ -37,6 +37,14 @@ const accessibilityRoute: Routes = [
     },
     // canActivate: [UserRouteAccessService],
   },
+  {
+    path: 'dummy',
+    loadComponent: () => import('./dummy/dummy-accessibility-update.component').then(m => m.AccessibilityUpdateComponent),
+    resolve: {
+      accessibility: AccessibilityResolve,
+    },
+    // canActivate: [UserRouteAccessService],
+  },
 ];
 
 export default accessibilityRoute;

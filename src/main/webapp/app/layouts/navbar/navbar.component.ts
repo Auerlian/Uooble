@@ -148,7 +148,7 @@ export default class NavbarComponent implements OnInit {
             this.routeToAccessibility(matchingUser.accessibility.id); // Now `this` refers to the class
           } else {
             // eslint-disable-next-line no-console
-            console.log('No matching user accessibility found');
+            console.error('No matching user accessibility found');
           }
         },
         // eslint-disable-next-line object-shorthand
@@ -161,6 +161,7 @@ export default class NavbarComponent implements OnInit {
     } else {
       // eslint-disable-next-line no-console
       console.log('User not found');
+      // guest hitting button will end up here
     }
   }
 
