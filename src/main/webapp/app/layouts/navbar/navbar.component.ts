@@ -3,6 +3,7 @@ import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 
+import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 import SharedModule from 'app/shared/shared.module';
 import HasAnyAuthorityDirective from 'app/shared/auth/has-any-authority.directive';
 import { VERSION } from 'app/app.constants';
@@ -14,7 +15,6 @@ import NavbarItem from './navbar-item.model';
 import { NavbarService } from './navbar.service';
 import { UserService } from 'app/entities/user/service/user.service';
 import { HttpClient } from '@angular/common/http';
-import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 
 @Component({
   standalone: true,
@@ -119,6 +119,45 @@ export default class NavbarComponent implements OnInit {
     this.collapseNavbar();
     this.loginService.logout();
     this.router.navigate(['']);
+  }
+
+  routeToAccessibility(accessibilityid: number): void {
+    // eslint-disable-next-line no-console
+    console.log('attempting to route to accessibility');
+    this.router.navigate(['/accessibility', accessibilityid, 'edit']);
+  }
+
+  searchAndNavigateAcessibility(): void {
+    // get ID of the current signed in user
+    let matchingUser = null;
+    const user = this.account() as { id: number } | null;
+    if (user !== null) {
+      // eslint-disable-next-line no-console
+      console.log(user.id);
+      // At this point we should lookup TeamProUser to see which userID matched
+      // eslint-disable-next-line object-shorthand
+      this.teamProUserService.query().subscribe({
+        next: response => {
+          const teamProUsers = response.body ?? [];
+          // find matching tprouser
+          matchingUser = teamProUsers.find(teamProUser => teamProUser.sysuser?.id.toString() === user.id.toString());
+          if (matchingUser?.accessibility?.id) {
+            this.routeToAccessibility(matchingUser.accessibility.id); // Now `this` refers to the class
+          } else {
+            // eslint-disable-next-line no-console
+            console.error('No matching user accessibility found');
+          }
+        },
+        // eslint-disable-next-line object-shorthand
+        error: err => {
+          // eslint-disable-next-line no-console
+          console.error('Error fetching TeamProUsers:', err);
+        },
+      });
+    } else {
+      // guest hitting button will end up here
+      this.router.navigate(['/accessibility', 'dummy']);
+    }
   }
 
   toggleNavbar(): void {
