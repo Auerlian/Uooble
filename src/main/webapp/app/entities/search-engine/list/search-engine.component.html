@@ -1,51 +1,66 @@
-<div>
-  <h2>Search Results</h2>
+<!-- BREADCRUMB NAVIGATION -->
+<nav class="breadcrumb-nav">
+  <a routerLink="/">Home</a>
+  <span class="separator">›</span>
+  <a routerLink="/society">Societies</a>
+  <span class="separator">›</span>
+  <span class="current">Results</span>
+</nav>
 
-  <p *ngIf="searchTerm">Searching for: {{ searchTerm }}</p>
+<h2>Search Results</h2>
 
-  <div *ngIf="isLoading">Loading...</div>
+<p *ngIf="searchTerm">Searching for: {{ searchTerm }}</p>
 
-  <div *ngIf="!isLoading && results.length === 0">
-    <p>No results found.</p>
-  </div>
+<div *ngIf="isLoading">Loading...</div>
 
-  <p *ngIf="!isLoading && results.length > 0">{{ resultCount }} results found in {{ elapsedMs }} ms</p>
+<div *ngIf="!isLoading && results.length === 0">
+  <p>No results found.</p>
+</div>
 
-  <div class="search-results" *ngIf="results.length > 0">
-    <ng-container *ngFor="let result of results">
-      <!-- SOCIETY CARD -->
-      <div *ngIf="result.type === 'SOCIETY'" class="society-card" (click)="goToSociety(result.id)" title="Click to view society">
-        <img
-          *ngIf="result.image && result.imageContentType"
-          [src]="'data:' + result.imageContentType + ';base64,' + result.image"
-          alt="Society Logo"
-          class="society-logo"
-        />
-        <div class="society-info">
-          <h4>{{ result.title }}</h4>
-          <p>{{ result.subtitle }}</p>
-          <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
-        </div>
+<p *ngIf="!isLoading && results.length > 0">{{ resultCount }} results found in {{ elapsedMs }} ms</p>
+
+<div class="search-results" *ngIf="results.length > 0">
+  <!-- Show SOCIETY first -->
+  <ng-container *ngFor="let result of results">
+    <div *ngIf="result.type === 'SOCIETY'" class="society-card" (click)="goToSociety(result.id)" title="Click to view society">
+      <img
+        *ngIf="result.image && result.imageContentType"
+        [src]="'data:' + result.imageContentType + ';base64,' + result.image"
+        alt="Society Logo"
+        class="society-logo"
+      />
+      <div class="society-info">
+        <h4>{{ result.title }}</h4>
+        <p>{{ result.subtitle }}</p>
+        <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
-
-      <!-- EVENT CARD -->
-      <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
-        <img
-          *ngIf="result.image && result.imageContentType"
-          [src]="'data:' + result.imageContentType + ';base64,' + result.image"
-          alt="Event Poster"
-          class="event-poster"
-        />
-        <div class="event-info">
-          <h4>{{ result.title }}</h4>
-          <p class="event-society">Hosted by {{ result.societyTitle }}</p>
-          <p class="event-location">📍 {{ result.subtitle }}</p>
-          <p class="event-date">📅 {{ result.date | date: 'medium' }}</p>
-          <p class="event-duration">⏱ {{ result.duration }} min</p>
-          <p class="event-price">💸 {{ result.price ? '£' + result.price : 'Free' }}</p>
-          <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
-        </div>
+    </div>
+  </ng-container>
+  <nav class="breadcrumb-nav">
+    <a routerLink="/">Home</a>
+    <span class="separator">›</span>
+    <a routerLink="/event">Events</a>
+    <span class="separator">›</span>
+    <span class="current">Results</span>
+  </nav>
+  <!-- Then show EVENT -->
+  <ng-container *ngFor="let result of results">
+    <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
+      <img
+        *ngIf="result.image && result.imageContentType"
+        [src]="'data:' + result.imageContentType + ';base64,' + result.image"
+        alt="Event Poster"
+        class="event-poster"
+      />
+      <div class="event-info">
+        <h4>{{ result.title }}</h4>
+        <p class="event-society">Hosted by {{ result.societyTitle }}</p>
+        <p class="event-location">📍 {{ result.subtitle }}</p>
+        <p class="event-date">📅 {{ result.date | date: 'medium' }}</p>
+        <p class="event-duration">⏱ {{ result.duration }} min</p>
+        <p class="event-price">💸 {{ result.price ? '£' + result.price : 'Free' }}</p>
+        <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
-    </ng-container>
-  </div>
+    </div>
+  </ng-container>
 </div>
