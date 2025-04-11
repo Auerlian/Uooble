@@ -1,0 +1,217 @@
+/* error.component.scss */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 0 20px;
+}
+
+/* Error content styling */
+.error-content {
+  background: var(--t41-background-color, #f5f5f5);
+  border-radius: 8px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Uooble logo styling */
+.uooble-logo {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 40px 0 8px;
+  /* Optionally, ensure the overall logo text reacts to theme text color */
+  color: var(--t41-text-color, #333);
+}
+
+.uooble-logo .letter {
+  display: inline-block;
+  animation: flicker 2s forwards;
+}
+
+/* Each letter’s final colour is now reactive.
+   Here we use --final-color with a fallback to a theme accent (red).
+   You can override --t41-error-color in your global theme file if desired. */
+.uooble-logo .u {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 0s;
+}
+.uooble-logo .o1 {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 0.2s;
+}
+.uooble-logo .o2 {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 0.4s;
+}
+.uooble-logo .b {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 0.6s;
+}
+.uooble-logo .l {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 0.8s;
+}
+.uooble-logo .e {
+  --final-color: var(--t41-error-color, var(--t41-red, #ea4335));
+  animation-delay: 1s;
+}
+
+/* Flicker animation for the logo letters */
+@keyframes flicker {
+  0% {
+    color: var(--flicker-text-1, #f44336);
+  }
+  10% {
+    color: var(--flicker-text-2, #9c27b0);
+  }
+  20% {
+    color: var(--flicker-text-3, #3f51b5);
+  }
+  30% {
+    color: var(--flicker-text-4, #2196f3);
+  }
+  40% {
+    color: var(--flicker-text-5, #00bcd4);
+  }
+  50% {
+    color: var(--flicker-text-6, #009688);
+  }
+  60% {
+    color: var(--flicker-text-7, #4caf50);
+  }
+  70% {
+    color: var(--flicker-text-8, #ffeb3b);
+  }
+  80% {
+    color: var(--flicker-text-9, #ff9800);
+  }
+  90% {
+    color: var(--flicker-text-10, #e64a19);
+  }
+  100% {
+    color: var(--final-color);
+  }
+}
+
+/* Flicker animation for button hover (and team member hover) effects */
+@keyframes flicker2 {
+  0% {
+    box-shadow: 0 0 14px var(--flicker-color-1, #f44336);
+  }
+  10% {
+    box-shadow: 0 0 16px var(--flicker-color-2, #9c27b0);
+  }
+  20% {
+    box-shadow: 0 0 18px var(--flicker-color-3, #3f51b5);
+  }
+  30% {
+    box-shadow: 0 0 16px var(--flicker-color-4, #2196f3);
+  }
+  40% {
+    box-shadow: 0 0 10px var(--flicker-color-5, #00bcd4);
+  }
+  50% {
+    box-shadow: 0 0 16px var(--flicker-color-6, #009688);
+  }
+  60% {
+    box-shadow: 0 0 18px var(--flicker-color-7, #4caf50);
+  }
+  70% {
+    box-shadow: 0 0 16px var(--flicker-color-8, #ffeb3b);
+  }
+  80% {
+    box-shadow: 0 0 10px var(--flicker-color-9, #ff9800);
+  }
+  90% {
+    box-shadow: 0 0 18px var(--flicker-color-10, #e64a19);
+  }
+  100% {
+    box-shadow: 0 0 16px var(--flicker-color-11, #ea4335);
+  }
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 20px 0;
+  color: var(--t41-text-color, #333);
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 20px;
+  color: var(--t41-text-color, #333);
+}
+
+/* Reactive button styling for error page */
+.btn-light {
+  border: 1px solid var(--t41-border-color, #dadce0);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--t41-box-background, #fff);
+  color: var(--t41-text-color, #444);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition:
+    background-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+  z-index: 999;
+}
+
+/* On hover, trigger the flicker2 animation and bold font */
+.btn-light:hover {
+  animation: flicker2 4s infinite;
+  font-weight: bolder;
+}
+
+/* Hover state for btn-light with reactive background/box-shadow */
+.btn-light:hover:not(.user-dropdown-toggle) {
+  background-color: var(--btn-hover-bg, #f8f9fa);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px var(--t41-shadow-color, rgba(0, 0, 0, 0.15));
+}
+.btn-light:active:not(.user-dropdown-toggle) {
+  transform: scale(0.95);
+  box-shadow: none;
+}
+.btn-light .icon svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+/* Game container (T-Rex) styling – layout remains unchanged */
+.game-container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: -400px;
+  position: relative;
+}
+.game-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  /* Tweak as needed to center or style the T-Rex game */
+}

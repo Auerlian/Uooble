@@ -1,20 +1,63 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="en">
   <head>
-    <title th:text="#{email.activation.title}">JHipster activation</title>
+    <title th:text="#{email.activation.title}">Uooble Activation</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="icon" th:href="@{|${baseUrl}/favicon.ico|}" />
   </head>
-  <body>
-    <p th:text="#{email.activation.greeting(${user.login})}">Dear</p>
-    <p th:text="#{email.activation.text1}">Your JHipster account has been created, please click on the URL below to activate it:</p>
-    <p>
-      <a th:with="url=(@{|${baseUrl}/account/activate?key=${user.activationKey}|})" th:href="${url}" th:text="${url}">Activation link</a>
-    </p>
-    <p>
-      <span th:text="#{email.activation.text2}">Regards, </span>
-      <br />
-      <em th:text="#{email.signature}">JHipster.</em>
-    </p>
+
+  <body style="background-color: #fffbf6; margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333333; line-height: 1.5">
+    <!-- Container "card" -->
+    <div
+      style="
+        max-width: 600px;
+        background-color: #ffffff;
+        margin: 2rem auto;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+      "
+    >
+      <!-- Title -->
+      <h2 th:text="#{email.activation.title} ?: 'Activate Your Uooble Account'" style="font-weight: 600; margin-bottom: 1rem">
+        Activate Your Uooble Account
+      </h2>
+
+      <!-- Greeting -->
+      <p th:text="#{email.activation.greeting(${user.login})} ?: 'Dear User,'">Dear John Doe,</p>
+
+      <!-- Intro text -->
+      <p th:text="#{email.activation.text1} ?: 'Your Uooble account has been created...'">
+        Your Uooble account has been created, please click the link below to activate it:
+      </p>
+
+      <!-- Activation Link as a styled "button" -->
+      <p>
+        <br />
+        <a
+          th:with="url=(@{|${baseUrl}/account/activate?key=${user.activationKey}|})"
+          th:href="${url}"
+          th:text="'Click here to activate account'"
+          style="
+            display: inline-block;
+            background-color: #2196f3;
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition:
+              background-color 0.2s ease,
+              transform 0.2s ease;
+          "
+        >
+          Activate now </a
+        ><br /><br />
+
+        <span th:text="#{email.activation.text2} ?: 'Regards,'">Regards,</span>
+        <br />
+        <em th:text="#{email.signature} ?: 'The Uooble Development Team'" style="font-style: italic"> The Uooble Development Team </em>
+      </p>
+    </div>
   </body>
 </html>

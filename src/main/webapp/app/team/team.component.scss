@@ -1,18 +1,23 @@
+/* team.component.scss */
+
+/* Apply a reactive background to the page body */
 body {
-  background: #f5f5f5;
+  background: var(--t41-background-color, #f5f5f5);
 }
 
+/* Container for the team page */
 .team-page-container {
   max-width: 1200px;
   margin: 0 auto 8rem;
   padding: 2rem;
-  background: #ffffff;
+  background: var(--t41-box-background, #ffffff);
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px var(--t41-shadow-color, rgba(0, 0, 0, 0.1));
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   text-align: center;
 }
 
+/* Logo in the team section */
 .uoble-logo {
   display: flex;
   justify-content: center;
@@ -22,46 +27,48 @@ body {
   margin-bottom: 0.5rem;
 }
 
+/* Make the coloured letters reactive to themes */
 .uoble-logo .color-blue {
-  color: #4285f4;
+  color: var(--t41-blue, #4285f4);
 }
-
 .uoble-logo .color-red {
-  color: #ea4335;
+  color: var(--t41-red, #ea4335);
 }
-
 .uoble-logo .color-yellow {
-  color: #fbbc05;
+  color: var(--t41-yellow, #fbbc05); /* Note: Define --t41-yellow in your global theme if needed */
 }
-
 .uoble-logo .color-green {
-  color: #34a853;
+  color: var(--t41-green, #34a853);
 }
 
+/* Team subtitle styling */
 .team-subtitle {
   margin: 0;
   font-size: 1.1rem;
-  color: #666;
+  color: var(--t41-subtitle-color, #666);
   margin-bottom: 1.5rem;
 }
 
+/* Intro text styling */
 .team-intro {
   max-width: 800px;
-  margin: 0 auto 2rem auto;
+  margin: 0 auto 2rem;
   font-size: 1rem;
-  color: #666;
+  color: var(--t41-intro-text-color, #666);
   line-height: 1.4;
 }
 
+/* Grid container for team members */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 2rem;
 }
 
+/* Individual team member card */
 .team-member {
-  background-color: #ffffff;
-  border: 2px solid #e0e0e0;
+  background-color: var(--t41-box-background, #ffffff);
+  border: 2px solid var(--t41-border-color, #e0e0e0);
   border-radius: 12px;
   padding: 1.5rem;
   text-align: center;
@@ -76,49 +83,51 @@ body {
   animation: flicker2 2s infinite;
 }
 
+/* Flicker animation using reactive colours */
 @keyframes flicker2 {
   0% {
-    box-shadow: 0 0 14px #f44336;
+    box-shadow: 0 0 14px var(--flicker-color-1, #f44336);
   }
   10% {
-    box-shadow: 0 0 16px #9c27b0;
+    box-shadow: 0 0 16px var(--flicker-color-2, #9c27b0);
   }
   20% {
-    box-shadow: 0 0 18px #3f51b5;
+    box-shadow: 0 0 18px var(--flicker-color-3, #3f51b5);
   }
   30% {
-    box-shadow: 0 0 16px #2196f3;
+    box-shadow: 0 0 16px var(--flicker-color-4, #2196f3);
   }
   40% {
-    box-shadow: 0 0 10px #00bcd4;
+    box-shadow: 0 0 10px var(--flicker-color-5, #00bcd4);
   }
   50% {
-    box-shadow: 0 0 16px #009688;
+    box-shadow: 0 0 16px var(--flicker-color-6, #009688);
   }
   60% {
-    box-shadow: 0 0 18px #4caf50;
+    box-shadow: 0 0 18px var(--flicker-color-7, #4caf50);
   }
   70% {
-    box-shadow: 0 0 16px #ffeb3b;
+    box-shadow: 0 0 16px var(--flicker-color-8, #ffeb3b);
   }
   80% {
-    box-shadow: 0 0 10px #ff9800;
+    box-shadow: 0 0 10px var(--flicker-color-9, #ff9800);
   }
   90% {
-    box-shadow: 0 0 18px #e64a19;
+    box-shadow: 0 0 18px var(--flicker-color-10, #e64a19);
   }
   100% {
-    box-shadow: 0 0 16px #ea4335;
+    box-shadow: 0 0 16px var(--flicker-color-11, #ea4335);
   }
 }
 
+/* Member avatar styling */
 .member-avatar {
   width: 90px;
   height: 90px;
   margin: 0 auto 1rem;
   border-radius: 8px;
   overflow: hidden;
-  border: 3px solid #4285f4;
+  border: 3px solid var(--t41-blue, #4285f4);
 }
 
 .member-avatar img {
@@ -127,30 +136,35 @@ body {
   object-fit: cover;
 }
 
+/* Member name styling */
 .member-name {
   margin: 0.5rem 0;
   font-size: 1.3rem;
-  color: #4285f4;
+  color: var(--t41-blue, #4285f4);
   transition: color 0.3s ease;
 }
 
+/* Tag for the member's role */
 .role-tag {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--t41-role-tag-color, #666);
 }
 
+/* Member responsibilities and key areas */
 .member-responsibility,
 .member-key-areas {
   font-size: 1rem;
-  color: #555;
+  color: var(--t41-resp-text-color, #555);
   margin: 0.5rem 0;
   line-height: 1.5;
 }
 
+/* Highlight strong text within key areas */
 .member-key-areas strong {
-  color: #333;
+  color: var(--t41-strong-text-color, #333);
 }
 
+/* List of member skills */
 .member-skills {
   list-style-type: none;
   padding: 0;
@@ -162,12 +176,12 @@ body {
 }
 
 .member-skills li {
-  background: #4285f4;
+  background: var(--t41-blue, #4285f4);
   color: #ffffff;
   padding: 0.5rem 1rem;
   border-radius: 16px;
   font-size: 0.9rem;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px var(--t41-shadow-color, rgba(0, 0, 0, 0.1));
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease;

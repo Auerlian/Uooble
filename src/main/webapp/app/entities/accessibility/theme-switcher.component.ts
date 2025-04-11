@@ -7,6 +7,7 @@ import { ThemeService } from './service/accessibility.service';
     <select #themeSelect (change)="onThemeChange(themeSelect.value)">
       <option value="light">Light</option>
       <option value="dark">Dark</option>
+      <option value="high-contrast">High Contrast</option>
     </select>
   `,
 })

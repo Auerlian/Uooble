@@ -101,6 +101,7 @@ public class UserService {
     }
 
     public User registerUser(AdminUserDTO userDTO, String password) {
+        // Check for existing users by login/email
         userRepository
             .findOneByLogin(userDTO.getLogin().toLowerCase())
             .ifPresent(existingUser -> {
@@ -117,10 +118,11 @@ public class UserService {
                     throw new EmailAlreadyUsedException();
                 }
             });
+
+        // Create new user and set its information
         User newUser = new User();
         String encryptedPassword = passwordEncoder.encode(password);
         newUser.setLogin(userDTO.getLogin().toLowerCase());
-        // new user gets initially a generated password
         newUser.setPassword(encryptedPassword);
         newUser.setFirstName(userDTO.getFirstName());
         newUser.setLastName(userDTO.getLastName());
@@ -129,26 +131,35 @@ public class UserService {
         }
         newUser.setImageUrl(userDTO.getImageUrl());
         newUser.setLangKey(userDTO.getLangKey());
-        // new user is not active
-        newUser.setActivated(true);
-        // new user gets registration key
-        newUser.setActivationKey(null);
+
+        // NEW: Set the user as NOT activated and generate an activation key
+        newUser.setActivated(false);
+        newUser.setActivationKey(RandomUtil.generateActivationKey());
+
+        // Set default authority (e.g., USER)
         Set<Authority> authorities = new HashSet<>();
         authorityRepository.findById(AuthoritiesConstants.USER).ifPresent(authorities::add);
         newUser.setAuthorities(authorities);
+
+        // Save the new user to the repository
         userRepository.save(newUser);
+
+        // Create and save the corresponding TeamProUser record
         TeamProUser teamProUser = new TeamProUser();
-        teamProUser.setUserID(newUser.getId().toString()); // user id 需要在 user 保存后才生成，建议放在 userRepository.save(newUser)
+        teamProUser.setUserID(newUser.getId().toString());
         teamProUser.setUsername(newUser.getLogin());
         teamProUser.setEmail(newUser.getEmail());
-        teamProUser.setPassword(newUser.getPassword()); // 注意保存加密密码
+        teamProUser.setPassword(newUser.getPassword());
         teamProUser.setCreationtime(Instant.now());
-        teamProUser.setActivated(true); // 或 newUser.isActivated()
-        teamProUser.setAuthority(UserAuthorityType.NORMAL); // 枚举不能为 null
+        teamProUser.setActivated(false); // Mirror the activation status
+        teamProUser.setAuthority(UserAuthorityType.NORMAL);
         teamProUser.setSysuser(newUser);
         teamProUserRepository.save(teamProUser);
+
+        // Clear caches and log
         this.clearUserCaches(newUser);
         LOG.debug("Created Information for User: {}", newUser);
+
         return newUser;
     }
 

@@ -11,6 +11,7 @@ declare const Runner: any;
   standalone: true,
   selector: 'jhi-error',
   templateUrl: './error.component.html',
+  styleUrls: ['./error.component.scss'],
   imports: [SharedModule, RouterLink, RouterLinkActive],
 })
 export default class ErrorComponent implements OnInit, AfterViewInit {

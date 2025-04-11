@@ -19,6 +19,7 @@
   position: relative;
   min-height: 60px;
   font-family: sans-serif;
+  /* Use theme variable for shadow */
   box-shadow: 0 1px 3px var(--t41-shadow-color);
 }
 .navbar-left {
@@ -62,13 +63,14 @@ nav > div > h1.uooble-logo {
 .search-wrapper input[type='search'] {
   width: 100%;
   padding: 0.5rem 2rem 0.5rem 0.75rem;
-  border: 1px solid #ccc;
+  /* Replace hardcoded border with a theme variable, fallback to #ccc */
+  border: 1px solid var(--t41-border-color, #ccc);
   border-radius: 20px;
   font-size: 0.9rem;
 }
 .search-icon {
   position: absolute;
-  left: 0.5rem;
+  left: 0.2rem;
   top: 50%;
   transform: translateY(-50%);
   opacity: 0.5;
@@ -77,75 +79,76 @@ nav > div > h1.uooble-logo {
   border: none;
 }
 
+/* --- Keyframes for Search Input Animation --- */
 @keyframes flicker2 {
   0% {
-    box-shadow: 0 0 14px #f44336;
+    box-shadow: 0 0 14px var(--flicker-color-1, #f44336);
   }
   10% {
-    box-shadow: 0 0 16px #9c27b0;
+    box-shadow: 0 0 16px var(--flicker-color-2, #9c27b0);
   }
   20% {
-    box-shadow: 0 0 18px #3f51b5;
+    box-shadow: 0 0 18px var(--flicker-color-3, #3f51b5);
   }
   30% {
-    box-shadow: 0 0 16px #2196f3;
+    box-shadow: 0 0 16px var(--flicker-color-4, #2196f3);
   }
   40% {
-    box-shadow: 0 0 10px #00bcd4;
+    box-shadow: 0 0 10px var(--flicker-color-5, #00bcd4);
   }
   50% {
-    box-shadow: 0 0 16px #009688;
+    box-shadow: 0 0 16px var(--flicker-color-6, #009688);
   }
   60% {
-    box-shadow: 0 0 18px #4caf50;
+    box-shadow: 0 0 18px var(--flicker-color-7, #4caf50);
   }
   70% {
-    box-shadow: 0 0 16px #ffeb3b;
+    box-shadow: 0 0 16px var(--flicker-color-8, #ffeb3b);
   }
   80% {
-    box-shadow: 0 0 10px #ff9800;
+    box-shadow: 0 0 10px var(--flicker-color-9, #ff9800);
   }
   90% {
-    box-shadow: 0 0 18px #e64a19;
+    box-shadow: 0 0 18px var(--flicker-color-10, #e64a19);
   }
   100% {
-    box-shadow: 0 0 16px #ea4335;
+    box-shadow: 0 0 16px var(--flicker-color-11, #ea4335);
   }
 }
 
 @keyframes flicker3 {
   0% {
-    border-color: #f44336;
+    border-color: var(--flicker-border-1, #f44336);
   }
   10% {
-    border-color: #9c27b0;
+    border-color: var(--flicker-border-2, #9c27b0);
   }
   20% {
-    border-color: #3f51b5;
+    border-color: var(--flicker-border-3, #3f51b5);
   }
   30% {
-    border-color: #2196f3;
+    border-color: var(--flicker-border-4, #2196f3);
   }
   40% {
-    border-color: #00bcd4;
+    border-color: var(--flicker-border-5, #00bcd4);
   }
   50% {
-    border-color: #009688;
+    border-color: var(--flicker-border-6, #009688);
   }
   60% {
-    border-color: #4caf50;
+    border-color: var(--flicker-border-7, #4caf50);
   }
   70% {
-    border-color: #ffeb3b;
+    border-color: var(--flicker-border-8, #ffeb3b);
   }
   80% {
-    border-color: #ff9800;
+    border-color: var(--flicker-border-9, #ff9800);
   }
   90% {
-    border-color: #e64a19;
+    border-color: var(--flicker-border-10, #e64a19);
   }
   100% {
-    border-color: #ea4335;
+    border-color: var(--flicker-border-11, #ea4335);
   }
 }
 
@@ -153,6 +156,8 @@ nav > div > h1.uooble-logo {
 #mobile-nav-search-input {
   padding-left: 3rem;
   padding-right: 0.5rem;
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
 }
 
 #nav-search-input:hover,
@@ -182,12 +187,14 @@ nav > div > h1.uooble-logo {
 #mobile-nav-search-input:hover ~ .search-icon,
 #mobile-nav-search-input:focus ~ .search-icon {
   transform: translateY(-50%) rotate(20deg) scale(1.1);
-  color: #4285f4;
+  /* Use theme variable for accent colour */
+  color: var(--t41-blue, #4285f4);
 }
 
 /* --- Button Styles (.btn-light) --- */
 .btn-light {
-  border: 1px solid #dadce0;
+  /* Replace fixed border colour with a variable & fallback */
+  border: 1px solid var(--t41-border-color, #dadce0);
   border-radius: 4px;
   font-size: 0.9rem;
   padding: 0.5rem 1rem;
@@ -241,7 +248,7 @@ nav > div > h1.uooble-logo {
   left: 0;
   min-width: 80px;
   background: var(--t41-background-color);
-  border: 1px solid #dadce0;
+  border: 1px solid var(--t41-border-color, #dadce0);
   border-top: none;
   border-radius: 0 0 4px 4px;
   box-shadow: 0 4px 6px var(--t41-shadow-color);
@@ -278,8 +285,14 @@ nav > div > h1.uooble-logo {
 }
 .user-menu .btn-light:hover:not(.user-dropdown-toggle) {
   background-color: var(--t41-background-color);
-  transform: none;
-  box-shadow: none;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px #0000001a;
+}
+
+.user-menu .btn-light:hover:not(.user-dropdown-toggle).sign-out {
+  background-color: var(--t41-red);
+  color: var(--t41-background-color);
+  font-weight: bold;
 }
 
 /* --- Mobile Navigation (Default Hidden) --- */
@@ -391,7 +404,8 @@ nav > div > h1.uooble-logo {
     flex-direction: column;
     align-items: center;
     font-size: 0.75rem;
-    color: #333;
+    /* Instead of a fixed colour, use a variable for text colour (fallback to #333) */
+    color: var(--t41-text-color, #333);
     padding: 0.5rem 0;
     cursor: pointer;
   }
@@ -407,11 +421,11 @@ nav > div > h1.uooble-logo {
     transform: scale(1.1);
   }
   .mobile-nav__bottom .nav-button.selected {
-    color: #007bff;
-    border-top: 2px solid #007bff;
+    color: var(--t41-blue, #007bff);
+    border-top: 2px solid var(--t41-blue, #007bff);
   }
   .mobile-nav__bottom .nav-button.selected svg {
-    fill: #007bff;
+    fill: var(--t41-blue, #007bff);
   }
   body {
     padding-top: 56px;
@@ -516,13 +530,6 @@ nav > div > h1.uooble-logo {
     width: 36px;
     height: 36px;
   }
-  .profile-circle circle {
-    transition: stroke-dashoffset 0.5s ease-out;
-  }
-  .nav-button:hover .profile-icon .profile-circle circle,
-  .active .profile-icon .profile-circle circle {
-    stroke-dashoffset: 0;
-  }
 
   /* --- Additional Mobile Hover Effects --- */
   .mobile-nav__bottom button[aria-label='Events']:hover svg,
@@ -539,46 +546,4 @@ nav > div > h1.uooble-logo {
 .dropdown-wrapper:hover > .profile-circle circle,
 .profile-circle:hover circle {
   stroke-dashoffset: 0;
-}
-
-body.home-page .navbar-left,
-body.home-page .navbar-center {
-  display: none;
-}
-
-.displayNone {
-  display: none;
-}
-
-.boxShadowNone {
-  box-shadow: none;
-}
-
-.force-left {
-  position: absolute;
-  right: 16px;
-  top: 8px;
-}
-
-.active {
-  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
-}
-
-.navbar .active {
-  filter: none;
-  color: #4285f4;
-}
-
-.navbar .active span {
-  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
-}
-
-.sign-out {
-  color: #ea4335;
-  font-weight: 600;
-}
-
-button.btn-light.sign-out:hover {
-  background-color: var(--t41-red) !important;
-  color: var(--t41-background-color);
 }

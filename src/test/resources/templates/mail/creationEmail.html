@@ -1,19 +1,62 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="en">
   <head>
-    <title th:text="#{email.activation.title}">JHipster creation</title>
+    <title th:text="#{email.activation.title}">Uooble Account Creation</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="icon" th:href="@{|${baseUrl}/favicon.ico|}" />
   </head>
-  <body>
-    <p th:text="#{email.activation.greeting(${user.login})}">Dear</p>
-    <p th:text="#{email.creation.text1}">Your JHipster account has been created, please click on the URL below to access it:</p>
-    <p>
-      <a th:with="url=(@{|${baseUrl}/account/reset/finish?key=${user.resetKey}|})" th:href="${url}" th:text="${url}">Login link</a>
-    </p>
-    <p>
-      <span th:text="#{email.activation.text2}">Regards, </span>
-      <br />
-      <em th:text="#{email.signature}">JHipster.</em>
-    </p>
+
+  <body style="background-color: #fffbf6; margin: 0; padding: 0; font-family: Arial, sans-serif; color: #333333; line-height: 1.5">
+    <div
+      style="
+        max-width: 600px;
+        background-color: #ffffff;
+        margin: 2rem auto;
+        border: 1px solid #dadce0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+      "
+    >
+      <h2 th:text="'Your New Uooble Account'" style="font-weight: 600; margin-bottom: 1rem">Your New Uooble Account</h2>
+
+      <p th:text="#{email.activation.greeting(${user.login})} ?: 'Dear User,'">Dear</p>
+
+      <p th:text="#{email.creation.text1} ?: 'Your Uooble account has been created...'">
+        Your Uooble account has been created, please click on the URL below to access it:
+      </p>
+
+      <p>
+        <br />
+        <a
+          th:with="url=(@{|${baseUrl}/account/reset/finish?key=${user.resetKey}|})"
+          th:href="${url}"
+          th:text="'Log in now'"
+          style="
+            display: inline-block;
+            background-color: #2196f3;
+            color: #ffffff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition:
+              background-color 0.2s ease,
+              transform 0.2s ease;
+          "
+          onmouseover="this.style.backgroundColor='#1976d2'"
+          onmouseout="this.style.backgroundColor='#2196f3'"
+          onmousedown="this.style.transform='scale(0.98)'"
+          onmouseup="this.style.transform='scale(1)'"
+        >
+          Log in now </a
+        ><br /><br />
+      </p>
+
+      <p>
+        <span th:text="#{email.activation.text2} ?: 'Regards,'">Regards,</span>
+        <br />
+        <em th:text="#{email.signature} ?: 'The Uooble Development Team'" style="font-style: italic"> The Uooble Development Team </em>
+      </p>
+    </div>
   </body>
 </html>

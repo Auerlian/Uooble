@@ -1,42 +1,63 @@
 <div class="register-page">
   <div class="register-grid">
-    <!-- 左侧注册卡片 -->
+    <!-- LEFT REGISTER CARD -->
     <div class="register-box">
       <h1 class="register-heading">Register<span class="cursor">_</span></h1>
 
       @if (success()) {
-        <div class="alert alert-success text-center">
-          <strong>🎉 Registration successful!</strong>
-          <div class="mt-2">
-            <a routerLink="/login" class="btn btn-primary btn-lg">Go to Login</a>
+        <!-- SUCCESS MESSAGE -->
+        <div class="alert alert-success registration-success-message" role="alert" aria-live="assertive" data-cy="registrationSuccess">
+          <h3>🎉 Registration Successful!</h3>
+          <p class="success-desc">
+            <strong>Welcome aboard!</strong><br />
+            Look out for an email to activate your account. After activating you'll be able to log in and make the most of Uooble.
+          </p>
+          <div class="button-group">
+            <a routerLink="/" class="btn btn-primary btn-lg" data-cy="goHome"> Go to Home </a>
+            <a routerLink="/login" class="btn btn-primary btn-lg" data-cy="goLogin"> Go to Login </a>
           </div>
         </div>
       }
 
       @if (error()) {
-        <div class="alert alert-danger">Something went wrong. Please try again.</div>
+        <div class="alert alert-danger" role="alert" aria-live="assertive">Something went wrong. Please try again.</div>
+      }
+
+      @if (errorInvalidUsername()) {
+        <div class="alert alert-danger" role="alert" aria-live="assertive">Username must be one word (no spaces).</div>
       }
 
       @if (errorUserExists()) {
-        <div class="alert alert-danger">Username already registered.</div>
+        <div class="alert alert-danger" role="alert" aria-live="assertive">Username already registered.</div>
       }
 
       @if (errorEmailExists()) {
-        <div class="alert alert-danger">Email already in use.</div>
+        <div class="alert alert-danger" role="alert" aria-live="assertive">Email already in use.</div>
       }
 
       @if (doNotMatch()) {
-        <div class="alert alert-danger">Passwords do not match.</div>
+        <div class="alert alert-danger" role="alert" aria-live="assertive">Passwords do not match.</div>
       }
 
       @if (!success()) {
-        <form (ngSubmit)="register()" [formGroup]="registerForm" class="register-form">
+        <!-- REGISTRATION FORM -->
+        <form (ngSubmit)="register()" [formGroup]="registerForm" class="register-form" aria-label="Registration form">
           <!-- Username -->
           <div class="form-group">
             <label for="login">Username</label>
-            <input type="text" class="form-control" id="login" formControlName="login" placeholder="Your username" data-cy="username" />
-            <!-- errors -->
-            <!-- ...保留你的错误信息逻辑不变... -->
+            <input
+              #login
+              type="text"
+              class="form-control"
+              id="login"
+              formControlName="login"
+              placeholder="Your username"
+              data-cy="username"
+              autocomplete="username"
+              aria-required="true"
+              aria-label="Username"
+            />
+            <!-- Potential error messages or validations (if needed) -->
           </div>
 
           <!-- Password -->
@@ -49,10 +70,11 @@
               formControlName="password"
               placeholder="New password"
               data-cy="firstPassword"
+              autocomplete="new-password"
+              aria-required="true"
+              aria-label="Password"
             />
             <jhi-password-strength-bar [passwordToCheck]="registerForm.get('password')?.value || ''"></jhi-password-strength-bar>
-
-            <!-- errors -->
           </div>
 
           <!-- Confirm Password -->
@@ -65,26 +87,46 @@
               formControlName="confirmPassword"
               placeholder="Confirm password"
               data-cy="secondPassword"
+              autocomplete="new-password"
+              aria-required="true"
+              aria-label="Confirm password"
             />
-            <!-- errors -->
           </div>
 
           <!-- Email -->
           <div class="form-group">
             <label for="email">Email</label>
-            <input type="email" class="form-control" id="email" formControlName="email" placeholder="Your email" data-cy="email" />
-            <!-- errors -->
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              formControlName="email"
+              placeholder="Your email"
+              data-cy="email"
+              autocomplete="email"
+              aria-required="true"
+              aria-label="Email address"
+            />
           </div>
 
-          <button type="submit" class="btn btn-primary register-button" data-cy="submit" [disabled]="registerForm.invalid">Join</button>
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-primary register-button"
+            data-cy="submit"
+            [disabled]="registerForm.invalid"
+            aria-label="Submit registration"
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+          >
+            Join
+          </button>
         </form>
       }
     </div>
 
-    <!-- 右侧占位图 -->
-    <div class="register-image-placeholder">
-      <!-- 以后插入图或动画 -->
-      <p class="placeholder-text">✨ Be part of something exciting.</p>
+    <!-- RIGHT IMAGE / LOGO -->
+    <div class="login-image-container">
+      <img src="../../../../content/images/logo-jhipster.png" alt="Project Logo" class="login-logo" aria-hidden="true" />
     </div>
   </div>
 </div>
