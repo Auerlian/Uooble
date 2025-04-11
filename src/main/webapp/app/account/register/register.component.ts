@@ -62,6 +62,10 @@ export default class RegisterComponent implements AfterViewInit {
     }
   }
 
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   register(): void {
     // Reset all error signals before processing.
     this.doNotMatch.set(false);

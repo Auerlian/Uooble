@@ -1,4 +1,4 @@
-// Refactored register.component.scss using Uooble style guidelines
+// register.component.scss – Uooble Style Guide Compliant
 
 .register-page {
   display: flex;
@@ -6,6 +6,7 @@
   justify-content: center;
   padding: 2rem;
   background-color: var(--t41-background-color);
+  scroll-behavior: smooth; // For smoother anchor/scroll transitions
 }
 
 .register-grid {
@@ -15,6 +16,7 @@
   max-width: 1000px;
   gap: 2rem;
   align-items: center;
+  margin: 0 auto;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr; // One column on mobile
@@ -22,15 +24,24 @@
 }
 
 .register-box {
-  background-color: var(--t41-box-background); // Card background per theme (light, dark, or high contrast)
+  background-color: var(--t41-box-background);
   padding: 2rem;
   border-radius: 10px;
   box-shadow: 0 0 20px var(--t41-shadow-color);
   position: relative;
-}
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
 
-.register-box:has(.alert-success) {
-  padding: 0;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 24px var(--t41-shadow-color);
+  }
+
+  // When a success alert is present, remove extra padding to let the success message fill card space
+  &:has(.alert-success) {
+    padding: 0;
+  }
 }
 
 .register-heading {
@@ -38,6 +49,7 @@
   margin-bottom: 1.5rem;
   color: var(--t41-text-color);
   font-weight: 600;
+  font-family: Arial, sans-serif;
 
   .cursor {
     animation: blink 1s steps(2, start) infinite;
@@ -54,27 +66,32 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
+  font-family: Arial, sans-serif;
 
-/* Input Styles for Registration Form */
-.register-form .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 
-.register-form .form-control {
-  background-color: var(--t41-background-color);
-  border: 1px solid var(--t41-border-color, #dadce0);
-  padding: 0.5rem 0.75rem;
-  border-radius: 4px;
-  font-size: 1rem;
-  color: var(--t41-text-color);
+    label {
+      font-weight: 600;
+      color: var(--t41-text-color);
+    }
+  }
 
-  &:focus {
-    border-color: var(--t41-blue);
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+  .form-control {
+    background-color: var(--t41-background-color);
+    border: 1px solid var(--t41-border-color, #dadce0);
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: var(--t41-text-color);
+
+    &:focus {
+      border-color: var(--t41-blue);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+    }
   }
 }
 
@@ -86,6 +103,7 @@
   border: none;
   border-radius: 4px;
   font-weight: bold;
+  font-family: Arial, sans-serif;
   cursor: pointer;
   transition:
     transform 0.2s ease-in-out,
@@ -99,6 +117,10 @@
   &:focus {
     outline: none;
     box-shadow: 0 0 0 2px var(--t41-blue);
+  }
+
+  &.selected {
+    filter: drop-shadow(0 0 8px var(--t41-blue)) drop-shadow(0 0 12px var(--t41-blue-dark)) !important;
   }
 }
 
@@ -114,15 +136,16 @@
   padding: 1rem;
   border-radius: 4px;
   margin-bottom: 1rem;
+  margin-top: -71px;
   font-size: 0.9rem;
   text-align: center;
-  margin-top: -71px;
+  font-family: Arial, sans-serif;
 }
 
 .alert-success {
-  background-color: rgba(52, 168, 83, 0.1); // Light green tint (based on Uooble green)
+  background-color: rgba(52, 168, 83, 0.1);
   border: 1px solid var(--t41-green, #34a853);
-  color: var(--t41-green, #34a853);
+  color: var(--t41-text-color);
   font-weight: bold;
 }
 
@@ -133,19 +156,19 @@
 }
 
 .alert-danger {
-  background-color: rgba(244, 67, 54, 0.1); // Light red tint for errors
+  background-color: rgba(244, 67, 54, 0.1);
   border: 1px solid var(--t41-red, #f44336);
-  color: #ffffff;
+  color: var(--t41-text-color);
   font-weight: bold;
 }
 
 .high-contrast-theme .alert-danger {
   background-color: var(--t41-box-background);
   border: 1px solid var(--t41-text-color);
-  color: var(--t41-background-color);
+  color: var(--t41-text-color);
 }
 
-/* Registration Successful Alert with Two Buttons */
+/* Registration Successful Alert Container */
 .registration-success-message {
   background-color: rgba(52, 168, 83, 0.1);
   border: 1px solid var(--t41-green, #34a853);
@@ -160,12 +183,13 @@
     color: var(--t41-text-color);
     font-size: 1.4rem;
     font-weight: 600;
+    font-family: Arial, sans-serif;
   }
 
   .success-desc {
     margin-bottom: 1rem;
-    color: var(--t41-text-color);
     font-size: 1rem;
+    color: var(--t41-text-color);
   }
 
   .button-group {
@@ -180,11 +204,12 @@
   color: var(--t41-text-color);
 }
 
+/* Primary Button (used in success message) */
 .btn-primary {
   background: var(--t41-background-color);
-  background-color: var(--t41-background-color);
   color: var(--t41-text-color);
   border-radius: 4px;
+  border: 1px solid var(--t41-text-color);
   font-weight: bold;
   cursor: pointer;
   text-decoration: none;
@@ -193,14 +218,13 @@
   transition:
     transform 0.2s ease-in-out,
     box-shadow 0.2s ease-in-out;
-  border: solid var(--t41-text-color) 1px;
+  font-family: Arial, sans-serif;
 
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3) !important;
     text-decoration: none;
     background-color: var(--t41-blue) !important;
-    background: var(--t41-blue) !important;
     color: var(--t41-background-color) !important;
   }
 
@@ -226,6 +250,14 @@
   @media (max-width: 768px) {
     display: none;
   }
+}
+
+.dark-theme .login-logo {
+  filter: drop-shadow(0 0 6px var(--t41-blue));
+}
+
+.high-contrast-theme .login-logo {
+  filter: drop-shadow(0 0 6px var(--t41-text-color));
 }
 
 @keyframes floatUpDown {
