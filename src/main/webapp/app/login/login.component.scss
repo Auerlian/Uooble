@@ -1,8 +1,11 @@
+// Refactored login.component.scss using Uooble style guidelines
+
 .login-page-white {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  background-color: var(--t41-background-color); // Uses reactive background (warm ivory, dark, or high contrast)
 }
 
 .login-grid {
@@ -22,10 +25,10 @@
 
 .login-box-white {
   flex: 1 1 300px;
-  background-color: #ffffff;
+  background-color: var(--t41-box-background); // Card background: white/light, dark, or black for high contrast
   padding: 2rem;
   border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 20px var(--t41-shadow-color); // Reactive shadow
   position: relative;
   margin: 0 auto;
 
@@ -34,10 +37,37 @@
   }
 }
 
+// Error Message Styles
+.alert {
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: -71px;
+}
+
+.alert-danger {
+  // Default light theme styling: light red tint with red border and text (using fallback values)
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid var(--t41-red, #f44336);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.high-contrast-theme .alert-danger {
+  // In high contrast the entire palette shifts to black & yellow.
+  // Here we set a dark background with yellow text/border for optimal visibility.
+  background-color: var(--t41-box-background); // Typically black in high contrast
+  border: 1px solid var(--t41-text-color); // Yellow border
+  color: var(--t41-text-color);
+  font-weight: bolder// Yellow text;
+}
+
 .login-heading-white {
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
-  color: #2c3e50;
+  color: var(--t41-text-color); // Text color reactive to theme
   font-weight: 600;
 
   .cursor {
@@ -58,21 +88,25 @@
 }
 
 .login-input {
-  background-color: #f8f9fa;
-  border: 1px solid #ced4da;
+  background-color: var(--t41-background-color); // Subtle variation of the page background
+  border: 1px solid var(--t41-border-color, #dadce0);
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
+  font-size: 1rem;
+  color: var(--t41-text-color);
 
   &:focus {
-    border-color: #58a6ff;
+    border-color: var(--t41-blue); // Use accent blue on focus
     outline: none;
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
   }
 }
 
 .login-button {
-  background: linear-gradient(to right, #58a6ff, #8b5cf6);
-  color: #ffffff;
-  padding: 0.5rem;
+  // Standard button uses a blue gradient and white text via a reactive variable.
+  background: linear-gradient(to right, var(--t41-blue), var(--t41-blue-dark));
+  color: var(--t41-background-color);
+  padding: 0.5rem 1rem;
   border: none;
   border-radius: 4px;
   font-weight: bold;
@@ -83,18 +117,30 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(91, 145, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
   }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--t41-blue);
+  }
+}
+
+/* Override button for high contrast mode */
+.high-contrast-theme .login-button {
+  background: var(--t41-text-color); // In high contrast, accent becomes yellow
+  color: var(--t41-box-background); // Contrast with a dark button (usually black)
+  box-shadow: none; // Simpler styling in high contrast
 }
 
 .login-links {
   margin-top: 1rem;
   font-size: 0.9rem;
   text-align: center;
-  color: #6c757d;
+  color: var(--t41-text-color);
 
   a {
-    color: #007bff;
+    color: var(--t41-blue);
     text-decoration: none;
 
     &:hover {
@@ -117,7 +163,7 @@
     object-fit: contain;
     transition: transform 3s ease-in-out;
     animation: floatUpDown 5s ease-in-out infinite;
-    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(0 0 6px var(--t41-shadow-color));
   }
 
   @media (max-width: 768px) {

@@ -1,35 +1,43 @@
+// Refactored register.component.scss using Uooble style guidelines
+
 .register-page {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  background-color: var(--t41-background-color);
 }
 
 .register-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Two columns for desktop */
+  grid-template-columns: 1fr 1fr; // Two columns on desktop
   width: 100%;
   max-width: 1000px;
   gap: 2rem;
   align-items: center;
 
   @media (max-width: 768px) {
-    grid-template-columns: 1fr; /* Switch to one column on mobile */
+    grid-template-columns: 1fr; // One column on mobile
   }
 }
 
 .register-box {
-  background-color: #ffffff;
+  background-color: var(--t41-box-background); // Card background per theme (light, dark, or high contrast)
   padding: 2rem;
   border-radius: 10px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 20px var(--t41-shadow-color);
   position: relative;
+}
+
+.register-box:has(.alert-success) {
+  padding: 0;
 }
 
 .register-heading {
   font-size: 1.8rem;
   margin-bottom: 1.5rem;
-  color: #2c3e50;
+  color: var(--t41-text-color);
+  font-weight: 600;
 
   .cursor {
     animation: blink 1s steps(2, start) infinite;
@@ -48,10 +56,33 @@
   gap: 1rem;
 }
 
+/* Input Styles for Registration Form */
+.register-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.register-form .form-control {
+  background-color: var(--t41-background-color);
+  border: 1px solid var(--t41-border-color, #dadce0);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: var(--t41-text-color);
+
+  &:focus {
+    border-color: var(--t41-blue);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+  }
+}
+
+/* Registration Submit Button */
 .register-button {
-  background: linear-gradient(to right, #58a6ff, #8b5cf6);
-  color: #ffffff;
-  padding: 0.5rem;
+  background: linear-gradient(to right, var(--t41-blue), var(--t41-blue-dark));
+  color: var(--t41-button-text-color, #ffffff);
+  padding: 0.5rem 1rem;
   border: none;
   border-radius: 4px;
   font-weight: bold;
@@ -62,11 +93,124 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(91, 145, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--t41-blue);
   }
 }
 
-/* Image container for the registration page */
+/* High Contrast Override for Registration Button */
+.high-contrast-theme .register-button {
+  background: var(--t41-text-color);
+  color: var(--t41-box-background);
+  box-shadow: none;
+}
+
+/* Alert Styles for Success and Error Messages */
+.alert {
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: -71px;
+}
+
+.alert-success {
+  background-color: rgba(52, 168, 83, 0.1); // Light green tint (based on Uooble green)
+  border: 1px solid var(--t41-green, #34a853);
+  color: var(--t41-green, #34a853);
+  font-weight: bold;
+}
+
+.high-contrast-theme .alert-success {
+  background-color: var(--t41-box-background);
+  border: 1px solid var(--t41-text-color);
+  color: var(--t41-text-color);
+}
+
+.alert-danger {
+  background-color: rgba(244, 67, 54, 0.1); // Light red tint for errors
+  border: 1px solid var(--t41-red, #f44336);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.high-contrast-theme .alert-danger {
+  background-color: var(--t41-box-background);
+  border: 1px solid var(--t41-text-color);
+  color: var(--t41-background-color);
+}
+
+/* Registration Successful Alert with Two Buttons */
+.registration-success-message {
+  background-color: rgba(52, 168, 83, 0.1);
+  border: 1px solid var(--t41-green, #34a853);
+  border-radius: 6px;
+  padding: 1.5rem;
+  box-shadow: 0 0 6px var(--t41-shadow-color);
+  color: var(--t41-text-color);
+  text-align: center;
+
+  h3 {
+    margin-bottom: 0.5rem;
+    color: var(--t41-text-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .success-desc {
+    margin-bottom: 1rem;
+    color: var(--t41-text-color);
+    font-size: 1rem;
+  }
+
+  .button-group {
+    display: inline-flex;
+    gap: 1rem;
+  }
+}
+
+.high-contrast-theme .registration-success-message {
+  background-color: var(--t41-box-background);
+  border: 2px solid var(--t41-text-color);
+  color: var(--t41-text-color);
+}
+
+.btn-primary {
+  background: var(--t41-background-color);
+  background-color: var(--t41-background-color);
+  color: var(--t41-text-color);
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  border: solid var(--t41-text-color) 1px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3) !important;
+    text-decoration: none;
+    background-color: var(--t41-blue) !important;
+    background: var(--t41-blue) !important;
+    color: var(--t41-background-color) !important;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--t41-blue);
+  }
+}
+
+/* Image Container for the Registration Page (Same as Login) */
 .login-image-container {
   text-align: center;
 
@@ -76,11 +220,11 @@
     object-fit: contain;
     transition: transform 3s ease-in-out;
     animation: floatUpDown 5s ease-in-out infinite;
-    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(0 0 6px var(--t41-shadow-color));
   }
 
   @media (max-width: 768px) {
-    display: none; /* Hide the image container on mobile devices */
+    display: none;
   }
 }
 

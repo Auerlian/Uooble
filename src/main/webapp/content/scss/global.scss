@@ -401,42 +401,46 @@ select {
   }
 }
 
+@media (min-width: 768px) {
+  .container-fluid {
+    z-index: 100;
+    position: relative;
+  }
+
+  jhi-main > div:has(.navbar) {
+    z-index: 999;
+    position: sticky;
+    top: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .jh-card {
     margin-bottom: 120px;
   }
 
-  body:has(div.footer) {
+  body:has(div.footer),
+  body:has(div.login-grid) {
     overflow: hidden !important;
   }
+}
 
-  /* ===============================================
-   1) Dark Mode: Make bottom nav bar button SVGs white
-   =============================================== */
-  html.dark-theme .mobile-nav__bottom .nav-button svg {
-    /* More specific rule with !important to enforce the filter */
-    filter: invert(100%) brightness(200%) saturate(200%) !important;
-  }
+html.dark-theme .mobile-nav__bottom .nav-button svg,
+html.dark-theme .icon.profile-icon,
+html.dark-theme .profile-circle {
+  filter: invert(100%) brightness(200%) saturate(200%) !important;
+}
 
-  /* ===============================================
-     2) High Contrast Mode: Make bottom nav bar button SVGs yellow
-     =============================================== */
-  html.high-contrast-theme .mobile-nav__bottom .nav-button svg {
-    /* This filter converts the icons to a bright yellow.
-       Adjust the values below as needed for your ideal look. */
-    filter: invert(73%) sepia(82%) saturate(5947%) hue-rotate(33deg) brightness(150%) contrast(120%);
-  }
+html.high-contrast-theme .mobile-nav__bottom .nav-button svg,
+html.high-contrast-theme .icon.profile-icon,
+html.high-contrast-theme .profile-circle {
+  filter: invert(73%) sepia(82%) saturate(5947%) hue-rotate(33deg) brightness(150%) contrast(120%);
+}
 
-  /* ===============================================
-     3) Selected/Active State: More Dramatic Effect
-     =============================================== */
-  html.dark-theme .mobile-nav__bottom .nav-button.selected svg,
-  html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
-  .mobile-nav__bottom .nav-button.selected svg {
-    /* A dramatic double drop-shadow filter for a neon glow effect.
-       Feel free to experiment with the colours and shadow sizes. */
-    filter: drop-shadow(0 0 10px #ff00ff) drop-shadow(0 0 10px #ff00ff) !important;
-  }
+html.dark-theme .mobile-nav__bottom .nav-button.selected svg,
+html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
+.mobile-nav__bottom .nav-button.selected svg {
+  filter: drop-shadow(0 0 10px #ff00ff) drop-shadow(0 0 10px #ff00ff) !important;
 }
 
 .displayNone {

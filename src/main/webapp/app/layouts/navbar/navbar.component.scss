@@ -285,8 +285,14 @@ nav > div > h1.uooble-logo {
 }
 .user-menu .btn-light:hover:not(.user-dropdown-toggle) {
   background-color: var(--t41-background-color);
-  transform: none;
-  box-shadow: none;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px #0000001a;
+}
+
+.user-menu .btn-light:hover:not(.user-dropdown-toggle).sign-out {
+  background-color: var(--t41-red);
+  color: var(--t41-background-color);
+  font-weight: bold;
 }
 
 /* --- Mobile Navigation (Default Hidden) --- */
@@ -524,17 +530,20 @@ nav > div > h1.uooble-logo {
     width: 36px;
     height: 36px;
   }
-  .profile-circle circle {
-    transition: stroke-dashoffset 0.5s ease-out;
-  }
-  .nav-button:hover .profile-icon .profile-circle circle,
-  .active .profile-icon .profile-circle circle {
-    stroke-dashoffset: 0;
-  }
 
   /* --- Additional Mobile Hover Effects --- */
   .mobile-nav__bottom button[aria-label='Events']:hover svg,
   .active button[aria-label='Events'] svg {
     transform: rotate(144deg);
   }
+}
+
+.profile-circle circle {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.user-dropdown-toggle:hover ~ .dropdown-wrapper > .profile-circle circle,
+.dropdown-wrapper:hover > .profile-circle circle,
+.profile-circle:hover circle {
+  stroke-dashoffset: 0;
 }
