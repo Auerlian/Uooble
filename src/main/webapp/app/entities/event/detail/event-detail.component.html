@@ -1,77 +1,53 @@
-<div class="d-flex justify-content-center">
-  <div class="col-8">
-    @if (event(); as eventRef) {
-      <div>
-        <h2 data-cy="eventDetailsHeading"><span>Event</span></h2>
+<div class="event-detail-container p-4 bg-light rounded shadow-sm">
+  <!-- Back To Events Button -->
+  <div class="back-button-wrapper d-flex justify-content-between w-100 mt-3">
+    <button (click)="navigateToEventSearch('events')" class="btn btn-light"><fa-icon icon="arrow-left"></fa-icon> Back To Events</button>
+  </div>
 
-        <hr />
+  <!-- Header: Society Logo + Event Title -->
+  <div class="d-flex align-items-center mb-4">
+    <!-- Society Logo -->
+    <img
+      *ngIf="event()?.society?.logo"
+      [src]="'data:' + event()!.society!.logoContentType + ';base64,' + event()!.society!.logo"
+      class="society-logo rounded me-3"
+      alt="Society Logo"
+    />
 
-        <jhi-alert-error></jhi-alert-error>
+    <!-- Event Name and Society Name -->
+    <div>
+      <h2 class="fw-bold m-0">{{ event()?.title }}</h2>
+      <a *ngIf="event()?.society" [routerLink]="['/society', event()?.society?.id, 'view']" class="text-muted mb-0 text-decoration-none">
+        {{ event()?.society?.title }}
+      </a>
+    </div>
+  </div>
 
-        <jhi-alert></jhi-alert>
+  <!-- Event Date and Duration -->
+  <div class="mt-3 text-start w-100">
+    <p>{{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</p>
+    <p>{{ event()?.duration }} hr</p>
+  </div>
 
-        <dl class="row-md jh-entity-details">
-          <dt><span>ID</span></dt>
-          <dd>
-            <span>{{ eventRef.id }}</span>
-          </dd>
-          <dt><span>Title</span></dt>
-          <dd>
-            <span>{{ eventRef.title }}</span>
-          </dd>
-          <dt><span>Description</span></dt>
-          <dd>
-            <span>{{ eventRef.description }}</span>
-          </dd>
-          <dt><span>Location</span></dt>
-          <dd>
-            <span>{{ eventRef.location }}</span>
-          </dd>
-          <dt><span>Date</span></dt>
-          <dd>
-            <span>{{ eventRef.date | formatMediumDatetime }}</span>
-          </dd>
-          <dt><span>Duration</span></dt>
-          <dd>
-            <span>{{ eventRef.duration }}</span>
-          </dd>
-          <dt><span>Ticket Price</span></dt>
-          <dd>
-            <span>{{ eventRef.ticketPrice }}</span>
-          </dd>
-          <dt><span>Event Poster</span></dt>
-          <dd>
-            @if (eventRef.eventPoster) {
-              <div>
-                <a (click)="openFile(eventRef.eventPoster, eventRef.eventPosterContentType)">
-                  <img
-                    [src]="'data:' + eventRef.eventPosterContentType + ';base64,' + eventRef.eventPoster"
-                    style="max-width: 100%"
-                    alt="event"
-                  />
-                </a>
-                {{ eventRef.eventPosterContentType }}, {{ byteSize(eventRef.eventPoster) }}
-              </div>
-            }
-          </dd>
-          <dt><span>Society</span></dt>
-          <dd>
-            @if (event()!.society) {
-              <div>
-                <a [routerLink]="['/society', event()!.society?.id, 'view']">{{ eventRef.society?.id }}</a>
-              </div>
-            }
-          </dd>
-        </dl>
+  <!-- Event Poster -->
+  <div class="text-center mb-4">
+    <img
+      *ngIf="event()?.eventPoster"
+      [src]="'data:' + event()!.eventPosterContentType + ';base64,' + event()!.eventPoster"
+      class="event-poster img-fluid rounded"
+      alt="Event Poster"
+    />
+  </div>
 
-        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
-          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
-        </button>
-
-        <button type="button" [routerLink]="['/event', eventRef.id, 'edit']" class="btn btn-primary">
-          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
-        </button>
-      </div>
-    }
+  <!-- Event Details -->
+  <div class="mt-3 text-start w-100">
+    <p><strong>Location:</strong> {{ event()?.location }}</p>
+    <p class="ticket-price">
+      <strong>Ticket Price:</strong>
+      <ng-container *ngIf="event()?.ticketPrice === 0; else paid"> FREE </ng-container>
+      <ng-template #paid> £{{ event()?.ticketPrice | number: '1.2-2' }} </ng-template>
+    </p>
+    <p><strong>Event Description:</strong></p>
+    <p>{{ event()?.description }}</p>
   </div>
 </div>

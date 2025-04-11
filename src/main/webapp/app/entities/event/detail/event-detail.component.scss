@@ -1,0 +1,33 @@
+.event-detail-container {
+  width: 66.6667%;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.back-button-wrapper {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .event-detail-container {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
+.society-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.event-poster {
+  max-width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+}
+
+.ticket-price {
+  margin-bottom: 2.5rem;
+}
