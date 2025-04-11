@@ -47,3 +47,38 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   padding: 1rem;
 }
+
+.charts-row {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-wrap: wrap; /* Optional: allows wrapping on mid-size screens */
+}
+
+.chart-half {
+  flex: 1;
+  min-width: 300px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.chart-half > div[echarts] {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* Maintain a square layout */
+  max-height: 350px;
+}
+
+@media (max-width: 768px) {
+  .charts-row {
+    flex-direction: column;
+  }
+
+  .chart-half > div[echarts] {
+    aspect-ratio: 1.2 / 1; /* Slightly wider on narrow screens */
+    max-height: none;
+  }
+}
