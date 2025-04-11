@@ -88,3 +88,35 @@
   font-size: 0.9rem;
   color: #555;
 }
+
+/* Breadcrumb导航栏整体样式，包含Home › Societies › Results */
+.breadcrumb-nav {
+  font-size: 1.8rem; /* 导航栏字体大小 */
+  font-weight: 600; /* 导航栏字体加粗程度 */
+  margin-bottom: 20px; /* 与下面内容的间距 */
+  color: #333; /* 默认字体颜色 */
+}
+
+/* Breadcrumb导航栏中的链接样式（如Home和Societies链接） */
+.breadcrumb-nav a {
+  color: inherit; /* 继承父元素颜色 */
+  text-decoration: none; /* 去除下划线 */
+  transition: color 0.2s; /* 鼠标悬浮时颜色过渡效果 */
+}
+
+/* 鼠标悬浮时Breadcrumb导航链接颜色 */
+.breadcrumb-nav a:hover {
+  color: #007bff; /* 悬浮时变蓝色 */
+}
+
+/* Breadcrumb导航栏中的箭头分隔符（›） */
+.separator {
+  margin: 0 8px; /* 两边的间距 */
+  color: #888; /* 箭头颜色浅灰色 */
+}
+
+/* Breadcrumb导航栏当前页面文字样式（Results，不可点击） */
+.breadcrumb-nav .current {
+  pointer-events: none; /* 禁止鼠标交互 */
+  color: #000; /* 当前页面颜色更深 */
+}
