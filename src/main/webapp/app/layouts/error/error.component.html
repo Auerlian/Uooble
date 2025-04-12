@@ -25,7 +25,7 @@
           Looks like you're looking for a society that we don't know about. If you want to see the societies we do know about click below to
           return home.
         </p>
-        <button class="btn-light" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Return Home</button>
+        <button class="btn-light" (click)="homeAndRefresh()">Return Home</button>
         <p>If you'd refer to chill here for a bit, click the dino below and press SPACE.</p>
       </div>
       <!-- Game Section: occupies full bottom area -->
