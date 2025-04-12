@@ -6,15 +6,15 @@
 
       @if (success()) {
         <!-- SUCCESS MESSAGE -->
-        <div class="alert alert-success registration-success-message" role="alert" aria-live="assertive" data-cy="registrationSuccess">
+        <div class="" role="alert" aria-live="assertive" data-cy="registrationSuccess">
           <h3>🎉 Registration Successful!</h3>
           <p class="success-desc">
             <strong>Welcome aboard!</strong><br />
-            Look out for an email to activate your account. After activating you'll be able to log in and make the most of Uooble.
+            We've sent you an email to activate your account. After activating you'll be able to log in and make the most of Uooble.
           </p>
           <div class="button-group">
-            <a routerLink="/" class="btn btn-primary btn-lg" data-cy="goHome"> Go to Home </a>
-            <a routerLink="/login" class="btn btn-primary btn-lg" data-cy="goLogin"> Go to Login </a>
+            <button routerLink="/" class="btn btn-light" data-cy="goHome">Go to Home</button>
+            <button href="mailto:" class="btn btn-light" data-cy="goEmails">Go to Emails</button>
           </div>
         </div>
       }
@@ -112,7 +112,7 @@
           <!-- Submit -->
           <button
             type="submit"
-            class="btn btn-primary register-button"
+            class="btn btn-light"
             data-cy="submit"
             [disabled]="registerForm.invalid"
             aria-label="Submit registration"

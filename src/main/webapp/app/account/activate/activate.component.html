@@ -3,9 +3,9 @@
     <h1>Activation</h1>
 
     @if (success()) {
-      <div class="alert alert-success">
+      <div class="">
         <span><strong>Your user account has been activated.</strong> Please </span>
-        <a class="alert-link" routerLink="/login">sign in</a>.
+        <button class="btn btn-light" routerLink="/login">sign in</button>.
       </div>
     }
     @if (error()) {
