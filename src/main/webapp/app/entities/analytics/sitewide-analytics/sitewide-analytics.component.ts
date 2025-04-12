@@ -73,7 +73,7 @@ export class SitewideAnalyticsComponent implements OnInit {
       this.chartOptionPieBrowsers = {
         title: { text: 'Browser Distribution', left: 'center' },
         tooltip: { trigger: 'item' },
-        legend: { orient: 'vertical', left: 'left' },
+        legend: { show: false }, // Disable legend
         series: [
           {
             name: 'Browsers',
@@ -88,7 +88,7 @@ export class SitewideAnalyticsComponent implements OnInit {
       this.chartOptionPieDevices = {
         title: { text: 'Device Distribution', left: 'center' },
         tooltip: { trigger: 'item' },
-        legend: { orient: 'vertical', left: 'left' },
+        legend: { show: false }, // Disable legend
         series: [
           {
             name: 'Devices',
@@ -98,18 +98,6 @@ export class SitewideAnalyticsComponent implements OnInit {
           },
         ],
       };
-
-      // eslint-disable-next-line no-console
-      console.log(
-        'Bar chart labels:',
-        data.last7DaysViews.map(p => p.label),
-      );
-
-      // eslint-disable-next-line no-console
-      console.log(
-        'Bar chart counts:',
-        data.last7DaysViews.map(p => p.count),
-      );
     });
   }
 }

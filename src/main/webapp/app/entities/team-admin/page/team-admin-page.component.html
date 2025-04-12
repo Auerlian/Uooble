@@ -3,6 +3,7 @@
   <button (click)="setTab('user')" [class.active]="activeTab === 'user'">User</button>
   <button (click)="setTab('society')" [class.active]="activeTab === 'society'">Society</button>
   <button (click)="setTab('events')" [class.active]="activeTab === 'events'">Events</button>
+  <button (click)="setTab('analytics')" [class.active]="activeTab === 'analytics'">Analytics</button>
 </div>
 
 <!-- Tab Content -->
@@ -18,5 +19,9 @@
   <div *ngIf="activeTab === 'events'">
     <!-- Events tab content goes here -->
     <jhi-event></jhi-event>
+  </div>
+  <div *ngIf="activeTab === 'analytics'">
+    <!-- Analytics tab content goes here -->
+    <jhi-sitewide-analytics></jhi-sitewide-analytics>
   </div>
 </div>
