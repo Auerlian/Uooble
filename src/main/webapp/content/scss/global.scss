@@ -490,3 +490,9 @@ html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
   color: var(--t41-red) !important;
   border-color: var(--t41-red) !important;
 }
+
+input,
+textarea,
+select {
+  font-size: 16px !important; /* Prevents iOS from zooming in on focus */
+}
