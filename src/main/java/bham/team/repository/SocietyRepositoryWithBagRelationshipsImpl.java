@@ -39,7 +39,13 @@ public class SocietyRepositoryWithBagRelationshipsImpl implements SocietyReposit
 
     Society fetchTags(Society result) {
         return entityManager
-            .createQuery("select society from Society society left join fetch society.tags where society.id = :id", Society.class)
+            .createQuery(
+                "select distinct society from Society society " +
+                "left join fetch society.tags " +
+                "left join fetch society.socialMediaProfiles " +
+                "where society.id = :id",
+                Society.class
+            )
             .setParameter(ID_PARAMETER, result.getId())
             .getSingleResult();
     }
@@ -48,7 +54,13 @@ public class SocietyRepositoryWithBagRelationshipsImpl implements SocietyReposit
         HashMap<Object, Integer> order = new HashMap<>();
         IntStream.range(0, societies.size()).forEach(index -> order.put(societies.get(index).getId(), index));
         List<Society> result = entityManager
-            .createQuery("select society from Society society left join fetch society.tags where society in :societies", Society.class)
+            .createQuery(
+                "select distinct society from Society society " +
+                "left join fetch society.tags " +
+                "left join fetch society.socialMediaProfiles " +
+                "where society in :societies",
+                Society.class
+            )
             .setParameter(SOCIETIES_PARAMETER, societies)
             .getResultList();
         Collections.sort(result, (o1, o2) -> Integer.compare(order.get(o1.getId()), order.get(o2.getId())));

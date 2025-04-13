@@ -2,6 +2,8 @@ package bham.team.service.dto;
 
 import bham.team.domain.Society;
 import java.io.Serializable;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class SocietyDTO implements Serializable {
 
@@ -9,6 +11,7 @@ public class SocietyDTO implements Serializable {
     private String title;
     private String tagline;
     private String email;
+    private List<SocialMediaProfileDTO> socialMediaProfiles;
 
     // Constructor from entity
     public SocietyDTO(Society society) {
@@ -16,6 +19,7 @@ public class SocietyDTO implements Serializable {
         this.title = society.getTitle();
         this.tagline = society.getTagline();
         this.email = society.getEmail();
+        this.socialMediaProfiles = society.getSocialMediaProfiles().stream().map(SocialMediaProfileDTO::new).collect(Collectors.toList());
     }
 
     public SocietyDTO() {
@@ -53,5 +57,13 @@ public class SocietyDTO implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<SocialMediaProfileDTO> getSocialMediaProfiles() {
+        return socialMediaProfiles;
+    }
+
+    public void setSocialMediaProfiles(List<SocialMediaProfileDTO> socialMediaProfiles) {
+        this.socialMediaProfiles = socialMediaProfiles;
     }
 }

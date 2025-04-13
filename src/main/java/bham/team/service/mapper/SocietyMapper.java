@@ -1,6 +1,7 @@
 package bham.team.service.mapper;
 
 import bham.team.domain.Society;
+import bham.team.service.dto.SocialMediaProfileDTO;
 import bham.team.service.dto.SocietyDTO;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -18,7 +19,8 @@ public class SocietyMapper {
         dto.setTagline(society.getTagline());
         dto.setEmail(society.getEmail());
 
-        // 你也可以添加更多字段：logo, website, category 等
+        // Map the social media profiles:
+        dto.setSocialMediaProfiles(society.getSocialMediaProfiles().stream().map(SocialMediaProfileDTO::new).collect(Collectors.toList()));
         return dto;
     }
 

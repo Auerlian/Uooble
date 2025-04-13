@@ -80,6 +80,7 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/user-preferences/")).permitAll()
                     // Allow public access for societies
                     .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/societies/**")).permitAll()
+                    .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/social-media-profiles/**")).permitAll()
                     // Allow public access for events
                     .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/events/**")).permitAll()
                     // Allow public access for accessibility

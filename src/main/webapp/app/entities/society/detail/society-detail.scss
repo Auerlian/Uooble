@@ -63,7 +63,6 @@ body {
 }
 
 .tag-holder {
-  overflow: hidden;
   padding-top: 6px;
   padding-left: 0;
 }
@@ -86,18 +85,176 @@ body {
 
   button {
     display: block;
+    text-align: start;
 
     &:active {
       transform: scale(0.95);
       box-shadow: none !important;
     }
-  }
 
+    &:hover {
+      .add svg {
+        transform: rotate(-90deg);
+      }
+      .tick svg {
+        transform: rotate(360deg);
+      }
+      .star svg {
+        transform: rotate(-144deg);
+      }
+      .admin svg {
+        transform: rotate(-30deg);
+      }
+    }
+  }
   .icon {
     float: left;
+    padding-right: 8px;
+
+    svg {
+      transition:
+        transform 0.3s ease,
+        fill 0.3s ease;
+    }
   }
 }
 
-header {
+.flex {
   display: flex;
+}
+
+.mobile-header-controls {
+  display: none;
+}
+
+.star.active {
+  background-color: var(--t41-orange);
+}
+
+.main-nav {
+  display: inline-flex;
+  gap: 8px;
+  box-shadow: 0 1px 3px var(--t41-shadow-color);
+  width: 100%;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  background-color: var(--t41-background-color);
+
+  &.sticky {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    padding-left: 16px;
+    padding-top: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 1px 0 0 var(--t41-shadow-color);
+  }
+}
+
+header:has(.sticky) {
+  margin-bottom: 72px;
+}
+
+@media (max-width: 768px) {
+  .header-controls,
+  .tag-holder,
+  .main-nav {
+    display: none;
+  }
+
+  .header-text {
+    padding: 14px 14px 0;
+    margin-bottom: -14px;
+  }
+
+  .mobile-header-controls {
+    /* Flex layout for mobile header */
+    display: flex;
+    justify-content: flex-start; // align items from the left
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.5rem 0;
+    background-color: var(--t41-background-color);
+    box-shadow: 0 1px 3px var(--t41-shadow-color);
+    z-index: 500;
+    gap: 8px;
+    margin-left: 0;
+    margin-top: 2px;
+    margin-bottom: 16px;
+
+    &.sticky {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      padding-left: 16px;
+    }
+
+    // Reset button styling as needed
+    button {
+      margin: 0;
+      padding: 0.5em 1em;
+    }
+
+    .nav-button {
+      background: none;
+      display: flex;
+      align-items: center;
+      color: var(--t41-text-color, #333);
+      padding: 0.5rem;
+      cursor: pointer;
+      border-radius: 20px;
+      max-width: fit-content;
+      border: none;
+
+      &:first-child {
+        margin-left: 0;
+      }
+
+      &.addBorder {
+        border: solid var(--t41-border-color) 1px;
+      }
+
+      &:hover {
+        svg {
+          transform: scale(1.1);
+        }
+        .add svg {
+          transform: rotate(-90deg);
+        }
+        .tick svg {
+          transform: rotate(360deg);
+        }
+        .star svg {
+          transform: rotate(-144deg);
+        }
+        .admin svg {
+          transform: rotate(-30deg);
+        }
+      }
+
+      svg {
+        margin-bottom: 0.25rem;
+        transition:
+          transform 0.3s ease,
+          fill 0.3s ease;
+      }
+
+      .selected {
+        color: var(--t41-blue, #007bff);
+        border-top: 2px solid var(--t41-blue, #007bff);
+
+        svg {
+          fill: var(--t41-blue, #007bff);
+        }
+      }
+    }
+  }
+  header:has(.sticky) {
+    margin-bottom: 92px;
+  }
 }

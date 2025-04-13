@@ -76,17 +76,17 @@ public class Society implements Serializable {
     @Column(name = "keywords")
     private String keywords;
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "society")
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "society")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
     private Set<SocialMediaProfile> socialMediaProfiles = new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "society")
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "society")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
     private Set<SocietyFeedback> feedbacks = new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "society")
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "society")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
     private Set<Event> events = new HashSet<>();
@@ -96,12 +96,12 @@ public class Society implements Serializable {
     @JsonIgnoreProperties(value = { "society" }, allowSetters = true)
     private Set<Page> pages = new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "society")
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "society")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "society", "user" }, allowSetters = true)
     private Set<SocietyMembership> memberships = new HashSet<>();
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "rel_society__tags",
         joinColumns = @JoinColumn(name = "society_id"),
@@ -111,7 +111,7 @@ public class Society implements Serializable {
     @JsonIgnoreProperties(value = { "societies" }, allowSetters = true)
     private Set<Tag> tags = new HashSet<>();
 
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "favorites")
+    @ManyToMany(fetch = FetchType.EAGER, mappedBy = "favorites")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(
         value = { "accessibility", "preferences", "sessions", "searches", "memberships", "favorites", "admin", "teamAdmin" },

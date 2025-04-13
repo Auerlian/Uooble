@@ -1,4 +1,4 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { Component, effect, inject, input, HostListener } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
@@ -58,9 +58,9 @@ export class SocietyDetailComponent {
   membershipStartTime: string | null = null;
   membershipId: number | null = null;
   isAdmin = false;
-
+  sticky = false;
   protected dataUtils = inject(DataUtils);
-
+  private readonly stickyThreshold = 142;
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
 
@@ -93,7 +93,7 @@ export class SocietyDetailComponent {
               this.isMember = res.membership;
               this.membershipStartTime = res.joiningTime ?? null;
               this.membershipId = res.id ?? null;
-              this.isAdmin = res.societyrank !== 'NORMAL';
+              this.isAdmin = res.societyrank !== 'NORMAL' && res.societyrank !== undefined;
             },
             error: err => {
               console.warn('Error fetching membership status', err);
@@ -138,6 +138,13 @@ export class SocietyDetailComponent {
    */
   isLoggedIn(): boolean {
     return !!localStorage.getItem('authenticationToken');
+  }
+
+  @HostListener('window:scroll', [])
+  onWindowScroll(): void {
+    // Check the vertical scroll position
+    const offset = window.scrollY || document.documentElement.scrollTop;
+    this.sticky = offset > this.stickyThreshold;
   }
 
   setActiveSection(section: string): void {
