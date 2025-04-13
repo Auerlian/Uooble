@@ -13,7 +13,8 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { CalendarOptions } from '@fullcalendar/core';
 
 import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
-import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
+import { SocietyFeedbackUpdateComponent } from '../../society-feedback/update/society-feedback-update.component';
+import { SocietyFeedbackComponent } from '../../society-feedback/list/society-feedback.component';
 import { PageService } from 'app/entities/page/service/page.service';
 
 import { HttpClient } from '@angular/common/http';
@@ -23,24 +24,32 @@ import { Router } from '@angular/router';
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
-  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent, AnalyticsTrackerWrapperComponent],
+  styleUrls: ['./society-detail.scss'],
+  imports: [
+    SharedModule,
+    RouterModule,
+    FullCalendarModule,
+    AnalyticsTrackerWrapperComponent,
+    SocietyFeedbackComponent,
+    SocietyFeedbackUpdateComponent,
+  ],
 })
 export class SocietyDetailComponent {
+  // Calendar settings
   calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
   calendarEvents = [];
-
   calendarOptions: CalendarOptions = {
     initialView: 'dayGridMonth',
     plugins: [dayGridPlugin],
     events: [
-      { title: 'Welcome Fair', date: '2025-03-21' },
-      { title: 'Hackathon', date: '2025-03-25' },
+      { title: 'Welcome Fair', date: '2025-04-21' },
+      { title: 'Hackathon', date: '2025-04-25' },
     ],
   };
 
   activeSection = 'info';
 
+  // Society signal input
   society = input<ISociety | null>(null);
   pageId?: number;
   isFavorite = false;
@@ -48,65 +57,87 @@ export class SocietyDetailComponent {
   isMember = false;
   membershipStartTime: string | null = null;
   membershipId: number | null = null;
+  isAdmin = false;
 
   protected dataUtils = inject(DataUtils);
 
   private readonly http = inject(HttpClient);
-  private readonly router = inject(Router); // 注入 router
+  private readonly router = inject(Router);
 
   constructor(protected pageService: PageService) {
-    // 👇 react to input signal updates
+    // Use an effect to react whenever the society signal is updated.
     effect(() => {
-      const soc = this.society(); // get the current society
+      const soc = this.society();
       if (soc?.id) {
-        this.pageService.getBySociety(soc.id).subscribe(res => {
-          const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
-          if (detailPage) {
-            this.pageId = detailPage.id;
-          }
-        });
-        this.http.get<{ id?: number; membership: boolean; joiningTime?: string }>(`/api/society-memberships/status/${soc.id}`).subscribe({
+        // Fetch additional page details (public endpoint).
+        this.pageService.getBySociety(soc.id).subscribe({
           next: res => {
-            this.isMember = res.membership;
-            this.membershipStartTime = res.joiningTime ?? null;
-            this.membershipId = res.id ?? null; // ✅ 这行加上就能保存 ID 了
+            const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
+            if (detailPage) {
+              this.pageId = detailPage.id;
+            }
           },
-          error: err => {
-            console.warn('获取membership状态失败', err);
-            this.isMember = false;
-            this.membershipStartTime = null;
-          },
+          error: err => console.warn('Error fetching page details', err),
         });
-        // 获取用户ID并获取收藏状态
-        this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
-          next: res => {
-            this.userId = res.id;
-            this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
-              next: favorites => {
-                this.isFavorite = favorites.some(fav => fav.id === soc.id);
-              },
-              error: err => {
-                console.warn('获取收藏列表失败', err);
-                this.isFavorite = false;
-              },
-            });
-          },
-          error: err => {
-            console.warn('获取用户ID失败', err);
-            this.userId = -1;
-          },
-        });
+
+        // Fetch society membership status (this endpoint is permitted anonymously).
+        this.http
+          .get<{
+            id?: number;
+            membership: boolean;
+            joiningTime?: string;
+            societyrank?: 'NORMAL' | 'ADMIN' | 'OWNER';
+          }>(`/api/society-memberships/status/${soc.id}`)
+          .subscribe({
+            next: res => {
+              this.isMember = res.membership;
+              this.membershipStartTime = res.joiningTime ?? null;
+              this.membershipId = res.id ?? null;
+              this.isAdmin = res.societyrank !== 'NORMAL';
+            },
+            error: err => {
+              console.warn('Error fetching membership status', err);
+              this.isMember = false;
+              this.membershipStartTime = null;
+            },
+          });
+
+        // Only fetch user-specific details if the user is logged in.
+        if (this.isLoggedIn()) {
+          this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
+            next: res => {
+              this.userId = res.id;
+              // Fetch favorites.
+              this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
+                next: favorites => {
+                  this.isFavorite = favorites.some(fav => fav.id === soc.id);
+                },
+                error: err => {
+                  console.warn('Error fetching favorites', err);
+                  this.isFavorite = false;
+                },
+              });
+            },
+            error: err => {
+              console.warn('Error fetching user data. Possibly not logged in.', err);
+              this.userId = -1;
+            },
+          });
+        } else {
+          // In anonymous mode set default user values.
+          this.userId = -1;
+          this.isFavorite = false;
+        }
       }
     });
-    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
-      next: res => {
-        this.userId = res.id;
-      },
-      error: err => {
-        console.warn('获取用户ID失败', err);
-        this.userId = -1;
-      },
-    });
+  }
+
+  /**
+   * Checks for an authentication token in localStorage.
+   * Adjust this check to suit your app's auth mechanism.
+   */
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('authenticationToken');
   }
 
   setActiveSection(section: string): void {
@@ -149,34 +180,45 @@ export class SocietyDetailComponent {
       return 0;
     }
     const sum = feedbacks.reduce((acc: number, curr: { rating: number }) => acc + curr.rating, 0);
-    const avg = sum / feedbacks.length;
-    return Math.round(avg * 10) / 10;
+    return Math.round((sum / feedbacks.length) * 10) / 10;
   }
 
+  /**
+   * Toggle favorites only if the user is authenticated.
+   */
   toggleFavorite(): void {
     const society = this.society();
     if (!society?.id) return;
-    /* 从前端获取当前 TeamProUser 主键 ID 的逻辑 */
+    if (!this.isLoggedIn()) {
+      alert('Please log in to manage favorites.');
+      return;
+    }
     const url = `/api/team-pro-users/${this.userId}/favorites/${society.id}`;
-
     if (!this.isFavorite) {
       this.http.post(url, {}).subscribe({
         next: () => {
           this.isFavorite = true;
         },
-        error: err => console.error('收藏失败', err),
+        error: err => console.error('Error adding favorite', err),
       });
     } else {
       this.http.delete(url).subscribe({
         next: () => {
           this.isFavorite = false;
         },
-        error: err => console.error('取消收藏失败', err),
+        error: err => console.error('Error removing favorite', err),
       });
     }
   }
 
+  /**
+   * Toggle membership only if the user is authenticated.
+   */
   toggleMembership(): void {
+    if (!this.isLoggedIn()) {
+      alert('Please log in to join or change membership.');
+      return;
+    }
     const society = this.society();
     if (!society?.id) return;
     this.http
@@ -187,9 +229,9 @@ export class SocietyDetailComponent {
         next: res => {
           this.isMember = res.membership;
           this.membershipStartTime = res.joiningTime ?? null;
-          this.membershipId = res.id; // 👈 保存返回的 ID
+          this.membershipId = res.id;
         },
-        error: err => console.error('Failed to join society', err),
+        error: err => console.error('Error toggling membership', err),
       });
   }
 
