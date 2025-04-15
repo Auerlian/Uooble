@@ -157,6 +157,8 @@ jobs:
                URL=${{ env.URL }} \
                DEPLOY_IP=${{ secrets.DEPLOY_IP }} \
                EMAIL=${{ github.event.head_commit.author.email }} > src/main/docker/.env
+               GMAIL_USERNAME=${{ secrets.GMAIL_USERNAME }} \
+               GMAIL_PASSWORD=${{ secrets.GMAIL_PASSWORD }} > src/main/docker/.env
 
       # SSH into the VM and ensure Docker is installed, delete previous folder
       - name: Install Docker and prepare the server
