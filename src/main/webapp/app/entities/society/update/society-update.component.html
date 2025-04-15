@@ -214,6 +214,79 @@
         </div>
       </div>
 
+      <!-- Admin Management Section -->
+      @if (editForm.controls.id.value !== null) {
+        <hr />
+        <div class="mb-3">
+          <h4>Manage Administrators</h4>
+
+          <!-- Current Admins List -->
+          <div class="mb-3">
+            <h5>Current Admins</h5>
+            @if (isLoadingAdmins) {
+              <p>Loading admins...</p>
+            }
+            @if (!isLoadingAdmins && societyAdmins.length === 0) {
+              <p>No administrators assigned.</p>
+            }
+            @if (!isLoadingAdmins && societyAdmins.length > 0) {
+              <ul class="list-group">
+                @for (admin of societyAdmins; track admin.id) {
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ admin.username }}
+                    <button type="button" class="btn btn-danger btn-sm" (click)="removeAdmin(admin)" title="Remove Admin">
+                      <fa-icon icon="times"></fa-icon>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+
+          <!-- Add Admin Section -->
+          <div class="mb-3">
+            <h5>Add Administrator</h5>
+            <div class="input-group mb-3">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Search username..."
+                [(ngModel)]="adminSearchQuery"
+                [ngModelOptions]="{ standalone: true }"
+                (keyup.enter)="searchAdmins()"
+              />
+              <button class="btn btn-outline-secondary" type="button" (click)="searchAdmins()" [disabled]="isSearchingAdmins">
+                @if (isSearchingAdmins) {
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  Searching...
+                } @else {
+                  <fa-icon icon="search"></fa-icon> Search
+                }
+              </button>
+            </div>
+
+            <!-- Search Results -->
+            @if (adminSearchResults.length > 0) {
+              <ul class="list-group">
+                @for (user of adminSearchResults; track user.id) {
+                  <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ user.username }}
+                    <button type="button" class="btn btn-success btn-sm" (click)="addAdmin(user)" title="Make Admin">
+                      <fa-icon icon="plus"></fa-icon> Add
+                    </button>
+                  </li>
+                }
+              </ul>
+            } @else if (isSearchingAdmins) {
+              <!-- Handled by button state -->
+            } @else if (adminSearchAttempted && !isSearchingAdmins) {
+              <p>No matching users found or user is already an admin.</p>
+            }
+          </div>
+        </div>
+      }
+      <!-- End Admin Management Section -->
+
       <div>
         <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
           <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>

@@ -12,6 +12,7 @@ import { EventManager, EventWithContent } from 'app/core/util/event-manager.serv
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
 import { ITag } from 'app/entities/tag/tag.model';
 import { TagService } from 'app/entities/tag/service/tag.service';
+import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
 import { SocietyCategory } from 'app/entities/enumerations/society-category.model';
 import { SocietyService } from '../service/society.service';
 import { ISociety } from '../society.model';
@@ -29,6 +30,15 @@ export class SocietyUpdateComponent implements OnInit {
   societyCategoryValues = Object.keys(SocietyCategory);
 
   tagsSharedCollection: ITag[] = [];
+
+  // --- Admin Management Properties ---
+  societyAdmins: ITeamProUser[] = [];
+  adminSearchQuery = '';
+  adminSearchResults: ITeamProUser[] = [];
+  isLoadingAdmins = false;
+  isSearchingAdmins = false;
+  adminSearchAttempted = false;
+  // -----------------------------------
 
   protected dataUtils = inject(DataUtils);
   protected eventManager = inject(EventManager);
@@ -48,6 +58,7 @@ export class SocietyUpdateComponent implements OnInit {
       this.society = society;
       if (society) {
         this.updateForm(society);
+        this.loadSocietyAdmins(society.id);
       }
 
       this.loadRelationshipsOptions();
@@ -93,6 +104,63 @@ export class SocietyUpdateComponent implements OnInit {
     }
   }
 
+  // --- Admin Management Methods (Public first as per member-ordering) ---
+
+  searchAdmins(): void {
+    if (!this.adminSearchQuery || this.adminSearchQuery.trim().length < 2) {
+      this.adminSearchResults = [];
+      this.adminSearchAttempted = false;
+      return;
+    }
+    this.isSearchingAdmins = true;
+    this.adminSearchAttempted = true;
+    this.adminSearchResults = [];
+    this.societyService
+      .searchUsers(this.adminSearchQuery.trim())
+      .pipe(finalize(() => (this.isSearchingAdmins = false)))
+      .subscribe({
+        next: (res: HttpResponse<ITeamProUser[]>) => {
+          // Filter out users who are already admins
+          const currentAdminIds = this.societyAdmins.map(admin => admin.id);
+          this.adminSearchResults = (res.body ?? []).filter(user => !currentAdminIds.includes(user.id));
+        },
+        error: () => {
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to search users.' }));
+        },
+      });
+  }
+
+  addAdmin(user: ITeamProUser): void {
+    if (this.society?.id && user.id) {
+      // Inside this block, this.society and user (and their ids) are guaranteed non-null
+      this.societyService.addSocietyAdmin(this.society.id, user.id).subscribe({
+        next: () => {
+          // Add user to the admin list and remove from search results
+          this.societyAdmins.push(user);
+          this.adminSearchResults = this.adminSearchResults.filter(u => u.id !== user.id);
+        },
+        error: () => {
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to add admin.' }));
+        },
+      });
+    }
+  }
+
+  removeAdmin(user: ITeamProUser): void {
+    if (this.society?.id && user.id) {
+      // Inside this block, this.society and user (and their ids) are guaranteed non-null
+      this.societyService.removeSocietyAdmin(this.society.id, user.id).subscribe({
+        next: () => {
+          // Remove user from the admin list
+          this.societyAdmins = this.societyAdmins.filter(admin => admin.id !== user.id);
+        },
+        error: () => {
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to remove admin.' }));
+        },
+      });
+    }
+  }
+
   protected subscribeToSaveResponse(result: Observable<HttpResponse<ISociety>>): void {
     result.pipe(finalize(() => this.onSaveFinalize())).subscribe({
       next: () => this.onSaveSuccess(),
@@ -126,4 +194,23 @@ export class SocietyUpdateComponent implements OnInit {
       .pipe(map((tags: ITag[]) => this.tagService.addTagToCollectionIfMissing<ITag>(tags, ...(this.society?.tags ?? []))))
       .subscribe((tags: ITag[]) => (this.tagsSharedCollection = tags));
   }
+
+  // --- Protected Methods ---
+
+  protected loadSocietyAdmins(societyId: number): void {
+    this.isLoadingAdmins = true;
+    this.societyService
+      .getSocietyAdmins(societyId)
+      .pipe(finalize(() => (this.isLoadingAdmins = false)))
+      .subscribe({
+        next: (res: HttpResponse<ITeamProUser[]>) => {
+          this.societyAdmins = res.body ?? [];
+        },
+        error: () => {
+          // Handle error (e.g., show a message)
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to load admins.' }));
+        },
+      });
+  }
+  // ----------------------------------
 }

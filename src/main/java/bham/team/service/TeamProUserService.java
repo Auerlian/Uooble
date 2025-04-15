@@ -25,8 +25,8 @@ public class TeamProUserService {
         Optional<TeamProUser> userOpt = teamProUserRepository.findById(userId);
         Optional<Society> societyOpt = societyRepository.findById(societyId);
         if (userOpt.isPresent() && societyOpt.isPresent()) {
-            TeamProUser user = userOpt.get();
-            Society society = societyOpt.get();
+            TeamProUser user = userOpt.orElseThrow();
+            Society society = societyOpt.orElseThrow();
             user.getFavorites().add(society);
             teamProUserRepository.save(user);
         }
@@ -36,8 +36,8 @@ public class TeamProUserService {
         Optional<TeamProUser> userOpt = teamProUserRepository.findById(userId);
         Optional<Society> societyOpt = societyRepository.findById(societyId);
         if (userOpt.isPresent() && societyOpt.isPresent()) {
-            TeamProUser user = userOpt.get();
-            Society society = societyOpt.get();
+            TeamProUser user = userOpt.orElseThrow();
+            Society society = societyOpt.orElseThrow();
             user.getFavorites().remove(society);
             teamProUserRepository.save(user);
         }
