@@ -1,29 +1,8 @@
 .tabs {
   /* Draw a subtle line under the entire tab area (optional) */
+  margin-top: 4px;
   margin-bottom: 20px;
   display: flex;
-
-  button {
-    background: none; /* Remove default button background */
-    border: none; /* Remove default button border */
-    padding: 5px 10px;
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #666; /* Inactive tab text color */
-    cursor: pointer;
-    position: relative;
-    border-bottom: 2px solid transparent; /* Base for underline effect */
-
-    &:hover {
-      color: #333; /* Darken on hover */
-    }
-
-    &.active {
-      color: #007bff; /* Active tab text color */
-      border-bottom-color: #007bff; /* Underline in blue */
-    }
-  }
 }
 
 /* Tab content container */
@@ -47,30 +26,6 @@
   justify-content: flex-start;
   gap: 1rem;
   margin-bottom: 1.5rem;
-
-  button {
-    padding: 0.5rem 1rem;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border: none;
-    border-radius: 6px;
-    background-color: #f1f1f1;
-    color: #333;
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      transform 0.2s ease;
-
-    &.active {
-      background-color: #4169e1;
-      color: #fff;
-    }
-
-    &:hover:not(.active) {
-      background-color: #e1e1e1;
-      transform: scale(1.03);
-    }
-  }
 }
 
 .tab-content {

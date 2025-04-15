@@ -226,6 +226,9 @@ nav > div > h1.uooble-logo {
 .settings-btn:hover .icon svg {
   transform: rotate(120deg);
 }
+.admin-btn:hover .icon svg {
+  transform: rotate(-30deg);
+}
 .arrow {
   transform: translateX(-6px);
   transition: transform 0.3s ease;
@@ -372,7 +375,8 @@ nav > div > h1.uooble-logo {
     padding: 0.5rem;
     cursor: pointer;
   }
-  .mobile-nav__top .settings-btn {
+  .mobile-nav__top .settings-btn,
+  .mobile-nav__top .admin-btn {
     background: none;
     border: none;
     cursor: pointer;
@@ -380,6 +384,14 @@ nav > div > h1.uooble-logo {
   }
   .mobile-nav__top .settings-btn:hover svg {
     transform: rotate(120deg);
+  }
+
+  .mobile-nav__top .admin-btn:hover svg {
+    transform: rotate(-30deg);
+  }
+
+  .force-left.admin-btn {
+    right: 60px;
   }
 
   /* Fixed Bottom Bar */
@@ -544,6 +556,8 @@ nav > div > h1.uooble-logo {
 
 .user-dropdown-toggle:hover ~ .dropdown-wrapper > .profile-circle circle,
 .dropdown-wrapper:hover > .profile-circle circle,
-.profile-circle:hover circle {
+.profile-circle:hover circle,
+.nav-button:hover > .profile-icon .profile-circle circle,
+.nav-button.active > .profile-icon .profile-circle circle {
   stroke-dashoffset: 0;
 }

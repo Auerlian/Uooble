@@ -232,7 +232,8 @@ button {
 }
 
 /* Light Variant Button */
-.btn-light {
+.btn-light,
+.btn-group button {
   background-color: var(--t41-box-background);
   color: var(--t41-text-color);
   border-color: #dadce0;
@@ -457,6 +458,41 @@ html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
   top: 8px;
 }
 
-.active {
+.mobile-nav .active {
   filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+}
+
+.btn-light.active {
+  font-weight: bolder;
+  background-color: var(--t41-blue) !important;
+  color: var(--t41-background-color) !important;
+  border-color: var(--t41-blue) !important;
+}
+
+.btn-light:hover:not(.sign-out):not(.user-dropdown-toggle) {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-blue) !important;
+  border-color: var(--t41-blue) !important;
+}
+
+.btn-group button {
+  margin: 0 4px;
+}
+
+.btn-group .btn-edit:hover {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-green) !important;
+  border-color: var(--t41-green) !important;
+}
+
+.btn-group .btn-delete:hover {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-red) !important;
+  border-color: var(--t41-red) !important;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px !important; /* Prevents iOS from zooming in on focus */
 }
