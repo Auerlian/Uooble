@@ -33,6 +33,8 @@ public class SearchEngineResource {
      * @param filterType the type of results to filter by ("society", "event", "all") (optional).
      * @param sortBy the sorting criteria ("similarity", "date") (optional).
      * @param tagIds the list of tag IDs for quiz-based filtering (optional).
+     * @param startDate the start date for date-based filtering (optional).
+     * @param endDate the end date for date-based filtering (optional).
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of search results in body.
      */
     @GetMapping("/query")
@@ -40,10 +42,20 @@ public class SearchEngineResource {
         @RequestParam(value = "q", required = false) String query,
         @RequestParam(value = "filterType", required = false, defaultValue = "all") String filterType,
         @RequestParam(value = "sortBy", required = false, defaultValue = "similarity") String sortBy,
-        @RequestParam(value = "tagIds", required = false) List<Long> tagIds
+        @RequestParam(value = "tagIds", required = false) List<Long> tagIds,
+        @RequestParam(value = "startDate", required = false) String startDate,
+        @RequestParam(value = "endDate", required = false) String endDate
     ) {
-        LOG.debug("REST request to execute search query: q={}, filterType={}, sortBy={}, tagIds={}", query, filterType, sortBy, tagIds);
-        List<SearchResultDTO> results = searchService.performSearchQuery(query, filterType, sortBy, tagIds);
+        LOG.debug(
+            "REST request to execute search query: q={}, filterType={}, sortBy={}, tagIds={}, startDate={}, endDate={}",
+            query,
+            filterType,
+            sortBy,
+            tagIds,
+            startDate,
+            endDate
+        );
+        List<SearchResultDTO> results = searchService.performSearchQuery(query, filterType, sortBy, tagIds, startDate, endDate);
         return ResponseEntity.ok(results);
     }
     // --- Deprecated/Removed Endpoints ---

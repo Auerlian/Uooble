@@ -32,6 +32,8 @@ interface SearchQueryParams {
   filterType?: 'all' | 'society' | 'event';
   sortBy?: 'similarity' | 'date';
   tagIds?: number[];
+  startDate?: string;
+  endDate?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -57,6 +59,12 @@ export class SearchEngineService {
     }
     if (params.sortBy) {
       httpParams = httpParams.set('sortBy', params.sortBy);
+    }
+    if (params.startDate) {
+      httpParams = httpParams.set('startDate', params.startDate);
+    }
+    if (params.endDate) {
+      httpParams = httpParams.set('endDate', params.endDate);
     }
     if (params.tagIds && params.tagIds.length > 0) {
       // Append tagIds multiple times, as Spring MVC expects for List<Long>

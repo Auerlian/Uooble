@@ -10,6 +10,7 @@ import bham.team.service.dto.SearchResultDTO.SearchResultType;
 import bham.team.service.util.SimilarityUtil;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.*;
@@ -56,15 +57,26 @@ public class SearchService {
      * @param filterType Optional filter ("society", "event", "all"). Defaults to "all".
      * @param sortBy Optional sort criteria ("similarity", "date"). Defaults to "similarity".
      * @param tagIds Optional list of tag IDs for quiz-based society filtering.
+     * @param startDate Optional start date string (YYYY-MM-DD).
+     * @param endDate Optional end date string (YYYY-MM-DD).
      * @return A list of filtered and sorted search results.
      */
-    public List<SearchResultDTO> performSearchQuery(String query, String filterType, String sortBy, List<Long> tagIds) {
+    public List<SearchResultDTO> performSearchQuery(
+        String query,
+        String filterType,
+        String sortBy,
+        List<Long> tagIds,
+        String startDate,
+        String endDate
+    ) {
         log.debug(
-            "Performing search query with query: '{}', filterType: '{}', sortBy: '{}', tagIds: {}",
+            "Performing search query with query: '{}', filterType: '{}', sortBy: '{}', tagIds: {}, startDate: {}, endDate: {}",
             query,
             filterType,
             sortBy,
-            tagIds
+            tagIds,
+            startDate,
+            endDate
         );
 
         String effectiveFilter = StringUtils.hasText(filterType) ? filterType.toLowerCase() : "all";
@@ -72,11 +84,15 @@ public class SearchService {
         boolean isQuizSearch = !CollectionUtils.isEmpty(tagIds);
         boolean isTextSearch = StringUtils.hasText(query);
 
+        // Parse dates for filtering
+        LocalDate parsedStartDate = parseLocalDateSafe(startDate);
+        LocalDate parsedEndDate = parseLocalDateSafe(endDate);
+
         List<SearchResultDTO> results = new ArrayList<>();
 
         // Determine which entities to fetch and score
         boolean fetchSocieties = "all".equals(effectiveFilter) || "society".equals(effectiveFilter);
-        boolean fetchEvents = ("all".equals(effectiveFilter) || "event".equals(effectiveFilter)) && !isQuizSearch; // Quiz search doesn't apply to events
+        boolean fetchEvents = ("all".equals(effectiveFilter) || "event".equals(effectiveFilter)) && !isQuizSearch;
 
         // --- Data Fetching & Scoring ---
         List<Society> societies = fetchSocieties ? societyRepository.findAll() : Collections.emptyList();
@@ -89,7 +105,12 @@ public class SearchService {
                 results.addAll(calculateSocietySimilarity(societies, query));
             }
             if (fetchEvents) {
-                results.addAll(calculateEventSimilarity(events, query));
+                // Filter events by date *before* calculating similarity
+                List<Event> filteredEvents = events
+                    .stream()
+                    .filter(event -> isEventInDateRange(event, parsedStartDate, parsedEndDate))
+                    .collect(Collectors.toList());
+                results.addAll(calculateEventSimilarity(filteredEvents, query));
             }
             // Apply threshold only for text search results
             results = results.stream().filter(r -> r.getScore() >= MIN_SIMILARITY_THRESHOLD).collect(Collectors.toList());
@@ -99,7 +120,12 @@ public class SearchService {
                 results.addAll(mapSocietiesToDTO(societies, 0.0));
             }
             if (fetchEvents) {
-                results.addAll(mapEventsToDTO(events, 0.0));
+                // Filter events by date range
+                List<Event> filteredEvents = events
+                    .stream()
+                    .filter(event -> isEventInDateRange(event, parsedStartDate, parsedEndDate))
+                    .collect(Collectors.toList());
+                results.addAll(mapEventsToDTO(filteredEvents, 0.0));
             }
         }
 
@@ -228,6 +254,32 @@ public class SearchService {
         } catch (DateTimeParseException e) {
             log.warn("Could not parse Instant string for sorting: {}", dateString, e);
             return null; // Treat unparseable dates as null for sorting
+        }
+    }
+
+    private boolean isEventInDateRange(Event event, LocalDate startDate, LocalDate endDate) {
+        if (event.getDate() == null) {
+            return false; // Cannot filter events without a date
+        }
+        // Convert event's Instant to LocalDate using system default timezone (or specify UTC: ZoneId.of("UTC"))
+        LocalDate eventDate = event.getDate().atZone(ZoneId.systemDefault()).toLocalDate();
+
+        boolean afterStartDate = (startDate == null) || !eventDate.isBefore(startDate);
+        boolean beforeEndDate = (endDate == null) || !eventDate.isAfter(endDate);
+
+        return afterStartDate && beforeEndDate;
+    }
+
+    private LocalDate parseLocalDateSafe(String dateString) {
+        if (!StringUtils.hasText(dateString)) {
+            return null;
+        }
+        try {
+            // Expecting YYYY-MM-DD format from <input type="date">
+            return LocalDate.parse(dateString);
+        } catch (DateTimeParseException e) {
+            log.warn("Could not parse LocalDate string: {}", dateString, e);
+            return null;
         }
     }
 }
