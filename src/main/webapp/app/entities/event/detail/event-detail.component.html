@@ -9,6 +9,7 @@
     <!-- Society Logo -->
     <img
       *ngIf="event()?.society?.logo"
+      [routerLink]="['/society', event()?.society?.id, 'view']"
       [src]="'data:' + event()!.society!.logoContentType + ';base64,' + event()!.society!.logo"
       class="society-logo rounded me-3 shadow-sm"
       alt="Society Logo"
