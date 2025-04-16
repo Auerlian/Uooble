@@ -2,26 +2,98 @@
 <nav class="breadcrumb-nav">
   <a routerLink="/">Home</a>
   <span class="separator">›</span>
-  <a routerLink="/society">Societies</a>
+  <!-- Dynamically adjust based on context? Or keep generic? -->
+  <a routerLink="/search">Search</a>
   <span class="separator">›</span>
   <span class="current">Results</span>
 </nav>
 
 <h2>Search Results</h2>
 
-<p *ngIf="searchTerm">Searching for: {{ searchTerm }}</p>
+<!-- Removed Search Input -->
 
-<div *ngIf="isLoading">Loading...</div>
+<p *ngIf="searchTerm()">Searching for: {{ searchTerm() }}</p>
 
-<div *ngIf="!isLoading && results.length === 0">
-  <p>No results found.</p>
+<!-- Filter and Sort Controls -->
+<div class="controls-container">
+  <div class="filter-controls">
+    <span>Filter by:</span>
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class.btn-primary]="currentFilter() === 'all'"
+      [class.btn-outline-secondary]="currentFilter() !== 'all'"
+      (click)="setFilter('all')"
+      [disabled]="quizTagIds().length > 0"
+      title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show all results' }}"
+    >
+      All
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class.btn-primary]="currentFilter() === 'society'"
+      [class.btn-outline-secondary]="currentFilter() !== 'society'"
+      (click)="setFilter('society')"
+      [disabled]="quizTagIds().length > 0"
+      title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show only societies' }}"
+    >
+      Societies
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class.btn-primary]="currentFilter() === 'event'"
+      [class.btn-outline-secondary]="currentFilter() !== 'event'"
+      (click)="setFilter('event')"
+      [disabled]="quizTagIds().length > 0"
+      title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show only events' }}"
+    >
+      Events
+    </button>
+  </div>
+
+  <div class="sort-controls">
+    <span>Sort by:</span>
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class.btn-primary]="currentSort() === 'similarity'"
+      [class.btn-outline-secondary]="currentSort() !== 'similarity'"
+      (click)="setSort('similarity')"
+    >
+      Similarity
+    </button>
+    <button
+      type="button"
+      class="btn btn-sm"
+      [class.btn-primary]="currentSort() === 'date'"
+      [class.btn-outline-secondary]="currentSort() !== 'date'"
+      (click)="setSort('date')"
+      [disabled]="currentFilter() === 'society' || quizTagIds().length > 0"
+      title="{{
+        currentFilter() === 'society' || quizTagIds().length > 0
+          ? 'Date sort only available for events'
+          : 'Sort by event date (newest first)'
+      }}"
+    >
+      Date
+    </button>
+  </div>
 </div>
 
-<p *ngIf="!isLoading && results.length > 0">{{ resultCount }} results found in {{ elapsedMs }} ms</p>
+<div *ngIf="isLoading()">Loading...</div>
 
-<div class="search-results" *ngIf="results.length > 0">
-  <!-- Show SOCIETY first -->
-  <ng-container *ngFor="let result of results">
+<div *ngIf="!isLoading() && results().length === 0">
+  <p>No results found{{ currentFilter() !== 'all' ? ' for the selected filter' : '' }}.</p>
+</div>
+
+<p *ngIf="!isLoading() && results().length > 0">{{ resultCount() }} results found{{ searchTerm() ? '' : ' in ' + elapsedMs() + ' ms' }}</p>
+
+<div class="search-results" *ngIf="results().length > 0">
+  <!-- Iterate over results() signal -->
+  <ng-container *ngFor="let result of results()">
+    <!-- Society Card -->
     <div *ngIf="result.type === 'SOCIETY'" class="society-card" (click)="goToSociety(result.id)" title="Click to view society">
       <img
         *ngIf="result.image && result.imageContentType"
@@ -32,19 +104,12 @@
       <div class="society-info">
         <h4>{{ result.title }}</h4>
         <p>{{ result.subtitle }}</p>
-        <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
+        <!-- Display score only if it exists and is > 0? -->
+        <p *ngIf="result.score && result.score > 0" class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
-  </ng-container>
-  <nav class="breadcrumb-nav">
-    <a routerLink="/">Home</a>
-    <span class="separator">›</span>
-    <a routerLink="/event">Events</a>
-    <span class="separator">›</span>
-    <span class="current">Results</span>
-  </nav>
-  <!-- Then show EVENT -->
-  <ng-container *ngFor="let result of results">
+
+    <!-- Event Card -->
     <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
       <img
         *ngIf="result.image && result.imageContentType"
@@ -59,7 +124,8 @@
         <p class="event-date">📅 {{ result.date | date: 'medium' }}</p>
         <p class="event-duration">⏱ {{ result.duration }} min</p>
         <p class="event-price">💸 {{ result.price ? '£' + result.price : 'Free' }}</p>
-        <p class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
+        <!-- Display score only if it exists and is > 0? -->
+        <p *ngIf="result.score && result.score > 0" class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
   </ng-container>

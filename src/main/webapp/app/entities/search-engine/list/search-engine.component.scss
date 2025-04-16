@@ -120,3 +120,46 @@
   pointer-events: none; /* 禁止鼠标交互 */
   color: #000; /* 当前页面颜色更深 */
 }
+
+/* New styles for Filter and Sort Controls */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 10px; /* Add gap between filter and sort groups */
+}
+
+.filter-controls,
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Spacing between label and buttons, and between buttons */
+}
+
+.filter-controls span,
+.sort-controls span {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+/* Style buttons for better visual feedback */
+.controls-container button {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Specific adjustments for btn-sm if needed */
+.controls-container .btn-sm {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.controls-container button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, inject } from '@angular/core';
+import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
 import { Observable, Subscription, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -6,10 +6,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { SearchResultDTO } from '../search-engine.model';
 
 import SharedModule from 'app/shared/shared.module';
-import { SortByDirective, SortDirective, SortService, type SortState, sortStateSignal } from 'app/shared/sort';
+import { SortByDirective, SortDirective } from 'app/shared/sort';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
 import { FormsModule } from '@angular/forms';
-import { DEFAULT_SORT_DATA, ITEM_DELETED_EVENT, SORT } from 'app/config/navigation.constants';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { SearchEngineService } from '../service/search-engine.service';
 
@@ -30,142 +29,127 @@ import { SearchEngineService } from '../service/search-engine.service';
   ],
 })
 export class SearchEngineComponent implements OnInit {
-  searchTerm = '';
-  results: SearchResultDTO[] = [];
-  isLoading = false;
-  resultCount = 0;
-  elapsedMs = 0;
+  searchTerm = signal('');
+  results = signal<SearchResultDTO[]>([]);
+  isLoading = signal(false);
+  elapsedMs = signal(0);
 
-  sortState = sortStateSignal({});
+  currentFilter = signal<'all' | 'society' | 'event'>('all');
+  currentSort = signal<'similarity' | 'date'>('similarity');
+  quizTagIds = signal<number[]>([]);
+
+  resultCount = computed(() => this.results().length);
 
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
   protected readonly activatedRoute = inject(ActivatedRoute);
-  protected readonly sortService = inject(SortService);
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
-      const filterType = params.get('filterType');
+      const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
 
-      this.searchTerm = query ?? '';
-      this.isLoading = true;
+      this.searchTerm.set(query ?? '');
 
-      if (filterType === 'quizResults' && filterParams.length > 0) {
+      this.currentFilter.set('all');
+      this.currentSort.set('similarity');
+      this.quizTagIds.set([]);
+
+      if (filterTypeParam === 'quizResults' && filterParams.length > 0) {
         const tagIds: number[] = filterParams.map(Number).filter(id => !isNaN(id));
-        this.handleQuizResultSearch(tagIds);
-      } else if (this.searchTerm) {
-        this.doSearch();
-      } else if (filterType === 'events') {
-        this.loadAllEvents();
+        this.quizTagIds.set(tagIds);
+        this.currentFilter.set('society');
+        this.fetchResults();
+      } else if (this.searchTerm()) {
+        this.fetchResults();
+      } else if (filterTypeParam === 'events') {
+        this.currentFilter.set('event');
+        this.fetchResults();
+      } else if (filterTypeParam === 'societies') {
+        this.currentFilter.set('society');
+        this.fetchResults();
       } else {
-        // Default to loading all societies
-        this.loadAllSocieties();
+        this.fetchResults();
       }
     });
   }
 
-  handleQuizResultSearch(tagIds: number[]): void {
-    if (!tagIds.length) {
-      this.results = [];
-      return;
+  fetchResults(): void {
+    this.isLoading.set(true);
+    const start = performance.now();
+
+    const params: any = {
+      filterType: this.currentFilter(),
+      sortBy: this.currentSort(),
+    };
+
+    if (this.searchTerm()) {
+      params.q = this.searchTerm();
     }
-    this.isLoading = true;
-    this.searchEngineService.searchByQuizTags(tagIds).subscribe({
-      next: res => {
-        this.results = res;
-        this.isLoading = false;
-      },
-      error: err => {
-        console.error('❌ Failed to run quiz-based search:', err);
-        this.results = [];
-        this.isLoading = false;
-      },
-    });
-  }
 
-  loadAllSocieties(): void {
-    this.isLoading = true;
-    const start = performance.now();
+    if (this.quizTagIds().length > 0) {
+      params.tagIds = this.quizTagIds();
+      params.filterType = 'society';
+      this.currentFilter.set('society');
+    }
 
-    this.searchEngineService.queryAllSocieties().subscribe({
+    this.searchEngineService.executeQuery(params).subscribe({
       next: res => {
         const end = performance.now();
-        this.results = res;
-        this.resultCount = res.length;
-        this.elapsedMs = Math.round(end - start);
-        this.isLoading = false;
+        this.results.set(res);
+        this.elapsedMs.set(Math.round(end - start));
+        this.isLoading.set(false);
       },
       error: err => {
-        console.error('❌ Failed to load societies:', err);
-        this.results = [];
-        this.resultCount = 0;
-        this.elapsedMs = 0;
-        this.isLoading = false;
+        console.error('❌ Failed to fetch results:', err);
+        this.results.set([]);
+        this.elapsedMs.set(0);
+        this.isLoading.set(false);
       },
     });
   }
 
-  loadAllEvents(): void {
-    this.isLoading = true;
-    const start = performance.now();
-
-    this.searchEngineService.queryAllEvents().subscribe({
-      next: res => {
-        const end = performance.now();
-        this.results = res;
-        this.resultCount = res.length;
-        this.elapsedMs = Math.round(end - start);
-        this.isLoading = false;
-      },
-      error: err => {
-        console.error('❌ Failed to load events:', err);
-        this.results = [];
-        this.resultCount = 0;
-        this.elapsedMs = 0;
-        this.isLoading = false;
-      },
-    });
+  performSearch(): void {
+    this.quizTagIds.set([]);
+    this.fetchResults();
   }
 
-  doSearch(): void {
-    if (!this.searchTerm) {
-      this.results = [];
-      this.resultCount = 0;
-      this.elapsedMs = 0;
+  setFilter(newFilter: 'all' | 'society' | 'event'): void {
+    if (this.quizTagIds().length > 0 && newFilter !== 'society') {
+      console.warn('Cannot change filter during quiz-based search.');
       return;
     }
 
-    this.isLoading = true;
-    const start = performance.now();
-
-    this.searchEngineService.searchSocieties(this.searchTerm).subscribe({
-      next: res => {
-        const end = performance.now();
-        this.results = res;
-        this.resultCount = res.length;
-        this.elapsedMs = Math.round(end - start);
-        this.isLoading = false;
-      },
-      error: () => {
-        this.results = [];
-        this.resultCount = 0;
-        this.elapsedMs = 0;
-        this.isLoading = false;
-      },
-    });
+    this.currentFilter.set(newFilter);
+    if (this.currentSort() === 'date' && newFilter !== 'event') {
+      this.currentSort.set('similarity');
+    }
+    this.fetchResults();
   }
 
-  goToSociety(id: number): void {
-    this.router.navigate([`/society/${id}/view`]);
+  setSort(sort: 'similarity' | 'date'): void {
+    if (sort === 'date' && this.currentFilter() === 'society') {
+      console.warn("Date sort is only available when 'event' or 'all' filter is selected.");
+      return;
+    }
+    this.currentSort.set(sort);
+    this.fetchResults();
   }
 
-  goToEvent(eventId: number): void {
-    this.router.navigate([`/event/${eventId}/view`]);
+  goToSociety(id: number | undefined): void {
+    if (id) {
+      this.router.navigate([`/society/${id}/view`]);
+    }
+  }
+
+  goToEvent(eventId: number | undefined): void {
+    if (eventId) {
+      this.router.navigate([`/event/${eventId}/view`]);
+    }
   }
 
   byteSize(base64String: string): string {
