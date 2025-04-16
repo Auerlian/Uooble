@@ -52,29 +52,32 @@ export class SearchEngineComponent implements OnInit {
       const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
+      const sortByParam = params.get('sortBy');
 
-      this.searchTerm.set(query ?? '');
+      const newSearchTerm = query ?? '';
+      const newTagIds =
+        filterTypeParam === 'quizResults' && filterParams.length > 0 ? filterParams.map(Number).filter(id => !isNaN(id)) : [];
 
-      this.currentFilter.set('all');
-      this.currentSort.set('similarity');
-      this.quizTagIds.set([]);
-
-      if (filterTypeParam === 'quizResults' && filterParams.length > 0) {
-        const tagIds: number[] = filterParams.map(Number).filter(id => !isNaN(id));
-        this.quizTagIds.set(tagIds);
-        this.currentFilter.set('society');
-        this.fetchResults();
-      } else if (this.searchTerm()) {
-        this.fetchResults();
-      } else if (filterTypeParam === 'events') {
-        this.currentFilter.set('event');
-        this.fetchResults();
-      } else if (filterTypeParam === 'societies') {
-        this.currentFilter.set('society');
-        this.fetchResults();
-      } else {
-        this.fetchResults();
+      let newFilter: 'all' | 'society' | 'event' = 'all';
+      if (newTagIds.length > 0) {
+        newFilter = 'society';
+      } else if (filterTypeParam === 'event') {
+        newFilter = 'event';
+      } else if (filterTypeParam === 'society') {
+        newFilter = 'society';
       }
+
+      let newSort: 'similarity' | 'date' = 'similarity';
+      if (sortByParam === 'date' && newFilter !== 'society') {
+        newSort = 'date';
+      }
+
+      this.searchTerm.set(newSearchTerm);
+      this.currentFilter.set(newFilter);
+      this.currentSort.set(newSort);
+      this.quizTagIds.set(newTagIds);
+
+      this.fetchResults();
     });
   }
 
@@ -82,22 +85,21 @@ export class SearchEngineComponent implements OnInit {
     this.isLoading.set(true);
     const start = performance.now();
 
-    const params: any = {
+    const serviceParams: any = {
       filterType: this.currentFilter(),
       sortBy: this.currentSort(),
     };
 
     if (this.searchTerm()) {
-      params.q = this.searchTerm();
+      serviceParams.q = this.searchTerm();
     }
 
     if (this.quizTagIds().length > 0) {
-      params.tagIds = this.quizTagIds();
-      params.filterType = 'society';
+      serviceParams.tagIds = this.quizTagIds();
       this.currentFilter.set('society');
     }
 
-    this.searchEngineService.executeQuery(params).subscribe({
+    this.searchEngineService.executeQuery(serviceParams).subscribe({
       next: res => {
         const end = performance.now();
         this.results.set(res);
@@ -114,30 +116,54 @@ export class SearchEngineComponent implements OnInit {
   }
 
   performSearch(): void {
-    this.quizTagIds.set([]);
-    this.fetchResults();
+    const queryParams: any = { q: this.searchTerm() || null };
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams,
+      queryParamsHandling: null,
+    });
   }
 
   setFilter(newFilter: 'all' | 'society' | 'event'): void {
-    if (this.quizTagIds().length > 0 && newFilter !== 'society') {
-      console.warn('Cannot change filter during quiz-based search.');
-      return;
+    if (this.quizTagIds().length > 0) return;
+
+    const currentParams = this.activatedRoute.snapshot.queryParams;
+    const queryParams: any = { ...currentParams };
+
+    if (newFilter === 'all') {
+      delete queryParams.filterType;
+    } else {
+      queryParams.filterType = newFilter;
     }
 
-    this.currentFilter.set(newFilter);
-    if (this.currentSort() === 'date' && newFilter !== 'event') {
-      this.currentSort.set('similarity');
+    if (newFilter === 'society' && queryParams.sortBy === 'date') {
+      delete queryParams.sortBy;
     }
-    this.fetchResults();
+
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams,
+      queryParamsHandling: null,
+    });
   }
 
-  setSort(sort: 'similarity' | 'date'): void {
-    if (sort === 'date' && this.currentFilter() === 'society') {
-      console.warn("Date sort is only available when 'event' or 'all' filter is selected.");
-      return;
+  setSort(newSort: 'similarity' | 'date'): void {
+    if (newSort === 'date' && this.currentFilter() === 'society') return;
+
+    const currentParams = this.activatedRoute.snapshot.queryParams;
+    const queryParams: any = { ...currentParams };
+
+    if (newSort === 'similarity') {
+      delete queryParams.sortBy;
+    } else {
+      queryParams.sortBy = newSort;
     }
-    this.currentSort.set(sort);
-    this.fetchResults();
+
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams,
+      queryParamsHandling: null,
+    });
   }
 
   goToSociety(id: number | undefined): void {

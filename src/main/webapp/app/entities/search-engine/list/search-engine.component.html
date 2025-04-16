@@ -16,13 +16,12 @@
 
 <!-- Filter and Sort Controls -->
 <div class="controls-container">
-  <div class="filter-controls">
+  <div class="filter-controls btn-group">
     <span>Filter by:</span>
     <button
       type="button"
-      class="btn btn-sm"
-      [class.btn-primary]="currentFilter() === 'all'"
-      [class.btn-outline-secondary]="currentFilter() !== 'all'"
+      class="btn btn-sm btn-light"
+      [class.active]="currentFilter() === 'all'"
       (click)="setFilter('all')"
       [disabled]="quizTagIds().length > 0"
       title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show all results' }}"
@@ -31,9 +30,8 @@
     </button>
     <button
       type="button"
-      class="btn btn-sm"
-      [class.btn-primary]="currentFilter() === 'society'"
-      [class.btn-outline-secondary]="currentFilter() !== 'society'"
+      class="btn btn-sm btn-light"
+      [class.active]="currentFilter() === 'society'"
       (click)="setFilter('society')"
       [disabled]="quizTagIds().length > 0"
       title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show only societies' }}"
@@ -42,9 +40,8 @@
     </button>
     <button
       type="button"
-      class="btn btn-sm"
-      [class.btn-primary]="currentFilter() === 'event'"
-      [class.btn-outline-secondary]="currentFilter() !== 'event'"
+      class="btn btn-sm btn-light"
+      [class.active]="currentFilter() === 'event'"
       (click)="setFilter('event')"
       [disabled]="quizTagIds().length > 0"
       title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show only events' }}"
@@ -53,28 +50,30 @@
     </button>
   </div>
 
-  <div class="sort-controls">
+  <div class="sort-controls btn-group">
     <span>Sort by:</span>
     <button
       type="button"
-      class="btn btn-sm"
-      [class.btn-primary]="currentSort() === 'similarity'"
-      [class.btn-outline-secondary]="currentSort() !== 'similarity'"
+      class="btn btn-sm btn-light"
+      [class.active]="currentSort() === 'similarity'"
       (click)="setSort('similarity')"
+      [disabled]="currentFilter() === 'all'"
+      title="{{ currentFilter() === 'all' ? 'Sorting disabled for All results' : 'Sort by similarity score' }}"
     >
       Similarity
     </button>
     <button
       type="button"
-      class="btn btn-sm"
-      [class.btn-primary]="currentSort() === 'date'"
-      [class.btn-outline-secondary]="currentSort() !== 'date'"
+      class="btn btn-sm btn-light"
+      [class.active]="currentSort() === 'date'"
       (click)="setSort('date')"
-      [disabled]="currentFilter() === 'society' || quizTagIds().length > 0"
+      [disabled]="currentFilter() === 'society' || currentFilter() === 'all' || quizTagIds().length > 0"
       title="{{
-        currentFilter() === 'society' || quizTagIds().length > 0
-          ? 'Date sort only available for events'
-          : 'Sort by event date (newest first)'
+        currentFilter() === 'all'
+          ? 'Sorting disabled for All results'
+          : currentFilter() === 'society' || quizTagIds().length > 0
+            ? 'Date sort only available for events'
+            : 'Sort by event date (newest first)'
       }}"
     >
       Date

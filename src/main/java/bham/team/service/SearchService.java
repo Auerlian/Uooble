@@ -106,10 +106,9 @@ public class SearchService {
         // --- Sorting ---
         Comparator<SearchResultDTO> comparator;
         if ("date".equals(effectiveSort) && (fetchEvents || "event".equals(effectiveFilter))) {
-            // Sort by date descending, non-events or events without date last
+            // Sort by date descending (Instant comparison), non-events or events without date last
             comparator = Comparator.comparing(
-                (SearchResultDTO dto) ->
-                    dto.getType() == SearchResultType.EVENT && StringUtils.hasText(dto.getDate()) ? parseDateSafe(dto.getDate()) : null,
+                (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null, // Use parseInstantSafe
                 Comparator.nullsLast(Comparator.reverseOrder()) // Puts non-events/null-dates last
             ).thenComparing(SearchResultDTO::getScore, Comparator.reverseOrder()); // Secondary sort by score
         } else {
@@ -213,22 +212,21 @@ public class SearchService {
             event.getEventPosterContentType(),
             event.getSociety() != null ? event.getSociety().getId() : null,
             event.getSociety() != null ? event.getSociety().getTitle() : null,
-            event.getDate() != null ? event.getDate().toString() : null, // Keep as String for DTO consistency
+            event.getDate() != null ? event.getDate().toString() : null, // Keep standard Instant toString()
             event.getDuration(),
             event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null
         );
     }
 
-    private Instant parseDateSafe(String dateString) {
+    private Instant parseInstantSafe(String dateString) {
         if (dateString == null) {
             return null;
         }
         try {
-            // Assuming the date string is in ISO_LOCAL_DATE format (e.g., "2023-10-27")
-            // Adjust parsing logic if the format is different (e.g., ISO_INSTANT)
-            return LocalDate.parse(dateString).atStartOfDay().toInstant(ZoneOffset.UTC);
+            // Parse standard ISO-8601 Instant string
+            return Instant.parse(dateString);
         } catch (DateTimeParseException e) {
-            log.warn("Could not parse date string for sorting: {}", dateString, e);
+            log.warn("Could not parse Instant string for sorting: {}", dateString, e);
             return null; // Treat unparseable dates as null for sorting
         }
     }
