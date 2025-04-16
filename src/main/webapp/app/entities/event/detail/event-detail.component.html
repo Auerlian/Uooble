@@ -31,7 +31,7 @@
   <!-- Event Date and Duration -->
   <div class="mt-3 text-start w-100">
     <p>
-      <strong>{{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</strong> ({{ event()?.duration }} hr)
+      <strong>📅 {{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</strong> ({{ event()?.duration }} hr)
     </p>
   </div>
 
@@ -47,9 +47,9 @@
 
   <!-- Event Details -->
   <div class="mt-3 text-start w-100">
-    <p><strong>Location:</strong> {{ event()?.location }}</p>
+    <p><strong>📍 Location:</strong> {{ event()?.location }}</p>
     <p class="ticket-price">
-      <strong>Ticket Price:</strong>
+      <strong>💸 Ticket Price:</strong>
       <ng-container *ngIf="event()?.ticketPrice === 0; else paid"> FREE </ng-container>
       <ng-template #paid> £{{ event()?.ticketPrice | number: '1.2-2' }} </ng-template>
     </p>
