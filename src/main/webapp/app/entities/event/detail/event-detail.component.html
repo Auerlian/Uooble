@@ -30,8 +30,9 @@
 
   <!-- Event Date and Duration -->
   <div class="mt-3 text-start w-100">
-    <p>{{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</p>
-    <p>{{ event()?.duration }} hr</p>
+    <p>
+      <strong>{{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</strong> ({{ event()?.duration }} hr)
+    </p>
   </div>
 
   <!-- Event Poster -->
