@@ -10,7 +10,7 @@
     <img
       *ngIf="event()?.society?.logo"
       [src]="'data:' + event()!.society!.logoContentType + ';base64,' + event()!.society!.logo"
-      class="society-logo rounded me-3"
+      class="society-logo rounded me-3 shadow-sm"
       alt="Society Logo"
     />
 
@@ -34,7 +34,7 @@
     <img
       *ngIf="event()?.eventPoster"
       [src]="'data:' + event()!.eventPosterContentType + ';base64,' + event()!.eventPoster"
-      class="event-poster img-fluid rounded"
+      class="event-poster img-fluid rounded shadow-sm"
       alt="Event Poster"
     />
   </div>
