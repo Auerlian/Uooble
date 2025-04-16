@@ -131,7 +131,7 @@
   background-color: #f1f1f1;
   border-radius: 4px;
   flex-wrap: wrap; /* Allow wrapping on smaller screens */
-  gap: 16px; /* Add gap between filter/sort groups and date filter */
+  gap: 12px; /* Adjust gap for slightly better wrapping */
 }
 
 .filter-controls,
@@ -170,6 +170,8 @@
   align-items: center;
   gap: 8px;
   margin-left: 16px; /* Add some space from the filter buttons */
+  flex-wrap: wrap; /* Allow date inputs themselves to wrap if needed */
+  gap: 6px; /* Slightly smaller gap for wrapped items */
 
   label {
     font-weight: 500;
@@ -198,5 +200,112 @@
       background-color: #ddd;
       color: #333;
     }
+  }
+}
+
+/* --- Mobile Responsiveness --- */
+
+/* Adjust controls on smaller screens (e.g., < 768px) */
+@media (max-width: 767.98px) {
+  .controls-container {
+    flex-direction: column; /* Stack filter/sort groups vertically */
+    align-items: stretch; /* Stretch groups to full width */
+    gap: 16px; /* Increase gap when stacked */
+  }
+
+  .filter-controls,
+  .sort-controls {
+    flex-wrap: wrap; /* Allow buttons within groups to wrap */
+    justify-content: center; /* Center buttons when wrapped */
+    gap: 6px 8px; /* Adjust gap for wrapped buttons */
+  }
+
+  .date-range-filter {
+    display: grid; /* Use Grid Layout */
+    grid-template-columns: auto 1fr auto; /* Col 1: Labels, Col 2: Inputs, Col 3: Clear Button */
+    grid-template-rows: auto auto; /* Two rows for the dates */
+    gap: 8px 6px; /* Row gap, Column gap */
+    margin-left: 0;
+    width: 100%;
+    align-items: center; /* Vertically center items within grid cells */
+    margin-top: 16px; /* ADDED: Creates space above the date filter grid */
+
+    /* Explicit placement (optional but good for clarity) */
+    label[for='startDate'] {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+    } /* Align label text right */
+    input#startDate {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    label[for='endDate'] {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: end;
+    } /* Align label text right */
+    input#endDate {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    .clear-dates-btn {
+      grid-column: 3; /* Place in 3rd column */
+      grid-row: 1 / span 2; /* Span both rows */
+      align-self: center; /* Vertically center in spanned rows */
+      flex-shrink: 0;
+      margin-left: 0; /* Remove margin if set previously */
+    }
+  }
+}
+
+/* Adjust cards on smaller screens (e.g., < 576px) */
+@media (max-width: 575.98px) {
+  .society-card,
+  .event-card {
+    padding: 10px; /* Reduce padding */
+    flex-direction: column; /* Stack image and info */
+    align-items: flex-start; /* Align items to start */
+    gap: 10px;
+  }
+
+  .society-logo,
+  .event-poster {
+    width: 100%; /* Make image full width */
+    max-height: 150px; /* Limit image height */
+    object-fit: cover; /* Maintain aspect ratio */
+    margin-right: 0; /* Remove margin */
+    margin-bottom: 10px; /* Add bottom margin */
+    border-radius: 4px; /* Slightly smaller radius */
+  }
+
+  .society-info h4,
+  .event-info h4 {
+    font-size: 1.1rem; /* Slightly smaller headings */
+  }
+
+  .society-info p,
+  .event-info p {
+    font-size: 0.9rem; /* Adjust paragraph font size */
+    margin-top: 2px;
+  }
+
+  .similarity-score {
+    font-size: 0.8rem;
+  }
+
+  .event-date,
+  .event-location,
+  .event-description,
+  .event-society,
+  .event-duration,
+  .event-price {
+    font-size: 0.85rem;
   }
 }
