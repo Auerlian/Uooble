@@ -50,9 +50,6 @@ jobs:
       DOCKER_HOST: 'tcp://127.0.0.1:2375'
       DOCKER_DRIVER: overlay2
     steps:
-      - name: Clean up Docker before build
-        run: docker system prune --all --force --volumes
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
