@@ -147,18 +147,18 @@ jobs:
       # Save CI pipeline variables ready for transfer
       - name: Save CI variables for transfer
         run: |
-          echo CI_REGISTRY_USER=${{ env.CI_REGISTRY_USER }} \
-               CI_REGISTRY_PASSWORD=${{ env.CI_REGISTRY_PASSWORD }} \
-               CI_REGISTRY_IMAGE=${{ env.CI_REGISTRY_IMAGE }} \
-               CI_COMMIT_TAG=${{ github.sha }} \
-               CI_REGISTRY=${{ env.CI_REGISTRY }} \
-               ACME=${{ env.ACME }} \
-               DEVURL=${{ env.DEVURL }} \
-               URL=${{ env.URL }} \
-               DEPLOY_IP=${{ secrets.DEPLOY_IP }} \
-               EMAIL=${{ github.event.head_commit.author.email }} > src/main/docker/.env
-               GMAIL_USERNAME=${{ secrets.GMAIL_USERNAME }} \
-               GMAIL_PASSWORD=${{ secrets.GMAIL_PASSWORD }} > src/main/docker/.env
+          echo "CI_REGISTRY_USER=${{ env.CI_REGISTRY_USER }}" > src/main/docker/.env
+          echo "CI_REGISTRY_PASSWORD=${{ env.CI_REGISTRY_PASSWORD }}" >> src/main/docker/.env
+          echo "CI_REGISTRY_IMAGE=${{ env.CI_REGISTRY_IMAGE }}" >> src/main/docker/.env
+          echo "CI_COMMIT_TAG=${{ github.sha }}" >> src/main/docker/.env
+          echo "CI_REGISTRY=${{ env.CI_REGISTRY }}" >> src/main/docker/.env
+          echo "ACME=${{ env.ACME }}" >> src/main/docker/.env
+          echo "DEVURL=${{ env.DEVURL }}" >> src/main/docker/.env
+          echo "URL=${{ env.URL }}" >> src/main/docker/.env
+          echo "DEPLOY_IP=${{ secrets.DEPLOY_IP }}" >> src/main/docker/.env
+          echo "EMAIL=${{ github.event.head_commit.author.email }}" >> src/main/docker/.env
+          echo "GMAIL_USERNAME=${{ secrets.GMAIL_USERNAME }}" >> src/main/docker/.env
+          echo "GMAIL_PASSWORD=${{ secrets.GMAIL_PASSWORD }}" >> src/main/docker/.env
 
       # SSH into the VM and ensure Docker is installed, delete previous folder
       - name: Install Docker and prepare the server
