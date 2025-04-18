@@ -31,7 +31,7 @@ public class RecommendationResource {
             return ResponseEntity.notFound().build();
         }
 
-        List<SocietyDTO> recommendations = recommendationService.recommend(prefsOpt.get());
+        List<SocietyDTO> recommendations = recommendationService.recommend(prefsOpt.orElseThrow());
         return ResponseEntity.ok(recommendations);
     }
 }

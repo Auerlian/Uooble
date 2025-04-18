@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -255,7 +256,7 @@ public class TeamProUserResource {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.orElseThrow());
         return ResponseUtil.wrapOrNotFound(teamProUser);
     }
 
@@ -289,7 +290,7 @@ public class TeamProUserResource {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.orElseThrow());
         return teamProUser.map(user -> ResponseEntity.ok(user.getFavorites())).orElse(ResponseEntity.notFound().build());
     }
 
@@ -306,12 +307,12 @@ public class TeamProUserResource {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.orElseThrow());
         if (teamProUser.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        teamProUserService.addFavorite(teamProUser.get().getId(), societyId);
+        teamProUserService.addFavorite(teamProUser.orElseThrow().getId(), societyId);
         return ResponseEntity.ok().build();
     }
 
@@ -328,12 +329,12 @@ public class TeamProUserResource {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.get());
+        Optional<TeamProUser> teamProUser = teamProUserRepository.findBySysuser(currentUser.orElseThrow());
         if (teamProUser.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
 
-        teamProUserService.removeFavorite(teamProUser.get().getId(), societyId);
+        teamProUserService.removeFavorite(teamProUser.orElseThrow().getId(), societyId);
         return ResponseEntity.ok().build();
     }
 
@@ -353,5 +354,19 @@ public class TeamProUserResource {
             }
         });
         return ResponseEntity.ok(memberships);
+    }
+
+    /**
+     * {@code GET  /team-pro-users/search/:query} : search for teamProUsers by username.
+     *
+     * @param query the username query to search for.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of matching teamProUsers in body.
+     */
+    @GetMapping("/search/{query}")
+    public ResponseEntity<List<TeamProUser>> searchTeamProUsersByUsername(@PathVariable String query) {
+        LOG.debug("REST request to search TeamProUsers by username query: {}", query);
+        // Simple search for demonstration; consider more sophisticated search/pagination for large datasets
+        List<TeamProUser> results = teamProUserRepository.findByUsernameContainingIgnoreCase(query);
+        return ResponseEntity.ok(results);
     }
 }

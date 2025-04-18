@@ -90,7 +90,7 @@ public class AnalyticsResource {
             return ResponseEntity.badRequest().build();
         }
 
-        Page page = pageOpt.get();
+        Page page = pageOpt.orElseThrow();
 
         Session session = new Session();
         session.setStartTime(dto.getStartTime());

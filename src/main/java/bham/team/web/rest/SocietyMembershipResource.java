@@ -1,7 +1,9 @@
 package bham.team.web.rest;
 
 import bham.team.domain.SocietyMembership;
+import bham.team.domain.TeamProUser;
 import bham.team.repository.SocietyMembershipRepository;
+import bham.team.repository.TeamProUserRepository;
 import bham.team.service.dto.MembershipRequestDTO;
 import bham.team.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
@@ -17,6 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import tech.jhipster.web.util.HeaderUtil;
@@ -41,12 +44,20 @@ public class SocietyMembershipResource {
 
     private final bham.team.service.SocietyMembershipService societyMembershipService;
 
+    private final TeamProUserRepository teamProUserRepository;
+
+    private final bham.team.service.SocietySecurityService societySecurityService;
+
     public SocietyMembershipResource(
         SocietyMembershipRepository societyMembershipRepository,
-        bham.team.service.SocietyMembershipService societyMembershipService
+        bham.team.service.SocietyMembershipService societyMembershipService,
+        TeamProUserRepository teamProUserRepository,
+        bham.team.service.SocietySecurityService societySecurityService
     ) {
         this.societyMembershipRepository = societyMembershipRepository;
         this.societyMembershipService = societyMembershipService;
+        this.teamProUserRepository = teamProUserRepository;
+        this.societySecurityService = societySecurityService;
     }
 
     /**
@@ -197,8 +208,8 @@ public class SocietyMembershipResource {
         Optional<SocietyMembership> optional = societyMembershipService.getMembershipForCurrentUser(societyId);
         Map<String, Object> response = new HashMap<>();
         if (optional.isPresent()) {
-            SocietyMembership membership = optional.get();
-            response.put("id", membership.getId()); // ✅ 加上这行
+            SocietyMembership membership = optional.orElseThrow();
+            response.put("id", membership.getId());
             response.put("membership", membership.getMembership());
             response.put("joiningTime", membership.getJoiningTime());
         } else {
@@ -215,5 +226,60 @@ public class SocietyMembershipResource {
         response.put("membership", updated.getMembership());
         response.put("joiningTime", updated.getJoiningTime());
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * {@code GET /society/{societyId}/admins} : Get all admin members for a specific society.
+     *
+     * @param societyId the ID of the society.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of admin users in body.
+     */
+    @GetMapping("/society/{societyId}/admins")
+    public ResponseEntity<List<TeamProUser>> getSocietyAdmins(@PathVariable Long societyId) {
+        LOG.debug("REST request to get admins for Society ID: {}", societyId);
+        List<TeamProUser> admins = societyMembershipService.getAdminsForSociety(societyId);
+        return ResponseEntity.ok(admins);
+    }
+
+    /**
+     * {@code POST /society/{societyId}/admins/{userId}} : Grant admin privileges to a user for a society.
+     *
+     * @param societyId the ID of the society.
+     * @param userId the ID of the TeamProUser to make admin.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the updated SocietyMembership, or status {@code 404 (Not Found)}.
+     */
+    @PostMapping("/society/{societyId}/admins/{userId}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @societySecurityService.isSocietyAdminOrOwner(#societyId)")
+    public ResponseEntity<SocietyMembership> addSocietyAdmin(@PathVariable Long societyId, @PathVariable Long userId) {
+        LOG.debug("REST request to add user ID: {} as admin for Society ID: {}", userId, societyId);
+        try {
+            SocietyMembership membership = societyMembershipService.addAdminForSociety(societyId, userId);
+            return ResponseEntity.ok(membership);
+        } catch (RuntimeException e) {
+            // Consider more specific exception handling (e.g., UserNotFound, SocietyNotFound)
+            LOG.error("Error adding admin: {}", e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    /**
+     * {@code DELETE /society/{societyId}/admins/{userId}} : Revoke admin privileges from a user for a society.
+     *
+     * @param societyId the ID of the society.
+     * @param userId the ID of the TeamProUser to remove admin rights from.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the updated SocietyMembership, or status {@code 404 (Not Found)}.
+     */
+    @DeleteMapping("/society/{societyId}/admins/{userId}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @societySecurityService.isSocietyAdminOrOwner(#societyId)")
+    public ResponseEntity<SocietyMembership> removeSocietyAdmin(@PathVariable Long societyId, @PathVariable Long userId) {
+        LOG.debug("REST request to remove admin rights from user ID: {} for Society ID: {}", userId, societyId);
+        try {
+            SocietyMembership membership = societyMembershipService.removeAdminForSociety(societyId, userId);
+            return ResponseEntity.ok(membership);
+        } catch (RuntimeException e) {
+            // Consider more specific exception handling
+            LOG.error("Error removing admin: {}", e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
     }
 }

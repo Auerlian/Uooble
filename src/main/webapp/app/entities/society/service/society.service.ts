@@ -6,6 +6,8 @@ import { isPresent } from 'app/core/util/operators';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
 import { createRequestOption } from 'app/core/request/request-util';
 import { ISociety, NewSociety } from '../society.model';
+import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
+import { ISocietyMembership } from 'app/entities/society-membership/society-membership.model';
 
 export type PartialUpdateSociety = Partial<ISociety> & Pick<ISociety, 'id'>;
 
@@ -18,6 +20,8 @@ export class SocietyService {
   protected readonly applicationConfigService = inject(ApplicationConfigService);
 
   protected resourceUrl = this.applicationConfigService.getEndpointFor('api/societies');
+  protected teamProUserSearchUrl = this.applicationConfigService.getEndpointFor('api/team-pro-users/search');
+  protected societyMembershipAdminUrl = this.applicationConfigService.getEndpointFor('api/society-memberships/society');
 
   create(society: NewSociety): Observable<EntityResponseType> {
     return this.http.post<ISociety>(this.resourceUrl, society, { observe: 'response' });
@@ -70,5 +74,25 @@ export class SocietyService {
       return [...societiesToAdd, ...societyCollection];
     }
     return societyCollection;
+  }
+
+  searchUsers(query: string): Observable<HttpResponse<ITeamProUser[]>> {
+    return this.http.get<ITeamProUser[]>(`${this.teamProUserSearchUrl}/${query}`, { observe: 'response' });
+  }
+
+  getSocietyAdmins(societyId: number): Observable<HttpResponse<ITeamProUser[]>> {
+    return this.http.get<ITeamProUser[]>(`${this.societyMembershipAdminUrl}/${societyId}/admins`, { observe: 'response' });
+  }
+
+  addSocietyAdmin(societyId: number, userId: number): Observable<HttpResponse<ISocietyMembership>> {
+    return this.http.post<ISocietyMembership>(
+      `${this.societyMembershipAdminUrl}/${societyId}/admins/${userId}`,
+      {},
+      { observe: 'response' },
+    );
+  }
+
+  removeSocietyAdmin(societyId: number, userId: number): Observable<HttpResponse<ISocietyMembership>> {
+    return this.http.delete<ISocietyMembership>(`${this.societyMembershipAdminUrl}/${societyId}/admins/${userId}`, { observe: 'response' });
   }
 }
