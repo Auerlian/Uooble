@@ -45,8 +45,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: UoobleSocietySearch@gmail.com
-    password: 'unwq pfbt ieoc wzfx'
+    username: ${GMAIL_USERNAME}
+    password: ${GMAIL_PASSWORD}
     protocol: smtp
     properties:
       mail:
@@ -111,7 +111,7 @@ jhipster:
         token-validity-in-seconds-for-remember-me: 2592000
   mail: # specific JHipster mail property, for standard properties see MailProperties
     base-url: http://team41.bham.team # Modify according to your server's URL
-    from: UoobleSocietySearch@gmail.com
+    from: ${GMAIL_USERNAME}
   logging:
     use-json-format: false # By default, logs are not in Json format
     logstash: # Forward logs to logstash over a socket, used by LoggingConfiguration
