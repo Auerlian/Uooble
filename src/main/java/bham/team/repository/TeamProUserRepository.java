@@ -36,6 +36,11 @@ public interface TeamProUserRepository extends TeamProUserRepositoryWithBagRelat
 
     Optional<TeamProUser> findByUsername(String username);
 
+    List<TeamProUser> findByUsernameContainingIgnoreCase(String username);
+
+    // Find TeamProUser by the login of the associated User (sysuser)
+    Optional<TeamProUser> findBySysuser_Login(String login);
+
     @Query(
         value = "select teamProUser from TeamProUser teamProUser left join fetch teamProUser.sysuser",
         countQuery = "select count(teamProUser) from TeamProUser teamProUser"
