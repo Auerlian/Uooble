@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 
 import dayjs from 'dayjs/esm';
@@ -26,12 +26,55 @@ export type PartialUpdateRestSearchEngine = RestOf<PartialUpdateSearchEngine>;
 export type EntityResponseType = HttpResponse<ISearchEngine>;
 export type EntityArrayResponseType = HttpResponse<ISearchEngine[]>;
 
+// Define interface for query parameters for type safety
+interface SearchQueryParams {
+  q?: string;
+  filterType?: 'all' | 'society' | 'event';
+  sortBy?: 'similarity' | 'date';
+  tagIds?: number[];
+  startDate?: string;
+  endDate?: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class SearchEngineService {
   protected readonly http = inject(HttpClient);
   protected readonly applicationConfigService = inject(ApplicationConfigService);
 
   protected resourceUrl = this.applicationConfigService.getEndpointFor('api/search-engines');
+  protected queryUrl = this.applicationConfigService.getEndpointFor('api/search-engines/query');
+
+  /**
+   * Executes a search query against the backend /query endpoint.
+   * @param params Object containing query parameters (q, filterType, sortBy, tagIds).
+   * @returns Observable<SearchResultDTO[]>
+   */
+  executeQuery(params: SearchQueryParams): Observable<SearchResultDTO[]> {
+    let httpParams = new HttpParams();
+    if (params.q) {
+      httpParams = httpParams.set('q', params.q);
+    }
+    if (params.filterType) {
+      httpParams = httpParams.set('filterType', params.filterType);
+    }
+    if (params.sortBy) {
+      httpParams = httpParams.set('sortBy', params.sortBy);
+    }
+    if (params.startDate) {
+      httpParams = httpParams.set('startDate', params.startDate);
+    }
+    if (params.endDate) {
+      httpParams = httpParams.set('endDate', params.endDate);
+    }
+    if (params.tagIds && params.tagIds.length > 0) {
+      // Append tagIds multiple times, as Spring MVC expects for List<Long>
+      params.tagIds.forEach(id => {
+        httpParams = httpParams.append('tagIds', id.toString());
+      });
+    }
+
+    return this.http.get<SearchResultDTO[]>(this.queryUrl, { params: httpParams });
+  }
 
   create(searchEngine: NewSearchEngine): Observable<EntityResponseType> {
     const copy = this.convertDateFromClient(searchEngine);
@@ -99,22 +142,6 @@ export class SearchEngineService {
       return [...searchEnginesToAdd, ...searchEngineCollection];
     }
     return searchEngineCollection;
-  }
-
-  searchSocieties(query: string): Observable<any[]> {
-    return this.http.get<any[]>(`${this.resourceUrl}/search`, { params: { q: query } });
-  }
-
-  searchByQuizTags(tagIds: number[]): Observable<any[]> {
-    return this.http.post<any[]>('/api/search-engines/quiz', tagIds);
-  }
-
-  queryAllSocieties(): Observable<SearchResultDTO[]> {
-    return this.http.get<SearchResultDTO[]>('api/search-engines/societies');
-  }
-
-  queryAllEvents(): Observable<SearchResultDTO[]> {
-    return this.http.get<SearchResultDTO[]>('api/search-engines/events');
   }
 
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {

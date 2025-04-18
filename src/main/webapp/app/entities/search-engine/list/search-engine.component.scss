@@ -120,3 +120,192 @@
   pointer-events: none; /* 禁止鼠标交互 */
   color: #000; /* 当前页面颜色更深 */
 }
+
+/* New styles for Filter and Sort Controls */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 12px; /* Adjust gap for slightly better wrapping */
+}
+
+.filter-controls,
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Spacing between label and buttons, and between buttons */
+}
+
+.filter-controls span,
+.sort-controls span {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+/* Style buttons for better visual feedback */
+.controls-container button {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Specific adjustments for btn-sm if needed */
+.controls-container .btn-sm {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.controls-container button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Styles for Date Range Filter */
+.date-range-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px; /* Add some space from the filter buttons */
+  flex-wrap: wrap; /* Allow date inputs themselves to wrap if needed */
+  gap: 6px; /* Slightly smaller gap for wrapped items */
+
+  label {
+    font-weight: 500;
+    font-size: 0.9em;
+    margin-bottom: 0; /* Override default margins if needed */
+  }
+
+  .date-input {
+    padding: 0.25rem 0.5rem;
+    max-width: 150px; /* Limit width */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  .clear-dates-btn {
+    padding: 0.1rem 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1;
+    margin-left: 4px;
+    background-color: #eee; /* Light grey */
+    color: #555;
+    border: 1px solid #ccc;
+
+    &:hover {
+      background-color: #ddd;
+      color: #333;
+    }
+  }
+}
+
+/* --- Mobile Responsiveness --- */
+
+/* Adjust controls on smaller screens (e.g., < 768px) */
+@media (max-width: 767.98px) {
+  .controls-container {
+    flex-direction: column; /* Stack filter/sort groups vertically */
+    align-items: stretch; /* Stretch groups to full width */
+    gap: 16px; /* Increase gap when stacked */
+  }
+
+  .filter-controls,
+  .sort-controls {
+    flex-wrap: wrap; /* Allow buttons within groups to wrap */
+    justify-content: center; /* Center buttons when wrapped */
+    gap: 6px 8px; /* Adjust gap for wrapped buttons */
+  }
+
+  .date-range-filter {
+    display: grid; /* Use Grid Layout */
+    grid-template-columns: auto 1fr auto; /* Col 1: Labels, Col 2: Inputs, Col 3: Clear Button */
+    grid-template-rows: auto auto; /* Two rows for the dates */
+    gap: 8px 6px; /* Row gap, Column gap */
+    margin-left: 0;
+    width: 100%;
+    align-items: center; /* Vertically center items within grid cells */
+    margin-top: 16px; /* ADDED: Creates space above the date filter grid */
+
+    /* Explicit placement (optional but good for clarity) */
+    label[for='startDate'] {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+    } /* Align label text right */
+    input#startDate {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    label[for='endDate'] {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: end;
+    } /* Align label text right */
+    input#endDate {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    .clear-dates-btn {
+      grid-column: 3; /* Place in 3rd column */
+      grid-row: 1 / span 2; /* Span both rows */
+      align-self: center; /* Vertically center in spanned rows */
+      flex-shrink: 0;
+      margin-left: 0; /* Remove margin if set previously */
+    }
+  }
+}
+
+/* Adjust cards on smaller screens (e.g., < 576px) */
+@media (max-width: 575.98px) {
+  .society-card,
+  .event-card {
+    padding: 10px; /* Reduce padding */
+    flex-direction: column; /* Stack image and info */
+    align-items: flex-start; /* Align items to start */
+    gap: 10px;
+  }
+
+  .society-logo,
+  .event-poster {
+    width: 100%; /* Make image full width */
+    max-height: 150px; /* Limit image height */
+    object-fit: cover; /* Maintain aspect ratio */
+    margin-right: 0; /* Remove margin */
+    margin-bottom: 10px; /* Add bottom margin */
+    border-radius: 4px; /* Slightly smaller radius */
+  }
+
+  .society-info h4,
+  .event-info h4 {
+    font-size: 1.1rem; /* Slightly smaller headings */
+  }
+
+  .society-info p,
+  .event-info p {
+    font-size: 0.9rem; /* Adjust paragraph font size */
+    margin-top: 2px;
+  }
+
+  .similarity-score {
+    font-size: 0.8rem;
+  }
+
+  .event-date,
+  .event-location,
+  .event-description,
+  .event-society,
+  .event-duration,
+  .event-price {
+    font-size: 0.85rem;
+  }
+}

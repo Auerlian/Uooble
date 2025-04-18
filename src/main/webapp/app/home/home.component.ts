@@ -69,7 +69,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.router.navigate([route]);
   }
 
-  navigateToSearch(filterType: 'societies' | 'events'): void {
+  navigateToSearch(filterType: 'society' | 'event'): void {
     this.router.navigate(['/search-engine'], {
       queryParams: { filterType },
     });
