@@ -1,0 +1,3719 @@
+[
+  {
+    "title": "Marketing",
+    "description": "Our society was founded in 2018 and saved in 2023 with the aim to provide students with an accessible and welcoming space to learn more about everything marketing-related.",
+    "email": "marketingsociety@guild.bham.ac.uk",
+    "logo": "logos/marketing.png",
+    "website": "https://www.guildofstudents.com/organisation/26488/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1313731892563286"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1313731892563286"
+      }
+    ]
+  },
+  {
+    "title": "LapSoc",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": null,
+    "logo": "logos/lapsoc.png",
+    "website": "https://www.guildofstudents.com/organisation/33757/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Mooting",
+    "description": "We are a new society set up in 2019, aiming to make mooting an accessible and exciting activity for all students.",
+    "email": "mooting@guild.bham.ac.uk",
+    "logo": "logos/mooting.png",
+    "website": "https://www.guildofstudents.com/organisation/33766/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/289153365044842/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/289153365044842/"
+      }
+    ]
+  },
+  {
+    "title": "Dental Society (BUDSS)",
+    "description": "BUDSS (Birmingham University Dental Student Society) is the oldest and largest dental student society. All students at the dental hospital are welcome to join BUDSS, including dentistry, biomaterial sciences and hygiene and therapy students!",
+    "email": "dental@guild.bham.ac.uk",
+    "logo": "logos/dental_society_budss.png",
+    "website": "https://www.guildofstudents.com/organisation/35779/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Rounders",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": null,
+    "logo": "logos/rounders.jpg",
+    "website": "https://www.guildofstudents.com/organisation/36338/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2581606978829889/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2581606978829889/"
+      }
+    ]
+  },
+  {
+    "title": "Rollerskate Society",
+    "description": "Open to inline and quad skaters of all abilities, BURS was created to form friendships, build confidence, let off stress, and explore new places, all whilst learning the exciting skill of skating.",
+    "email": "rollerskate@guild.bham.ac.uk",
+    "logo": "logos/rollerskate_society.png",
+    "website": "https://www.guildofstudents.com/organisation/38754/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/3095261284039227/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/3095261284039227/"
+      }
+    ]
+  },
+  {
+    "title": "Quiz Society",
+    "description": "Welcome to the University of Birmingham Quiz Society!",
+    "email": "quiz@guild.bham.ac.uk",
+    "logo": "logos/quiz_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/38763/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobquizsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobquizsoc"
+      }
+    ]
+  },
+  {
+    "title": "Women in Law",
+    "description": "The Women in Law Society, established in 2020 at the University of Birmingham, is committed to diversifying the legal profession by supporting the advancement of students. We offer a wide range of engaging events, enlightening workshops, and thought-provoking seminars designed to equip our members with the essential skills and knowledge for thriving in their legal careers. Our society fosters ample opportunities for personal growth and professional development, empowering students to succeed in the legal field.",
+    "email": "womeninlaw@guild.bham.ac.uk",
+    "logo": "logos/women_in_law.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/38832/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Human Resources Society",
+    "description": "We are a student-led organisation that serves as a hub for those pursuing people-focused professions. But we don’t stop there! Whether you’re targeting a career in finance, tech, healthcare, or any other field, we’re committed to helping you excel by sharing HR and recruitment-related knowledge to give you an edge in landing your dream role.",
+    "email": "hrsociety@guild.bham.ac.uk",
+    "logo": "logos/human_resources_society.png",
+    "website": "https://www.guildofstudents.com/organisation/39078/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Pilates Society",
+    "description": "All updates will be provided on our Instagram however we are always happy to answer any questions from our email or DMS.",
+    "email": "Pilates@guild.bham.ac.uk",
+    "logo": "logos/pilates_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/39107/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Darts Society",
+    "description": "Hello! We are the UoB Darts Society, an inclusive society welcoming all abilities!",
+    "email": "darts@guild.bham.ac.uk",
+    "logo": "logos/darts_society.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/39116/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1013257306126613"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1013257306126613"
+      }
+    ]
+  },
+  {
+    "title": "UOB Girl Gamers",
+    "description": "Whether you're a casual player, a competitive pro, or just here for the vibes, this society is foryou. 🌟",
+    "email": "uobgirlgamers@guild.bham.ac.uk",
+    "logo": "logos/uob_girl_gamers.JPG",
+    "website": "https://www.guildofstudents.com/organisation/39365/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Just Dance Society",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": null,
+    "logo": "logos/just_dance_society.png",
+    "website": "https://www.guildofstudents.com/organisation/39596/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "3Bugs Fringe Theatre Society",
+    "description": "3BUGS Fringe Theatre Society specialises in both already published and student-written plays, which have low-budgets & max 8 cast members. We take one play to the Edinburgh Fringe Festival every year, which is the world's largest arts festival! We also organise many socials, including the annual Guild Drama Summer Ball.",
+    "email": "fringe@guild.bham.ac.uk",
+    "logo": "logos/3bugs_fringe_theatre_society.JPG",
+    "website": "https://www.guildofstudents.com/organisation/3bugsfringe/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/3BugsFringe"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/3BugsFringe"
+      }
+    ]
+  },
+  {
+    "title": "Black Law Students Society",
+    "description": "The Black Law Students Society is a society at the University of Birmingham run by students for students. Our aim is to offer social events along with career and learning workshops to meet both the professional and academic needs of our members.",
+    "email": "blss@guild.bham.ac.uk",
+    "logo": "logos/black_law_students_society.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/40488/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Alternative Hip Hop",
+    "description": "The University of Birmingham Alternative Hip-Hop Society's mission is to create a community of people that celebrates individuality through music and the joy that it brings. We do this in a safe space that thrives on acceptance while centralising fun and enjoyment.",
+    "email": "AlternativeHipHopSociety@guild.bham.ac.uk",
+    "logo": "logos/alternative_hip_hop.png",
+    "website": "https://www.guildofstudents.com/organisation/40820/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "UOB Badminton Eagles Society",
+    "description": "This is a friendly Badminton Society play weekly on Saturdays at UB Sport Arena hall. Competitive sessions at 13:00 to 15:00,Beginners friendly sessions at 18:00-20:00 (Invites only). Come along and get sweaty.",
+    "email": "uobbesociety@guild.bham.ac.uk",
+    "logo": "logos/uob_badminton_eagles_society.png",
+    "website": "https://www.guildofstudents.com/organisation/40986/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "African Dance",
+    "description": "Join us and freely express yourself through learning dances from all over Africa. Everyone is welcome. The only rules are: be yourself and have fun!",
+    "email": "afro-dance@guild.bham.ac.uk",
+    "logo": "logos/african_dance.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/41452/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Accounting and Finance",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "accounting@guild.bham.ac.uk",
+    "logo": "logos/accounting_and_finance.png",
+    "website": "https://www.guildofstudents.com/organisation/41472/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Fintech",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "fintechsociety@guild.bham.ac.uk",
+    "logo": "logos/fintech.png",
+    "website": "https://www.guildofstudents.com/organisation/41482/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Roundnet",
+    "description": "Shortlisted for 2023/24 Kickstart Award!",
+    "email": "roundnetsociety@guild.bham.ac.uk",
+    "logo": "logos/roundnet.jpg",
+    "website": "https://www.guildofstudents.com/organisation/41522/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "DJ",
+    "description": "University of Birmingham DJ society is a place for music lovers, DJs and producers to get together, have a dance and spin some records. We offer socials every Thursday, committee-led DJing classes and relationships with clubs and studios in the Birmingham area. Armed with some of the best gear on the market we help everyone get club ready, no matter if you’ve never DJed before or have been for years. We also plan to host events with some of the wickedest underground producers supported, of course, by you, offering student-led sounds in a variety of different spaces.",
+    "email": "djs@guild.bham.ac.uk",
+    "logo": "logos/dj.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/41701/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Henna Society",
+    "description": "https://chat.whatsapp.com/EQNDYaifyK13oAgwwB4y1J",
+    "email": "hennasociety@guild.bham.ac.uk",
+    "logo": "logos/henna_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/42040/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Ice Skating Society",
+    "description": "We're the Ice Skating Society at the University of Birmingham!We skate once a week on a Wednesday from 11-1PM but we have many skaters on our group chat that plan to go at other times in the week.We'd love to have you join us!",
+    "email": "iceskating@guild.bham.ac.uk",
+    "logo": "logos/ice_skating_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/42050/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Birmingham Black and Ethnic Minority Scientists",
+    "description": "As BEAMS, we recognise the lack of representation for Ethnic and Minority students in STEM fields, both in the lecture theatre and across the professional industry. As such, it’s our mission to tackle this issue by inviting guests to share their expertise as well as providing our members with the opportunity to socialise with each other and share their own experiences or concerns.",
+    "email": "beams@guild.bham.ac.uk",
+    "logo": "logos/birmingham_black_and_ethnic_minority_scientists.jpg",
+    "website": "https://www.guildofstudents.com/organisation/42070/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Aviation",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "aviation@guild.bham.ac.uk",
+    "logo": "logos/aviation.png",
+    "website": "https://www.guildofstudents.com/organisation/43151/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Islamic Sports",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "IslamicSportsSoc@guild.bham.ac.uk",
+    "logo": "logos/islamic_sports.png",
+    "website": "https://www.guildofstudents.com/organisation/43203/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "13th Horror",
+    "description": "13th Horror Society loves being scared, but we promiseweare not scary!",
+    "email": "13thhorror@guild.bham.ac.uk",
+    "logo": "logos/13th_horror.png",
+    "website": "https://www.guildofstudents.com/organisation/43329/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "BrumTech",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "brumtechsociety@guild.bham.ac.uk",
+    "logo": "logos/brumtech.png",
+    "website": "https://www.guildofstudents.com/organisation/50862/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Open Mic",
+    "description": "Helloooo! We are the UOB Open Mic Society",
+    "email": "openmicsociety@guild.bham.ac.uk",
+    "logo": "logos/open_mic.png",
+    "website": "https://www.guildofstudents.com/organisation/50882/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Mechanical Engineering",
+    "description": "Welcome to the Mechanical Engineering Society!",
+    "email": "MechEngSociety@guild.bham.ac.uk",
+    "logo": "logos/mechanical_engineering.jpg",
+    "website": "https://www.guildofstudents.com/organisation/51180/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/293087377455928/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/293087377455928/"
+      }
+    ]
+  },
+  {
+    "title": "Shooting",
+    "description": "The UOB Shooting Society allows students to enter the amazing world of UK shooting. Whether you prefer shotguns or rifles, air or gunpowder. The society supports all kinds or shooting and fieldsports.",
+    "email": "shooting@guild.bham.ac.uk",
+    "logo": "logos/shooting.JPG",
+    "website": "https://www.guildofstudents.com/organisation/51361/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Small Business Owners",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "smallbusinessownerssociety@guild.bham.ac.uk",
+    "logo": "logos/small_business_owners.jpg",
+    "website": "https://www.guildofstudents.com/organisation/51790/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Women's Investing Network",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "investingforwomen@guild.bham.ac.uk",
+    "logo": "logos/womens_investing_network.png",
+    "website": "https://www.guildofstudents.com/organisation/52027/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Plant Society",
+    "description": "Welcome Freshers and UOB veteran students alike! We are UOB Plant Soc.",
+    "email": "plantsoc@guild.bham.ac.uk",
+    "logo": "logos/plant_society.png",
+    "website": "https://www.guildofstudents.com/organisation/52037/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Secret Picnic",
+    "description": "In the quiet corners, where shadows stretch and secrets linger, a mystery awaits. Not all picnics are what they seem. Will you uncover the hidden truth, or will it stay buried in the dark?",
+    "email": "secretpicnic@guild.bham.ac.uk",
+    "logo": "logos/secret_picnic.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/52050/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "MedTEC",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "medtecsociety@guild.bham.ac.uk",
+    "logo": "logos/medtec.png",
+    "website": "https://www.guildofstudents.com/organisation/52321/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "GirlCoded",
+    "description": "GirlCoded is the ultimate safe space for women and non-binary individuals of colour at the University of Birmingham who are passionate about tech!",
+    "email": "girlcoded@guild.bham.ac.uk",
+    "logo": "logos/girlcoded.png",
+    "website": "https://www.guildofstudents.com/organisation/52748/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Cultural Arts",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "culturalarts@guild.bham.ac.uk",
+    "logo": "logos/cultural_arts.png",
+    "website": "https://www.guildofstudents.com/organisation/52758/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Electronic and Electrical Engineering",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "eeesociety@guild.bham.ac.uk",
+    "logo": "logos/electronic_and_electrical_engineering.png",
+    "website": "https://www.guildofstudents.com/organisation/52804/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Women In Finance",
+    "description": "Welcome to the University of BirminghamWomen in FinanceSociety Page!",
+    "email": "womeninfinance@guild.bham.ac.uk",
+    "logo": "logos/women_in_finance.jpg",
+    "website": "https://www.guildofstudents.com/organisation/7751/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBWiF"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBWiF"
+      }
+    ]
+  },
+  {
+    "title": "Public Speaking Society",
+    "description": "University of Birmingham Public Speaking Society is a society that provides members a platform to build up confidence in public speaking, communication and leadership skills. It trains and provides you with tools to become a more confident, assured and professional public speaker through an array of activities we run weekly.",
+    "email": "publicspeakingsociety@guild.bham.ac.uk",
+    "logo": "logos/public_speaking_society.png",
+    "website": "https://www.guildofstudents.com/organisation/8649/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobpublicspeaking/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobpublicspeaking/"
+      }
+    ]
+  },
+  {
+    "title": "Modern Languages",
+    "description": "We welcome any students with a passion for languages, whether or not you study them! We have exciting socials planned all year round, so come along to socialise, meet new people and try new things!",
+    "email": "modernlanguages@guild.bham.ac.uk",
+    "logo": "logos/modern_languages.png",
+    "website": "https://www.guildofstudents.com/organisation/9220/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/592724347495061/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/592724347495061/"
+      }
+    ]
+  },
+  {
+    "title": "A Cappella",
+    "description": "UoB's A Cappella Society is a great way to sing songs from a variety of genres and is so different to most groups you've probably sung with before! Each group chooses it's repertoire so you can create many arrangements and try different styles together.",
+    "email": "acappella@guild.bham.ac.uk",
+    "logo": "logos/a_cappella.png",
+    "website": "https://www.guildofstudents.com/organisation/acappella/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/acappellabirmingham"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/acappellabirmingham"
+      }
+    ]
+  },
+  {
+    "title": "Afropology",
+    "description": "Afropology Society or DASA Soc is the guild-affiliated society for students within DASA (Department of African Studies and Anthropology) and anyone with an interest in Anthropology!",
+    "email": "afropologysoc@guild.bham.ac.uk",
+    "logo": "logos/afropology.png",
+    "website": "https://www.guildofstudents.com/organisation/afropology/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "AlgoSoc",
+    "description": "Welcome to AlgoSoc – the Algorithms and Programming Society at the University of Birmingham! Our mission is to offer a diverse range of social, tech, and career activities that help members connect and prepare for industry! We organize events like coding competitions, tech talks, workshops, and social gatherings!",
+    "email": "algosoc@guild.bham.ac.uk",
+    "logo": "logos/algosoc.png",
+    "website": "https://www.guildofstudents.com/organisation/algosoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Anime & Manga",
+    "description": "The University of Birmingham's society for the appreciation of Japanese animation and Japanese graphic novels/comics. We aim to bring together everyone who is interested in Anime and Manga. Whether you're a hardened otaku, or just curious about anime, anyone is more than welcome to join us!",
+    "email": "anime@guild.bham.ac.uk",
+    "logo": "logos/anime__manga.png",
+    "website": "https://www.guildofstudents.com/organisation/animemanga/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobanime/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobanime/"
+      }
+    ]
+  },
+  {
+    "title": "Art Society",
+    "description": "ArtSoc is here to provide a fun and relaxed environment for anyone andeveryonewho wants to express some creativity. Whether you're an avid painter or you'd just like to dabble in some new mediums, we have a bunch ofdifferent regular sessionsto offer, such as life drawing and general session collaborations. Art has been proven to be a great way toalleviate stress,so you should definitely give us a go.",
+    "email": "artsoc@guild.bham.ac.uk",
+    "logo": "logos/art_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/art/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobartsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobartsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Article 19",
+    "description": "Article19 is University of Birmingham'soldest drama society - committed to adapting and interpreting classical works 🎭",
+    "email": "article19@guild.bham.ac.uk",
+    "logo": "logos/article_19.jpg",
+    "website": "https://www.guildofstudents.com/organisation/article19/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/a19theatre/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/a19theatre/"
+      }
+    ]
+  },
+  {
+    "title": "Astronomical Society",
+    "description": "As the oldest society in the Guild of Students, AstroSoc aims to spread our love and adoration ofastronomy,space, andastrophysicsto our brilliant student and staff community, of all years and degrees!",
+    "email": "astrosoc@guild.bham.ac.uk",
+    "logo": "logos/astronomical_society.png",
+    "website": "https://www.guildofstudents.com/organisation/astrosoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBAstrosoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBAstrosoc"
+      }
+    ]
+  },
+  {
+    "title": "Autism Society",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "autism@guild.bham.ac.uk",
+    "logo": "logos/autism_society.png",
+    "website": "https://www.guildofstudents.com/organisation/autism/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "BACAS",
+    "description": "We are theBACASSociety, which stands for theBirminghamAncient History,Classics andArchaeologySociety.",
+    "email": "bacas@guild.bham.ac.uk",
+    "logo": "logos/bacas.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/bacas/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/bacassociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/bacassociety/"
+      }
+    ]
+  },
+  {
+    "title": "Bad Film",
+    "description": "We are \"The Bad Boys of The Guild\", your University's least essential and most beloved society. For a couple of years now, we have been watching pieces of art that barely class as entertainment and we've enjoyed every second. We watch your classic films such as The Room, Sharknado and Birdemic but also insane international films like Wild Zero, Enthiran and Robogeisha, straight up action films like Blade, camp 80s flicks like Flash Gordon, anti-drug propaganda like Reefer Madness and Christmas movies like Elves. (Past Bad Film marathons include the Star Wars prequels, the Blade trilogy and all four Fantastic Four films). Basically we watch everything and anything that can be made fun of.",
+    "email": "badfilm@guild.bham.ac.uk",
+    "logo": "logos/bad_film.jpg",
+    "website": "https://www.guildofstudents.com/organisation/badfilm/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobbadfilmsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobbadfilmsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Baking",
+    "description": "BakeSoc is for anyone who is interested in baking, whether you're a professional or have never baked a cake in your life - or somewhere in between.",
+    "email": "baking@guild.bham.ac.uk",
+    "logo": "logos/baking.png",
+    "website": "https://www.guildofstudents.com/organisation/baking/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BakingSocietyUoB/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BakingSocietyUoB/"
+      }
+    ]
+  },
+  {
+    "title": "BALADS",
+    "description": "We are BALADS! Our classes cater for all abilities - whether you are already a master of Ballroom and Latin or a self-confessed owner of two left feet, our dancers and teachers are here to help you improve in a friendly atmosphere. We provide Beginner, Novice and Intermediate/Advanced private and group classes in Ballroom and Latin, as well as Rock & Roll, social classes, beginner, novice, and open practises, and frequent socials such as sports night, pub quizes, and an annual ball!You do not need to bring a partnerso come along and have a go!",
+    "email": "ballroom@guild.bham.ac.uk",
+    "logo": "logos/balads.png",
+    "website": "https://www.guildofstudents.com/organisation/balads/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobbalads"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobbalads"
+      }
+    ]
+  },
+  {
+    "title": "Battle re-enactment",
+    "description": "We are a medieval re-enactment society, open to anyone interested in authentic crafts, living history, medieval combat, or making new friends. We perform on-campus and at re-enactments nationwide!",
+    "email": "batsoc@guild.bham.ac.uk",
+    "logo": "logos/battle_reenactment.png",
+    "website": "https://www.guildofstudents.com/organisation/batsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uob.batsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uob.batsoc/"
+      }
+    ]
+  },
+  {
+    "title": "BEDsoc",
+    "description": "Welcome to BEDSoc (Birmingham English Department Society)!",
+    "email": "bedsoc@guild.bham.ac.uk",
+    "logo": "logos/bedsoc.jpg",
+    "website": "https://www.guildofstudents.com/organisation/bedsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2371883810/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2371883810/"
+      }
+    ]
+  },
+  {
+    "title": "Beer Pong Society",
+    "description": "We host fortnightly socials at Brooks Bar playing beer pong, hosting regular tournaments, and have plans on trips to other universities to test our teams agains rival beer pong players.",
+    "email": "BeerPong@guild.bham.ac.uk",
+    "logo": "logos/beer_pong_society.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/beerpongsociety/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Benchball",
+    "description": "We are a social sport, here to have fun. Benchball is a team game, with rules similar to netball but your teammates replace the net by standing on a bench. All abilities are welcome. Feel free to come along and give it a go!",
+    "email": "benchball@guild.bham.ac.uk",
+    "logo": "logos/benchball.png",
+    "website": "https://www.guildofstudents.com/organisation/benchball/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Bhangra",
+    "description": "The group for anyone interested in learning the Punjabi folk dance, Bhangra – whether you’re a complete beginner or an expert.",
+    "email": "bhangra@guild.bham.ac.uk",
+    "logo": "logos/bhangra.jpg",
+    "website": "https://www.guildofstudents.com/organisation/bhangra/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobbhangra?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobbhangra?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "BioSoc",
+    "description": "Welcome to the vibrant community at BioSoc! We're your go-to Royal Society of Biology affiliated student-run society for all those interested in or studying Biological Sciences, Biochemistry, Human Sciences, and Human Biology. Here, we're all about fostering connections, providing exciting opportunities, and making your university experience unforgettable. Joining us means gaining access to a range of benefits, including sports teams (hockey, netball and football), guest lecturers, fun sober and drinking events, the infamous BioCup tournament and career conferences tailored just for you. Plus, we're passionate about giving back, with numerous opportunities to fundraise for charity and make a positive impact in our community of Biosciences.",
+    "email": "biosoc@guild.bham.ac.uk",
+    "logo": "logos/biosoc.JPG",
+    "website": "https://www.guildofstudents.com/organisation/biosoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/brumbiosoc?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/brumbiosoc?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Book group",
+    "description": "The Book Club meets roughlyevery three weeksto discuss some great books with lots of fun socials in between. We're a friendly, relaxed society that allows our members to meet new people, talk about books and feed their caffeine addictions. So even if you aren't able to finish the texts you should still come along to the meetings and say hi (as long as you don't mind spoilers!). Our aim is to create a book loving community at UOB and explore a diverse range of literature together!",
+    "email": "book@guild.bham.ac.uk",
+    "logo": "logos/book_group.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/bookclub/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Brumski & Board",
+    "description": "Brumski and Board Club, the largest sports club in UoB, is a social snow sports club renowned for it’s annual European ski trip with over 1000 members each year. We run all throughout the year and compete in both racing and freestyle competitions, as well as hold weekly trainings, offer lessons from beginner sessions to higher level coaching and hold some of the best and biggest socials the uni has to offer. The presidents Freya Rylatt and Phoebe Lewis are always available to provide insightful knowledge about the club, and to welcome you into one of the top and highly respected snowsports clubs in the country.",
+    "email": "brumski@guild.bham.ac.uk",
+    "logo": "logos/brumski__board.jpg",
+    "website": "https://www.guildofstudents.com/organisation/brumski/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/brumskiandboard"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/brumskiandboard"
+      }
+    ]
+  },
+  {
+    "title": "Brumsurf",
+    "description": "Brumsurf is open to everyone, whether you're a complete beginner or a seasoned pro. We organise regular trips to the UK coastline as well as trips abroad at both Christmas and in the Summer. We also head down to Newquay for some friendly competition at BUCS. There are a wide range of weekly social events so come join the fun, and maybe even try the famous Brumsurf punch!",
+    "email": "brumsurf@guild.bham.ac.uk",
+    "logo": "logos/brumsurf.jpg",
+    "website": "https://www.guildofstudents.com/organisation/brumsurf/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/brumsurf/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/brumsurf/"
+      }
+    ]
+  },
+  {
+    "title": "Bubble Tea",
+    "description": "Welcome to the University of Birmingham's Bubble Tea Society!",
+    "email": "bubbleteasociety@guild.bham.ac.uk",
+    "logo": "logos/bubble_tea.jpg",
+    "website": "https://www.guildofstudents.com/organisation/bubbletea/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "BUDS",
+    "description": "Welcome to BUDS! We are the University of Birmingham Dance Society, one of the largest active societies at UoB!",
+    "email": "buds@guild.bham.ac.uk",
+    "logo": "logos/buds.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/buds/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/883701728326116/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/883701728326116/"
+      }
+    ]
+  },
+  {
+    "title": "Business",
+    "description": "UoB Business Society is back! Open to all students with an interest in business, no matter what subject you study.",
+    "email": "business@guild.bham.ac.uk",
+    "logo": "logos/business.png",
+    "website": "https://www.guildofstudents.com/organisation/buisness/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Nuclear and Materials",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "nuclearandmaterialssociety@guild.bham.ac.uk",
+    "logo": "logos/nuclear_and_materials.png",
+    "website": "https://www.guildofstudents.com/organisation/bunsandbums/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/BhamUniMatSoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/BhamUniMatSoc/"
+      }
+    ]
+  },
+  {
+    "title": "Scouts & Guides",
+    "description": "Birmingham Universities Scouts and Guides (BUSAG) welcomes Scouts, Guides, and anyone with no experience of the two movements.",
+    "email": "busag@guild.bham.ac.uk",
+    "logo": "logos/scouts__guides.png",
+    "website": "https://www.guildofstudents.com/organisation/busag/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BhamSSAGO"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BhamSSAGO"
+      }
+    ]
+  },
+  {
+    "title": "Cheese",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "cheesesociety@guild.bham.ac.uk",
+    "logo": "logos/cheese.png",
+    "website": "https://www.guildofstudents.com/organisation/cheese_society/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Chess",
+    "description": "Fixture days: Usually Mondays or Thursday -transport not provided, but most will travel in a group. MEMBERSHIP REQUIRED",
+    "email": "chess-club@guild.bham.ac.uk",
+    "logo": "logos/chess.png",
+    "website": "https://www.guildofstudents.com/organisation/chess/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobchess"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobchess"
+      }
+    ]
+  },
+  {
+    "title": "Civil Engineering",
+    "description": "We're CivSoc, the University of Birmingham's Civil Engineering society. We organise socials, industrial events, and a host of sporting opportunities for Civil Engineering students.",
+    "email": "civsoc@guild.bham.ac.uk",
+    "logo": "logos/civil_engineering.jpg",
+    "website": "https://www.guildofstudents.com/organisation/civsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/203013956430861/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/203013956430861/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Cocktail",
+    "description": "Our events aim to teach people how to make different cocktails in a fun and friendly environment. We hold events - on average - once a month, with 1 early and 1 late session to choose from. All events are themed too to add to the fun and whether you come alone or with others you're guaranteed to meet some new friendly faces! At the event, you'll learn how to make a cocktail by learning from the best (the committee) and then you get a chance to make it yourself. You get to make 5 different cocktails for just a fiver as a member - an absolute bargain! So whether you are trained in the art of cocktail making or have never even tried one before - come along and give it a go! <3",
+    "email": "cocktail@guild.bham.ac.uk",
+    "logo": "logos/cocktail.png",
+    "website": "https://www.guildofstudents.com/organisation/cocktail/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobcocktailsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobcocktailsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Commercial Awareness",
+    "description": "UoBCAS is a student society seeking to enhance the commercial awareness skills of its members. Not only is commercial awareness a critical skill for lawyers but is also transferrable to a wide range of careers. The Society aims to offer its members a chance to gain an awareness of current affairs in order to explore the different effects it may bring through several resources.",
+    "email": "commercialawarenesssoc@guild.bham.ac.uk",
+    "logo": "logos/commercial_awareness.jpg",
+    "website": "https://www.guildofstudents.com/organisation/commercialawareness/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoB.CASoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoB.CASoc/"
+      }
+    ]
+  },
+  {
+    "title": "Craft",
+    "description": "Craft Society runs sessionsevery Wednesday from 14:00-15:30 pmwith a different craft each week! You are welcome to join regardless of how familiar you may or may not be with the craft of the week. We hope to provide a welcoming and relaxing environment for everyone to destress from their studies and whatever else may be going on in their lives - no need to feel pressured about creating something perfect! Membership is only £5 for the year, which includes all materials and equipment.",
+    "email": "craft@guild.bham.ac.uk",
+    "logo": "logos/craft.JPG",
+    "website": "https://www.guildofstudents.com/organisation/craft/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobcraft/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobcraft/"
+      }
+    ]
+  },
+  {
+    "title": "Criminology",
+    "description": "Join UoB’s first ever Criminology society established in October 2017.",
+    "email": "criminology@guild.bham.ac.uk",
+    "logo": "logos/criminology.jpg",
+    "website": "https://www.guildofstudents.com/organisation/criminology/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/353144148472863/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/353144148472863/"
+      }
+    ]
+  },
+  {
+    "title": "Computer Science Society (CSS)",
+    "description": "We are CSS – the Computer Science Society at the University of Birmingham. Our aim is to provide a wide range of social, tech and careers activities for all; enabling our members to get to know each other; relax; and enjoy themselves in a friendly environment. We host events such as quiz nights, pub nights, hackathons, tech talks and workshops. Alongside these, we run special events such as the annual CSS Ball and are also active in maintaining links with industry to help you prepare for the world outside of university.We'll have one of the biggest and most active Discord servers in the uni! You can join here:cssbham.com/discord. This is also where all of our online events happen so you should definitely join to keep up to date with what we're doing!",
+    "email": "css@guild.bham.ac.uk",
+    "logo": "logos/computer_science_society_css.png",
+    "website": "https://www.guildofstudents.com/organisation/css/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/CSSUoB"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/CSSUoB"
+      }
+    ]
+  },
+  {
+    "title": "Video Games Society",
+    "description": "We're the Univeristy of Birmingham Video Games Society (VGS). We meet weekly in the Guild of Students to play a variety of multiplayer games such as Mario Kart, Smash Bros., Just Dance, Halo and more. Feel free to bring along any games you would like to see there, although you can also just turn up and play! (Please note if you do bring along your own games, they're your own responsibility to keep safe.) We also meet up regularly over Discord to play games online, including Minecraft, Jackbox and Among Us, so whatever your tastes you'll find your crowd!",
+    "email": "videogamesociety@guild.bham.ac.uk",
+    "logo": "logos/video_games_society.png",
+    "website": "https://www.guildofstudents.com/organisation/cvgsoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "DCL",
+    "description": "Club Latino offers classes in all of the \"social\" (Street Latin) Latin Dances, where we teach Salsa, Bachata, Merengue, Kizomba and Reggaeton throughout the year! The main aim of social dance is to have fun and relax, not to impress a panel of judges. We welcome all abilities to our society, where NO PRIOR EXPERIENCE or PARTNER is needed!",
+    "email": "latinodance@guild.bham.ac.uk",
+    "logo": "logos/dcl.png",
+    "website": "https://www.guildofstudents.com/organisation/dcl/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/danceclublatino/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/danceclublatino/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "International Development Society",
+    "description": "The International Development Society is back for 2024-2025! Whether you’re passionate about global issues or an International Development student, the society is open to everyone.",
+    "email": "internationaldevelopment@guild.bham.ac.uk",
+    "logo": "logos/international_development_society.png",
+    "website": "https://www.guildofstudents.com/organisation/development/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Doctor Who",
+    "description": "We're the University of Birmingham Doctor Who Society, orDocSocfor short.",
+    "email": "doctorwho@guild.bham.ac.uk",
+    "logo": "logos/doctor_who.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/doctorwho/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobdocsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobdocsoc"
+      }
+    ]
+  },
+  {
+    "title": "EconSoc",
+    "description": "University of Birmingham Economics Society (EconSoc) is a departmental student society, organising a range of academic, careers, social and sporting events throughout the year to not only enhance your university experience but also to help you think about the life beyond Birmingham.",
+    "email": "econsoc@guild.bham.ac.uk",
+    "logo": "logos/econsoc.jpg",
+    "website": "https://www.guildofstudents.com/organisation/econsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobeconsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobeconsoc"
+      }
+    ]
+  },
+  {
+    "title": "ELAL (English Language and Linguistics)",
+    "description": "ELAL is designed so that students partaking in BA English Language and Linguistics, Joint honour students or BA Digital media degree have a way of connecting and meeting coursemates through a variety of fun socials and exciting events. We also hold quizzes and various competitions as well as partaking in the campus netball!",
+    "email": null,
+    "logo": "logos/elal_english_language_and_linguistics.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/elalsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/892484684096424"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/892484684096424"
+      }
+    ]
+  },
+  {
+    "title": "ELSA",
+    "description": "A Leading Platform for You to Learn, Network, and Make a Positive Impact in the Legal World.",
+    "email": "marketing.birmingham@uk.elsa.org",
+    "logo": "logos/elsa.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/elsa/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/ELSABham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/ELSABham/"
+      }
+    ]
+  },
+  {
+    "title": "Enactus",
+    "description": "Enactus creates student-led social enterprise projects that benefit our local community and beyond.",
+    "email": "enactus@guild.bham.ac.uk",
+    "logo": "logos/enactus.png",
+    "website": "https://www.guildofstudents.com/organisation/enactus/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/enactusuob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/enactusuob"
+      }
+    ]
+  },
+  {
+    "title": "Esports",
+    "description": "We aim to help our members achieve the best they can within esports. Whether that be having fun playing casually or competing against other unis in the leagues run byThe National University Esports LeagueorNational Student Esports. In the past we put together rosters for games such as League of Legends, Overwatch, Rocket League, CS:GO Rainbow Six: Siege, Valorant, Super Smash Bros. and DOTA 2 scenes, among other titles. We also help those who want to get into individual esports such as Teamfight Tactics and fighting games.We also have a partnered Twitch.tv channel (twitch.tv/uobhamesports) thanks to being part of the Twitch Student Program!",
+    "email": "esports@guild.bham.ac.uk",
+    "logo": "logos/esports.png",
+    "website": "https://www.guildofstudents.com/organisation/esports/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBESports/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBESports/"
+      }
+    ]
+  },
+  {
+    "title": "Filmmaking",
+    "description": "Are you a budding director? Foley artist? Maybe you want to try your hand at making a short film? Then this society is for you!",
+    "email": "filmmakingsociety@guild.bham.ac.uk",
+    "logo": "logos/filmmaking.jpg",
+    "website": "https://www.guildofstudents.com/organisation/filmmaking/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Filmsoc",
+    "description": "It's completely free to come along :)",
+    "email": "filmsoc@guild.bham.ac.uk",
+    "logo": "logos/filmsoc.png",
+    "website": "https://www.guildofstudents.com/organisation/filmsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/filmsocbham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/filmsocbham/"
+      }
+    ]
+  },
+  {
+    "title": "Folk",
+    "description": "A small, friendly, and relaxed society for anyone interested in folk, traditional, and acoustic music. We hold weekly sessions on Wednesdays 7-9pm in the Guild.",
+    "email": "folk@guild.bham.ac.uk",
+    "logo": "logos/folk.png",
+    "website": "https://www.guildofstudents.com/organisation/folk/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobfolksoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobfolksoc/"
+      }
+    ]
+  },
+  {
+    "title": "The Birmingham Footnotes Comedy Society",
+    "description": "Writer's Meetings - 6pm Wednesdays",
+    "email": "footnotes@guild.bham.ac.uk",
+    "logo": "logos/the_birmingham_footnotes_comedy_society.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/footnotes/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BFootnotes/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BFootnotes/"
+      }
+    ]
+  },
+  {
+    "title": "Games Development",
+    "description": "Games Development Society welcome everyone with an interest in Art, Programming, Music, Design, and any other aspect of games development. You don't need to know anything just be willing to learn. We have weekly meetings where we learn about Games Dev and make games.",
+    "email": "gds@guild.bham.ac.uk",
+    "logo": "logos/games_development.png",
+    "website": "https://www.guildofstudents.com/organisation/gamesdevelopment/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "German",
+    "description": "Willkommen – We are the UoB German Society, one of the Guild's oldest!",
+    "email": "german@guild.bham.ac.uk",
+    "logo": "logos/german.jpg",
+    "website": "https://www.guildofstudents.com/organisation/german/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2417233607/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/2417233607/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Gilbert and Sullivan",
+    "description": "We are UoB's award-winning inclusive light opera society; the home of people who love to put on quirky shows with their friends! Between our non-auditioned chorus and orchestra, and our auditioned principal roles, there will always be a place for you in one of our shows, no matter your previous experience. In the coming term we're absolutely thrilled to be working onThe Pirates of Penzance.",
+    "email": "gns@guild.bham.ac.uk",
+    "logo": "logos/gilbert_and_sullivan.png",
+    "website": "https://www.guildofstudents.com/organisation/gilbertsullivan/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBGnS"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBGnS"
+      }
+    ]
+  },
+  {
+    "title": "Guild Musical Theatre Group (GMTG)",
+    "description": "GMTG is a fun, welcoming and lively society that celebrates everything Musical Theatre. Established in 1988, GMTG celebrated its 35th anniversary of performing shows in the Guild of Students in 2023!",
+    "email": "gmtg@guild.bham.ac.uk",
+    "logo": "logos/guild_musical_theatre_group_gmtg.JPG",
+    "website": "https://www.guildofstudents.com/organisation/gmtg/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/gmtgbrum"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/gmtgbrum"
+      }
+    ]
+  },
+  {
+    "title": "Script Murder",
+    "description": "we are a scripted homicides society not only for Chinese, also providing for the English players. As long as you are a scripts' lover, come and play with us",
+    "email": "scriptmurdersociety@guild.bham.ac.uk",
+    "logo": "logos/script_murder.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/heming/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "History",
+    "description": "A group for everyone who is interested in History; meet like-minded people for socials and events!",
+    "email": "history@guild.bham.ac.uk",
+    "logo": "logos/history.png",
+    "website": "https://www.guildofstudents.com/organisation/history/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobhistsoc1617/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobhistsoc1617/"
+      }
+    ]
+  },
+  {
+    "title": "History of Art",
+    "description": "Social Media Secretary: Emily Bardzil",
+    "email": "historyofart@guild.bham.ac.uk",
+    "logo": "logos/history_of_art.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/historyofart/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/361219954227459/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/361219954227459/"
+      }
+    ]
+  },
+  {
+    "title": "Hookers and Stitchers",
+    "description": "We're the society for knitters and crocheters at UoB and we'd love for you to join us, whether you're already a pro, or a total beginner!",
+    "email": "hookersandstitchers@guild.bham.ac.uk",
+    "logo": "logos/hookers_and_stitchers.png",
+    "website": "https://www.guildofstudents.com/organisation/hookersandstitchers/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "HSE",
+    "description": "This group is currently inactive as there weren't any volunteers to run it for 2018-19; if you'd be interested in taking it over, email studentgroups@guild.bham.ac.uk or visit the Student Groups office on the ground floor of the Guild of Students",
+    "email": "hse@guild.bham.ac.uk",
+    "logo": "logos/hse.png",
+    "website": "https://www.guildofstudents.com/organisation/hse/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Islamic Arts and Heritage",
+    "description": "Welcome to the Islamic Arts and Heritage Society",
+    "email": "islamicartsandheritage@gmail.com",
+    "logo": "logos/islamic_arts_and_heritage.jpg",
+    "website": "https://www.guildofstudents.com/organisation/iah/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOB-Islamic-Arts-and-Heritage-Society-105611261263679/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOB-Islamic-Arts-and-Heritage-Society-105611261263679/"
+      }
+    ]
+  },
+  {
+    "title": "International Film & Cuisine",
+    "description": "Are you passionate about exploring different cultures through the magic of film and food? At the International Film and Cuisine Society, we bring together students who share a love for world cinema and diverse cuisines. Every event is an exciting journey to a different corner of the globe, where we watch films from various countries and enjoy authentic dishes inspired by that culture.",
+    "email": "ifc@guild.bham.ac.uk",
+    "logo": "logos/international_film__cuisine.jpg",
+    "website": "https://www.guildofstudents.com/organisation/ifc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61550531105388"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61550531105388"
+      }
+    ]
+  },
+  {
+    "title": "Infinity Stage Company",
+    "description": "INFINITY STAGE COMPANYis the only drama and theatre society at the University of Birmingham that donatesall its proceeds to a chosen charityeach year!",
+    "email": "infinity@guild.bham.ac.uk",
+    "logo": "logos/infinity_stage_company.jpg",
+    "website": "https://www.guildofstudents.com/organisation/infinity/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/InfinityStageCompany/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/InfinityStageCompany/"
+      }
+    ]
+  },
+  {
+    "title": "Birmingham Investment and Finance",
+    "description": "PREPARE FOR YOUR FUTURE CAREER WITH THE LARGEST SOCIETY ON CAMPUS",
+    "email": "BIFS@guild.bham.ac.uk",
+    "logo": "logos/birmingham_investment_and_finance.jpg",
+    "website": "https://www.guildofstudents.com/organisation/investment/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Jazz Funk & Soul",
+    "description": "Jazz Funk & Soul Society hosts regular live jam sessions and workshops for both music lovers and players. All musical abilities are welcome. Follow our Facebook and Instagram accounts for regular information on jams, workshops, socials and more!",
+    "email": "jfs@guild.bham.ac.uk",
+    "logo": "logos/jazz_funk__soul.png",
+    "website": "https://www.guildofstudents.com/organisation/jabsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobjfssoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobjfssoc/"
+      }
+    ]
+  },
+  {
+    "title": "KASE: Knowledge And Skills Exchange",
+    "description": "An inter-professional healthcare society that invites all University of Birmingham Healthcare students to educational, social and volunteering events, promoting inter-professional understanding, communication and relations.",
+    "email": "kase@guild.bham.ac.uk",
+    "logo": "logos/kase_knowledge_and_skills_exchange.png",
+    "website": "https://www.guildofstudents.com/organisation/kase/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/KASE-Clinical-Knowledge-and-Skills-Exchange-108966093904685/?modal=admin_todo_tour"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/KASE-Clinical-Knowledge-and-Skills-Exchange-108966093904685/?modal=admin_todo_tour"
+      }
+    ]
+  },
+  {
+    "title": "KCover",
+    "description": "Are you a fan of Kpop? Want to meet other Kpop fans, or cover your favourite choreos? Or just have an interest in dance?",
+    "email": "kcover@guild.bham.ac.uk",
+    "logo": "logos/kcover.PNG",
+    "website": "https://www.guildofstudents.com/organisation/kcover/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/KCoverSoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/KCoverSoc/"
+      }
+    ]
+  },
+  {
+    "title": "Kickboxing",
+    "description": "We usually trainTuesdays 3-5pm and Fridays 4-6 pm.",
+    "email": "kickboxing@guild.bham.ac.uk",
+    "logo": "logos/kickboxing.png",
+    "website": "https://www.guildofstudents.com/organisation/kickboxing/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/pages/University-of-Birmingham-Kickboxing-Society/692622430836372"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/pages/University-of-Birmingham-Kickboxing-Society/692622430836372"
+      }
+    ]
+  },
+  {
+    "title": "LARP",
+    "description": "Larp Society runs weekly Live Action Roleplay sessions where you can immerse yourself in fictional worlds. You can be anything from a savy politician to a noble warrior, an expressive artist or a skilled doctor. Your actions will have an impact through telling a collaborative story so whether through diplomacy or combat come and join in to find your new character! Society members also run all our games so come and participate in creating new worlds for other players to enjoy.You can join our main space by making a free discord account and joining our server (https://discord.gg/SyX8Ee7NMJ) to get to know the rest of the society and keep tabs on when we are running events.",
+    "email": "larp@guild.bham.ac.uk",
+    "logo": "logos/larp.png",
+    "website": "https://www.guildofstudents.com/organisation/larp/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Liberal Arts & Natural Sciences",
+    "description": "The Liberal Arts and Natural Sciences Society (LANS Soc) is a society for students on the LANS degree programme, and for anybody interested in the interdisciplinary nature of the degree. Our aim is to provide our members with the opportunity to be part of a strong and inclusive community in which those with a diverse range of interests can come together to participate in a number of social events and activities. Over the course of the year, we will be organising a variety of events, including nights out in Birmingham, games nights, quizzes, ice skating and more!",
+    "email": "lassoc@guild.bham.ac.uk",
+    "logo": "logos/liberal_arts__natural_sciences.jpg",
+    "website": "https://www.guildofstudents.com/organisation/lassoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/281946061989177/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/281946061989177/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Law for Non-Law",
+    "description": "The Radcliffe Club is aimed at students who areinterested in a legal career but do not study Law, or Law students wanting to join in on events and meet students outside their course!The society is open to all Birmingham students, from any year or department. By joining the Radcliffe Club, you will have the opportunity to network and learn from our sponsor law firms inexclusive online events, ranging from CV and applications tips to intel on various legal sectors and professions. As well as receiving society newsletters (with updates on any law-related events and news), the Radcliffe Club is a space for like-minded students to meet and socialise in a friendly environment.",
+    "email": "law4nonlaw@guild.bham.ac.uk",
+    "logo": "logos/law_for_nonlaw.jpg",
+    "website": "https://www.guildofstudents.com/organisation/law4nonlaw/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Live Art Society",
+    "description": "Hello! We are Live Art society. We're a drama society who make experimental and political performance.",
+    "email": "liveart@guild.bham.ac.uk",
+    "logo": "logos/live_art_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/liveart/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/liveartsociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/liveartsociety/"
+      }
+    ]
+  },
+  {
+    "title": "LUM Soc",
+    "description": "Live Music Society (LUMSoc) provides great live music to the students of UoB. If you want to form a band, mix with musicians, or already love performing, then we are the society for you! Even if you just love watching live music, our society offers plenty of opportunities for chilled nights out packed with entertainment.",
+    "email": "livemusic@guild.bham.ac.uk",
+    "logo": "logos/lum_soc.png",
+    "website": "https://www.guildofstudents.com/organisation/lumsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBLUMSoc/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBLUMSoc/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Mathsoc",
+    "description": "The official departmental society for (but not exclusive to!) Mathematicians at the University of Birmingham. We organise social, educational and career events so you can make the most of university!",
+    "email": "mathsoc@guild.bham.ac.uk",
+    "logo": "logos/mathsoc.jpg",
+    "website": "https://www.guildofstudents.com/organisation/mathsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/UoBMathSoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/UoBMathSoc"
+      }
+    ]
+  },
+  {
+    "title": "Meal Prep",
+    "description": "Meals don't prep themselves. We provide 60 second videos walking you through nutritious recipes, week in week out. Curated by UoB students, we only provide recipes that we know will be easy to make with your busy schedules. We research prices in the local area and aim to give you recipes that provide 3-5 meals for less than £10. With veggie and vegan alternatives too, you'll always have something new to try. More time prepping means more time for golf, tennis, gym and anything else you love doing in your spare time.",
+    "email": "mealprepsociety@guild.bham.ac.uk",
+    "logo": "logos/meal_prep.png",
+    "website": "https://www.guildofstudents.com/organisation/mealprepsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61566447540045"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61566447540045"
+      }
+    ]
+  },
+  {
+    "title": "Metal",
+    "description": "Whatever your favorite genre is, Thrash, Death, Power metal or Metalcore, or anything inbetween, you will find your friends here! Even if you have only listened to one or two Metallica songs if your life, we are very interested in meeting people who want to know more about our wonderful music community! We meet up at least once a week, usually at a pub, club, gig or a festival, and we try to keep our events varied for spice.",
+    "email": "metal@guild.bham.ac.uk",
+    "logo": "logos/metal.png",
+    "website": "https://www.guildofstudents.com/organisation/metal/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/MetalSocBirmingham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/MetalSocBirmingham/"
+      }
+    ]
+  },
+  {
+    "title": "Middle earth",
+    "description": "We are a social society for anyone who likesThe Lord of the Rings,The Hobbit, or any of Tolkien's work. Whether you've only seen one film or you've memorisedThe Silmarillion, we'd love for you to join us!",
+    "email": "middleearth@guild.bham.ac.uk",
+    "logo": "logos/middle_earth.png",
+    "website": "https://www.guildofstudents.com/organisation/middleearth/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/uobmiddleearth"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/uobmiddleearth"
+      }
+    ]
+  },
+  {
+    "title": "Mixed Martial Arts",
+    "description": "At UoB MMA (Mixed Martial Arts) we strive to provide our members with quality training from professional coaches, practical self-defence skills and a fun high intensity work out. Our coaches fromTeam Renegade MMAare high-level professional MMA fighters and Brazilian Jiu Jitsu black belts, including Tom Breese and Aiden Lee, who provide world-class training sessions multiple times weekly. Sessions are suitable for both complete beginners and advanced martial artists with a wide variety of skill levels present at the club. Sparring is encouraged and takes place during most sessions, however it is not compulsory and members are welcome to sit out and watch.",
+    "email": "mma@guild.bham.ac.uk",
+    "logo": "logos/mixed_martial_arts.jpg",
+    "website": "https://www.guildofstudents.com/organisation/mma/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/108771309787821/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/108771309787821/"
+      }
+    ]
+  },
+  {
+    "title": "Mountaineering and Climbing Club",
+    "description": "UBMC is a society which offers students the chance to enjoy trad/sport rock climbing, bouldering and mountaineering. They offer an equally impressive social calendar with events running fortnightly. The club welcomes new and experienced climbers and provides gear, training and plenty of enthusiasm and encouragement. Whether you are an experienced rock-climber looking for new challenges or a first-timer who wants to learn and try climbing both indoors and outdoors, UBMC is a large, highly active club at the University of Birmingham, who can provide opportunities for students to undertake mountaineering-related activities. The club is very proud of its friendly, welcoming atmosphere and members are only too happy to help people get started.",
+    "email": "ubmc@guild.bham.ac.uk",
+    "logo": "logos/mountaineering_and_climbing_club.png",
+    "website": "https://www.guildofstudents.com/organisation/mountaineering/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBMCstoats/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBMCstoats/"
+      }
+    ]
+  },
+  {
+    "title": "Muay Thai Boxing",
+    "description": "For anyone interested in Muay Thai; a practical striking martial art that utilises punches, kicks, knees and elbows, known as the \"art of 8 limbs\". Good for fitness, sparring and self protection. All levels and abilities welcome; sparring is not compulsory.",
+    "email": "muaythaiboxing@guild.bham.ac.uk",
+    "logo": "logos/muay_thai_boxing.png",
+    "website": "https://www.guildofstudents.com/organisation/muaythaiboxing/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1738481516167683/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1738481516167683/"
+      }
+    ]
+  },
+  {
+    "title": "Nerdsoc",
+    "description": "Want to ramble about a current hyper-fixation, vent about a life long passion or simply share something you love or find interesting?Want to make new friends and get to know like-minded nerds?Or equally, do you want to learn something new, listening to fascinating talks and discussions on topics you’ve never heard of?NerdSoc is the perfect place for you!",
+    "email": "nerdsoc@guild.bham.ac.uk",
+    "logo": "logos/nerdsoc.png",
+    "website": "https://www.guildofstudents.com/organisation/nerdfighters/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/NerdSoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/NerdSoc/"
+      }
+    ]
+  },
+  {
+    "title": "Nursing Society",
+    "description": "NurseSoc is here to support its student nurses at UoB. It will organise regular socials, fundraising events and more, providing nursing students with ideal opportunity to meet people and have fun!",
+    "email": "nursing@guild.bham.ac.uk",
+    "logo": "logos/nursing_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/nursing/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1757105601235098/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1757105601235098/"
+      }
+    ]
+  },
+  {
+    "title": "oSTEM",
+    "description": "oSTEM(Out in Science, Technology, Engineering and Mathematics) at the University of Birmingham is a society dedicated tosupporting LGBTQ+ students studying (or with an interest in) STEM subjects!",
+    "email": "ostem@guild.bham.ac.uk",
+    "logo": "logos/ostem.png",
+    "website": "https://www.guildofstudents.com/organisation/ostem/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/ostemuob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/ostemuob"
+      }
+    ]
+  },
+  {
+    "title": "Panto",
+    "description": "We put on 3 large scale and up to 3 small scale pantomimes every year with auditioned and un-auditioned roles, giving you the opportunity to act, dance, sing and laugh to your heart's content!",
+    "email": "panto@guild.bham.ac.uk",
+    "logo": "logos/panto.png",
+    "website": "https://www.guildofstudents.com/organisation/panto/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBPantoSoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBPantoSoc/"
+      }
+    ]
+  },
+  {
+    "title": "Pharmaceutical",
+    "description": "We are a student led society here to offer members a bit of fun by arranging events throughout the year. We also help through educational events and offer general help and advice.Some of the things we do include peer monitoring and advancement through the Pharmacy Parent scheme, the Christmas Dinner, team building trips outside of uni and of-course nights out!One of the biggest events we hold is the end of year Pharmacy Ball. This is a great night when everyone gets dressed up and celebrates end of exams with friends, lecturers and guests.",
+    "email": "pharmsoc@guild.bham.ac.uk",
+    "logo": "logos/pharmaceutical.png",
+    "website": "https://www.guildofstudents.com/organisation/pharmsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/pharmsoc.bham"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/pharmsoc.bham"
+      }
+    ]
+  },
+  {
+    "title": "Philosophy",
+    "description": "Welcome toThe University of Birmingham Philosophy Society (PhilSoc)",
+    "email": "philosophy@guild.bham.ac.uk",
+    "logo": "logos/philosophy.JPG",
+    "website": "https://www.guildofstudents.com/organisation/philosophy/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/34383631900/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/34383631900/"
+      }
+    ]
+  },
+  {
+    "title": "Planning",
+    "description": "The University of Birmingham Planning Society is a departmental society for students within the Centre for Urban and Regional Studies (CURS), as well as for anybody with an interest in urban and regional planning or other associated disciplines such as urban design, real estate, and surveying. Throughout the year we will organise incredible socials ranging from nights out to sports, for our members. In addition, we host many planning focused events with profesionals and academics from across the wide discipline that planning encompasses (urban, environmental, transport...). Furthermore, we will help members plan for their future careers through supporting work placement and experience opportunities and post-graduate study choices.",
+    "email": "planning@guild.bham.ac.uk",
+    "logo": "logos/planning.png",
+    "website": "https://www.guildofstudents.com/organisation/planning/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobplanning/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobplanning/"
+      }
+    ]
+  },
+  {
+    "title": "Poker",
+    "description": "Welcome to the Poker Society - whether you are experienced at poker or a complete beginner, this is a great place to come and have fun playing and improving your skills at poker with others who enjoy the game. We host regular games that anyone can get involved in.",
+    "email": "poker@guild.bham.ac.uk",
+    "logo": "logos/poker.png",
+    "website": "https://www.guildofstudents.com/organisation/poker/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Pokemon",
+    "description": "We are a group of students that love everything related to Pokémon, from the video games to the trading cards and everything in between!",
+    "email": "pokesoc@guild.bham.ac.uk",
+    "logo": "logos/pokemon.jpg",
+    "website": "https://www.guildofstudents.com/organisation/pokesoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Pole Fitness",
+    "description": "Pole fitness is a dynamic and challenging sport that allows you to improve your fitness, strength and flexibility in a safe and welcoming environment while having fun and making friends. Whether you’re a beginner or have previous experience, anyone can join the Pole Fitness society at any time! Membership is £15/year and gives you several perks (purchase via the Guild website). Any questions, please message a committee member!",
+    "email": "polefitness@guild.bham.ac.uk",
+    "logo": "logos/pole_fitness.png",
+    "website": "https://www.guildofstudents.com/organisation/polefitness/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBpolefitness/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBpolefitness/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Politics",
+    "description": "The Politics Society is for anyone interested in or studying Politics. We run a mixture of events to make sure you get the most out of politics at the University of Birmingham, including social, sports, academic, and careers & employability events.",
+    "email": "politics@guild.bham.ac.uk",
+    "logo": "logos/politics.jpg",
+    "website": "https://www.guildofstudents.com/organisation/politics/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobpolitics"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobpolitics"
+      }
+    ]
+  },
+  {
+    "title": "Powerlifting",
+    "description": "*** Please note, our membership fees are split into two costs. The initial £25 will cover your first 4 weeks of training (excluding a taster session) and your general society membership, giving you access to socials, competitions and other events organised by the society, as well as the group chat, where you can get advice from our coaches. The additional £75 fee covers the full year of training, which will be dropped to £40 for those joining in term two. You’ll only need to purchase the bolt on if you want to continue coming to the sessions all year round, where you will have access to an in-person coach. ***",
+    "email": "powerlifting@guild.bham.ac.uk",
+    "logo": "logos/powerlifting.png",
+    "website": "https://www.guildofstudents.com/organisation/powerlifting/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "PPE Society",
+    "description": "The Policy, Politics and Economics society is not just for those on the BA PPE course. It is for anyone related to any of the three disciplines or even if you just have an interest. It is about bringing people of different years together to academically support one another throughout university, while also socialising outside of the academic to ensure all members receive a well-rounded university experience. We run a variety of social events such as bar crawls, mini golf, balls and cocktail evenings while also holding academic events and group study sessions. We understand the struggles of an interdisciplinary degree and want to share the knowledge each of us gains between year groups. We aim to run regular study sessions, some general and some tailored to specific year groups, to support the academic side of university and so everyone gets the help they need.",
+    "email": "ppe@guild.bham.ac.uk",
+    "logo": "logos/ppe_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/ppe/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/BhamPPE"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/BhamPPE"
+      }
+    ]
+  },
+  {
+    "title": "Psychology",
+    "description": "Welcome to UoB Psychology Society! Buying a membership with us will provide you access to all our social and sporting events, as well as all our extracurricular activities. This includes mental health first aid training, as well as career support, to name just a few. Don't miss out, make your year a great one with us!",
+    "email": "psychologysoc@guild.bham.ac.uk",
+    "logo": "logos/psychology.png",
+    "website": "https://www.guildofstudents.com/organisation/psychology/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/psychologysocuob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/psychologysocuob"
+      }
+    ]
+  },
+  {
+    "title": "RailSoc",
+    "description": "We are the University of Birmingham Railway Society, or RailSoc for short. and are the society for anyone interested in everything and anything to do with railways. We cater for those who have career aspirations in the rail industry or just a casual interest in trains and railways.Our events include behind-the-scenes visits to steam railways, train depots, and signalling centres, as well as socials, industry talks and guided history walks.",
+    "email": "railway@guild.bham.ac.uk",
+    "logo": "logos/railsoc.jpg",
+    "website": "https://www.guildofstudents.com/organisation/railsoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Real Ale & Cider",
+    "description": "We are the Real Ale and Cider appreciation society.But we're not as serious as we sound!We organise weekly socials where we explore local pubs, breweries, and beer festivals.",
+    "email": "realale@guild.bham.ac.uk",
+    "logo": "logos/real_ale__cider.png",
+    "website": "https://www.guildofstudents.com/organisation/realaleandcider/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/142319572481597/?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/142319572481597/?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Sitcom Society",
+    "description": "Hi! Welcome to Sitcom Soc, we're a society that enjoys sitcoms from here in Britain and elsewhere in the world. We hold weekly meetings ('Sitcom and Snacks') watching and discussing shows, and we also hold monthly events such as pub trips, quizzes and house parties (with sitcom related themes of course!).Sitcoms we enjoy/watch regularly include things like; The Office, Parks and Rec, Friends, How I Met Your Mother, Brooklyn 99, New Girl, It's Always Sunny, Friday Night Dinner, Gavin and Stacey, Outnumbered, The IT Crowd, amongst many others and TV comedies generally.",
+    "email": "sitcom@guild.bham.ac.uk",
+    "logo": "logos/sitcom_society.jpeg",
+    "website": "https://www.guildofstudents.com/organisation/sitcom/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1003420403342967"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1003420403342967"
+      }
+    ]
+  },
+  {
+    "title": "Sober Socials",
+    "description": "Sober Socials is a society at the University of Birmingham, established in October 2016, for those who don’t need alcohol to have fun. We welcome students from all backgrounds, regardless of your sober status - we only ask that you are sober for the duration of our events and do not bring alcohol. We run weekly events on a Friday from 7-10pm during term time, and we also offer online events such as games nights and quizzes to ensure everyone can participate, even if they are not on campus. We recommend joining our Discord server as this is where we are most active, the link you can find through our Linktree:https://linktr.ee/sober_socials",
+    "email": "sobersocials@guild.bham.ac.uk",
+    "logo": "logos/sober_socials.png",
+    "website": "https://www.guildofstudents.com/organisation/sobersocials/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/sobersocialsuob/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/sobersocialsuob/"
+      }
+    ]
+  },
+  {
+    "title": "Sports Clubs",
+    "description": "Seperately from the Guild, UBS supports over 50 other sports clubs; membership and support is different from that offered by the Guild of Students; for full details seehttps://www.sportandfitness.bham.ac.uk/student-sport/discover-a-sport/",
+    "email": null,
+    "logo": "logos/sports_clubs.jpg",
+    "website": "https://www.guildofstudents.com/organisation/sportsclubs/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Star Wars",
+    "description": "In a galaxy not so far away, we are forging a brand new society, filled with weekly screenings, movie nights, and action filled socials. From senate debates and quiz nights, to planet hopping pub crawls and nights out to rival the Mos Eisley Cantina, come and hang out with like minded students.",
+    "email": "starwarssociety@guild.bham.ac.uk",
+    "logo": "logos/star_wars.jpg",
+    "website": "https://www.guildofstudents.com/organisation/starwars/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Taylor Swift",
+    "description": "This society is a community for all those who love Taylor Swift!",
+    "email": "tss@guild.bham.ac.uk",
+    "logo": "logos/taylor_swift.png",
+    "website": "https://www.guildofstudents.com/organisation/taylorswift/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://m.facebook.com/groups/770614040935506"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://m.facebook.com/groups/770614040935506"
+      }
+    ]
+  },
+  {
+    "title": "Tea Society",
+    "description": "What better way to end your week than endless tea, limitless biscuits, comfy sofas and the best company the university has to offer. Bring your friends along or meet new and interesting people from all walks of life.",
+    "email": "tea@guild.bham.ac.uk",
+    "logo": "logos/tea_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/tea/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/114501538630439/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/114501538630439/"
+      }
+    ]
+  },
+  {
+    "title": "The Productivity Hub",
+    "description": "Ever wish you had a secret weapon for managing your tasks, acing your studies, and staying on top of university life? Say hello toThe Productivity Hub!We’re all about sharing tips, tools, and templates to help you organize and achieve your goals. Whether it’s tackling your coursework, learning new tech skills, or meeting new friends, we’re here to make it easier (and way more fun).",
+    "email": "tphsociety@guild.bham.ac.uk",
+    "logo": "logos/the_productivity_hub.png",
+    "website": "https://www.guildofstudents.com/organisation/theproductivityhub/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Tabletop Gaming",
+    "description": "Tabletop Gaming Society is a place to relax and have fun with friends while playing various games around a table (or video call). Create a free account on discord and join our server(https://discord.gg/uvCVJ7YS6q) to meet new friends and explore the parts of our society. Future students looking to come to UoB next year are welcome",
+    "email": "ttgaming@guild.bham.ac.uk",
+    "logo": "logos/tabletop_gaming.png",
+    "website": "https://www.guildofstudents.com/organisation/ttgaming/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobTTG/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobTTG/"
+      }
+    ]
+  },
+  {
+    "title": "Amateur Radio",
+    "description": "Join us over on Discord! https://discord.gg/sGk6kdCB6u",
+    "email": "ubars@guild.bham.ac.uk",
+    "logo": "logos/amateur_radio.png",
+    "website": "https://www.guildofstudents.com/organisation/ubars/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Virtual Reality",
+    "description": "TheVirtual Reality Society (UBVR)is dedicated to making virtual reality (VR) accessible and welcoming to everyone, with a special emphasis on beginners, intermediate users, researchers, and anyone else with even a passing interest in the subject.",
+    "email": "vrsoc@guild.bham.ac.uk",
+    "logo": "logos/virtual_reality.png",
+    "website": "https://www.guildofstudents.com/organisation/ubvr/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/VRBham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/VRBham/"
+      }
+    ]
+  },
+  {
+    "title": "Commuter Students",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "commutersociety@guild.bham.ac.uk",
+    "logo": "logos/commuter_students.png",
+    "website": "https://www.guildofstudents.com/organisation/uobcommutersoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Fitness and Wellbeing Society",
+    "description": "Our society is an inclusive and friendly place for you to come and make new friends whilst developing as a person. We have lots of fun activities planned for this year such as creating a vision board together, doing workouts (totally optional), sewing workshops and general activities to help our mental and physical health. We want to create a healthy and positive environment where we all motivate each other and just generally have a happy life!",
+    "email": "fitnessandwellbeing@guild.bham.ac.uk",
+    "logo": "logos/fitness_and_wellbeing_society.png",
+    "website": "https://www.guildofstudents.com/organisation/uobfws/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Hide and Seek Society",
+    "description": "UOB Hide and Seek Society! We organise games of hide and seek and other childhood favourites! A more relaxed society where everyone is encouraged to take part and have fun!",
+    "email": "hideandseek@guild.bham.ac.uk",
+    "logo": "logos/hide_and_seek_society.JPG",
+    "website": "https://www.guildofstudents.com/organisation/uobhideandseek/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/618961432861887/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/618961432861887/"
+      }
+    ]
+  },
+  {
+    "title": "Nursing Netball",
+    "description": "Campus league Netball team for nurses and non-nurses to play some netball and have a chat!!",
+    "email": "nursingnetballsoc@guild.bham.ac.uk",
+    "logo": "logos/nursing_netball.jpg",
+    "website": "https://www.guildofstudents.com/organisation/uobnursingnetball/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1810723399394865/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1810723399394865/"
+      }
+    ]
+  },
+  {
+    "title": "Vegetarian & Vegan Soc",
+    "description": "Hello and welcome to University of Birmingham VegSoc!We are a student group that welcomes vegans, vegetarians and anyone interested in the lifestyle : )",
+    "email": "vegesoc@guild.bham.ac.uk",
+    "logo": "logos/vegetarian__vegan_soc.PNG",
+    "website": "https://www.guildofstudents.com/organisation/vegesoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Watch This",
+    "description": "Watch This is your Society for Original Theatre - if it's student written, we probably do it!",
+    "email": "watchthis@guild.bham.ac.uk",
+    "logo": "logos/watch_this.jpg",
+    "website": "https://www.guildofstudents.com/organisation/watchthis/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/WatchThisUoB"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/WatchThisUoB"
+      }
+    ]
+  },
+  {
+    "title": "Wayfarers Hiking Society",
+    "description": "Wayfarers is the University of Birmingham's society for all those who love hiking, mountaineering, and the outdoors. Our members come from all reaches of the University, from first year undergraduates to final year PhD students, with plenty of mature and international students, which means there is always a great mix of people at our events, with plenty to talk about.",
+    "email": "wayfarers@guild.bham.ac.uk",
+    "logo": "logos/wayfarers_hiking_society.jpg",
+    "website": "https://www.guildofstudents.com/organisation/wayfarers/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/wayfarersbham"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/wayfarersbham"
+      }
+    ]
+  },
+  {
+    "title": "Writer's Bloc",
+    "description": "We are one of the University of Birmingham’s finest creative writing societies. We hold writing workshops and editing sessions for page, stage, and screen, host several different open mic nights and events, hold poetry slams and publish our own journal.",
+    "email": "writersbloc@guild.bham.ac.uk",
+    "logo": "logos/writers_bloc.png",
+    "website": "https://www.guildofstudents.com/organisation/writersbloc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobwritersbloc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobwritersbloc/"
+      }
+    ]
+  },
+  {
+    "title": "The University of Birmingham Guild of Students Yoga Society",
+    "description": "WINNER - Ian King Award for Outstanding Society 2019",
+    "email": "yoga@guild.bham.ac.uk",
+    "logo": "logos/the_university_of_birmingham_guild_of_students_yog.JPG",
+    "website": "https://www.guildofstudents.com/organisation/yogasociety/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobyogasoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobyogasoc"
+      }
+    ]
+  },
+  {
+    "title": "Portuguese Language",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "portuguesesociety@guild.bham.ac.uk",
+    "logo": "logos/portuguese_language.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/26524/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Birmingham Marxist Society",
+    "description": "We aim to spread Marxist ideas in the university and stand up for a society in which all our resources are used for the needs of the majority and not as a means to profit for the privileged few.",
+    "email": "brummarxists@gmail.com",
+    "logo": "logos/birmingham_marxist_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/26533/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Friends International",
+    "description": "Welcome to the Friends International Society page!",
+    "email": "friendsinternational@guild.bham.ac.uk",
+    "logo": "logos/friends_international.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/34418/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Sudanese Society",
+    "description": "SudSoc is a platform where students from a Sudanese and South Sudanese background, plus anyone interested in Sudanese culture, history, politics or society, can use to express themselves, represent the two nations, establish networks as well as help pursue charitable causes. Make sure to keep up to date on our socials for any events coming up throughout the year, we can't wait to meet you all!",
+    "email": "sudanese@guild.bham.ac.uk",
+    "logo": "logos/sudanese_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/35802/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Singapore Society",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "singapore-soc@guild.bham.ac.uk",
+    "logo": "logos/singapore_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/38891/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "North African",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "northafrican@guild.bham.ac.uk",
+    "logo": "logos/north_african.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/39024/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Women in Medicine",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "womeninmedicine@guild.bham.ac.uk",
+    "logo": "logos/women_in_medicine.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/39195/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Omani Society",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": null,
+    "logo": "logos/omani_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/39298/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "LATAM (Latino American)",
+    "description": "Latino American societyat the University of Birmingham aims toprovideof a warm welcome and acommunity for everyone to participate!By doing events, talks, games (even some of them with prizes for the winners), activities and social, we try to incorporate as much Latino American culture for you guys!",
+    "email": "latamsociety@guild.bham.ac.uk",
+    "logo": "logos/latam_latino_american.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/41025/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Green Party",
+    "description": "Green students are an affiliate group of the Young Greens which is the student and young people branch of the UK Green Party. Our society emphasises and reinforces the core values of the Green Party and Young Greens: Social justice, environmental justice, sustainability and democracy. We are however a distinct organisation who stands up for the views of our members on campus, even if these values and views contradict those of the national party.",
+    "email": "greenpartysociety@guild.bham.ac.uk",
+    "logo": "logos/green_party.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/41079/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Bahá’í",
+    "description": "It is inspired by the principles of the Baha’i Faith, but it is an Open Society and welcomes all from every background. The Baha’i Faith, began in 1844, is an independent World Faith with followers from all nationalities and cultures. It believes that all Faiths come from the same God to help advance society. The purpose of the Baha’i Faith is to bring unity, harmony and greater application of spiritual principles to solve the social, economic and environmental problems that our world faces. It states that this can be achieved through unity while celebrating diversity, and breaking down barriers of prejudice such as related to nationality, race, sex, faith and ideology – barriers that have fueled the injustices which characterize our world today. Some key Bahá’í principles: ***Oneness of humanity and freedom from all forms of prejudice ***One God that is the source of all Faiths which should all be respected ***Equality of opporunities for men and women ***Independent investigation of truth (faith is not hereditory) ***Elimination of the extremes of wealth and poverty ***Universal education ***Harmony of science and Faith",
+    "email": "bahaisociety@guild.bham.ac.uk",
+    "logo": "logos/baháí.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/41492/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=100092219893641"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=100092219893641"
+      }
+    ]
+  },
+  {
+    "title": "Global Engineering Brigades",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": null,
+    "logo": "logos/global_engineering_brigades.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/41640/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Kharis On Campus",
+    "description": "1 Timothy 4:12 - Let no one despise your youth, but be an example to the believers in word, in conduct, in love, in spirit, in faith, in purity.",
+    "email": "kocs@guild.bham.ac.uk",
+    "logo": "logos/kharis_on_campus.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/41711/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Test Student Group",
+    "description": "This is a test student group for testing purposes only.",
+    "email": "systemsteam@guild.bham.ac.uk",
+    "logo": "logos/test_student_group.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/42029/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Kazakh Society",
+    "description": "Kazakhstan is a beautiful, diverse and welcoming country in Central Asia. It is known for its beautiful nature, rich history and culture and hospitality. Our society aims to be just as welcoming to all nationalities and help new students adapt and feel at home here in the UK. As a part of the Kazakh Societies Guild, we run various social events, including collaborations with other societies, to let everybody get to know each other and find friends. We are happy to see you at our events!",
+    "email": "kazakh@guild.bham.ac.uk",
+    "logo": "logos/kazakh_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/43138/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Model United Nations",
+    "description": "University House (Whole Building)",
+    "email": "munsociety@guild.bham.ac.uk",
+    "logo": "logos/model_united_nations.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/43309/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61563192876608&mibextid=LQQJ4d"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/profile.php?id=61563192876608&mibextid=LQQJ4d"
+      }
+    ]
+  },
+  {
+    "title": "EU Affairs",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "euaffairs@guild.bham.ac.uk",
+    "logo": "logos/eu_affairs.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/43319/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Friends of Palestine",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "friendsofpalestine@guild.bham.ac.uk",
+    "logo": "logos/friends_of_palestine.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/50852/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "The 93% Club",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "the93clubsociety@guild.bham.ac.uk",
+    "logo": "logos/the_93_club.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/50892/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Iraqi",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "iraqisociety@guild.bham.ac.uk",
+    "logo": "logos/iraqi.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/51190/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "180 Degrees Consulting",
+    "description": "The University of Birmingham's branch of 180 Degrees Consulting, founded in 2025, is an impact-driven, student-led organisation providing industry-standard consulting services to non-profits and social enterprises. We are part of a global network of over 175 branches based in over 30 countries.",
+    "email": "180DegreesConsulting@guild.bham.ac.uk",
+    "logo": "logos/180_degrees_consulting.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/51200/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Think Diversity",
+    "description": "Think Diversity is a student led society at the University of Birmingham that aims to promote the decolonisation of education. As a society, we work to increase people's knowledge of decolonisation by creating inclusive and diverse learning experiences. We aim to listen to students' views, increase their understanding of decolonisation and eliminate inequalities, and work to help make the education and experiences of students at the university more inclusive, diverse and representative.",
+    "email": "tdsociety@guild.bham.ac.uk",
+    "logo": "logos/think_diversity.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/52697/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Kurdish Society",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "kurdsoc@guild.bham.ac.uk",
+    "logo": "logos/kurdish_society.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/52783/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "InterGen",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "InterGen@guild.bham.ac.uk",
+    "logo": "logos/intergen.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/52816/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Italian",
+    "description": "The society is for all Italians and non-Italians interested in the unique and traditional Italian culture!",
+    "email": "italian@guild.bham.ac.uk",
+    "logo": "logos/italian.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/9334/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "African & Caribbean",
+    "description": "The University of Birmingham African Caribbean Society aims to promote diversity, unity, and culture by putting on events that educate, entertain, and empower our members.We strive to enrich the academic and social experience of our members, whilst simultaneously upholding a strong sense of community. The ACS illustrates the vibrancy of African and Caribbean culture through the coordination of exciting, inspiring, and enjoyable events, which are open to anyone with an interest in our culture.",
+    "email": "acsbham@yahoo.co.uk",
+    "logo": "logos/african__caribbean.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/africanandcaribbean/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhamacs/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhamacs/"
+      }
+    ]
+  },
+  {
+    "title": "Ahlul Bayt",
+    "description": "The Ahlulbayt Islamic Society (ABSoc) offers an inclusive, supportive and accepting environment for Muslim students on campus who identify as followers of the Ahlulbayt.",
+    "email": "ahlulbayt@guild.bham.ac.uk",
+    "logo": "logos/ahlul_bayt.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ahlulbayt/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/AbsocBham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/AbsocBham/"
+      }
+    ]
+  },
+  {
+    "title": "Ahmadiyya Muslim",
+    "description": "The Ahmadiyya Muslim Society (AMSA) is a group set up by members of the Ahmadiyya Muslim Community; a religious sect founded 120 years ago. We are distinct as we believe in Mirza Ghulam Ahmad (1835-1908) as being the Promised Messiah awaited by all major world religions. We believe, as he claimed, that he was a Divine Reformer sent to rejuvenate Islam from its current corrupted state and bring it back to its purest form – as a religion of peace and loyalty and freedom and brotherhood. His teachings of tolerance for all of mankind closely resemble the teachings of Jesus Christ, and it is his message which has led the Community to adopt the motto ‘Love for all, Hatred for None.’",
+    "email": "ahmadiyyamuslimsoc@guild.bham.ac.uk",
+    "logo": "logos/ahmadiyya_muslim.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ahmadiyya/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Amnesty International",
+    "description": "Who we areWe campaign for human rights on campus. We are part of the global Amnesty International movement and coordinate our campaigns across the UK. We meet weekly and have regular socials. Amnesty International is a global movement that campaigns to end human rights abuses globally. The topics can be as narrow as releasing someone who was unjustly imprisoned to, as wide as fighting against police brutality. With around 10 million supporters of Amnesty, our university society does its part to campaign for specific issues. Previous campaigns have included climate change, Stop the Killer Robots, and last year's very successful Let's Talk About Yes campaign which focused on consent and bodily autonomy.Current Members 2024/25",
+    "email": "amnesty@guild.bham.ac.uk",
+    "logo": "logos/amnesty_international.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/amnesty/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/birminghamuniamnesty"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/birminghamuniamnesty"
+      }
+    ]
+  },
+  {
+    "title": "Student Christian Movement",
+    "description": "Student Christian Movement Birmingham is a student society at the University of Birmingham affiliated to Student Christian Movement (SCM), a national network of students responding to the call of Jesus to follow him and show the love of God on campus, in our communities and in the world. We are an inclusive society, committed to God's radical love and believe that we are all affirmed by God regardless of gender, sexuality, race or ability. We aim to be a welcoming and accepting space for all to explore and cultivate a sustainable and progressive Christian faith.",
+    "email": "ics@guild.bham.ac.uk",
+    "logo": "logos/student_christian_movement.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/anglican/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/SCMUOB"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/SCMUOB"
+      }
+    ]
+  },
+  {
+    "title": "Arab",
+    "description": "Welcome to the Arab Society at the University of Birmingham.",
+    "email": "arabsoc@guild.bham.ac.uk",
+    "logo": "logos/arab.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/arab/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Adventist",
+    "description": "We are a friendly group of Seventh-day Adventist Christians who love Jesus and His Word, fellowship with one another, and enjoy sharing the good news that He is coming soon!",
+    "email": "adventist@guild.bham.ac.uk",
+    "logo": "logos/adventist.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/asc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Azerbaijani",
+    "description": "The Azerbaijani Society at the University of Birmingham serves as a vibrant community for Azerbaijani students and those interested in Azerbaijani culture. Our mission is to celebrate and promote the rich heritage of Azerbaijan, fostering a sense of unity and cultural exchange among students.",
+    "email": "azerbaijanisociety@guild.bham.ac.uk",
+    "logo": "logos/azerbaijani.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/azerbaijani/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/azesoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/azesoc/"
+      }
+    ]
+  },
+  {
+    "title": "Beat",
+    "description": "Beat UoB is a campaigning and fundraising society for Beat - the UK's largest eating disorder charity.",
+    "email": "beat@guild.bham.ac.uk",
+    "logo": "logos/beat.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/beat/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BeatSocietyUoB1"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BeatSocietyUoB1"
+      }
+    ]
+  },
+  {
+    "title": "Bengali",
+    "description": "We are a society at the University of Birmingham, established in February 2014 in response to students recognizing the need to promote and inspire the younger local Bengali generation to pursue higher education, while also creating networking opportunities for future Bengali graduates.",
+    "email": "uobbengsoc@gmail.com",
+    "logo": "logos/bengali.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/bengali/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Blood Donation Society",
+    "description": "Blood Donation Society is a student group looking to unite blood donors at the university, as well as recruit new donors into the community. Our primary aim is to invite students to become donors and offer support and information about the donation process. Throughout the year we organise events with NHS Blood and Transplant who can offer information, register new donors and book appointments for anyone interested.",
+    "email": "blooddonation@guild.bham.ac.uk",
+    "logo": "logos/blood_donation_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/blood/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/310582614280065/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/310582614280065/"
+      }
+    ]
+  },
+  {
+    "title": "Birmingham Students for Life",
+    "description": "We wish to bring a greater dialogue on campus about important topics such as abortion and euthanasia amidst others.We want to raise money for charities that support women and their children, through pregnancy, and the years after.We want to create a space for pro-life people, and those who are inquiring, to talk and socialise!We meet forthnightly, and will hold various events through term, including socials, fundraisers, speakers, workshops and debates!Please feel welcome to come whatever your worldview, and come as little or as often as you wish!",
+    "email": "studentsforlife@guild.bham.ac.uk",
+    "logo": "logos/birmingham_students_for_life.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/bsfl/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhamstudentsforlife"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhamstudentsforlife"
+      }
+    ]
+  },
+  {
+    "title": "Conservation Volunteers",
+    "description": "The Birmingham University Conservation Volunteers (BUCV) is a student volunteering group dedicated to conserving environments for the joint benefit of wildlife and people. For over 50 years the group has helped local and national conservation organisations: these have included local parks and woodlands, nature reserves and Sites of Special Scientific Interest. Whatever existing skills and knowledge students possess, or indeed what courses students are studying, we encourage everyone to get involved with the experience of volunteering for the preservation of our local and national green spaces.",
+    "email": "bucv@guild.bham.ac.uk",
+    "logo": "logos/conservation_volunteers.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/bucv/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/bucv.guild/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/bucv.guild/"
+      }
+    ]
+  },
+  {
+    "title": "Buddhist Meditation",
+    "description": "Welcome to the Meditation Society!",
+    "email": "buddhist@guild.bham.ac.uk",
+    "logo": "logos/buddhist_meditation.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/buddhist/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobmeditationsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobmeditationsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Burn FM.com",
+    "description": "Burn FM is the University’s award-winning student radio station that broadcasts live from the Burn FM Studios in the Guild of Students. We broadcast online throughout the year.",
+    "email": "burnprogramming@guild.bham.ac.uk",
+    "logo": "logos/burn_fmcom.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/burnfm/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/823657562756715"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/823657562756715"
+      }
+    ]
+  },
+  {
+    "title": "Canadian Society",
+    "description": "The University of Birmingham’s Canadian Society aims to bring together Canadian and non-Canadian students alike, in order to assist with career transition and promote Canadian culture.Moreover, our aim is to foster a welcoming environment where students are able to create experiences which further develop their personal and professional lives. Create a place where they can come and meet other Canadians and provide a safe space to embrace our Canadian culture and identity.",
+    "email": "canadian@guild.bham.ac.uk",
+    "logo": "logos/canadian_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/canadian/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobcanadiansociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobcanadiansociety/"
+      }
+    ]
+  },
+  {
+    "title": "Catholic",
+    "description": "CathSoc is a society for all Catholics at the University of Birmingham, those interested in the Catholic faith, and everyone else who wants to come to our events. We meet regularly to celebrate Mass,socialise, pray together, and discuss topics central to being a Catholic. We also host meet-ups with other CathSocs and get involved in community volunteering. Most importantly, we strive to create a welcoming environment for Catholics and non-Catholics alike. We are based at St Francis Hall Chaplaincy on campus, behind the Guild of Students.",
+    "email": "cathsoc@guild.bham.ac.uk",
+    "logo": "logos/catholic.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/cathsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/cathsocbrum/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/cathsocbrum/"
+      }
+    ]
+  },
+  {
+    "title": "Caribbean Union",
+    "description": "The Caribbean Union is a society created to bring together students at our university of Caribbean heritage or with an interest in Caribbean cultures. We strive to make students feel welcomed and pride ourselves on creating a \"home away from home\" atmosphere.",
+    "email": "tcu@guild.bham.ac.uk",
+    "logo": "logos/caribbean_union.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/cdf/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Chasing Zero",
+    "description": "Raising awareness of HIV and fundraising to save lives affected by AIDS",
+    "email": "chasingzero@guild.bham.ac.uk",
+    "logo": "logos/chasing_zero.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/chasingzero/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Chinese Students and Scholars Association",
+    "description": "The Official Chinese Society in the University of Birmingham. We help to promote the Chinese culture through traditional events. We would love to organise events together with involving members from all ethnicities and backgrounds!",
+    "email": "chinese-soc@guild.bham.ac.uk",
+    "logo": "logos/chinese_students_and_scholars_association.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/chinese/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobchisoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobchisoc/"
+      }
+    ]
+  },
+  {
+    "title": "Chinese Christians Fellowship",
+    "description": "Welcome to Chinese Christians Fellowship!",
+    "email": "chinesechristians@guild.bham.ac.uk",
+    "logo": "logos/chinese_christians_fellowship.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/chinesechristians/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "SANDAM",
+    "description": "SANDAM (formerly known as DAMSA) - Students' Association for Neurodivergence, Disability and Mental Health is a free-to-join liberation association here to provide representation and support for all students who self-identify as disabled. We aim to provide a safe and supportive network with socials and events, resources to help you manage your time at Birmingham, and act as a point of contact if you need any help!",
+    "email": "sandam@guild.bham.ac.uk",
+    "logo": "logos/sandam.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/damsa/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOBSANDAM"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOBSANDAM"
+      }
+    ]
+  },
+  {
+    "title": "Debating",
+    "description": "Whether you’ve been debating for years or want to try it out for the first time, the University of Birmingham Debating Society is for you. Everyone is welcome!",
+    "email": "debating@guild.bham.ac.uk",
+    "logo": "logos/debating.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/debating/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobdebating"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/uobdebating"
+      }
+    ]
+  },
+  {
+    "title": "Deeper Life",
+    "description": "A dynamic student group focused on enhancing your spiritual, social, academic and career experience so you can achieve holistic development, social relevance and professional fulfillment.",
+    "email": "deeperlife@guild.bham.ac.uk",
+    "logo": "logos/deeper_life.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/deeperlife/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "East African",
+    "description": "We are bringing East Africans together to have a home away from home for East African students and those interested in East African culture!",
+    "email": "eastafrican@guild.bham.ac.uk",
+    "logo": "logos/east_african.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/eastafrican/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhameasoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhameasoc/"
+      }
+    ]
+  },
+  {
+    "title": "Egyptian",
+    "description": "Welcome to the Egyptian Society!",
+    "email": "EgyptSociety@guild.bham.ac.uk",
+    "logo": "logos/egyptian.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/egyptian/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Engineers Without Borders",
+    "description": "Everyone deserves the chance to live in a world where they can achieve their potential and have healthy, happy lives. In reality, this is not the case. We are all impacted by climate change, increasing urbanisation and a rapidly expanding global population.",
+    "email": "ewb@guild.bham.ac.uk",
+    "logo": "logos/engineers_without_borders.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ewb/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/EWBBirmingham"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/EWBBirmingham"
+      }
+    ]
+  },
+  {
+    "title": "Filipino",
+    "description": "We are a new society established in November 2017 where everyone is encouraged to share their ideas so we can make this society fun and inclusive.",
+    "email": "filipino@guild.bham.ac.uk",
+    "logo": "logos/filipino.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/filipino/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobfilipinosoc/?ref=br_rs"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobfilipinosoc/?ref=br_rs"
+      }
+    ]
+  },
+  {
+    "title": "First Love",
+    "description": "First Love are a vibrant and energetic group of young people, full of first love for the Lord. We believe it is imperative forevery young personto know thatJesus died for them.",
+    "email": "firstlove@guild.bham.ac.uk",
+    "logo": "logos/first_love.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/firstlove/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Ghanaian",
+    "description": "A new group established in 2018",
+    "email": "ghanaian@guild.bham.ac.uk",
+    "logo": "logos/ghanaian.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ghanaian/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Growing In Faith & Truth",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "gift@guild.bham.ac.uk",
+    "logo": "logos/growing_in_faith__truth.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/gift/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://m.facebook.com/Growing-In-Faith-Truth-100341844668102/?__tn__=%2Cg"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://m.facebook.com/Growing-In-Faith-Truth-100341844668102/?__tn__=%2Cg"
+      }
+    ]
+  },
+  {
+    "title": "Guild TV",
+    "description": "Whether you’re into live shows, filmmaking, or capturing special events, we’ve got you covered. Be a presenter, join the crew, or dive into post-production – there’s a role for everyone. No experience is required and all training and equipment will be provided :)",
+    "email": "gtv@guild.bham.ac.uk",
+    "logo": "logos/guild_tv.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/guildtv/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/GuildTelevision"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/GuildTelevision"
+      }
+    ]
+  },
+  {
+    "title": "Headucate",
+    "description": "TACKLING STIGMA AND RAISING MENTAL HEALTH AWARENESS IN SCHOOLSHeaducate comes to the University of Birmingham...",
+    "email": "headucate@guild.bham.ac.uk",
+    "logo": "logos/headucate.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/headucate/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/headucateuob/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/headucateuob/"
+      }
+    ]
+  },
+  {
+    "title": "Unknown",
+    "description": "Our mission is to aid the homeless and vulnerable in Birmingham and the surrounding areas. We carry out lots of volunteering around the local area and do fundraising on campus, as well as collections of clothes and essentials and posting educational content on social media... and of course lots of socials!",
+    "email": "homeless@guild.bham.ac.uk",
+    "logo": "logos/unknown.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/helpthehomeless/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Hindu",
+    "description": "Welcome to Birmingham Hindu Society!",
+    "email": "hindu@guild.bham.ac.uk",
+    "logo": "logos/hindu.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/hindu/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobhindusoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobhindusoc"
+      }
+    ]
+  },
+  {
+    "title": "Hong Kong Cultural",
+    "description": "We aim to promote Hong Kong culture and Cantonese language to all students in the the University of Birmingham, at the same time providing an inclusive platform to support all Hong Kong students. We hope to create a cosy and welcoming atmosphere, where you guys can settle in safely and gain a sense of belonging in Birmingham.",
+    "email": "hongkongcultural@guild.bham.ac.uk",
+    "logo": "logos/hong_kong_cultural.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/hongkongcultural/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Hong Kong PASS",
+    "description": "We are a student-led, non-profit-making society based in the University of Birmingham. Established in 2013, we focus our effort boosting current affairs awareness through forums and the heart of service through our volunteering and fundraising opportunities.",
+    "email": "hongkong@guild.bham.ac.uk",
+    "logo": "logos/hong_kong_pass.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/hongkongpass/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhampass/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bhampass/"
+      }
+    ]
+  },
+  {
+    "title": "Indian",
+    "description": "Welcome to UoB Indian Soc, one of the largest student societies on campus! We host a range of large-scale events and collaborate with South Asian societies across the UK!",
+    "email": "indiancultural@guild.bham.ac.uk",
+    "logo": "logos/indian.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/indian/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/indiansoc.uob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/indiansoc.uob"
+      }
+    ]
+  },
+  {
+    "title": "Indonesian",
+    "description": "Warmest greetings from INDOSOC UoB!INDOSOC stands for Indonesian Society which is an officialcommunity authorised by the Guild of Students of the University of Birmingham. Its establishment is aimed at providing opportunities to all UoB students to know, learn, join, and have fun in many social activities held by the Indonesian Students. Here, you might meet a lot of Indonesian friends who come all the way from many parts of Indonesian archipelago. It will be nice since having friends is the most important ingredient in this recipe of life, isn't it?As a country rich in cultural diversity, we are delighted to introduce the kindness of the people, the indigenous cultures, as well the beauty of our beloved country, Indonesia. Various programmes will be held to embrace the excitement in University's vibrant life of culture, social and entertainment, education and sport. Some programs are already awaits in our list: a cultural night, off campus trip, food bazaar, light academic discussion and weekly sport sessions.Cheers,INDOSOC",
+    "email": "indonesian@guild.bham.ac.uk",
+    "logo": "logos/indonesian.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/indonesian/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/INDOSOCuob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/INDOSOCuob"
+      }
+    ]
+  },
+  {
+    "title": "International Volunteering Society (Intervol)",
+    "description": "We're InterVol, the University of Birmingham's International Volunteering Society. Each year we fundraise money and send out groups of students to volunteering projects with sustainable NGOs all over the world. In previous summers we have travelled to countries such as Cambodia, Uganda, Bulgaria, Kenya, Ghana, Ecuador, South Africa, Nepal and Poland to take part in a wide range of activities, including teaching English, conservation work, teaching sports to children and much more.",
+    "email": "birmingham@intervol.org.uk",
+    "logo": "logos/international_volunteering_society_intervol.PNG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/intervol/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Islamic",
+    "description": "Birmingham’s ISOC is one of the largest and most active student Islamic societies in the UK, and provides an excellent opportunity to meet new and existing students, both local and international. Our main base is the prayer room in the Guild where you can go to pray as well as spend time with your friends.",
+    "email": "info@ubisoc.co.uk",
+    "logo": "logos/islamic.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/islamic/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBIslamicSociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBIslamicSociety/"
+      }
+    ]
+  },
+  {
+    "title": "Israel",
+    "description": "🇮🇱 🎗️ Welcome to the University of Birmingham's Israel society! 🇮🇱 🎗️",
+    "email": "israel@guild.bham.ac.uk",
+    "logo": "logos/israel.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/israel/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Jain Society",
+    "description": "Arav Karania-Shah - Events Coordinator",
+    "email": "JainSociety@guild.bham.ac.uk",
+    "logo": "logos/jain_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/jainsoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobjainsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobjainsoc"
+      }
+    ]
+  },
+  {
+    "title": "Japan Society",
+    "description": "Japan Society is a place for both Japanese and Non-Japanese students to appreciate Japanese Culture!",
+    "email": "japan@guild.bham.ac.uk",
+    "logo": "logos/japan_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/japan/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBJapanSociety2019/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UoBJapanSociety2019/"
+      }
+    ]
+  },
+  {
+    "title": "Jewish",
+    "description": "Birmingham JSoc is the largest and most successful Jewish Society in the United Kingdom and to top it all we are RENOWNED for having the most incredible events, from Club nights to Poker tournaments, Girls Zumba classes to Comedy evenings and many many more.Birmingham Jsoc is committed to providing a rich and varied Jewish life for all students studying in Birmingham working together with Chaplaincy. Other events we run include the popular Friday meals, educational programmes, and our eclectic social activities. Jewish students of all religious affillations are made to feel a part of our community.So meet new people, start chatting about anything that might interest you, prepare for some intense laughs and come along to Birmingham Jewish Society!",
+    "email": "jewish@guild.bham.ac.uk",
+    "logo": "logos/jewish.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/jewish/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/birminghamjsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/birminghamjsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Korea",
+    "description": "We are a newly formed society in 2022, bringing you the opportunities to experience different cultural related events and fun activities from Korea.",
+    "email": "koreansoc@guild.bham.ac.uk",
+    "logo": "logos/korea.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/korean/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Labour",
+    "description": "Birmingham University Labour Students (BULS) is a vibrant part of Labour Students, the student wing of the Labour Party that unites students across the UK who are passionate about equality, democracy, and social justice. As the largest political society on campus, BULS is the hub for students who want to engage with these values and make a tangible impact both locally and nationally.",
+    "email": "labour@guild.bham.ac.uk",
+    "logo": "logos/labour.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/labour/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Levantine",
+    "description": "Welcome to the Levantine Society",
+    "email": "levantinesociety@guild.bham.ac.uk",
+    "logo": "logos/levantine.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/levantsociety/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "LGBTQ",
+    "description": "The LGBTQ+ (Lesbian, Gay, Bisexual, Transgender and Queer+) Association aims to represent those who identify as having a minority sexual/romantic orientation and/or gender identity.",
+    "email": "lgbtq@guild.bham.ac.uk",
+    "logo": "logos/lgbtq.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/lgbtq/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/UoB.lgbtq"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/UoB.lgbtq"
+      }
+    ]
+  },
+  {
+    "title": "Linguist",
+    "description": "The UoB Linguist Magazineis a free student-run magazine for language learners and culture vultures at the University of Birmingham. Available online and in print, it’ll keep you updated with world affairs, culture, style and all things international. Any student of the University of Birmingham can contribute to the publication and best of all, by joining us you can practice your language skills!",
+    "email": "linguist@guild.bham.ac.uk",
+    "logo": "logos/linguist.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/linguist/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/TheUobLinguistMagazine"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/TheUobLinguistMagazine"
+      }
+    ]
+  },
+  {
+    "title": "First Aid Society - SJA LINKS",
+    "description": "Meetings on Monday evening in University House",
+    "email": "links@guild.bham.ac.uk",
+    "logo": "logos/first_aid_society__sja_links.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/links/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/FirstAidSocietyUoB/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/FirstAidSocietyUoB/"
+      }
+    ]
+  },
+  {
+    "title": "Malayalee",
+    "description": "Bringing Malayalee culture to life, fostering community, and celebrating tradition!",
+    "email": "malayalee@guild.bham.ac.uk",
+    "logo": "logos/malayalee.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/malayalee/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1077771182339308/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1077771182339308/"
+      }
+    ]
+  },
+  {
+    "title": "Malaysian",
+    "description": "Malaysian Society (MaSoc)is a group catering to the needs of Malaysian students in the University of Birmingham and it is open to students from all nationalities who are interested to know more about our country's diverse cultures.To our Malaysian first years/twinning/exchange students, both undergraduate and postgraduate, congratulations on getting a place in the University of Birmingham! We have no doubt that you will have a great time here in whichever course you do. To our Malaysian returning students, welcome back to Birmingham, we hope you had a great summer!",
+    "email": "malaysia@guild.bham.ac.uk",
+    "logo": "logos/malaysian.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/malaysian/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/masocbham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/masocbham/"
+      }
+    ]
+  },
+  {
+    "title": "Navigators",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "navigators@guild.bham.ac.uk",
+    "logo": "logos/navigators.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/navigators/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobnavigators"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobnavigators"
+      }
+    ]
+  },
+  {
+    "title": "Nepalese",
+    "description": "A society for Nepalese students, of Nepalese heritage, or simply anyone interested in Nepalese culture.",
+    "email": "nepalese@guild.bham.ac.uk",
+    "logo": "logos/nepalese.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/nepalese/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BHAMNEPALESESOCIETY?fref=ts"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/BHAMNEPALESESOCIETY?fref=ts"
+      }
+    ]
+  },
+  {
+    "title": "Pakistan",
+    "description": "WE ARE NOT ASSOCIATED WITH ANY OTHER UNION (THE PAKISTAN FOUNDATION, THE DESI STUDENT UNION AND THE PAKISTANI STUDENT UNION) EXCEPT THE GUILD",
+    "email": "pakistan-soc@guild.bham.ac.uk",
+    "logo": "logos/pakistan.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/pakistan/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Pentecostal Christians",
+    "description": "PENSA UoB is part of PENSA UK, which was born out of the Church of Pentecost and our mission statement is “raising world changers with the Christ factor.” We are a student-led, campus-based fellowship that stands on prayer, worship and sound teaching of the Word of God. As part of The Messengers Movement we believe it is important to showcase the gospel to both our campus and our community in many different ways to transform youth culture.",
+    "email": "pentecostal@guild.bham.ac.uk",
+    "logo": "logos/pentecostal_christians.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/pentecostal/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "PhotoSoc",
+    "description": "UNIVERSITY OF BIRMINGHAM PHOTOGRAPHIC SOCIETY (Photosoc)",
+    "email": "photosoc@guild.bham.ac.uk",
+    "logo": "logos/photosoc.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/photosoc/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/photosocuob"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://facebook.com/photosocuob"
+      }
+    ]
+  },
+  {
+    "title": "Punjabi",
+    "description": "The University of Birmingham's Punjabi Society is a newly formed society which aims to promote Punjabi culture.",
+    "email": "punjabi@guild.bham.ac.uk",
+    "logo": "logos/punjabi.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/punjabi/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/PunjabiSoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/PunjabiSoc"
+      }
+    ]
+  },
+  {
+    "title": "Redbrick",
+    "description": "Redbrick is the official student publication of the University of Birmingham.One publication, presented in the two mediums of print and online, made for students by students.",
+    "email": "editor@redbrickonline.co.uk",
+    "logo": "logos/redbrick.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/redbrick/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/Redbrickpaper"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/Redbrickpaper"
+      }
+    ]
+  },
+  {
+    "title": "Russian Speaking Society",
+    "description": "Event manager:Ekaterina Agapova",
+    "email": "russianspeaking@guild.bham.ac.uk",
+    "logo": "logos/russian_speaking_society.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/russianspeaking/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Saudi",
+    "description": "For students from Saudi Arabia, or interested in Arabian culture.",
+    "email": "saudi@guild.bham.ac.uk",
+    "logo": "logos/saudi.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/saudi/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Sexpression",
+    "description": "We are the local branch of Sexpression:UK, a national student-lead volunteering organization which aims to create a relaxed environment for yound people learning about relationships and sex. We try to achieve this by delivering interactive and informal sessions so to facilitate an open dialogue in a way young people feel comfortable with. Sexpression is a volunteering organisation that provides sex education in local schools, promotes sexual awareness and offers a forum for school pupils to ask any question about sex and STIs, in confidence. We deliver informal, fun, student led sex and relationship sessions consisting of a programme of 4 hour long sessions usually delivered on Wednesday afternoons. We are also involved in fundraising events and health promotion across campus, such as raising awareness for HIV and AIDS. We are looking for members to join as volunteers to help with fundraising and campaigning and delivering school sessions. Please feel free to drop us an email for more information and/or search us on Facebook.",
+    "email": "birmingham@sexpression.org.uk",
+    "logo": "logos/sexpression.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/sexpression/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBSexpression/?ref=aymt_homepage_panel"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBSexpression/?ref=aymt_homepage_panel"
+      }
+    ]
+  },
+  {
+    "title": "Sikh",
+    "description": "The Sikh society supports Sikh students and raises awareness about the concepts of Sikhism. The society aims to educate both Sikhs and non-Sikhs alike, as well as provide sociable opportunities to meet new people. With various guest speakers invited to events, invaluable knowledge can be shared between us as a Sangat. We feel that as well as providing a learning platform, the chance to try other activities can help tie our members together as a family.",
+    "email": "sikh@guild.bham.ac.uk",
+    "logo": "logos/sikh.PNG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/sikh/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bham.sikhsoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/bham.sikhsoc/"
+      }
+    ]
+  },
+  {
+    "title": "Skateboarding",
+    "description": "For skaters of all ability’s to skate together, explore spots and skate parks and to work to improve skateboarding facilities in the local area",
+    "email": "skateboarding@guild.bham.ac.uk",
+    "logo": "logos/skateboarding.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/skateboarding/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOBSkateboardSociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UOBSkateboardSociety/"
+      }
+    ]
+  },
+  {
+    "title": "Somali",
+    "description": "Providing a platform for Somali students within the University of Birmingham or interested in Somali culture",
+    "email": "somali@guild.bham.ac.uk",
+    "logo": "logos/somali.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/somali/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Sri Lankan Society",
+    "description": "Sri Lankan Society is back and better than ever!",
+    "email": "srilankan@guild.bham.ac.uk",
+    "logo": "logos/sri_lankan_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/srilankansoc/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "STAR",
+    "description": "Birmingham is home to a large number of refugees. STAR (Student Action for Refugees) is a national charity that offers non-judgmental support by befriending refugees, campaigning for them, and raising awareness. We aim to provide a safe, friendly environment when interacting with refugees. No previous experience is necessary!",
+    "email": "star1@guild.bham.ac.uk",
+    "logo": "logos/star.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/star/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/STARbrum16"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/STARbrum16"
+      }
+    ]
+  },
+  {
+    "title": "Student Exchange",
+    "description": "UOBEX: University of Birmingham Student Exchange Society.",
+    "email": "studentexchange@guild.bham.ac.uk",
+    "logo": "logos/student_exchange.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/studentexchange/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/studentexchangesociety/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/studentexchangesociety/"
+      }
+    ]
+  },
+  {
+    "title": "SPC",
+    "description": "A support network for any student parents and carers at the University.",
+    "email": "studentparent@guild.bham.ac.uk",
+    "logo": "logos/spc.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/studentparents/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Sign Language",
+    "description": "The society is a sign language and D/deaf awareness group which teaches students basic british sign language. We also run a British Sign Language (BSL) Level 1 course. The course spans the academic year, with evening classes taking place each week of term. Topic areas include: the alphabet, numbers, colours, the calendar, describing yourself, family and pets, food and drink, directions and many more. Students can also choose to take exams, allowing them to achieve the full Level 1 Certificate in BSL.",
+    "email": "signlanguage@guild.bham.ac.uk",
+    "logo": "logos/sign_language.PNG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/talkinghands/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBSignLanguageSociety"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBSignLanguageSociety"
+      }
+    ]
+  },
+  {
+    "title": "Tamil",
+    "description": "UoB Tamil Society provides a platform to unite Tamil students from different religious and geographical locations.Tamil is more than just a language; it represents a rich culture which this society aims to embrace.",
+    "email": "tamil@guild.bham.ac.uk",
+    "logo": "logos/tamil.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/tamil/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobtamilsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobtamilsoc"
+      }
+    ]
+  },
+  {
+    "title": "Turkish",
+    "description": "For students from Turkey, of Turkish heritage or interested in Turkish culture:",
+    "email": "turkish@guild.bham.ac.uk",
+    "logo": "logos/turkish.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/turkish/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "University of Birmingham Christian Union",
+    "description": "The University of Birmingham Christian Union is a community of students from different backgrounds who are passionate about living and speaking for Jesus at university. We are united around the Gospel and exist to give every student on our campus the opportunity to hear and respond to the Good News of Jesus Christ, through being equipped to share the Gospel and by putting on events. The Christian Union is not a Church, but instead works alongside the local Church to reach our campus. No matter who you are, why not come along to one of the regular events below; we'd love to meet you!",
+    "email": "ubcu@guild.bham.ac.uk",
+    "logo": "logos/university_of_birmingham_christian_union.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ubcu/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobcu"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobcu"
+      }
+    ]
+  },
+  {
+    "title": "Ukrainian Society",
+    "description": "Hi! We are happy to welcome all students at the University of Birmingham on the page of the Ukrainian society! If you are Ukrainian, speak Ukrainian, or are just interested in Ukraine, we must stand together in such tough times and support each other.",
+    "email": "ukrainiansociety@guild.bham.ac.uk",
+    "logo": "logos/ukrainian_society.JPG",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/ukrainiansociety/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "Breast Cancer Awareness Society",
+    "description": "DearestGuys, Gals and Non Binary Pals,",
+    "email": "breastcancer@guild.bham.ac.uk",
+    "logo": "logos/breast_cancer_awareness_society.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/uniboobteam/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBTBirmingham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UBTBirmingham/"
+      }
+    ]
+  },
+  {
+    "title": "UNICEF on campus",
+    "description": "Welcome, new and potential students! University of Birmingham In Aid of UNICEF is a society that focuses on raising awareness and money for children in need. University of Birmingham In Aid of UNICEF is for anyone that supports the work of UNICEF and wants to take a stand to ensure every child has a minimum quality of life!",
+    "email": "unicef@guild.bham.ac.uk",
+    "logo": "logos/unicef_on_campus.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/unicef/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobunicef"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobunicef"
+      }
+    ]
+  },
+  {
+    "title": "ABACUS",
+    "description": "Newly formed in UoB in 2019, we are a cultural society that welcomes everyone from all backgrounds to celebrate the fusion of Asian cultures, traditions and food.",
+    "email": "abacus@guild.bham.ac.uk",
+    "logo": "logos/abacus.jpeg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/uobabacus/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobabacus/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/uobabacus/"
+      }
+    ]
+  },
+  {
+    "title": "Uzbek Society",
+    "description": "The Uzbek Society is a vibrant community that brings together students and members interested in Uzbek culture, traditions, and history. Our goal is to create a welcoming space where people can connect, celebrate, and learn about Uzbekistan’s rich heritage.",
+    "email": "uzbeksociety@guild.bham.ac.uk",
+    "logo": "logos/uzbek_society.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/uzbeksociety/",
+    "active": true,
+    "socialMediaProfiles": []
+  },
+  {
+    "title": "ValeFest",
+    "description": "ValeFest 2025 will be held on Saturday 7th June!! Tickets are on sale now!https://www.guildofstudents.com/ents/event/10692/",
+    "email": "valefestival@guild.bham.ac.uk",
+    "logo": "logos/valefest.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/valefestival/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/valefestival/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/valefestival/"
+      }
+    ]
+  },
+  {
+    "title": "Vietnamese",
+    "description": "A group for anyone with links to Vietnam or interested in the culture, it's open to all",
+    "email": "vietnamese@guild.bham.ac.uk",
+    "logo": "logos/vietnamese.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/vietnamese/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBVietsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBVietsoc"
+      }
+    ]
+  },
+  {
+    "title": "Welsh",
+    "description": "We are a fun and inclusive society that celebrates our Welshness through quality socials, watching the rugby, and more! We have 30+ active members and are constantly coming up with interesting new socials, while keeping the classic parties and nights out – often with a Welsh twist! We run a yearly 6-Nations tour, last year’s Dublin trip was an unforgettable experience and we hope to match that this year in Edinburgh!",
+    "email": "welsh@guild.bham.ac.uk",
+    "logo": "logos/welsh.png",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/welsh/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/UoBWelshSoc/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "http://www.facebook.com/groups/UoBWelshSoc/"
+      }
+    ]
+  },
+  {
+    "title": "Women In Politics",
+    "description": "There are currently no events listed. Please check back later.",
+    "email": "womeninpolitics@guild.bham.ac.uk",
+    "logo": "logos/women_in_politics.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/womeninpolitics/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobwomeninpolitics/?ref=aymt_homepage_panel"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/uobwomeninpolitics/?ref=aymt_homepage_panel"
+      }
+    ]
+  },
+  {
+    "title": "Intersectional Feminist Association",
+    "description": "The Intersectional Feminist Association (IFA) at UoB are an activist and educational space for all women, non-binary, gender non-conforming, and trans students",
+    "email": "ifa@guild.bham.ac.uk",
+    "logo": "logos/intersectional_feminist_association.jpg",
+    "website": "https://www.guildofstudents.com/studentgroups/societies/womensassociation/",
+    "active": true,
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/IFAbham/"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/IFAbham/"
+      }
+    ]
+  }
+]
