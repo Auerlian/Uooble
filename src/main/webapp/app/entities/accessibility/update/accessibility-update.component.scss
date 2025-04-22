@@ -19,9 +19,10 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--t41-background-color);
   transition: 0.4s;
   border-radius: 34px;
+  border: 2px solid var(--t41-shadow-color);
 }
 
 .slider:before {
@@ -30,18 +31,19 @@
   height: 28px;
   width: 28px;
   left: 3px;
-  bottom: 3px;
-  background-color: white;
+  bottom: 1px;
+  background-color: var(--t41-text-color);
   transition: 0.4s;
   border-radius: 50%;
+  border: 1px solid var(--t41-inverted-background);
 }
 
 input:checked + .slider {
-  background-color: #2196f3;
+  background-color: var(--t41-blue);
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px #2196f3;
+  box-shadow: 0 0 1px var(--t41-blue);
 }
 
 input:checked + .slider:before {
@@ -70,9 +72,9 @@ select {
 
 // CSS for Rounded Box
 .shadow-box {
-  background-color: #fff;
+  background-color: var(--t41-box-background);
   border-radius: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px var(--t41-shadow-color);
   padding: 20px;
   margin: 20px auto;
 }
@@ -138,7 +140,7 @@ dl {
   width: 100%;
   height: 70vh;
   overflow: auto;
-  border: 1px solid #ccc;
+  border: 1px solid var(--t41-shadow-color);
   padding: 10px;
   border-radius: 10px;
   margin-top: 10px;
