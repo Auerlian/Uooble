@@ -1,3 +1,11 @@
+<!-- Breadcrumb -->
+<div class="event-header d-flex align-items-center justify-content-between px-4 py-3">
+  <nav class="breadcrumb mb-0">
+    <a routerLink="/">Home</a> &gt; <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'events' }">Events</a> &gt;
+    <span>{{ event()?.title || 'Event Details' }}</span>
+  </nav>
+</div>
+
 <div class="event-detail-container p-4 bg-light rounded shadow-sm">
   <!-- Back To Events Button -->
   <div class="back-button-wrapper d-flex justify-content-between w-100 mt-3">

@@ -1,3 +1,30 @@
+.event-header {
+  margin: 1rem auto;
+  width: 80%;
+  padding: 0.5rem 0;
+}
+
+.breadcrumb {
+  font-size: 1.5rem;
+  color: var(--t41-text-color);
+  padding-left: 1rem;
+
+  a {
+    color: var(--t41-text-color);
+    text-decoration: none;
+    margin: 0 0.4rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
 .event-detail-container {
   width: 80%;
   margin: 0 auto;
