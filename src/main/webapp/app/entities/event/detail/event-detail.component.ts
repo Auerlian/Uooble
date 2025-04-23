@@ -21,6 +21,8 @@ dayjs.extend(customParseFormat);
 export class EventDetailComponent {
   event = input<IEvent | null>(null);
 
+  isDescriptionExpanded = false;
+
   protected dataUtils = inject(DataUtils);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
@@ -39,5 +41,9 @@ export class EventDetailComponent {
     } else {
       this.router.navigate(['/']); // Replace with a more relevant fallback if needed
     }
+  }
+
+  toggleDescription(): void {
+    this.isDescriptionExpanded = !this.isDescriptionExpanded;
   }
 }

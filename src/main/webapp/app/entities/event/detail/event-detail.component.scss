@@ -77,3 +77,15 @@
 .ticket-price {
   margin-bottom: 2.5rem;
 }
+
+.read-more-toggle {
+  display: inline-block;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: underline;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
