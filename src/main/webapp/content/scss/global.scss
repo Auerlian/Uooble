@@ -23,6 +23,16 @@
   --t41-green-dark: #2e7d32;
   --t41-orange: #ff9800;
   --t41-orange-dark: #f57c00;
+
+  /* Brand colours for light mode */
+  --brand-facebook: #1877f2;
+  --brand-instagram: #e1306c;
+  --brand-discord: #5865f2;
+  --brand-twitter: #1da1f2;
+  --brand-whatsapp: #25d366;
+  --brand-youtube: #ff0000;
+  --brand-website: #000000;
+  --brand-email: #d44638;
 }
 
 // Dark Theme with Neon Accents
@@ -43,6 +53,16 @@
   --t41-green-dark: #00c853;
   --t41-orange: #ff9100; /* Neon orange */
   --t41-orange-dark: #ff6d00;
+
+  /* Tweak for dark mode: brighten / pastel-ify as needed */
+  --brand-facebook: #40a9ff;
+  --brand-instagram: #ff80ab;
+  --brand-discord: #7c8fff;
+  --brand-twitter: #6ecbff;
+  --brand-whatsapp: #70e280;
+  --brand-youtube: #ff4d4d;
+  --brand-website: #ffffff;
+  --brand-email: #ff6f61;
 }
 
 // High Contrast Theme
@@ -64,6 +84,16 @@
   --t41-green-dark: #cccc00;
   --t41-orange: #ffff00;
   --t41-orange-dark: #cccc00;
+
+  /* In high contrast, unify to your text color (bright yellow) */
+  --brand-facebook: var(--t41-text-color);
+  --brand-instagram: var(--t41-text-color);
+  --brand-discord: var(--t41-text-color);
+  --brand-twitter: var(--t41-text-color);
+  --brand-whatsapp: var(--t41-text-color);
+  --brand-youtube: var(--t41-text-color);
+  --brand-website: var(--t41-text-color);
+  --brand-email: var(--t41-text-color);
 }
 
 // ========================================================
