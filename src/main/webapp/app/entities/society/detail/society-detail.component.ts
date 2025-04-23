@@ -1,3 +1,4 @@
+// society-detail.component.ts
 import { Component, effect, inject, input, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -25,6 +26,7 @@ import { SocietyFeedbackUpdateComponent } from '../../society-feedback/update/so
 import { SocietyFeedbackComponent } from '../../society-feedback/list/society-feedback.component';
 import { PageService } from 'app/entities/page/service/page.service';
 import { finalize, switchMap } from 'rxjs/operators';
+import { RatingStarsComponent } from 'app/shared/rating-stars/rating-stars.component';
 
 interface ContactItem {
   type: string;
@@ -38,7 +40,7 @@ interface ContactItem {
   templateUrl: './society-detail.component.html',
   styleUrls: ['./society-detail.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsTrackerWrapperComponent],
+  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsTrackerWrapperComponent, RatingStarsComponent],
 })
 export class SocietyDetailComponent {
   // Calendar settings
@@ -67,6 +69,7 @@ export class SocietyDetailComponent {
   // Social media
   socialMediaProfiles: ISocialMediaProfile[] = [];
   loadingProfiles = false;
+  public showContactPopup = false;
 
   // Utils & thresholds
   sticky = false;
@@ -129,6 +132,10 @@ export class SocietyDetailComponent {
 
   public previousState(): void {
     window.history.back();
+  }
+
+  public toggleContactPopup(): void {
+    this.showContactPopup = !this.showContactPopup;
   }
 
   public toggleFavorite(): void {

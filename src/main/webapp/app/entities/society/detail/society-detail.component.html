@@ -1,3 +1,4 @@
+<!-- society-detail.component.html -->
 <jhi-analytics-tracker-wrapper *ngIf="society() as society" [pageId]="pageId">
   <div class="society-page">
     <header>
@@ -133,7 +134,7 @@
             </svg>
           </span>
         </button>
-        <button class="nav-button" (click)="goToMembership()">
+        <button class="nav-button" (click)="toggleContactPopup()">
           <span class="icon social" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 78.667 78.667" fill="var(--t41-text-color)" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -157,30 +158,48 @@
     <div class="society-detail-wrapper">
       <!-- LEFT: the long scrolling content -->
       <div class="detail-main" [class.max-set]="sticky">
-        <section id="info-section" class="flex-section">
-          <div class="content-left">
-            <h1>{{ society.title }}</h1>
-            <h2>{{ society.tagline }}</h2>
-            <p>{{ society.description }}</p>
-            <p><strong>Email:</strong> {{ society.email }}</p>
-            <p *ngIf="society.website">
-              <strong>Website:</strong>
-              <a [href]="society.website" target="_blank">{{ society.website }}</a>
-            </p>
+        <section id="info-section" class="info-card">
+          <div class="info-header section-title">
+            <div class="titles">
+              <h1>{{ society.title }} Info</h1>
+              <h2 *ngIf="society.tagline">{{ society.tagline }}</h2>
+            </div>
+            <div class="badges">
+              <span class="badge category">{{ society.category }}</span>
+              <span class="badge status" [ngClass]="{ open: society.active, closed: !society.active }">
+                {{ society.active ? 'Active' : 'Inactive' }}
+              </span>
+              <div class="rating">
+                <jhi-app-rating-stars [rating]="society.ratingAverage ?? 0"></jhi-app-rating-stars>
+                <small *ngIf="(society.societyFeedbacks?.length ?? 0) > 0"> ({{ society.societyFeedbacks?.length ?? 0 }} reviews) </small>
+              </div>
+            </div>
+          </div>
 
-            <h2>Membership</h2>
-            <p>
-              <strong>Standard</strong> – Get this one if you're a registered student. <br /><br />
-              <strong>External</strong> – Get this one if you're an alumnus or member of staff. <br /><br />
-              You can find a detailed explanation of memberships
-              <a href="https://cssbham.com/membership" target="_blank">here</a>. <br /><br />
-              Got membership? Get the green role on Discord! Type <code>/makemember [your_student_ID]</code>
-              in any channel and you'll become green!
-              <br /><br />
-              Photography: We will often take photographs at our events. Please note that by joining CSS as a member, you are giving CSS
-              permission to take photographs of you. If you would not like to appear in any photographs, please let a committee member know,
-              or send us an email.
-            </p>
+          <!-- Body: Description & “Why we exist” -->
+          <div class="info-body">
+            <p class="description">{{ society.description }}</p>
+
+            <p *ngIf="society.searchInfo" class="blurb"><strong>Why we exist:</strong> {{ society.searchInfo }}</p>
+
+            <!-- Keywords as Pills -->
+            <div class="tags" *ngIf="society.keywords">
+              <span class="pill" *ngFor="let kw of society.keywords.split(',')">
+                {{ kw.trim() }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Footer: Quick Stats -->
+          <div class="info-stats">
+            <div class="stat">
+              <strong>Members</strong>
+              <span>{{ society.memberships?.length ?? 0 }}</span>
+            </div>
+            <div class="stat">
+              <strong>Events</strong>
+              <span>{{ society.events?.length ?? 0 }}</span>
+            </div>
           </div>
         </section>
         <section id="calendar-section">
@@ -225,8 +244,6 @@
           </div>
         </section>
       </div>
-
-      <!-- RIGHT: the sticky contact box -->
       <aside class="detail-sidebar" [class.sticky]="sticky">
         <div class="contact-us">
           <h2>Connect with us</h2>
@@ -244,5 +261,21 @@
         </div>
       </aside>
     </div>
+    <div class="contact-backdrop" *ngIf="showContactPopup" (click)="toggleContactPopup()"></div>
+    <aside class="contact-popup" *ngIf="showContactPopup">
+      <button class="close-btn" aria-label="Close" (click)="toggleContactPopup()">✕</button>
+      <div class="contact-us">
+        <h2>Connect with us</h2>
+        <ul class="contact-list">
+          <li *ngFor="let item of contactItems" class="contact-item" [ngClass]="item.type.toLowerCase()">
+            <a [href]="item.href" target="_blank" rel="noopener" class="contact-link">
+              <span class="icon"><fa-icon [icon]="getIcon(item.type)"></fa-icon></span>
+              <span class="label">{{ item.type | titlecase }}</span>
+              <span class="value">{{ item.display }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
   </div>
 </jhi-analytics-tracker-wrapper>
