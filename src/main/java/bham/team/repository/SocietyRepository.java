@@ -32,4 +32,6 @@ public interface SocietyRepository extends SocietyRepositoryWithBagRelationships
 
     @Query("SELECT s FROM Society s WHERE :tag MEMBER OF s.tags")
     List<Society> findByTag(@Param("tag") String tag);
+
+    boolean existsByTitleIgnoreCase(String title);
 }
