@@ -40,10 +40,4 @@ export class EventDetailComponent {
       this.router.navigate(['/']); // Replace with a more relevant fallback if needed
     }
   }
-
-  navigateToEventSearch(filterType: 'events'): void {
-    this.router.navigate(['/search-engine'], {
-      queryParams: { filterType },
-    });
-  }
 }
