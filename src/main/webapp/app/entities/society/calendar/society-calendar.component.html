@@ -1,0 +1,49 @@
+<!-- calendar wrapper card -->
+<section class="calendar-card">
+  <!-- heading -->
+  <h2 class="section-title">Calendar</h2>
+
+  <!-- navigation -->
+  <div class="calendar-header">
+    <!-- prev / next -->
+    <div class="btn-group nav-group">
+      <button class="btn btn-outline-secondary btn-sm" (click)="prev()">
+        <fa-icon [icon]="'chevron-left'"></fa-icon>
+      </button>
+      <button class="btn btn-outline-secondary btn-sm" (click)="next()">
+        <fa-icon [icon]="'chevron-right'"></fa-icon>
+      </button>
+    </div>
+
+    <!-- view toggles -->
+    <div class="btn-group view-group">
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="activeView === 'timeGridDay'"
+        (click)="setCalendarView('timeGridDay')"
+      >
+        Day
+      </button>
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="activeView === 'timeGridWeek'"
+        (click)="setCalendarView('timeGridWeek')"
+      >
+        Week
+      </button>
+      <button
+        class="btn btn-outline-secondary btn-sm"
+        [class.active]="activeView === 'dayGridMonth'"
+        (click)="setCalendarView('dayGridMonth')"
+      >
+        Month
+      </button>
+    </div>
+  </div>
+
+  <!-- dynamic title -->
+  <div class="calendar-title">{{ calendarTitle }}</div>
+
+  <!-- FullCalendar itself -->
+  <full-calendar #fc [options]="calendarOptions" [eventSources]="eventSources"></full-calendar>
+</section>

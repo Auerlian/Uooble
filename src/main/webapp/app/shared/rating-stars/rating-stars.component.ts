@@ -1,4 +1,5 @@
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faStar as solidStar, faStarHalfAlt, faStar as regularStar } from '@fortawesome/free-solid-svg-icons';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
@@ -9,7 +10,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   templateUrl: './rating-stars.component.html',
   styleUrls: ['./rating-stars.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FaIconComponent], // no additional imports needed
+  imports: [CommonModule, FaIconComponent],
 })
 export class RatingStarsComponent {
   @Input() rating = 0;
