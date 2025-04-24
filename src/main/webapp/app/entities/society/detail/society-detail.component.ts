@@ -1,31 +1,39 @@
 // society-detail.component.ts
-import { Component, effect, inject, input, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  ViewChild,
+  effect,
+  inject,
+  input,
+  HostListener,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  AfterViewInit,
+} from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
 import SharedModule from 'app/shared/shared.module';
-import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { ISociety } from '../society.model';
+import { IEvent } from 'app/entities/event/event.model';
 
-import { FullCalendarModule } from '@fullcalendar/angular';
+import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
-import { CalendarOptions } from '@fullcalendar/core';
+import { CalendarOptions, EventClickArg } from '@fullcalendar/core';
 
 import { SocialMediaProfileService } from 'app/entities/social-media-profile/service/social-media-profile.service';
 import { ISocialMediaProfile } from 'app/entities/social-media-profile/social-media-profile.model';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faDiscord, faInstagram, faFacebook, faTwitter, faWhatsapp, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { faGlobe, faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { faGlobe, faEnvelope, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 
 import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
-import { SocietyFeedbackUpdateComponent } from '../../society-feedback/update/society-feedback-update.component';
-import { SocietyFeedbackComponent } from '../../society-feedback/list/society-feedback.component';
 import { PageService } from 'app/entities/page/service/page.service';
-import { finalize, switchMap } from 'rxjs/operators';
+import { switchMap } from 'rxjs/operators';
 import { RatingStarsComponent } from 'app/shared/rating-stars/rating-stars.component';
 
 interface ContactItem {
@@ -42,41 +50,49 @@ interface ContactItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsTrackerWrapperComponent, RatingStarsComponent],
 })
-export class SocietyDetailComponent {
-  // Calendar settings
+export class SocietyDetailComponent implements AfterViewInit {
+  // Grab the calendar API
+  @ViewChild('fc') calendarComponent!: FullCalendarComponent;
+
+  // Which view is active?
+  activeView: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' = 'dayGridMonth';
+
+  // Set up FullCalendar
+  calendarEvents: { id: string; title: string; start: Date; end?: Date }[] = [];
+
   calendarOptions: CalendarOptions = {
-    initialView: 'dayGridMonth',
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+    initialView: this.activeView,
+    headerToolbar: false,
     events: [],
+    eventClick: info => this.onEventClick(info),
+    nowIndicator: true,
+    weekNumbers: true,
+    dayMaxEventRows: 2,
+    contentHeight: 600,
   };
 
+  // Signals & state
+  society = input<ISociety | null>(null);
   activeSection = 'info';
 
-  // Signals
-  society = input<ISociety | null>(null);
-
-  // Page & membership
   pageId?: number;
   isMember = false;
   membershipStartTime: string | null = null;
   membershipId: number | null = null;
   isAdmin = false;
 
-  // Favorites & user
   isFavorite = false;
   userId = -1;
-
-  // Social media
+  calendarTitle = '';
   socialMediaProfiles: ISocialMediaProfile[] = [];
-  loadingProfiles = false;
+  public eventSources: { events: any[] }[] = [];
   public showContactPopup = false;
 
-  // Utils & thresholds
   sticky = false;
   protected dataUtils = inject(DataUtils);
   private readonly stickyThreshold = 142;
 
-  // Services
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly pageService = inject(PageService);
@@ -84,16 +100,28 @@ export class SocietyDetailComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   constructor(iconLib: FaIconLibrary) {
-    // Register FontAwesome icons
-    iconLib.addIcons(faDiscord, faInstagram, faFacebook, faTwitter, faWhatsapp, faYoutube, faGlobe, faEnvelope);
+    // Register icons
+    iconLib.addIcons(
+      faDiscord,
+      faInstagram,
+      faFacebook,
+      faTwitter,
+      faWhatsapp,
+      faYoutube,
+      faGlobe,
+      faEnvelope,
+      faChevronLeft,
+      faChevronRight,
+    );
 
-    // React to society changes
+    // React whenever `society()` changes
     effect(() => {
       const soc = this.society();
       if (!soc?.id) {
         return;
       }
 
+      // Load sidebar/header data
       this.loadPageDetails(soc.id);
       this.loadMembershipStatus(soc.id);
       this.loadSocialMediaProfiles(soc.id);
@@ -104,34 +132,53 @@ export class SocietyDetailComponent {
         this.userId = -1;
         this.isFavorite = false;
       }
+
+      if (soc.events?.length) {
+        const calEvents = soc.events.map(e => ({
+          id: String(e.id),
+          title: e.title ?? '',
+          start: e.date!.toDate(),
+          end: e.duration != null ? e.date!.add(e.duration, 'minute').toDate() : undefined,
+        }));
+
+        // overwrite the event‐source array with a brand‐new object
+        this.eventSources = [{ events: calEvents }];
+
+        // trigger OnPush change detection and force a redraw
+        this.cdr.markForCheck();
+        setTimeout(() => {
+          this.calendarComponent.getApi().refetchEvents();
+          this.updateCalendarTitle();
+        }, 0);
+      }
     });
   }
 
-  /** Checks auth token presence */
+  // --- Calendar handlers ---
+
+  /** For a mini-list fallback under the calendar */
+  get upcomingEvents(): IEvent[] {
+    const now = Date.now();
+    // Force it to be an IEvent[] (never undefined)
+    const events: IEvent[] = this.society()?.events ?? [];
+
+    return events
+      .filter(e => e.date != null && e.date.valueOf() >= now)
+      .sort((a, b) => {
+        // both .date are Dayjs, so .valueOf() is number
+        return a.date!.valueOf() - b.date!.valueOf();
+      });
+  }
+
+  // --- End calendar ---
+
   public isLoggedIn(): boolean {
     return !!localStorage.getItem('authenticationToken');
   }
 
   @HostListener('window:scroll', [])
   public onWindowScroll(): void {
-    const offset = window.scrollY || document.documentElement.scrollTop;
-    this.sticky = offset > this.stickyThreshold;
-  }
-
-  public setActiveSection(section: string): void {
-    this.activeSection = section;
-  }
-
-  public byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
-  }
-
-  public openFile(base64String: string, contentType: string | null | undefined): void {
-    this.dataUtils.openFile(base64String, contentType);
-  }
-
-  public previousState(): void {
-    window.history.back();
+    this.sticky = (window.scrollY || document.documentElement.scrollTop) > this.stickyThreshold;
   }
 
   public toggleContactPopup(): void {
@@ -140,27 +187,16 @@ export class SocietyDetailComponent {
 
   public toggleFavorite(): void {
     const soc = this.society();
-    if (!soc?.id) {
-      return;
-    }
+    if (!soc?.id) return;
     if (!this.isLoggedIn()) {
       alert('Please log in to manage favorites.');
       return;
     }
-
     const url = `/api/team-pro-users/${this.userId}/favorites/${soc.id}`;
     if (this.isFavorite) {
-      this.http.delete(url).subscribe({
-        next: () => {
-          this.isFavorite = false;
-        },
-      });
+      this.http.delete(url).subscribe(() => (this.isFavorite = false));
     } else {
-      this.http.post(url, {}).subscribe({
-        next: () => {
-          this.isFavorite = true;
-        },
-      });
+      this.http.post(url, {}).subscribe(() => (this.isFavorite = true));
     }
   }
 
@@ -170,39 +206,31 @@ export class SocietyDetailComponent {
       return;
     }
     const soc = this.society();
-    if (!soc?.id) {
-      return;
-    }
-
+    if (!soc?.id) return;
     this.http
       .post<{
         id: number;
         membership: boolean;
         joiningTime?: string;
-      }>(`/api/society-memberships/toggle`, { societyId: soc.id })
-      .subscribe({
-        next: res => {
-          this.isMember = res.membership;
-          this.membershipStartTime = res.joiningTime ?? null;
-          this.membershipId = res.id;
-        },
+      }>(`/api/society-memberships/toggle`, {
+        societyId: soc.id,
+      })
+      .subscribe(res => {
+        this.isMember = res.membership;
+        this.membershipStartTime = res.joiningTime ?? null;
+        this.membershipId = res.id;
       });
   }
 
   public goToMembership(): void {
-    if (this.membershipId !== null) {
+    if (this.membershipId != null) {
       this.router.navigate(['/society-membership', this.membershipId, 'view']);
     }
-  }
-
-  public trackById(index: number, item: ISocialMediaProfile): number {
-    return item.id;
   }
 
   public get contactItems(): ContactItem[] {
     const soc = this.society();
     const list: ContactItem[] = [];
-
     if (soc?.website) {
       list.push({
         type: 'Website',
@@ -210,7 +238,6 @@ export class SocietyDetailComponent {
         display: soc.website,
       });
     }
-
     if (soc?.email) {
       list.push({
         type: 'Email',
@@ -218,14 +245,9 @@ export class SocietyDetailComponent {
         display: soc.email,
       });
     }
-
     for (const p of this.socialMediaProfiles) {
       if (p.type && p.url) {
-        list.push({
-          type: p.type,
-          href: p.url,
-          display: p.url,
-        });
+        list.push({ type: p.type, href: p.url, display: p.url });
       }
     }
     return list;
@@ -254,15 +276,67 @@ export class SocietyDetailComponent {
     }
   }
 
+  public prev(): void {
+    this.calendarComponent.getApi().prev();
+    this.updateCalendarTitle();
+  }
+  public next(): void {
+    this.calendarComponent.getApi().next();
+    this.updateCalendarTitle();
+  }
+  public setCalendarView(view: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay'): void {
+    this.activeView = view;
+    this.calendarComponent.getApi().changeView(view);
+    this.updateCalendarTitle();
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => this.updateCalendarTitle(), 0);
+  }
+
   // ----------------------------------
-  // Private helper methods
+  // Private helpers
   // ----------------------------------
 
+  private getOrdinal(n: number): string {
+    const s = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return s[(v - 20) % 10] || s[v] || s[0];
+  }
+
+  private updateCalendarTitle(): void {
+    const api = this.calendarComponent.getApi();
+    const view = api.view;
+    const start = view.activeStart; // inclusive
+    const endExcl = view.activeEnd;
+    if (this.activeView === 'timeGridDay') {
+      const d = api.getDate();
+      this.calendarTitle =
+        `${d.toLocaleDateString('en-GB', { weekday: 'long' })} ` +
+        `${d.getDate()}${this.getOrdinal(d.getDate())} ` +
+        d.toLocaleDateString('en-GB', { month: 'long' });
+    } else if (this.activeView === 'timeGridWeek') {
+      const weekStart = start;
+      const weekEnd = new Date(endExcl.getTime() - 1);
+      const fmt = (dt: Date): string =>
+        `${dt.toLocaleDateString('en-GB', { weekday: 'short' })} ` +
+        `${dt.getDate()}${this.getOrdinal(dt.getDate())} ` +
+        dt.toLocaleDateString('en-GB', { month: 'short' });
+      this.calendarTitle = `${fmt(weekStart)} – ${fmt(weekEnd)}`;
+    } else {
+      const d = api.getDate();
+      this.calendarTitle = `${d.toLocaleDateString('en-GB', { month: 'long' })} ${d.getFullYear()}`;
+    }
+  }
+
+  private onEventClick(info: EventClickArg): void {
+    info.jsEvent.preventDefault();
+    this.router.navigate(['/event', info.event.id, 'view']);
+  }
+
   private loadPageDetails(societyId: number): void {
-    this.pageService.getBySociety(societyId).subscribe({
-      next: res => {
-        this.pageId = res.body?.find(p => p.title?.toLowerCase().includes('detail'))?.id;
-      },
+    this.pageService.getBySociety(societyId).subscribe(res => {
+      this.pageId = res.body?.find(p => p.title?.toLowerCase().includes('detail'))?.id;
     });
   }
 
@@ -274,23 +348,18 @@ export class SocietyDetailComponent {
         joiningTime?: string;
         societyrank?: string;
       }>(`/api/society-memberships/status/${societyId}`)
-      .subscribe({
-        next: res => {
-          this.isMember = res.membership;
-          this.membershipStartTime = res.joiningTime ?? null;
-          this.membershipId = res.id ?? null;
-          this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
-        },
+      .subscribe(res => {
+        this.isMember = res.membership;
+        this.membershipStartTime = res.joiningTime ?? null;
+        this.membershipId = res.id ?? null;
+        this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
       });
   }
 
   private loadSocialMediaProfiles(societyId: number): void {
-    this.smService.query({ 'societyId.equals': societyId }).subscribe({
-      next: res => {
-        const all = res.body ?? [];
-        this.socialMediaProfiles = all.filter(p => p.society?.id === societyId);
-        this.cdr.markForCheck();
-      },
+    this.smService.query({ 'societyId.equals': societyId }).subscribe(res => {
+      this.socialMediaProfiles = (res.body ?? []).filter(p => p.society?.id === societyId);
+      this.cdr.markForCheck();
     });
   }
 
@@ -303,11 +372,9 @@ export class SocietyDetailComponent {
           return this.http.get<ISociety[]>(`/api/team-pro-users/${user.id}/favorites`);
         }),
       )
-      .subscribe({
-        next: favorites => {
-          const soc = this.society();
-          this.isFavorite = !!soc && favorites.some(fav => fav.id === soc.id);
-        },
+      .subscribe(favorites => {
+        const soc = this.society();
+        this.isFavorite = !!soc && favorites.some(fav => fav.id === soc.id);
       });
   }
 }

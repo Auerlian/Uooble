@@ -202,13 +202,58 @@
             </div>
           </div>
         </section>
-        <section id="calendar-section">
-          <nav class="calendar-views">
-            <a href="javascript:void(0)" id="view-day">Day</a>
-            <a href="javascript:void(0)" id="view-week">Week</a>
-            <a href="javascript:void(0)" id="view-month" class="active">Month</a>
-          </nav>
-          <full-calendar [options]="calendarOptions"></full-calendar>
+        <section id="calendar-section" class="calendar-card">
+          <!-- Section title -->
+          <h2 class="section-title">{{ society.title }} Calendar</h2>
+
+          <!-- Navigation + view toggles -->
+          <div class="calendar-header">
+            <!-- Prev / Next -->
+            <div class="btn-group nav-group">
+              <button class="btn btn-outline-secondary btn-sm" (click)="prev()">
+                <fa-icon [icon]="'chevron-left'"></fa-icon>
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" (click)="next()">
+                <fa-icon [icon]="'chevron-right'"></fa-icon>
+              </button>
+            </div>
+
+            <!-- Day / Week / Month -->
+            <div class="btn-group view-group">
+              <button
+                class="btn btn-outline-secondary btn-sm"
+                [class.active]="activeView === 'timeGridDay'"
+                (click)="setCalendarView('timeGridDay')"
+              >
+                Day
+              </button>
+              <button
+                class="btn btn-outline-secondary btn-sm"
+                [class.active]="activeView === 'timeGridWeek'"
+                (click)="setCalendarView('timeGridWeek')"
+              >
+                Week
+              </button>
+              <button
+                class="btn btn-outline-secondary btn-sm"
+                [class.active]="activeView === 'dayGridMonth'"
+                (click)="setCalendarView('dayGridMonth')"
+              >
+                Month
+              </button>
+            </div>
+          </div>
+          <div class="calendar-title">{{ calendarTitle }}</div>
+          <full-calendar #fc [options]="calendarOptions" [eventSources]="eventSources"></full-calendar>
+          <!-- Mini upcoming-list fallback -->
+          <ul class="upcoming-list" *ngIf="upcomingEvents.length">
+            <li *ngFor="let ev of upcomingEvents | slice: 0 : 3">
+              <a [routerLink]="['/event', ev.id, 'view']">
+                {{ ev.title }} —
+                {{ ev.date?.toDate() | date: 'mediumDate' }}
+              </a>
+            </li>
+          </ul>
         </section>
         <section id="reviews-section" class="reviews-section">
           <div class="reviews-header">
