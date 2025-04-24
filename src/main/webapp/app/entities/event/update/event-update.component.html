@@ -155,6 +155,9 @@
           />
           @if (ticketPriceRef.invalid && (ticketPriceRef.dirty || ticketPriceRef.touched)) {
             <div>
+              @if (ticketPriceRef.errors?.required) {
+                <small class="form-text text-danger">This field is required.</small>
+              }
               @if (ticketPriceRef.errors?.min) {
                 <small class="form-text text-danger">Ticket price cannot be negative.</small>
               }

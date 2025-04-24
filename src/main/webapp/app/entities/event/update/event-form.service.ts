@@ -73,7 +73,7 @@ export class EventFormService {
         validators: [Validators.required, Validators.min(1), Validators.max(24)],
       }),
       ticketPrice: new FormControl(eventRawValue.ticketPrice, {
-        validators: [Validators.min(0)],
+        validators: [Validators.required, Validators.min(0)],
       }),
       eventPoster: new FormControl(eventRawValue.eventPoster),
       eventPosterContentType: new FormControl(eventRawValue.eventPosterContentType),
