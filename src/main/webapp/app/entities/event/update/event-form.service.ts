@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 
 import dayjs from 'dayjs/esm';
 import { DATE_TIME_FORMAT } from 'app/config/input.constants';
@@ -73,7 +73,7 @@ export class EventFormService {
         validators: [Validators.required, Validators.min(1), Validators.max(24)],
       }),
       ticketPrice: new FormControl(eventRawValue.ticketPrice, {
-        validators: [Validators.required, Validators.min(0)],
+        validators: [Validators.required, Validators.min(0), this.maxTwoDecimalPlacesValidator],
       }),
       eventPoster: new FormControl(eventRawValue.eventPoster),
       eventPosterContentType: new FormControl(eventRawValue.eventPosterContentType),
@@ -118,5 +118,15 @@ export class EventFormService {
       ...event,
       date: event.date ? event.date.format(DATE_TIME_FORMAT) : undefined,
     };
+  }
+
+  private maxTwoDecimalPlacesValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value == null || value === '') {
+      return null;
+    }
+
+    const decimalPattern = /^\d+(\.\d{1,2})?$/;
+    return decimalPattern.test(value.toString()) ? null : { maxTwoDecimals: true };
   }
 }

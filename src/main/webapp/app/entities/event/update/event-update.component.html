@@ -161,6 +161,9 @@
               @if (ticketPriceRef.errors?.min) {
                 <small class="form-text text-danger">Ticket price cannot be negative.</small>
               }
+              @if (ticketPriceRef.errors?.maxTwoDecimals) {
+                <small class="form-text text-danger">Maximum of two decimal places allowed.</small>
+              }
             </div>
           }
         </div>
