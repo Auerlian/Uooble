@@ -8,6 +8,7 @@ import { ITeamProUser } from '../team-pro-user.model';
 import { HttpClient } from '@angular/common/http';
 import { ISociety } from 'app/entities/society/society.model';
 import { effect } from '@angular/core';
+import { LoginService } from 'app/login/login.service';
 import { ISocietyMembership } from 'app/entities/society-membership/society-membership.model';
 
 @Component({
@@ -20,12 +21,15 @@ export class TeamProUserDetailComponent {
   teamProUser = input<ITeamProUser | null>(null);
   favoriteSocieties: ISociety[] = [];
   membershipList: ISocietyMembership[] = [];
+  isMobile = false;
 
   protected dataUtils = inject(DataUtils);
   private router = inject(Router);
+  private readonly loginService = inject(LoginService);
   private readonly http = inject(HttpClient);
 
   constructor() {
+    this.setupMobileCheck();
     effect(() => {
       const user = this.teamProUser();
       if (user?.id) {
@@ -40,6 +44,10 @@ export class TeamProUserDetailComponent {
         });
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('resize', this.checkIsMobile.bind(this));
   }
 
   byteSize(base64String: string): string {
@@ -86,5 +94,17 @@ export class TeamProUserDetailComponent {
   }
   goToMembership(membershipId: number): void {
     this.router.navigate(['/society-membership', membershipId, 'view']); // 跳转到 membership 页面
+  }
+  logout(): void {
+    this.loginService.logout();
+    this.router.navigate(['']);
+  }
+  private setupMobileCheck(): void {
+    this.checkIsMobile();
+    window.addEventListener('resize', this.checkIsMobile.bind(this));
+  }
+
+  private checkIsMobile(): void {
+    this.isMobile = window.innerWidth < 768;
   }
 }
