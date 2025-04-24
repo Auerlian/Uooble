@@ -62,19 +62,9 @@
       <ng-template #paid> £{{ event()?.ticketPrice | number: '1.2-2' }} </ng-template>
     </p>
     <p><strong>Event Description:</strong></p>
-    <p>
-      {{
-        isDescriptionExpanded || (event()?.description?.length || 0) <= 300
-          ? event()?.description
-          : (event()?.description | slice: 0 : 300) + '...'
-      }}
-    </p>
-    <a
-      *ngIf="(event()?.description?.length ?? 0) > 300"
-      href="javascript:void(0)"
-      (click)="toggleDescription()"
-      class="read-more-toggle text-primary"
-    >
+    <p [innerHTML]="getFormattedDescription()"></p>
+
+    <a *ngIf="isLongDescription" href="javascript:void(0)" (click)="toggleDescription()" class="read-more-toggle text-primary">
       {{ isDescriptionExpanded ? 'Show Less' : 'Read More' }}
     </a>
   </div>

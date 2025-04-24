@@ -46,4 +46,17 @@ export class EventDetailComponent {
   toggleDescription(): void {
     this.isDescriptionExpanded = !this.isDescriptionExpanded;
   }
+
+  get isLongDescription(): boolean {
+    const desc = this.event()?.description;
+    return !!desc && desc.length > 300;
+  }
+
+  getFormattedDescription(): string {
+    const desc = this.event()?.description ?? '';
+
+    const shortDesc = this.isDescriptionExpanded || desc.length <= 300 ? desc : desc.slice(0, 300) + '...';
+
+    return shortDesc.replace(/(?:\r\n|\r|\n)/g, '<br />'); // Replace line breaks with <br>
+  }
 }
