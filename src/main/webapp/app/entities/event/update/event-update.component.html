@@ -21,11 +21,17 @@
         </div>
       </div>
 
-      <!-- Description -->
-      <div class="mb-3">
-        <label class="form-label" for="field_description">Description</label>
-        <input type="text" class="form-control" id="field_description" data-cy="description" formControlName="description" />
-      </div>
+        <div class="mb-3">
+          <label class="form-label" for="field_description">Description</label>
+          <textarea
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+            rows="6"
+          ></textarea>
+        </div>
 
       <!-- Location -->
       <div class="mb-3">
