@@ -1,109 +1,197 @@
-<div class="d-flex justify-content-center my-4">
-  <div class="col-md-10">
-    @if (teamProUser(); as teamProUserRef) {
-      <div class="card shadow">
-        <div class="card-body">
-          <h1 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Personal Profile</h1>
+<!-- team-pro-user-detail.component.html -->
 
-          <jhi-alert-error></jhi-alert-error>
-          <jhi-alert></jhi-alert>
+<ng-container *ngIf="!isMobile; else mobileProfile">
+  <div class="d-flex justify-content-center my-4">
+    <div class="col-md-10">
+      @if (teamProUser(); as teamProUserRef) {
+        <div class="card shadow">
+          <div class="card-body">
+            <h1 class="card-title text-center mb-4" data-cy="teamProUserDetailsHeading">Personal Profile</h1>
 
-          <div class="row align-items-center">
-            <!-- 头像列：靠左 -->
-            <div class="col-md-4 text-center">
-              <div class="avatar-section text-center">
+            <jhi-alert-error></jhi-alert-error>
+            <jhi-alert></jhi-alert>
+
+            <div class="row align-items-center">
+              <!-- 头像列：靠左 -->
+              <div class="col-md-4 text-center">
+                <div class="avatar-section text-center">
+                  <img
+                    [src]="
+                      teamProUserRef.avatar
+                        ? 'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar
+                        : 'content/images/default_avatar.png'
+                    "
+                    class="img-fluid rounded"
+                    alt="User Avatar"
+                    style="max-height: 250px"
+                  />
+                  <!-- 上传按钮始终显示，不管有没有头像 -->
+                  <div class="mt-2">
+                    <label class="btn btn-outline-primary btn-sm">
+                      Upload Avatar
+                      <input type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 文本信息列：靠右 -->
+              <div class="col-md-8">
+                <dl class="row">
+                  <dt class="col-sm-4">Username</dt>
+                  <dd class="col-sm-8">{{ teamProUserRef.username }}</dd>
+
+                  <dt class="col-sm-4">Email</dt>
+                  <dd class="col-sm-8">{{ teamProUserRef.email }}</dd>
+
+                  <dt class="col-sm-4">Joining Time</dt>
+                  <dd class="col-sm-8">{{ teamProUserRef.creationtime | formatMediumDatetime }}</dd>
+
+                  <dd class="col-sm-4">You are the {{ teamProUserRef.userID }}th user!</dd>
+                </dl>
+              </div>
+            </div>
+
+            <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite Societies</h2>
+
+            <div class="row align-items-start" *ngIf="favoriteSocieties && favoriteSocieties.length > 0">
+              <div
+                *ngFor="let society of favoriteSocieties"
+                class="society-card"
+                (click)="goToSociety(society.id)"
+                title="Click to view society"
+              >
                 <img
-                  [src]="
-                    teamProUserRef.avatar
-                      ? 'data:' + teamProUserRef.avatarContentType + ';base64,' + teamProUserRef.avatar
-                      : 'content/images/default_avatar.png'
-                  "
-                  class="img-fluid rounded"
-                  alt="User Avatar"
-                  style="max-height: 250px"
+                  *ngIf="society.logo && society.logoContentType"
+                  [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+                  alt="Society Logo"
+                  class="society-logo"
                 />
-                <!-- 上传按钮始终显示，不管有没有头像 -->
-                <div class="mt-2">
-                  <label class="btn btn-outline-primary btn-sm">
-                    Upload Avatar
-                    <input type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
-                  </label>
+                <div class="society-info">
+                  <h4>{{ society.title }}</h4>
+                  <p>{{ society.tagline }}</p>
                 </div>
               </div>
             </div>
 
-            <!-- 文本信息列：靠右 -->
-            <div class="col-md-8">
-              <dl class="row">
-                <dt class="col-sm-4">Username</dt>
-                <dd class="col-sm-8">{{ teamProUserRef.username }}</dd>
-
-                <dt class="col-sm-4">Email</dt>
-                <dd class="col-sm-8">{{ teamProUserRef.email }}</dd>
-
-                <dt class="col-sm-4">Joining Time</dt>
-                <dd class="col-sm-8">{{ teamProUserRef.creationtime | formatMediumDatetime }}</dd>
-
-                <dd class="col-sm-4">You are the {{ teamProUserRef.userID }}th user!</dd>
-              </dl>
+            <div *ngIf="!favoriteSocieties || favoriteSocieties.length === 0">
+              <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-outline-primary">
+                Try to find an interesting Society
+              </a>
             </div>
-          </div>
 
-          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Favorite Societies</h2>
+            <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Your Memberships</h2>
 
-          <div class="row align-items-start" *ngIf="favoriteSocieties && favoriteSocieties.length > 0">
-            <div
-              *ngFor="let society of favoriteSocieties"
-              class="society-card"
-              (click)="goToSociety(society.id)"
-              title="Click to view society"
-            >
-              <img
-                *ngIf="society.logo && society.logoContentType"
-                [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
-                alt="Society Logo"
-                class="society-logo"
-              />
-              <div class="society-info">
-                <h4>{{ society.title }}</h4>
-                <p>{{ society.tagline }}</p>
+            <div class="row align-items-start" *ngIf="membershipList && membershipList.length > 0">
+              <div
+                *ngFor="let membership of membershipList"
+                class="society-card"
+                (click)="goToMembership(membership.id!)"
+                title="Click to view membership"
+              >
+                <img
+                  *ngIf="membership.society?.logo && membership.society?.logoContentType"
+                  [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
+                  alt="Society Logo"
+                  class="society-logo"
+                />
+                <div class="society-info">
+                  <h4>{{ membership.society?.title }}</h4>
+                  <p>{{ membership.society?.tagline }}</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div *ngIf="!favoriteSocieties || favoriteSocieties.length === 0">
-            <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-outline-primary">
-              Try to find an interesting Society
-            </a>
-          </div>
-
-          <h2 class="card-title mb-4" align="left" data-cy="teamProUserDetailsHeading">Your Memberships</h2>
-
-          <div class="row align-items-start" *ngIf="membershipList && membershipList.length > 0">
-            <div
-              *ngFor="let membership of membershipList"
-              class="society-card"
-              (click)="goToMembership(membership.id!)"
-              title="Click to view membership"
-            >
-              <img
-                *ngIf="membership.society?.logo && membership.society?.logoContentType"
-                [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
-                alt="Society Logo"
-                class="society-logo"
-              />
-              <div class="society-info">
-                <h4>{{ membership.society?.title }}</h4>
-                <p>{{ membership.society?.tagline }}</p>
-              </div>
+            <div *ngIf="!membershipList || membershipList.length === 0">
+              <p>You are not a member of any societies yet.</p>
             </div>
           </div>
+        </div>
+      }
+    </div>
+  </div>
+</ng-container>
 
-          <div *ngIf="!membershipList || membershipList.length === 0">
-            <p>You are not a member of any societies yet.</p>
+<ng-template #mobileProfile>
+  <!--  移动端 profile 页面  -->
+  <div class="mobile-profile p-3">
+    <!-- 头像 -->
+    <div class="text-center mb-3">
+      <img
+        [src]="
+          teamProUser()?.avatar
+            ? 'data:' + teamProUser()?.avatarContentType + ';base64,' + teamProUser()?.avatar
+            : 'content/images/default_avatar.png'
+        "
+        class="rounded-circle"
+        alt="Avatar"
+        style="width: 100px; height: 100px; object-fit: cover"
+      />
+      <div class="mt-2">
+        <label class="btn btn-outline-primary btn-sm">
+          Upload Avatar
+          <input type="file" accept="image/*" hidden (change)="onAvatarSelected($event)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- 个人信息 -->
+    <div class="text-center">
+      <h4>{{ teamProUser()?.username }}</h4>
+      <p class="text-muted">{{ teamProUser()?.email }}</p>
+      <p class="text-muted small">Joined: {{ teamProUser()?.creationtime | formatMediumDate }}</p>
+      <p class="text-muted small">User ID: {{ teamProUser()?.userID }}</p>
+    </div>
+
+    <!-- 收藏社团 -->
+    <h5 class="mt-4">Favorite Societies</h5>
+    <div class="d-flex flex-column gap-2">
+      <div *ngFor="let society of favoriteSocieties" class="card p-2" (click)="goToSociety(society.id)" title="View society">
+        <div class="d-flex align-items-center gap-3">
+          <img
+            *ngIf="society.logo && society.logoContentType"
+            [src]="'data:' + society.logoContentType + ';base64,' + society.logo"
+            alt="Logo"
+            style="width: 50px; height: 50px; object-fit: cover"
+            class="rounded"
+          />
+          <div>
+            <strong>{{ society.title }}</strong>
+            <div class="text-muted small">{{ society.tagline }}</div>
           </div>
         </div>
       </div>
-    }
+    </div>
+    <div *ngIf="!favoriteSocieties || favoriteSocieties.length === 0" class="text-center mt-2">
+      <a [routerLink]="['/search-engine']" [queryParams]="{ filterType: 'societies' }" class="btn btn-outline-primary btn-sm">
+        Find Societies
+      </a>
+    </div>
+
+    <!-- 加入社团 -->
+    <h5 class="mt-4">Your Memberships</h5>
+    <div class="d-flex flex-column gap-2">
+      <div *ngFor="let membership of membershipList" class="card p-2" (click)="goToMembership(membership.id!)" title="View membership">
+        <div class="d-flex align-items-center gap-3">
+          <img
+            *ngIf="membership.society?.logo && membership.society?.logoContentType"
+            [src]="'data:' + membership.society?.logoContentType + ';base64,' + membership.society?.logo"
+            alt="Logo"
+            style="width: 50px; height: 50px; object-fit: cover"
+            class="rounded"
+          />
+          <div>
+            <strong>{{ membership.society?.title }}</strong>
+            <div class="text-muted small">{{ membership.society?.tagline }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!membershipList || membershipList.length === 0" class="text-center mt-2">
+      <p class="text-muted">You are not a member of any societies yet.</p>
+    </div>
   </div>
-</div>
+  <div class="text-center mt-4">
+    <button class="btn btn-outline-danger btn-sm w-75" (click)="logout()">Log Out</button>
+  </div>
+</ng-template>

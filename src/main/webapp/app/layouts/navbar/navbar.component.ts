@@ -175,4 +175,8 @@ export default class NavbarComponent implements OnInit {
   toggleUserMenu(): void {
     // Optionally implement logic to toggle the user menu manually if not relying solely on CSS.
   }
+
+  isSystemUser(): boolean {
+    return this.userId == null || this.userId === -1 || this.userId === -2;
+  }
 }
