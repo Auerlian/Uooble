@@ -12,8 +12,8 @@
         "url": "https://www.facebook.com/groups/1313731892563286"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1313731892563286"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmarksoc"
       }
     ]
   },
@@ -39,8 +39,8 @@
         "url": "https://www.facebook.com/groups/289153365044842/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/289153365044842/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_mootsoc"
       }
     ]
   },
@@ -51,7 +51,12 @@
     "logo": "logos/dental_society_budss.png",
     "website": "https://www.guildofstudents.com/organisation/35779/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/budsstagram"
+      }
+    ]
   },
   {
     "title": "Rounders",
@@ -66,8 +71,8 @@
         "url": "https://www.facebook.com/groups/2581606978829889/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/2581606978829889/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/rounders_uob"
       }
     ]
   },
@@ -84,8 +89,8 @@
         "url": "https://www.facebook.com/groups/3095261284039227/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/3095261284039227/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_rollerskate"
       }
     ]
   },
@@ -102,8 +107,8 @@
         "url": "https://www.facebook.com/groups/uobquizsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobquizsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.quizsoc"
       }
     ]
   },
@@ -114,7 +119,12 @@
     "logo": "logos/women_in_law.jpeg",
     "website": "https://www.guildofstudents.com/organisation/38832/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/womeninlawuob"
+      }
+    ]
   },
   {
     "title": "Human Resources Society",
@@ -123,7 +133,12 @@
     "logo": "logos/human_resources_society.png",
     "website": "https://www.guildofstudents.com/organisation/39078/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_hrsoc"
+      }
+    ]
   },
   {
     "title": "Pilates Society",
@@ -132,7 +147,12 @@
     "logo": "logos/pilates_society.jpg",
     "website": "https://www.guildofstudents.com/organisation/39107/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_pilates"
+      }
+    ]
   },
   {
     "title": "Darts Society",
@@ -147,8 +167,8 @@
         "url": "https://www.facebook.com/groups/1013257306126613"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1013257306126613"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobdarts"
       }
     ]
   },
@@ -159,7 +179,12 @@
     "logo": "logos/uob_girl_gamers.JPG",
     "website": "https://www.guildofstudents.com/organisation/39365/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobgirlgamers"
+      }
+    ]
   },
   {
     "title": "Just Dance Society",
@@ -183,8 +208,8 @@
         "url": "https://www.facebook.com/3BugsFringe"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/3BugsFringe"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/3bugsfringe"
       }
     ]
   },
@@ -195,7 +220,12 @@
     "logo": "logos/black_law_students_society.jpeg",
     "website": "https://www.guildofstudents.com/organisation/40488/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/blss_uob"
+      }
+    ]
   },
   {
     "title": "Alternative Hip Hop",
@@ -204,7 +234,12 @@
     "logo": "logos/alternative_hip_hop.png",
     "website": "https://www.guildofstudents.com/organisation/40820/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bhamalthiphopsociety"
+      }
+    ]
   },
   {
     "title": "UOB Badminton Eagles Society",
@@ -213,7 +248,16 @@
     "logo": "logos/uob_badminton_eagles_society.png",
     "website": "https://www.guildofstudents.com/organisation/40986/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/UoB_BE"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "https://chat.whatsapp.com/Fj6autk6STOIPohtfNC7Sf"
+      }
+    ]
   },
   {
     "title": "African Dance",
@@ -222,7 +266,12 @@
     "logo": "logos/african_dance.jpeg",
     "website": "https://www.guildofstudents.com/organisation/41452/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobafrodancesoc"
+      }
+    ]
   },
   {
     "title": "Accounting and Finance",
@@ -231,7 +280,12 @@
     "logo": "logos/accounting_and_finance.png",
     "website": "https://www.guildofstudents.com/organisation/41472/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobanf"
+      }
+    ]
   },
   {
     "title": "Fintech",
@@ -249,7 +303,12 @@
     "logo": "logos/roundnet.jpg",
     "website": "https://www.guildofstudents.com/organisation/41522/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_roundnet"
+      }
+    ]
   },
   {
     "title": "DJ",
@@ -258,7 +317,12 @@
     "logo": "logos/dj.jpeg",
     "website": "https://www.guildofstudents.com/organisation/41701/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_dj"
+      }
+    ]
   },
   {
     "title": "Henna Society",
@@ -267,7 +331,12 @@
     "logo": "logos/henna_society.jpg",
     "website": "https://www.guildofstudents.com/organisation/42040/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobhenna"
+      }
+    ]
   },
   {
     "title": "Ice Skating Society",
@@ -276,7 +345,12 @@
     "logo": "logos/ice_skating_society.jpg",
     "website": "https://www.guildofstudents.com/organisation/42050/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_ice_skating"
+      }
+    ]
   },
   {
     "title": "Birmingham Black and Ethnic Minority Scientists",
@@ -285,7 +359,12 @@
     "logo": "logos/birmingham_black_and_ethnic_minority_scientists.jpg",
     "website": "https://www.guildofstudents.com/organisation/42070/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_beams"
+      }
+    ]
   },
   {
     "title": "Aviation",
@@ -294,7 +373,12 @@
     "logo": "logos/aviation.png",
     "website": "https://www.guildofstudents.com/organisation/43151/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/avsoc.uob"
+      }
+    ]
   },
   {
     "title": "Islamic Sports",
@@ -312,7 +396,12 @@
     "logo": "logos/13th_horror.png",
     "website": "https://www.guildofstudents.com/organisation/43329/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.horror"
+      }
+    ]
   },
   {
     "title": "BrumTech",
@@ -330,7 +419,12 @@
     "logo": "logos/open_mic.png",
     "website": "https://www.guildofstudents.com/organisation/50882/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobopenmic"
+      }
+    ]
   },
   {
     "title": "Mechanical Engineering",
@@ -345,8 +439,8 @@
         "url": "https://www.facebook.com/groups/293087377455928/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/293087377455928/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmechsoc"
       }
     ]
   },
@@ -357,7 +451,12 @@
     "logo": "logos/shooting.JPG",
     "website": "https://www.guildofstudents.com/organisation/51361/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobshootingsoc"
+      }
+    ]
   },
   {
     "title": "Small Business Owners",
@@ -366,7 +465,12 @@
     "logo": "logos/small_business_owners.jpg",
     "website": "https://www.guildofstudents.com/organisation/51790/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsbos"
+      }
+    ]
   },
   {
     "title": "Women's Investing Network",
@@ -375,7 +479,12 @@
     "logo": "logos/womens_investing_network.png",
     "website": "https://www.guildofstudents.com/organisation/52027/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_womensinvestingnetwork"
+      }
+    ]
   },
   {
     "title": "Plant Society",
@@ -384,7 +493,12 @@
     "logo": "logos/plant_society.png",
     "website": "https://www.guildofstudents.com/organisation/52037/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobplantsoc"
+      }
+    ]
   },
   {
     "title": "Secret Picnic",
@@ -393,7 +507,12 @@
     "logo": "logos/secret_picnic.jpeg",
     "website": "https://www.guildofstudents.com/organisation/52050/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.secret_picnic_society"
+      }
+    ]
   },
   {
     "title": "MedTEC",
@@ -444,8 +563,12 @@
         "url": "https://www.facebook.com/UoBWiF"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBWiF"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_womeninfinance"
+      },
+      {
+        "type": "TWITTER",
+        "url": "http://twitter.com/uobwif"
       }
     ]
   },
@@ -462,8 +585,8 @@
         "url": "https://www.facebook.com/uobpublicspeaking/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobpublicspeaking/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobpublicspeaking"
       }
     ]
   },
@@ -480,8 +603,8 @@
         "url": "https://www.facebook.com/groups/592724347495061/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/592724347495061/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmflsoc"
       }
     ]
   },
@@ -498,8 +621,12 @@
         "url": "http://www.facebook.com/acappellabirmingham"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/acappellabirmingham"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/acappella_bham"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UC0C7eets3eXWb-dhiA360ww"
       }
     ]
   },
@@ -510,7 +637,12 @@
     "logo": "logos/afropology.png",
     "website": "https://www.guildofstudents.com/organisation/afropology/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/afropology_uob"
+      }
+    ]
   },
   {
     "title": "AlgoSoc",
@@ -519,7 +651,12 @@
     "logo": "logos/algosoc.png",
     "website": "https://www.guildofstudents.com/organisation/algosoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/algo.soc"
+      }
+    ]
   },
   {
     "title": "Anime & Manga",
@@ -534,8 +671,16 @@
         "url": "https://www.facebook.com/groups/uobanime/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobanime/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobanime"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/XdehdtE6by"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCkjxTo8EvW68bvYqLeEw4gg"
       }
     ]
   },
@@ -552,8 +697,8 @@
         "url": "https://www.facebook.com/uobartsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobartsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobartsoc"
       }
     ]
   },
@@ -570,8 +715,12 @@
         "url": "https://www.facebook.com/a19theatre/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/a19theatre/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/a19theatre"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/@article19theatrecompany74"
       }
     ]
   },
@@ -588,8 +737,8 @@
         "url": "https://www.facebook.com/UoBAstrosoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBAstrosoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobastrosoc"
       }
     ]
   },
@@ -600,7 +749,12 @@
     "logo": "logos/autism_society.png",
     "website": "https://www.guildofstudents.com/organisation/autism/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/autismsoc"
+      }
+    ]
   },
   {
     "title": "BACAS",
@@ -615,8 +769,8 @@
         "url": "https://www.facebook.com/groups/bacassociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/bacassociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Bacas.bham"
       }
     ]
   },
@@ -633,8 +787,8 @@
         "url": "https://www.facebook.com/groups/uobbadfilmsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobbadfilmsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobbadfilm"
       }
     ]
   },
@@ -651,8 +805,8 @@
         "url": "https://www.facebook.com/BakingSocietyUoB/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/BakingSocietyUoB/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bakingsocietyuob"
       }
     ]
   },
@@ -669,8 +823,12 @@
         "url": "https://www.facebook.com/groups/uobbalads"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobbalads"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobballroom"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UC1cKd-NfjFvnS_LQ9HEa6DQ"
       }
     ]
   },
@@ -687,8 +845,16 @@
         "url": "https://www.facebook.com/groups/uob.batsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uob.batsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_batsoc"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/yGVgygb?fbclid=IwAR0fPrsPlxrD5ZfOPJLeSVI15AQo1gOlvHlH_9jvbSjNXAd5czAv6-A1b_0"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCjzJRP1ypBJb_Y8cIXvkXsA?fbclid=IwAR30tejmeUyhadHts8vwtDZjT3CqDo36yPpW2NkM-CD9yvc4prFlQkKHyA8"
       }
     ]
   },
@@ -705,8 +871,8 @@
         "url": "https://www.facebook.com/groups/2371883810/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/2371883810/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bedsoc"
       }
     ]
   },
@@ -717,7 +883,12 @@
     "logo": "logos/beer_pong_society.jpeg",
     "website": "https://www.guildofstudents.com/organisation/beerpongsociety/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_beerpong"
+      }
+    ]
   },
   {
     "title": "Benchball",
@@ -726,7 +897,12 @@
     "logo": "logos/benchball.png",
     "website": "https://www.guildofstudents.com/organisation/benchball/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_benchball"
+      }
+    ]
   },
   {
     "title": "Bhangra",
@@ -741,8 +917,8 @@
         "url": "https://www.facebook.com/uobbhangra?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobbhangra?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobbhangra"
       }
     ]
   },
@@ -759,8 +935,8 @@
         "url": "https://www.facebook.com/brumbiosoc?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/brumbiosoc?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/biosocuob"
       }
     ]
   },
@@ -771,7 +947,12 @@
     "logo": "logos/book_group.jpeg",
     "website": "https://www.guildofstudents.com/organisation/bookclub/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/book_club_uob"
+      }
+    ]
   },
   {
     "title": "Brumski & Board",
@@ -786,8 +967,8 @@
         "url": "https://www.facebook.com/brumskiandboard"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/brumskiandboard"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/brumskiandboard"
       }
     ]
   },
@@ -804,8 +985,8 @@
         "url": "https://www.facebook.com/groups/brumsurf/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/brumsurf/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/brumsurfuob"
       }
     ]
   },
@@ -816,7 +997,16 @@
     "logo": "logos/bubble_tea.jpg",
     "website": "https://www.guildofstudents.com/organisation/bubbletea/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bubbleteauob"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "https://chat.whatsapp.com/EK1BSLY749SDkUqBmQCB9j"
+      }
+    ]
   },
   {
     "title": "BUDS",
@@ -831,8 +1021,8 @@
         "url": "https://www.facebook.com/groups/883701728326116/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/883701728326116/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobdance"
       }
     ]
   },
@@ -843,7 +1033,12 @@
     "logo": "logos/business.png",
     "website": "https://www.guildofstudents.com/organisation/buisness/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobbusinesssoc"
+      }
+    ]
   },
   {
     "title": "Nuclear and Materials",
@@ -858,8 +1053,8 @@
         "url": "https://www.facebook.com/groups/BhamUniMatSoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/BhamUniMatSoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmaterials"
       }
     ]
   },
@@ -876,8 +1071,8 @@
         "url": "https://www.facebook.com/BhamSSAGO"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/BhamSSAGO"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bhamssago"
       }
     ]
   },
@@ -888,7 +1083,16 @@
     "logo": "logos/cheese.png",
     "website": "https://www.guildofstudents.com/organisation/cheese_society/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_cheese"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/VWpYVEfpfz"
+      }
+    ]
   },
   {
     "title": "Chess",
@@ -903,8 +1107,8 @@
         "url": "https://www.facebook.com/groups/uobchess"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobchess"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_chess"
       }
     ]
   },
@@ -921,8 +1125,12 @@
         "url": "https://www.facebook.com/groups/203013956430861/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/203013956430861/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/civsocuob"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "https://chat.whatsapp.com/IpTYfJUtobK6sdylDLTl83"
       }
     ]
   },
@@ -939,8 +1147,8 @@
         "url": "https://www.facebook.com/groups/uobcocktailsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobcocktailsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_cocktail"
       }
     ]
   },
@@ -957,8 +1165,8 @@
         "url": "https://www.facebook.com/UoB.CASoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoB.CASoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobcas"
       }
     ]
   },
@@ -975,8 +1183,12 @@
         "url": "https://www.facebook.com/uobcraft/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobcraft/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobcraft"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/uob_craft"
       }
     ]
   },
@@ -993,8 +1205,8 @@
         "url": "https://www.facebook.com/groups/353144148472863/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/353144148472863/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobcrimsoc"
       }
     ]
   },
@@ -1011,8 +1223,8 @@
         "url": "https://www.facebook.com/groups/CSSUoB"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/CSSUoB"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/cssbham"
       }
     ]
   },
@@ -1023,7 +1235,16 @@
     "logo": "logos/video_games_society.png",
     "website": "https://www.guildofstudents.com/organisation/cvgsoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobvideogames"
+      },
+      {
+        "type": "DISCORD",
+        "url": "http://discord.gg/7QgY8dW"
+      }
+    ]
   },
   {
     "title": "DCL",
@@ -1038,8 +1259,8 @@
         "url": "https://www.facebook.com/groups/danceclublatino/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/danceclublatino/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/danceclublatino"
       }
     ]
   },
@@ -1050,7 +1271,12 @@
     "logo": "logos/international_development_society.png",
     "website": "https://www.guildofstudents.com/organisation/development/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobidsociety"
+      }
+    ]
   },
   {
     "title": "Doctor Who",
@@ -1065,8 +1291,12 @@
         "url": "https://www.facebook.com/uobdocsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobdocsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobdocsoc"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/Zsg8qW57sd"
       }
     ]
   },
@@ -1083,8 +1313,8 @@
         "url": "http://www.facebook.com/uobeconsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/uobeconsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bhameconsoc"
       }
     ]
   },
@@ -1101,8 +1331,8 @@
         "url": "https://www.facebook.com/groups/892484684096424"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/892484684096424"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_elal"
       }
     ]
   },
@@ -1119,8 +1349,8 @@
         "url": "https://www.facebook.com/ELSABham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/ELSABham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/elsabirmingham"
       }
     ]
   },
@@ -1137,8 +1367,8 @@
         "url": "http://www.facebook.com/enactusuob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/enactusuob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/enactus.birmingham"
       }
     ]
   },
@@ -1155,8 +1385,12 @@
         "url": "https://www.facebook.com/groups/UoBESports/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/UoBESports/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_esports"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/aHff6vY"
       }
     ]
   },
@@ -1167,7 +1401,12 @@
     "logo": "logos/filmmaking.jpg",
     "website": "https://www.guildofstudents.com/organisation/filmmaking/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobfilmmaking"
+      }
+    ]
   },
   {
     "title": "Filmsoc",
@@ -1182,8 +1421,12 @@
         "url": "https://www.facebook.com/groups/filmsocbham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/filmsocbham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/filmsocbham"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/eFa27xrPby"
       }
     ]
   },
@@ -1200,8 +1443,8 @@
         "url": "https://www.facebook.com/groups/uobfolksoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobfolksoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobfolk"
       }
     ]
   },
@@ -1218,8 +1461,16 @@
         "url": "https://www.facebook.com/BFootnotes/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/BFootnotes/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/BirminghamFootnotes"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://youtube.com/@birminghamfootnotescomedy?si=adV1S14IPpRnKBNx"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/BFootnotes"
       }
     ]
   },
@@ -1230,7 +1481,16 @@
     "logo": "logos/games_development.png",
     "website": "https://www.guildofstudents.com/organisation/gamesdevelopment/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/gds_uob"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/BTSFMh3u3H"
+      }
+    ]
   },
   {
     "title": "German",
@@ -1245,8 +1505,8 @@
         "url": "https://www.facebook.com/groups/2417233607/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/2417233607/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_german"
       }
     ]
   },
@@ -1263,8 +1523,16 @@
         "url": "https://www.facebook.com/UBGnS"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UBGnS"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ubgns"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://www.twitter.com/UBGnS"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UCmcdUlG7upmFsb6hK1ui51g"
       }
     ]
   },
@@ -1281,8 +1549,8 @@
         "url": "http://facebook.com/gmtgbrum"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://facebook.com/gmtgbrum"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/gmtgbrum"
       }
     ]
   },
@@ -1308,8 +1576,8 @@
         "url": "https://www.facebook.com/groups/uobhistsoc1617/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobhistsoc1617/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobhistorysociety"
       }
     ]
   },
@@ -1326,8 +1594,8 @@
         "url": "https://www.facebook.com/groups/361219954227459/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/361219954227459/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobhartsoc"
       }
     ]
   },
@@ -1338,7 +1606,12 @@
     "logo": "logos/hookers_and_stitchers.png",
     "website": "https://www.guildofstudents.com/organisation/hookersandstitchers/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_hookersandstitchers"
+      }
+    ]
   },
   {
     "title": "HSE",
@@ -1362,8 +1635,8 @@
         "url": "https://www.facebook.com/UOB-Islamic-Arts-and-Heritage-Society-105611261263679/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UOB-Islamic-Arts-and-Heritage-Society-105611261263679/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/islamicartsandheritage"
       }
     ]
   },
@@ -1380,8 +1653,8 @@
         "url": "https://www.facebook.com/profile.php?id=61550531105388"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/profile.php?id=61550531105388"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_ifc"
       }
     ]
   },
@@ -1398,8 +1671,8 @@
         "url": "https://www.facebook.com/InfinityStageCompany/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/InfinityStageCompany/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/infinitystagecompany"
       }
     ]
   },
@@ -1410,7 +1683,16 @@
     "logo": "logos/birmingham_investment_and_finance.jpg",
     "website": "https://www.guildofstudents.com/organisation/investment/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobifs"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "http://chat.whatsapp.com/HUioXFfj3YPB8eoNrU1Skd"
+      }
+    ]
   },
   {
     "title": "Jazz Funk & Soul",
@@ -1425,8 +1707,8 @@
         "url": "https://www.facebook.com/uobjfssoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobjfssoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobjfs"
       }
     ]
   },
@@ -1443,8 +1725,8 @@
         "url": "https://www.facebook.com/KASE-Clinical-Knowledge-and-Skills-Exchange-108966093904685/?modal=admin_todo_tour"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/KASE-Clinical-Knowledge-and-Skills-Exchange-108966093904685/?modal=admin_todo_tour"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/kase_bham"
       }
     ]
   },
@@ -1461,8 +1743,12 @@
         "url": "https://www.facebook.com/KCoverSoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/KCoverSoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/KCoverSoc"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/c/KCoverOfficial/"
       }
     ]
   },
@@ -1479,8 +1765,8 @@
         "url": "https://www.facebook.com/pages/University-of-Birmingham-Kickboxing-Society/692622430836372"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/pages/University-of-Birmingham-Kickboxing-Society/692622430836372"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobkickboxingofficial"
       }
     ]
   },
@@ -1491,7 +1777,16 @@
     "logo": "logos/larp.png",
     "website": "https://www.guildofstudents.com/organisation/larp/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_larp_society"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/SyX8Ee7NMJ"
+      }
+    ]
   },
   {
     "title": "Liberal Arts & Natural Sciences",
@@ -1506,8 +1801,8 @@
         "url": "https://www.facebook.com/groups/281946061989177/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/281946061989177/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uoblans_society"
       }
     ]
   },
@@ -1518,7 +1813,12 @@
     "logo": "logos/law_for_nonlaw.jpg",
     "website": "https://www.guildofstudents.com/organisation/law4nonlaw/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uoblawfornonlaw"
+      }
+    ]
   },
   {
     "title": "Live Art Society",
@@ -1533,8 +1833,8 @@
         "url": "https://www.facebook.com/liveartsociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/liveartsociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/liveartsocietyuob"
       }
     ]
   },
@@ -1551,8 +1851,8 @@
         "url": "https://www.facebook.com/UoBLUMSoc/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBLUMSoc/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/livemusicsoc"
       }
     ]
   },
@@ -1569,8 +1869,12 @@
         "url": "http://www.facebook.com/UoBMathSoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/UoBMathSoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/mathsoc"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/UoBMathSoc"
       }
     ]
   },
@@ -1587,8 +1891,8 @@
         "url": "https://www.facebook.com/profile.php?id=61566447540045"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/profile.php?id=61566447540045"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Uobmealprep"
       }
     ]
   },
@@ -1605,8 +1909,8 @@
         "url": "https://www.facebook.com/groups/MetalSocBirmingham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/MetalSocBirmingham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmetalsoc"
       }
     ]
   },
@@ -1623,8 +1927,8 @@
         "url": "http://www.facebook.com/groups/uobmiddleearth"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/groups/uobmiddleearth"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmiddleearth"
       }
     ]
   },
@@ -1641,8 +1945,8 @@
         "url": "https://www.facebook.com/groups/108771309787821/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/108771309787821/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_mma"
       }
     ]
   },
@@ -1659,8 +1963,8 @@
         "url": "https://www.facebook.com/UBMCstoats/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UBMCstoats/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/UBMCStoats"
       }
     ]
   },
@@ -1677,8 +1981,8 @@
         "url": "https://www.facebook.com/groups/1738481516167683/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1738481516167683/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_muaythai"
       }
     ]
   },
@@ -1695,8 +1999,12 @@
         "url": "https://www.facebook.com/NerdSoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/NerdSoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_nerdsoc"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/dUYg9uX7Dk"
       }
     ]
   },
@@ -1713,8 +2021,8 @@
         "url": "https://www.facebook.com/groups/1757105601235098/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1757105601235098/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_nursesoc"
       }
     ]
   },
@@ -1731,8 +2039,8 @@
         "url": "https://www.facebook.com/ostemuob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/ostemuob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ostembirmingham"
       }
     ]
   },
@@ -1749,8 +2057,8 @@
         "url": "https://www.facebook.com/UoBPantoSoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBPantoSoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobpantosoc"
       }
     ]
   },
@@ -1767,8 +2075,8 @@
         "url": "https://www.facebook.com/pharmsoc.bham"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/pharmsoc.bham"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_pharmsoc"
       }
     ]
   },
@@ -1785,8 +2093,8 @@
         "url": "http://www.facebook.com/groups/34383631900/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/groups/34383631900/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobphilosophysoc"
       }
     ]
   },
@@ -1803,8 +2111,8 @@
         "url": "https://www.facebook.com/uobplanning/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobplanning/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobplanning"
       }
     ]
   },
@@ -1815,7 +2123,16 @@
     "logo": "logos/poker.png",
     "website": "https://www.guildofstudents.com/organisation/poker/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/pokeruob"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/fzbMtXCmSk"
+      }
+    ]
   },
   {
     "title": "Pokemon",
@@ -1824,7 +2141,16 @@
     "logo": "logos/pokemon.jpg",
     "website": "https://www.guildofstudents.com/organisation/pokesoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_pokesoc"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/mfcPb45cVn"
+      }
+    ]
   },
   {
     "title": "Pole Fitness",
@@ -1839,8 +2165,8 @@
         "url": "https://www.facebook.com/groups/UoBpolefitness/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/UoBpolefitness/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/polefitnessuob"
       }
     ]
   },
@@ -1857,8 +2183,8 @@
         "url": "http://www.facebook.com/uobpolitics"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/uobpolitics"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobpolitics"
       }
     ]
   },
@@ -1869,7 +2195,12 @@
     "logo": "logos/powerlifting.png",
     "website": "https://www.guildofstudents.com/organisation/powerlifting/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_pl"
+      }
+    ]
   },
   {
     "title": "PPE Society",
@@ -1884,8 +2215,8 @@
         "url": "https://www.facebook.com/groups/BhamPPE"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/BhamPPE"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobppe"
       }
     ]
   },
@@ -1902,8 +2233,8 @@
         "url": "https://www.facebook.com/psychologysocuob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/psychologysocuob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/psychologysocuob"
       }
     ]
   },
@@ -1914,7 +2245,12 @@
     "logo": "logos/railsoc.jpg",
     "website": "https://www.guildofstudents.com/organisation/railsoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobrailsoc"
+      }
+    ]
   },
   {
     "title": "Real Ale & Cider",
@@ -1929,8 +2265,8 @@
         "url": "https://www.facebook.com/groups/142319572481597/?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/142319572481597/?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobrealale_cider"
       }
     ]
   },
@@ -1947,8 +2283,8 @@
         "url": "https://www.facebook.com/groups/1003420403342967"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1003420403342967"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsitcomsoc"
       }
     ]
   },
@@ -1965,8 +2301,8 @@
         "url": "https://www.facebook.com/sobersocialsuob/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/sobersocialsuob/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/sobersocials"
       }
     ]
   },
@@ -1986,7 +2322,12 @@
     "logo": "logos/star_wars.jpg",
     "website": "https://www.guildofstudents.com/organisation/starwars/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/SWsoc_UoB"
+      }
+    ]
   },
   {
     "title": "Taylor Swift",
@@ -2001,8 +2342,8 @@
         "url": "https://m.facebook.com/groups/770614040935506"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://m.facebook.com/groups/770614040935506"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/taylorswiftsocuob"
       }
     ]
   },
@@ -2019,8 +2360,8 @@
         "url": "https://www.facebook.com/groups/114501538630439/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/114501538630439/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobteasociety"
       }
     ]
   },
@@ -2031,7 +2372,12 @@
     "logo": "logos/the_productivity_hub.png",
     "website": "https://www.guildofstudents.com/organisation/theproductivityhub/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobproductivityhub"
+      }
+    ]
   },
   {
     "title": "Tabletop Gaming",
@@ -2046,8 +2392,12 @@
         "url": "https://www.facebook.com/groups/uobTTG/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobTTG/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobtabletopgaming"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/uvCVJ7YS6q"
       }
     ]
   },
@@ -2058,7 +2408,12 @@
     "logo": "logos/amateur_radio.png",
     "website": "https://www.guildofstudents.com/organisation/ubars/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_ham"
+      }
+    ]
   },
   {
     "title": "Virtual Reality",
@@ -2073,8 +2428,12 @@
         "url": "https://www.facebook.com/VRBham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/VRBham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_virtualreality"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/5gK7VawqTs"
       }
     ]
   },
@@ -2085,7 +2444,12 @@
     "logo": "logos/commuter_students.png",
     "website": "https://www.guildofstudents.com/organisation/uobcommutersoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobcommutersoc"
+      }
+    ]
   },
   {
     "title": "Fitness and Wellbeing Society",
@@ -2094,7 +2458,12 @@
     "logo": "logos/fitness_and_wellbeing_society.png",
     "website": "https://www.guildofstudents.com/organisation/uobfws/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobfitness.wellbeing"
+      }
+    ]
   },
   {
     "title": "Hide and Seek Society",
@@ -2109,8 +2478,8 @@
         "url": "https://www.facebook.com/groups/618961432861887/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/618961432861887/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/hideandseekuob"
       }
     ]
   },
@@ -2127,8 +2496,8 @@
         "url": "https://www.facebook.com/groups/1810723399394865/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1810723399394865/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Uobnursingnetball"
       }
     ]
   },
@@ -2139,7 +2508,12 @@
     "logo": "logos/vegetarian__vegan_soc.PNG",
     "website": "https://www.guildofstudents.com/organisation/vegesoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/vegsocuob"
+      }
+    ]
   },
   {
     "title": "Watch This",
@@ -2154,8 +2528,12 @@
         "url": "http://www.facebook.com/WatchThisUoB"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/WatchThisUoB"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/WatchThisUoB"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/WatchThisBham"
       }
     ]
   },
@@ -2172,8 +2550,8 @@
         "url": "https://www.facebook.com/wayfarersbham"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/wayfarersbham"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/wayfarersbham"
       }
     ]
   },
@@ -2190,8 +2568,8 @@
         "url": "https://www.facebook.com/groups/uobwritersbloc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobwritersbloc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobwritersbloc"
       }
     ]
   },
@@ -2208,8 +2586,8 @@
         "url": "https://www.facebook.com/uobyogasoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobyogasoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/yogauob"
       }
     ]
   },
@@ -2229,7 +2607,12 @@
     "logo": "logos/birmingham_marxist_society.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/26533/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_communists"
+      }
+    ]
   },
   {
     "title": "Friends International",
@@ -2238,7 +2621,12 @@
     "logo": "logos/friends_international.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/34418/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/friendsinternational_uob"
+      }
+    ]
   },
   {
     "title": "Sudanese Society",
@@ -2247,7 +2635,20 @@
     "logo": "logos/sudanese_society.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/35802/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsudsoc"
+      },
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/UoBSudaSoc/"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/UoBSudaSoc"
+      }
+    ]
   },
   {
     "title": "Singapore Society",
@@ -2256,7 +2657,12 @@
     "logo": "logos/singapore_society.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/38891/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsingsoc"
+      }
+    ]
   },
   {
     "title": "North African",
@@ -2292,7 +2698,12 @@
     "logo": "logos/latam_latino_american.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/41025/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/latamuob"
+      }
+    ]
   },
   {
     "title": "Green Party",
@@ -2301,7 +2712,12 @@
     "logo": "logos/green_party.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/41079/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_greenstudents"
+      }
+    ]
   },
   {
     "title": "Bahá’í",
@@ -2316,8 +2732,8 @@
         "url": "https://www.facebook.com/profile.php?id=100092219893641"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/profile.php?id=100092219893641"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.bahaisociety"
       }
     ]
   },
@@ -2355,7 +2771,12 @@
     "logo": "logos/kazakh_society.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/43138/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/kazsoc_uob"
+      }
+    ]
   },
   {
     "title": "Model United Nations",
@@ -2370,8 +2791,8 @@
         "url": "https://www.facebook.com/profile.php?id=61563192876608&mibextid=LQQJ4d"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/profile.php?id=61563192876608&mibextid=LQQJ4d"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.mun"
       }
     ]
   },
@@ -2382,7 +2803,12 @@
     "logo": "logos/eu_affairs.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/43319/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/euaffairsuob"
+      }
+    ]
   },
   {
     "title": "Friends of Palestine",
@@ -2391,7 +2817,12 @@
     "logo": "logos/friends_of_palestine.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/50852/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobfriendsofpalestine"
+      }
+    ]
   },
   {
     "title": "The 93% Club",
@@ -2400,7 +2831,12 @@
     "logo": "logos/the_93_club.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/50892/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/93clubbirmingham"
+      }
+    ]
   },
   {
     "title": "Iraqi",
@@ -2418,7 +2854,12 @@
     "logo": "logos/180_degrees_consulting.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/51200/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/180dc.birmingham"
+      }
+    ]
   },
   {
     "title": "Think Diversity",
@@ -2427,7 +2868,12 @@
     "logo": "logos/think_diversity.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/52697/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_thinkdiversity"
+      }
+    ]
   },
   {
     "title": "Kurdish Society",
@@ -2436,7 +2882,12 @@
     "logo": "logos/kurdish_society.jpeg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/52783/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobkurdsoc"
+      }
+    ]
   },
   {
     "title": "InterGen",
@@ -2454,7 +2905,12 @@
     "logo": "logos/italian.JPG",
     "website": "https://www.guildofstudents.com/studentgroups/societies/9334/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobitasoc"
+      }
+    ]
   },
   {
     "title": "African & Caribbean",
@@ -2469,8 +2925,12 @@
         "url": "https://www.facebook.com/bhamacs/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/bhamacs/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/acsuob"
+      },
+      {
+        "type": "TWITTER",
+        "url": "http://www.twitter.com/BirminghamACS"
       }
     ]
   },
@@ -2487,8 +2947,8 @@
         "url": "https://www.facebook.com/AbsocBham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/AbsocBham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_absoc"
       }
     ]
   },
@@ -2514,8 +2974,8 @@
         "url": "http://www.facebook.com/groups/birminghamuniamnesty"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/groups/birminghamuniamnesty"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.amnesty"
       }
     ]
   },
@@ -2532,8 +2992,8 @@
         "url": "https://www.facebook.com/SCMUOB"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/SCMUOB"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/scm_uob"
       }
     ]
   },
@@ -2544,7 +3004,12 @@
     "logo": "logos/arab.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/arab/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ArabUob"
+      }
+    ]
   },
   {
     "title": "Adventist",
@@ -2553,7 +3018,12 @@
     "logo": "logos/adventist.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/asc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/birminghamasc"
+      }
+    ]
   },
   {
     "title": "Azerbaijani",
@@ -2568,8 +3038,8 @@
         "url": "https://www.facebook.com/azesoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/azesoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Uob_azerbaijan_"
       }
     ]
   },
@@ -2586,8 +3056,8 @@
         "url": "https://www.facebook.com/BeatSocietyUoB1"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/BeatSocietyUoB1"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/beatuob"
       }
     ]
   },
@@ -2598,7 +3068,12 @@
     "logo": "logos/bengali.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/bengali/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobbengsoc"
+      }
+    ]
   },
   {
     "title": "Blood Donation Society",
@@ -2613,8 +3088,8 @@
         "url": "https://www.facebook.com/groups/310582614280065/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/310582614280065/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobblooddonation"
       }
     ]
   },
@@ -2631,8 +3106,8 @@
         "url": "https://www.facebook.com/bhamstudentsforlife"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/bhamstudentsforlife"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/bhamstudentsforlife"
       }
     ]
   },
@@ -2649,8 +3124,8 @@
         "url": "https://www.facebook.com/groups/bucv.guild/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/bucv.guild/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobconservation"
       }
     ]
   },
@@ -2667,8 +3142,8 @@
         "url": "https://www.facebook.com/uobmeditationsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobmeditationsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobmeditation"
       }
     ]
   },
@@ -2685,8 +3160,16 @@
         "url": "https://www.facebook.com/groups/823657562756715"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/823657562756715"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/burn_fm"
+      },
+      {
+        "type": "TWITTER",
+        "url": "http://twitter.com/Burn_FM"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/channel/UC1HSYrXx-qf3es6e8BfF3Tg"
       }
     ]
   },
@@ -2703,8 +3186,8 @@
         "url": "https://www.facebook.com/groups/uobcanadiansociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobcanadiansociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobcanadiansociety"
       }
     ]
   },
@@ -2721,8 +3204,8 @@
         "url": "https://www.facebook.com/cathsocbrum/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/cathsocbrum/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/cathsocbrum"
       }
     ]
   },
@@ -2733,7 +3216,12 @@
     "logo": "logos/caribbean_union.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/cdf/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_tcu"
+      }
+    ]
   },
   {
     "title": "Chasing Zero",
@@ -2752,10 +3240,6 @@
     "website": "https://www.guildofstudents.com/studentgroups/societies/chinese/",
     "active": true,
     "socialMediaProfiles": [
-      {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/uobchisoc/"
-      },
       {
         "type": "FACEBOOK",
         "url": "http://www.facebook.com/uobchisoc/"
@@ -2784,8 +3268,12 @@
         "url": "https://www.facebook.com/UOBSANDAM"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UOBSANDAM"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsandam"
+      },
+      {
+        "type": "DISCORD",
+        "url": "https://discord.gg/B8y5qXq2CM"
       }
     ]
   },
@@ -2802,8 +3290,8 @@
         "url": "http://www.facebook.com/uobdebating"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/uobdebating"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobdebating"
       }
     ]
   },
@@ -2829,8 +3317,8 @@
         "url": "https://www.facebook.com/bhameasoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/bhameasoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/easocbham"
       }
     ]
   },
@@ -2841,7 +3329,12 @@
     "logo": "logos/egyptian.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/egyptian/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobegysoc"
+      }
+    ]
   },
   {
     "title": "Engineers Without Borders",
@@ -2856,8 +3349,8 @@
         "url": "https://www.facebook.com/EWBBirmingham"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/EWBBirmingham"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ewbuob"
       }
     ]
   },
@@ -2874,8 +3367,8 @@
         "url": "https://www.facebook.com/uobfilipinosoc/?ref=br_rs"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobfilipinosoc/?ref=br_rs"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobfilsoc"
       }
     ]
   },
@@ -2886,7 +3379,12 @@
     "logo": "logos/first_love.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/firstlove/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/firstloveuob"
+      }
+    ]
   },
   {
     "title": "Ghanaian",
@@ -2895,7 +3393,12 @@
     "logo": "logos/ghanaian.JPG",
     "website": "https://www.guildofstudents.com/studentgroups/societies/ghanaian/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/UoBGhanasoc"
+      }
+    ]
   },
   {
     "title": "Growing In Faith & Truth",
@@ -2907,11 +3410,11 @@
     "socialMediaProfiles": [
       {
         "type": "FACEBOOK",
-        "url": "https://m.facebook.com/Growing-In-Faith-Truth-100341844668102/?__tn__=%2Cg"
+        "url": "https://m.facebook.com/Growing-In-Faith-Truth-100341844668102/?__tn__=,g"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://m.facebook.com/Growing-In-Faith-Truth-100341844668102/?__tn__=%2Cg"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/g.i.f.t_uob"
       }
     ]
   },
@@ -2928,8 +3431,8 @@
         "url": "https://www.facebook.com/GuildTelevision"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/GuildTelevision"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/guildtelevision"
       }
     ]
   },
@@ -2946,8 +3449,8 @@
         "url": "https://www.facebook.com/groups/headucateuob/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/headucateuob/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Headucateuob"
       }
     ]
   },
@@ -2958,7 +3461,12 @@
     "logo": "logos/unknown.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/helpthehomeless/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/1097400443646013/?fref=ts"
+      }
+    ]
   },
   {
     "title": "Hindu",
@@ -2973,8 +3481,8 @@
         "url": "https://www.facebook.com/uobhindusoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobhindusoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobhindusoc"
       }
     ]
   },
@@ -3000,8 +3508,8 @@
         "url": "https://www.facebook.com/bhampass/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/bhampass/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/birmingham.hkpass"
       }
     ]
   },
@@ -3018,8 +3526,8 @@
         "url": "https://www.facebook.com/indiansoc.uob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/indiansoc.uob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobindiansoc"
       }
     ]
   },
@@ -3036,8 +3544,8 @@
         "url": "https://www.facebook.com/INDOSOCuob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/INDOSOCuob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/indosocuob"
       }
     ]
   },
@@ -3048,7 +3556,12 @@
     "logo": "logos/international_volunteering_society_intervol.PNG",
     "website": "https://www.guildofstudents.com/studentgroups/societies/intervol/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobintervol"
+      }
+    ]
   },
   {
     "title": "Islamic",
@@ -3063,8 +3576,8 @@
         "url": "https://www.facebook.com/UoBIslamicSociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBIslamicSociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ubisoc"
       }
     ]
   },
@@ -3075,7 +3588,12 @@
     "logo": "logos/israel.jpeg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/israel/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/birminghamisraelsoc"
+      }
+    ]
   },
   {
     "title": "Jain Society",
@@ -3090,8 +3608,8 @@
         "url": "https://www.facebook.com/groups/uobjainsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobjainsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobjainsoc"
       }
     ]
   },
@@ -3108,8 +3626,8 @@
         "url": "https://www.facebook.com/groups/UoBJapanSociety2019/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/UoBJapanSociety2019/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobjapansociety"
       }
     ]
   },
@@ -3126,8 +3644,8 @@
         "url": "https://www.facebook.com/groups/birminghamjsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/birminghamjsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/brumjsoc"
       }
     ]
   },
@@ -3138,7 +3656,16 @@
     "logo": "logos/korea.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/korean/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_koreasociety"
+      },
+      {
+        "type": "YOUTUBE",
+        "url": "https://www.youtube.com/@UoB_KoreaSociety"
+      }
+    ]
   },
   {
     "title": "Labour",
@@ -3147,7 +3674,12 @@
     "logo": "logos/labour.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/labour/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_labour"
+      }
+    ]
   },
   {
     "title": "Levantine",
@@ -3156,7 +3688,12 @@
     "logo": "logos/levantine.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/levantsociety/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uoblevantsoc"
+      }
+    ]
   },
   {
     "title": "LGBTQ",
@@ -3171,8 +3708,8 @@
         "url": "http://www.facebook.com/UoB.lgbtq"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/UoB.lgbtq"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.lgbtq"
       }
     ]
   },
@@ -3189,8 +3726,12 @@
         "url": "http://facebook.com/TheUobLinguistMagazine"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://facebook.com/TheUobLinguistMagazine"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uoblinguist_mag"
+      },
+      {
+        "type": "TWITTER",
+        "url": "https://twitter.com/UoBLinguist_Mag"
       }
     ]
   },
@@ -3207,8 +3748,8 @@
         "url": "https://www.facebook.com/FirstAidSocietyUoB/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/FirstAidSocietyUoB/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/firstaidsocietyuob"
       }
     ]
   },
@@ -3220,10 +3761,6 @@
     "website": "https://www.guildofstudents.com/studentgroups/societies/malayalee/",
     "active": true,
     "socialMediaProfiles": [
-      {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/1077771182339308/"
-      },
       {
         "type": "FACEBOOK",
         "url": "https://www.facebook.com/groups/1077771182339308/"
@@ -3243,8 +3780,8 @@
         "url": "https://www.facebook.com/groups/masocbham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/masocbham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/masocbham"
       }
     ]
   },
@@ -3261,8 +3798,8 @@
         "url": "https://www.facebook.com/uobnavigators"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobnavigators"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobnavigators"
       }
     ]
   },
@@ -3279,8 +3816,8 @@
         "url": "https://www.facebook.com/BHAMNEPALESESOCIETY?fref=ts"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/BHAMNEPALESESOCIETY?fref=ts"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobnepsoc"
       }
     ]
   },
@@ -3291,7 +3828,12 @@
     "logo": "logos/pakistan.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/pakistan/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobpakistansociety"
+      }
+    ]
   },
   {
     "title": "Pentecostal Christians",
@@ -3300,7 +3842,12 @@
     "logo": "logos/pentecostal_christians.jpeg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/pentecostal/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/pensauob"
+      }
+    ]
   },
   {
     "title": "PhotoSoc",
@@ -3315,8 +3862,8 @@
         "url": "http://facebook.com/photosocuob"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://facebook.com/photosocuob"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/photosocuob"
       }
     ]
   },
@@ -3333,8 +3880,8 @@
         "url": "https://www.facebook.com/PunjabiSoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/PunjabiSoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobpunjabisoc"
       }
     ]
   },
@@ -3351,8 +3898,12 @@
         "url": "https://www.facebook.com/Redbrickpaper"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/Redbrickpaper"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/redbrickpaper"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "http://chat.whatsapp.com/JLzxGToGYroFY50hN8aril"
       }
     ]
   },
@@ -3363,7 +3914,12 @@
     "logo": "logos/russian_speaking_society.jpeg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/russianspeaking/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_rss"
+      }
+    ]
   },
   {
     "title": "Saudi",
@@ -3372,7 +3928,12 @@
     "logo": "logos/saudi.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/saudi/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/Uobsaudi"
+      }
+    ]
   },
   {
     "title": "Sexpression",
@@ -3387,8 +3948,8 @@
         "url": "https://www.facebook.com/UoBSexpression/?ref=aymt_homepage_panel"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBSexpression/?ref=aymt_homepage_panel"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/sexpressionbhx"
       }
     ]
   },
@@ -3405,8 +3966,8 @@
         "url": "https://www.facebook.com/bham.sikhsoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/bham.sikhsoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsikhsociety"
       }
     ]
   },
@@ -3423,8 +3984,8 @@
         "url": "https://www.facebook.com/UOBSkateboardSociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UOBSkateboardSociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobskate"
       }
     ]
   },
@@ -3444,7 +4005,12 @@
     "logo": "logos/sri_lankan_society.png",
     "website": "https://www.guildofstudents.com/studentgroups/societies/srilankansoc/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobslsoc"
+      }
+    ]
   },
   {
     "title": "STAR",
@@ -3459,8 +4025,8 @@
         "url": "https://www.facebook.com/STARbrum16"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/STARbrum16"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/starbirmingham"
       }
     ]
   },
@@ -3477,8 +4043,8 @@
         "url": "https://www.facebook.com/groups/studentexchangesociety/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/studentexchangesociety/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobexchangesociety"
       }
     ]
   },
@@ -3489,7 +4055,12 @@
     "logo": "logos/spc.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/studentparents/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "FACEBOOK",
+        "url": "https://www.facebook.com/groups/UOBPC/"
+      }
+    ]
   },
   {
     "title": "Sign Language",
@@ -3504,8 +4075,8 @@
         "url": "https://www.facebook.com/UoBSignLanguageSociety"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBSignLanguageSociety"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobsignlanguage"
       }
     ]
   },
@@ -3522,8 +4093,8 @@
         "url": "https://www.facebook.com/uobtamilsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobtamilsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobtamilsoc"
       }
     ]
   },
@@ -3534,7 +4105,12 @@
     "logo": "logos/turkish.JPG",
     "website": "https://www.guildofstudents.com/studentgroups/societies/turkish/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobturkishsoc"
+      }
+    ]
   },
   {
     "title": "University of Birmingham Christian Union",
@@ -3549,8 +4125,8 @@
         "url": "https://www.facebook.com/uobcu"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobcu"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/christianunion_birmingham"
       }
     ]
   },
@@ -3561,7 +4137,12 @@
     "logo": "logos/ukrainian_society.JPG",
     "website": "https://www.guildofstudents.com/studentgroups/societies/ukrainiansociety/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob.ukraine"
+      }
+    ]
   },
   {
     "title": "Breast Cancer Awareness Society",
@@ -3576,8 +4157,8 @@
         "url": "https://www.facebook.com/UBTBirmingham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UBTBirmingham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/UOBUBT"
       }
     ]
   },
@@ -3594,8 +4175,8 @@
         "url": "https://www.facebook.com/uobunicef"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobunicef"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_u_"
       }
     ]
   },
@@ -3612,8 +4193,8 @@
         "url": "https://www.facebook.com/groups/uobabacus/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/groups/uobabacus/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uobabacus"
       }
     ]
   },
@@ -3624,7 +4205,12 @@
     "logo": "logos/uzbek_society.jpg",
     "website": "https://www.guildofstudents.com/studentgroups/societies/uzbeksociety/",
     "active": true,
-    "socialMediaProfiles": []
+    "socialMediaProfiles": [
+      {
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uzbeksocietyuob"
+      }
+    ]
   },
   {
     "title": "ValeFest",
@@ -3639,8 +4225,8 @@
         "url": "https://www.facebook.com/valefestival/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/valefestival/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/valefestival"
       }
     ]
   },
@@ -3657,8 +4243,8 @@
         "url": "https://www.facebook.com/UoBVietsoc"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/UoBVietsoc"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/uob_vietsoc"
       }
     ]
   },
@@ -3675,8 +4261,8 @@
         "url": "http://www.facebook.com/groups/UoBWelshSoc/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "http://www.facebook.com/groups/UoBWelshSoc/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/UoBWelshSoc"
       }
     ]
   },
@@ -3693,8 +4279,12 @@
         "url": "https://www.facebook.com/uobwomeninpolitics/?ref=aymt_homepage_panel"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/uobwomeninpolitics/?ref=aymt_homepage_panel"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/womeninpoliticsuob"
+      },
+      {
+        "type": "WHATSAPP",
+        "url": "https://chat.whatsapp.com/Bbe4skhOSjR9y8cPuWL7M6"
       }
     ]
   },
@@ -3711,8 +4301,8 @@
         "url": "https://www.facebook.com/IFAbham/"
       },
       {
-        "type": "FACEBOOK",
-        "url": "https://www.facebook.com/IFAbham/"
+        "type": "INSTAGRAM",
+        "url": "https://instagram.com/ifabham"
       }
     ]
   }
