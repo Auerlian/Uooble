@@ -10,7 +10,7 @@
 
 /* Uooble logo styling */
 .uooble-logo {
-  font-size: 3rem;
+  font-size: calc(3rem * var(--font-coef));
   font-weight: bold;
   letter-spacing: -6px;
 }

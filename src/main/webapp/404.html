@@ -33,7 +33,7 @@
 
       /* Uooble Logo Styling with animated flicker effect */
       .uooble-logo {
-        font-size: 4rem;
+        font-size: calc(4rem * var(--font-coef));
         font-weight: bold;
         letter-spacing: -8px;
         margin-bottom: 20px;
@@ -109,11 +109,11 @@
 
       /* 404 message styling */
       h2 {
-        font-size: 2rem;
+        font-size: calc(2rem * var(--font-coef));
         margin: 20px 0;
       }
       p {
-        font-size: 1.2rem;
+        font-size: calc(1.2rem * var(--font-coef));
         margin-bottom: 30px;
         max-width: 400px;
       }
@@ -126,7 +126,7 @@
         color: #fff;
         text-decoration: none;
         border-radius: 4px;
-        font-size: 1rem;
+        font-size: calc(1rem * var(--font-coef));
         transition: background-color 0.3s ease;
       }
       .btn:hover {

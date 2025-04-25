@@ -58,7 +58,7 @@ h3 {
 /* Search Input Styling */
 input.search-input {
   border-radius: 24px;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   /* Replace static border colour with a theme variable (fallback to #ddd) */
   border: 1px solid var(--t41-border-color, #ddd);
   outline: none;
@@ -118,7 +118,7 @@ input.search-input:focus {
   color: var(--t41-text-color);
   border-radius: 4px;
   margin-bottom: 0.5rem;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   padding: 0.5rem 1rem;
   box-shadow: 0 4px 8px var(--t41-shadow-color);
 }
@@ -151,7 +151,7 @@ input.search-input:focus {
   padding: 1rem;
   /* Use a variable for card header text – default to white */
   color: var(--card-header-text, #fff);
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -167,14 +167,14 @@ input.search-input:focus {
 
 .card-body .icon {
   position: absolute;
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--font-coef));
   transition:
     transform 0.5s ease,
     opacity 0.5s ease;
 }
 
 .card-body .icon.icon-center {
-  font-size: 2rem;
+  font-size: calc(2rem * var(--font-coef));
   font-weight: bold;
   left: 50%;
   top: 50%;
@@ -203,15 +203,15 @@ input.search-input:focus {
 
 /* Adjust icon sizes */
 .icon-center {
-  font-size: 4rem !important;
+  font-size: calc(4rem * var(--font-coef)) !important;
 }
 .icon-2,
 .icon-4 {
-  font-size: 3rem !important;
+  font-size: calc(3rem * var(--font-coef)) !important;
 }
 .icon-1,
 .icon-5 {
-  font-size: 2rem !important;
+  font-size: calc(2rem * var(--font-coef)) !important;
 }
 
 /* Event Card Specific Styles */
@@ -230,7 +230,7 @@ input.search-input:focus {
   top: 5%;
 }
 .events .icon-center {
-  font-size: 2.4rem;
+  font-size: calc(2.4rem * var(--font-coef));
 }
 .events .icon-4 {
   left: 10%;
@@ -297,7 +297,7 @@ input.search-input:focus {
   top: 25%;
 }
 .quiz .icon-center {
-  font-size: 2.4rem;
+  font-size: calc(2.4rem * var(--font-coef));
 }
 .quiz .icon-4 {
   left: 20%;
@@ -373,7 +373,7 @@ input.search-input:focus {
 
 @media (min-width: 768px) and (max-width: 1200px) {
   .card-header h3 {
-    font-size: 1.4rem;
+    font-size: calc(1.4rem * var(--font-coef));
   }
 }
 
@@ -385,7 +385,7 @@ input.search-input:focus {
 .search-input {
   border-radius: 24px;
   padding: 0.6rem 1.2rem;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   color: var(--t41-text-color) !important;
   border: 1px solid var(--t41-border-color, #ddd);
   background: url('data:image/svg+xml,%3Csvg ...%3E') no-repeat 12px center;
@@ -463,7 +463,7 @@ input.search-input:focus {
 .search-input {
   border-radius: 24px;
   padding: 0.6rem 1.2rem;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   border: 1px solid var(--t41-border-color, #ddd);
   background: none;
   padding-left: 2.5rem;
@@ -480,7 +480,7 @@ input.search-input:focus {
   top: 50%;
   transform: translateY(-50%);
   color: var(--t41-text-color);
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--font-coef));
   pointer-events: none;
   transition:
     transform 0.3s ease,

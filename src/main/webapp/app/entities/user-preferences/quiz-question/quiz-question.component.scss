@@ -10,12 +10,12 @@
 }
 
 .question-title {
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--font-coef));
   margin-bottom: 0.5rem;
 }
 
 .question-description {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   color: #666;
   max-width: 500px;
   margin: 0 auto;

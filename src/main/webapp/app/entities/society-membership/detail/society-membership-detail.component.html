@@ -34,7 +34,7 @@
             style="width: 100px; height: 100px; object-fit: cover"
           />
           <div>
-            <h2 class="mb-1" style="font-size: 1.8rem">{{ membership.society?.title }}</h2>
+            <h2 class="mb-1" style="font-size: calc(1.8rem * var(--font-coef))">{{ membership.society?.title }}</h2>
             <h5 class="text-muted">{{ membership.society?.tagline }}</h5>
             <span class="badge bg-success mt-2" *ngIf="membership.membership">Active Member</span>
             <span class="badge bg-secondary mt-2" *ngIf="!membership.membership">Inactive</span>
