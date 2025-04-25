@@ -134,6 +134,7 @@ export class SearchEngineComponent implements OnInit {
     const serviceParams: any = {
       filterType: this.currentFilter(),
       sortBy: this.currentSort(),
+      // Convert 1-based page index from the UI to 0-based index for the backend API.
       page: this.page() - 1,
       size: this.itemsPerPage(),
     };
