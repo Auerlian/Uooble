@@ -26,7 +26,13 @@
   </form>
   <div class="mb-5">
     <button type="button" class="btn btn-light me-2" (click)="goSearch()">Uooble search</button>
-    <button type="button" id="lucky-btn" class="btn btn-light" aria-label="I'm Feeling Lucky, performs a random search">
+    <button
+      type="button"
+      id="lucky-btn"
+      class="btn btn-light"
+      aria-label="I'm Feeling Lucky, performs a random search"
+      (click)="navigateToRandomSociety()"
+    >
       I'm Feeling Lucky
     </button>
   </div>

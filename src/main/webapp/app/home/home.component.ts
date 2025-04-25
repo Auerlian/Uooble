@@ -5,6 +5,7 @@ import { takeUntil } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import SharedModule from 'app/shared/shared.module';
 import { AccountService } from 'app/core/auth/account.service';
+import { SocietyService } from 'app/entities/society/service/society.service';
 import { Account } from 'app/core/auth/account.model';
 
 @Component({
@@ -20,6 +21,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   private readonly accountService = inject(AccountService);
+  private readonly societyService = inject(SocietyService);
   private readonly router = inject(Router);
 
   // Define Uooble brand colors
@@ -73,6 +75,33 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.router.navigate(['/search-engine'], {
       queryParams: { filterType },
     });
+  }
+
+  /**
+   * Called when the user clicks the I'm feeling lucky button.
+   * Will navigate to a random society page
+   */
+  navigateToRandomSociety(): void {
+    this.societyService.query().subscribe({
+      next: this.handleSocietyResponse.bind(this),
+      error: this.handleSocietyError.bind(this),
+    });
+  }
+
+  private handleSocietyResponse(response: { body: { id: number }[] | null }): void {
+    const societies = response.body ?? [];
+    if (societies.length > 0) {
+      const randomSociety = societies[Math.floor(Math.random() * societies.length)];
+      this.router.navigate(['/society', randomSociety.id, 'view']);
+    } else {
+      //eslint-disable-next-line no-console
+      console.warn('No societies available to navigate to.'); // eslint-disable-line no-console
+    }
+  }
+
+  private handleSocietyError(err: any): void {
+    //eslint-disable-next-line no-console
+    console.error('Error fetching societies:', err); // eslint-disable-line no-console
   }
 
   // Dynamically changes the search bar's border color.
