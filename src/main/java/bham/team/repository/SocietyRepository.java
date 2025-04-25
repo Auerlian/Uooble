@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -19,7 +20,8 @@ import org.springframework.stereotype.Repository;
  * load to-many relationships in a second step and avoid pagination‐over‐fetch‐join issues.
  */
 @Repository
-public interface SocietyRepository extends JpaRepository<Society, Long>, SocietyRepositoryWithBagRelationships {
+public interface SocietyRepository
+    extends JpaRepository<Society, Long>, SocietyRepositoryWithBagRelationships, JpaSpecificationExecutor<Society> {
     /**
      * Page through Societies (no collection fetch join here).
      * Then eagerly load tags & socialMediaProfiles in a second query.
