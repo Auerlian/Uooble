@@ -43,8 +43,6 @@ export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy
 
   readonly faStar = faStar;
   public isLoggedIn = false;
-
-  // DI helpers
   public readonly fb = inject(FormBuilder);
   public feedbackForm = this.fb.group({
     comment: this.fb.control<string>('', {
@@ -55,6 +53,7 @@ export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy
       validators: [Validators.required, Validators.min(1)],
     }),
   });
+  private resizeObserver?: ResizeObserver;
   private readonly http = inject(HttpClient);
   private readonly accountService = inject(AccountService);
   private readonly cdr = inject(ChangeDetectorRef);
@@ -71,15 +70,47 @@ export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   ngAfterViewInit(): void {
-    // measure and expose the section height
     const el = this.reviewsSectionEl.nativeElement;
-    const h = el.getBoundingClientRect().height;
-    el.style.setProperty('--reviews-h', `${h}px`);
+
+    // Initial measurement (fonts may still load – ResizeObserver will catch growth)
+    this.setSectionHeight(el.getBoundingClientRect().height);
+
+    // Observe future size changes (reviews list loads, new review appended, etc.)
+    this.resizeObserver = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        // Prefer border‑box size if available (Chrome ≥ 111, Safari 16+, Firefox ≥ 110)
+        let newHeight: number | undefined;
+        const borderSize: any = (entry as any).borderBoxSize;
+        if (borderSize) {
+          if (Array.isArray(borderSize)) {
+            newHeight = borderSize[0]?.blockSize;
+          } else if (typeof borderSize === 'object') {
+            newHeight = borderSize.blockSize;
+          }
+        }
+
+        // Fallback for older browsers
+        if (newHeight == null || isNaN(newHeight)) {
+          newHeight = entry.target.getBoundingClientRect().height;
+        }
+
+        this.setSectionHeight(newHeight);
+      }
+    });
+
+    // Tell the observer explicitly we want border-box if the browser supports it.
+    try {
+      (this.resizeObserver as any).observe(el, { box: 'border-box' });
+    } catch {
+      // Safari/Firefox ignore the option and still work fine.
+      this.resizeObserver.observe(el);
+    }
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.resizeObserver?.disconnect();
   }
 
   /** Only feedbacks belonging to this society */
@@ -106,29 +137,45 @@ export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy
     return typeof d === 'string' || d instanceof Date ? d : d.toDate();
   }
 
+  /**
+   * Submit new feedback:
+   * 1. Send it to the API **with** the society relation so the server stores it correctly.
+   * 2. Optimistically append the returned feedback to the local list so the UI updates instantly.
+   */
   submit(): void {
     if (!this.isLoggedIn || this.feedbackForm.invalid) {
       return;
     }
+
     const { comment, rating } = this.feedbackForm.value;
     const createdDate = dayjs().toDate();
 
     this.http
-      .post('/api/society-feedbacks', {
+      .post<ISocietyFeedback>('/api/society-feedbacks', {
         comment,
         rating,
-        societyId: this.societyId,
         createdDate,
+        society: { id: this.societyId },
       })
       .subscribe({
-        next: () => {
-          this.feedbackForm.reset({
-            comment: '',
-            rating: null,
-          });
+        next: saved => {
+          if (!saved.society) {
+            saved = { ...saved, society: { id: this.societyId } } as ISocietyFeedback;
+          }
+
+          this.feedbacks = [...this.feedbacks, saved];
+
+          this.feedbackForm.reset({ comment: '', rating: null });
+
+          this.cdr.markForCheck();
           this.submitted.emit();
         },
         error: () => alert('Could not save feedback. Please try again.'),
       });
+  }
+
+  /** Update the CSS custom property */
+  private setSectionHeight(h: number): void {
+    this.reviewsSectionEl.nativeElement.style.setProperty('--reviews-h', `${h}px`);
   }
 }

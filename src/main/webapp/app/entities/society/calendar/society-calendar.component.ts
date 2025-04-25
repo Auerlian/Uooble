@@ -1,18 +1,29 @@
-import { Component, ChangeDetectionStrategy, Input, ViewChild, inject, ChangeDetectorRef } from '@angular/core'; // Removed AfterViewInit
+// society-calendar.component.ts
+import {
+  Component,
+  ChangeDetectionStrategy,
+  Input,
+  ViewChild,
+  inject,
+  ChangeDetectorRef,
+  OnChanges,
+  SimpleChanges,
+  AfterViewInit,
+} from '@angular/core';
 import { Router } from '@angular/router';
 
 import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
-import { CalendarOptions, EventClickArg, EventSourceInput, CalendarApi, ViewApi } from '@fullcalendar/core'; // Added ViewApi
+import { CalendarOptions, EventClickArg, EventSourceInput, ViewApi } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
-// Import dayjs types if you are using dayjs objects for dates (as suggested by .toDate() and .add())
-// import dayjs from 'dayjs'; // Make sure dayjs is imported if used in IEvent
 
-import { IEvent } from 'app/entities/event/event.model'; // Adjust path if necessary
+import dayjs from 'dayjs';
+
+import { IEvent } from 'app/entities/event/event.model';
+import { ISociety } from '../society.model';
 import { FaIconComponent, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
-import { ISociety } from '../society.model';
 
 @Component({
   standalone: true,
@@ -22,61 +33,69 @@ import { ISociety } from '../society.model';
   imports: [FullCalendarModule, FaIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-// Removed 'implements AfterViewInit'
-export class SocietyCalendarComponent {
+export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
   activeView: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' = 'dayGridMonth';
+
   @Input({ required: true }) events: IEvent[] = [];
   @Input({ required: true }) society!: ISociety;
 
+  calendarTitle = '';
   readonly calendarOptions: CalendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     headerToolbar: false,
-    initialView: this.activeView,
+    initialView: 'dayGridMonth',
     nowIndicator: true,
     weekNumbers: true,
     dayMaxEventRows: 4,
     contentHeight: 'auto',
     eventClick: info => this.onEventClick(info),
     datesSet: dateInfo => {
-      // dateInfo.view is type View from FullCalendar
-      this.activeView = dateInfo.view.type as 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay';
-      this.updateCalendarTitle(dateInfo.view); // Pass the view object
+      this.activeView = dateInfo.view.type as any;
+      this.updateCalendarTitle(dateInfo.view);
       this.changeDetector.markForCheck();
     },
   };
 
-  calendarTitle = '';
+  @ViewChild('fc') private calendarComp!: FullCalendarComponent;
 
   private readonly router = inject(Router);
   private readonly changeDetector = inject(ChangeDetectorRef);
-
-  @ViewChild('fc') private calendarComp!: FullCalendarComponent;
 
   constructor(iconLib: FaIconLibrary) {
     iconLib.addIcons(faChevronLeft, faChevronRight);
   }
 
-  get eventSources(): EventSourceInput[] {
-    // --- FIX 1: Removed '?? []' as this.events should always be an array ---
-    const validEvents = this.events;
+  /** On input changes, refetch events so that eventSources getter runs again */
+  ngOnChanges(changes: SimpleChanges): void {
+    this.calendarComp.getApi().refetchEvents();
+    this.changeDetector.markForCheck();
+  }
 
+  /** Once the calendar DOM/API is ready, immediately set the title */
+  ngAfterViewInit(): void {
+    const api = this.calendarComp.getApi();
+    const initialView: ViewApi = api.view;
+    this.updateCalendarTitle(initialView);
+    this.changeDetector.markForCheck();
+  }
+
+  /** Always wrap incoming dates in dayjs so .toDate() & .add() exist */
+  get eventSources(): EventSourceInput[] {
+    const validEvents = this.events.filter(e => e.date != null);
     return [
       {
-        events: validEvents.map(e => ({
-          id: String(e.id),
-          title: e.title ?? '', // Keep handling potential null/undefined from IEvent
-          start: e.date?.toDate(),
-          end: e.date && e.duration != null ? e.date.add(e.duration, 'minute').toDate() : undefined,
-        })),
+        events: validEvents.map(e => {
+          const d = dayjs(e.date);
+          return {
+            id: String(e.id),
+            title: e.title ?? '',
+            start: d.toDate(),
+            end: e.duration != null ? d.add(e.duration, 'minute').toDate() : undefined,
+          };
+        }),
       },
     ];
   }
-
-  /* ------------------ lifecycle ------------------ */
-
-  // --- FIX 2: Removed empty ngAfterViewInit() method ---
-
-  /* ------------------ template handlers ------------------ */
 
   prev(): void {
     this.calendarComp.getApi().prev();
@@ -87,11 +106,8 @@ export class SocietyCalendarComponent {
   }
 
   setCalendarView(view: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay'): void {
-    // No need to update activeView here, datesSet callback handles it
     this.calendarComp.getApi().changeView(view);
   }
-
-  /* ------------------ private helpers ------------------ */
 
   private onEventClick(clickInfo: EventClickArg): void {
     clickInfo.jsEvent.preventDefault();
@@ -100,34 +116,28 @@ export class SocietyCalendarComponent {
     }
   }
 
-  /** Updates the calendar title based on the current view and date range */
-  // Accept ViewApi type from FullCalendar for more type safety
   private updateCalendarTitle(currentView: ViewApi): void {
-    const api = currentView.calendar; // Get calendar API from the view
+    const api = currentView.calendar;
     const d = api.getDate();
-
-    const fmtDay = (date: Date, opts: Intl.DateTimeFormatOptions): string => {
-      return date.toLocaleDateString(navigator.language, opts);
-    };
+    const fmtDay = (date: Date, opts: Intl.DateTimeFormatOptions): string => date.toLocaleDateString(navigator.language, opts);
 
     if (currentView.type === 'timeGridDay') {
       this.calendarTitle = fmtDay(d, { dateStyle: 'full' });
     } else if (currentView.type === 'timeGridWeek') {
       const start = currentView.activeStart;
-      const end = new Date(currentView.activeEnd.getTime() - 24 * 60 * 60 * 1000);
-
-      // Check the logic around here (approx line 134 in previous code) for the ESLint error
+      const end = new Date(currentView.activeEnd.getTime() - 86400000);
       const fmt = (dt: Date): string => fmtDay(dt, { month: 'short', day: 'numeric' });
 
       if (start.getFullYear() !== end.getFullYear()) {
-        this.calendarTitle = `${fmtDay(start, { dateStyle: 'medium' })} – ${fmtDay(end, { dateStyle: 'medium' })}`;
+        this.calendarTitle = `${fmtDay(start, { dateStyle: 'medium' })} – ` + fmtDay(end, { dateStyle: 'medium' });
       } else if (start.getMonth() !== end.getMonth()) {
-        this.calendarTitle = `${fmtDay(start, { month: 'long', day: 'numeric' })} – ${fmtDay(end, { month: 'long', day: 'numeric' })}, ${end.getFullYear()}`;
+        this.calendarTitle =
+          `${fmtDay(start, { month: 'long', day: 'numeric' })} – ` +
+          `${fmtDay(end, { month: 'long', day: 'numeric' })}, ${end.getFullYear()}`;
       } else {
-        this.calendarTitle = `${fmt(start)} – ${this.ordinal(end.getDate())}, ${fmtDay(end, { month: 'long', year: 'numeric' })}`;
+        this.calendarTitle = `${fmt(start)} – ${this.ordinal(end.getDate())}, ` + fmtDay(end, { month: 'long', year: 'numeric' });
       }
     } else {
-      // dayGridMonth or other month views
       this.calendarTitle = fmtDay(d, { month: 'long', year: 'numeric' });
     }
   }
