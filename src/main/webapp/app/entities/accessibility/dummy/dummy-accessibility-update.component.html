@@ -108,25 +108,6 @@
                 }
               </dd>
 
-              @let languageRef = editForm.get('language')!;
-              <dt><span>Language</span></dt>
-              <dd>
-                <select class="form-control" name="language" formControlName="language" id="field_language" data-cy="language">
-                  <option [ngValue]="null"></option>
-                  @for (language of languageValues; track $index) {
-                    <option [value]="language">
-                      {{ { null: '', ENGLISH: 'ENGLISH', SPANISH: 'SPANISH', FRENCH: 'FRENCH', CHINESE: 'CHINESE' }[language] }}
-                    </option>
-                  }
-                </select>
-
-                @if (languageRef.invalid && (languageRef.dirty || languageRef.touched)) {
-                  @if (editForm.get('language')?.errors?.required) {
-                    <small class="form-text text-danger">This field is required.</small>
-                  }
-                }
-              </dd>
-
               @let fontSizeRef = editForm.get('fontSize')!;
               <dt><span>Font Size</span></dt>
               <dd>
