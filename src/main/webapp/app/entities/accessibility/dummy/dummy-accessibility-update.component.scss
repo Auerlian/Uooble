@@ -11,6 +11,10 @@
   width: 0;
   height: 0;
 }
+.switch:focus-within {
+  outline: 2px solid var(--t41-blue);
+  outline-offset: 2px;
+}
 
 .slider {
   position: absolute;
