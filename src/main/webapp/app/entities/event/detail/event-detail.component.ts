@@ -22,6 +22,7 @@ export class EventDetailComponent {
   event = input<IEvent | null>(null);
 
   isDescriptionExpanded = false;
+  isLightboxOpen = false;
 
   protected dataUtils = inject(DataUtils);
   private readonly router = inject(Router);
@@ -58,5 +59,13 @@ export class EventDetailComponent {
     const shortDesc = this.isDescriptionExpanded || desc.length <= 300 ? desc : desc.slice(0, 300) + '...';
 
     return shortDesc.replace(/(?:\r\n|\r|\n)/g, '<br />'); // Replace line breaks with <br>
+  }
+
+  openPosterLightbox(): void {
+    this.isLightboxOpen = true;
+  }
+
+  closePosterLightbox(): void {
+    this.isLightboxOpen = false;
   }
 }

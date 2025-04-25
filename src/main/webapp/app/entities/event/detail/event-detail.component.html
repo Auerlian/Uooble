@@ -43,13 +43,24 @@
     </p>
   </div>
 
-  <!-- Event Poster -->
+  <!-- Event Poster with Lightbox -->
   <div class="text-center mb-4">
     <img
       *ngIf="event()?.eventPoster"
       [src]="'data:' + event()!.eventPosterContentType + ';base64,' + event()!.eventPoster"
       class="event-poster img-fluid rounded shadow-sm"
       alt="Event Poster"
+      (click)="openPosterLightbox()"
+      style="cursor: zoom-in"
+    />
+  </div>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closePosterLightbox()">
+    <img
+      [src]="'data:' + event()!.eventPosterContentType + ';base64,' + event()!.eventPoster"
+      class="lightbox-img"
+      alt="Full Event Poster"
     />
   </div>
 
