@@ -1,8 +1,9 @@
+<!-- society-info-card.component.html -->
 <section class="info-card" id="info-section" [class.sticky]="sticky">
   <div class="info-header">
     <div class="titles">
-      <h2>Society Info</h2>
-      <h3 *ngIf="society.tagline">{{ society.tagline }}</h3>
+      <h1>Society Info</h1>
+      <h2 *ngIf="society.tagline">{{ society.tagline }}</h2>
     </div>
 
     <div class="badges">
@@ -13,8 +14,8 @@
       </span>
 
       <div class="rating">
-        <jhi-app-rating-stars [rating]="society.ratingAverage ?? 0"></jhi-app-rating-stars>
-        <small *ngIf="(society.societyFeedbacks?.length ?? 0) > 0"> ({{ society.societyFeedbacks?.length }} reviews) </small>
+        <jhi-app-rating-stars [rating]="ratingAverage" class="inline-stars"></jhi-app-rating-stars>
+        <small *ngIf="reviewCount > 0"> ({{ reviewCount }} reviews) </small>
       </div>
     </div>
   </div>

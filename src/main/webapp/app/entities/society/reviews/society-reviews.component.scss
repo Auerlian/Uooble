@@ -66,6 +66,7 @@
     textarea {
       flex: 1 1 100%;
       border: 1px solid var(--t41-border-color);
+      background-color: var(--t41-background-color);
       border-radius: 8px;
       padding: 0.75rem;
       resize: vertical;
@@ -104,10 +105,12 @@
 
           &.filled {
             opacity: 1;
+            color: var(--t41-orange);
           }
 
           &:hover,
           &:focus-visible {
+            color: var(--t41-orange);
             transform: scale(1.1);
             outline: none;
           }
@@ -126,7 +129,8 @@
         transition:
           background 0.25s,
           box-shadow 0.25s,
-          transform 0.25s;
+          transform 0.25s,
+          color 0.3s ease;
 
         &:hover:not(:disabled) {
           background: var(--t41-blue-dark);
@@ -174,5 +178,13 @@
         word-break: break-word;
       }
     }
+  }
+}
+
+@media (min-width: 768px) {
+  #reviews-section {
+    scroll-margin-top: 155px;
+
+    margin-bottom: calc(100vh - 155px - var(--reviews-h) - 2rem);
   }
 }

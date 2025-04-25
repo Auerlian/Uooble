@@ -1,7 +1,9 @@
+// society-info-card.component.ts
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { ISociety } from 'app/entities/society/society.model';
+import { ISocietyFeedback } from 'app/entities/society-feedback/society-feedback.model';
 import { RatingStarsComponent } from 'app/shared/rating-stars/rating-stars.component';
 
 @Component({
@@ -15,6 +17,13 @@ import { RatingStarsComponent } from 'app/shared/rating-stars/rating-stars.compo
 export class SocietyInfoCardComponent {
   /** Full society record – required */
   @Input({ required: true }) society!: ISociety;
+
+  /**
+   * All feedback items for all societies.
+   * Pass in the same array you give to jhi-society-reviews.
+   */
+  @Input() feedbacks: ISocietyFeedback[] = [];
+
   @Input() sticky = false;
 
   /* ---------- template helpers ---------- */
@@ -36,6 +45,22 @@ export class SocietyInfoCardComponent {
   }
 
   trackByIndex(_: number, item: unknown): unknown {
-    return item; // small arrays – index is fine
+    return item;
+  }
+
+  /** Only feedbacks belonging to this society */
+  get ownFeedbacks(): ISocietyFeedback[] {
+    return this.feedbacks.filter(f => f.society?.id === this.society.id);
+  }
+
+  /** Number of reviews for this society */
+  get reviewCount(): number {
+    return this.ownFeedbacks.length;
+  }
+
+  /** Average rating (0 if no reviews) */
+  get ratingAverage(): number {
+    const arr = this.ownFeedbacks;
+    return arr.length === 0 ? 0 : arr.reduce((sum, f) => sum + (f.rating ?? 0), 0) / arr.length;
   }
 }

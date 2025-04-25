@@ -5,8 +5,11 @@ import {
   EventEmitter,
   ChangeDetectionStrategy,
   OnInit,
+  AfterViewInit,
   OnDestroy,
   ChangeDetectorRef,
+  ViewChild,
+  ElementRef,
   inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -30,20 +33,27 @@ import { RatingStarsComponent } from 'app/shared/rating-stars/rating-stars.compo
   imports: [CommonModule, ReactiveFormsModule, FontAwesomeModule, RatingStarsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SocietyReviewsComponent implements OnInit, OnDestroy {
+export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input({ required: true }) societyId!: number;
   @Input() feedbacks: ISocietyFeedback[] = [];
   @Output() submitted = new EventEmitter<void>();
 
+  @ViewChild('reviews', { static: true })
+  public reviewsSectionEl!: ElementRef<HTMLElement>;
+
   readonly faStar = faStar;
   public isLoggedIn = false;
 
-  // Dependency Injection
+  // DI helpers
   public readonly fb = inject(FormBuilder);
-
   public feedbackForm = this.fb.group({
-    comment: this.fb.control<string>('', { nonNullable: true, validators: [Validators.required] }),
-    rating: this.fb.control<number | null>(null, { validators: [Validators.required, Validators.min(1)] }),
+    comment: this.fb.control<string>('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    rating: this.fb.control<number | null>(null, {
+      validators: [Validators.required, Validators.min(1)],
+    }),
   });
   private readonly http = inject(HttpClient);
   private readonly accountService = inject(AccountService);
@@ -58,6 +68,13 @@ export class SocietyReviewsComponent implements OnInit, OnDestroy {
         this.isLoggedIn = account != null;
         this.cdr.markForCheck();
       });
+  }
+
+  ngAfterViewInit(): void {
+    // measure and expose the section height
+    const el = this.reviewsSectionEl.nativeElement;
+    const h = el.getBoundingClientRect().height;
+    el.style.setProperty('--reviews-h', `${h}px`);
   }
 
   ngOnDestroy(): void {
@@ -93,17 +110,25 @@ export class SocietyReviewsComponent implements OnInit, OnDestroy {
     if (!this.isLoggedIn || this.feedbackForm.invalid) {
       return;
     }
-    const value = this.feedbackForm.value;
-    const comment = value.comment!;
-    const rating = value.rating!;
+    const { comment, rating } = this.feedbackForm.value;
     const createdDate = dayjs().toDate();
 
-    this.http.post('/api/society-feedbacks', { comment, rating, societyId: this.societyId, createdDate }).subscribe({
-      next: () => {
-        this.feedbackForm.reset({ comment: '', rating: null });
-        this.submitted.emit();
-      },
-      error: () => alert('Could not save feedback. Please try again.'),
-    });
+    this.http
+      .post('/api/society-feedbacks', {
+        comment,
+        rating,
+        societyId: this.societyId,
+        createdDate,
+      })
+      .subscribe({
+        next: () => {
+          this.feedbackForm.reset({
+            comment: '',
+            rating: null,
+          });
+          this.submitted.emit();
+        },
+        error: () => alert('Could not save feedback. Please try again.'),
+      });
   }
 }

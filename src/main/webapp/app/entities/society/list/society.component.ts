@@ -17,29 +17,19 @@ import { SocietyDeleteDialogComponent } from '../delete/society-delete-dialog.co
   standalone: true,
   selector: 'jhi-society',
   templateUrl: './society.component.html',
-  imports: [
-    RouterModule,
-    FormsModule,
-    SharedModule,
-    SortDirective,
-    SortByDirective,
-    DurationPipe,
-    FormatMediumDatetimePipe,
-    FormatMediumDatePipe,
-  ],
+  imports: [RouterModule, FormsModule, SharedModule],
   styleUrls: ['./society.component.scss'],
 })
 export class SocietyComponent implements OnInit, OnDestroy {
-  // ── PUBLIC FIELDS ─────────────────────────────────────────────────────────────
+  // ── PUBLIC STATE ──────────────────────────────────────────────────────────────
   societies: ISociety[] = [];
   isLoading = false;
 
-  /** client‐side sort state (signal-backed) */
+  /** signal-backed client-side sort state */
   sortState = sortStateSignal({});
 
-  // ── PRIVATE FIELDS ────────────────────────────────────────────────────────────
+  // ── PRIVATE INJECTIONS & FIELDS ───────────────────────────────────────────────
   private subscription!: Subscription;
-
   private readonly router = inject(Router);
   private readonly societyService = inject(SocietyService);
   private readonly activatedRoute = inject(ActivatedRoute);
@@ -48,15 +38,18 @@ export class SocietyComponent implements OnInit, OnDestroy {
   private readonly modalService = inject(NgbModal);
   private readonly ngZone = inject(NgZone);
 
-  // ── TRACKING & INIT ───────────────────────────────────────────────────────────
+  // ── TRACK BY ───────────────────────────────────────────────────────────────────
   trackId = (_: number, item: ISociety): number => this.societyService.getSocietyIdentifier(item);
 
+  // ── LIFECYCLE ─────────────────────────────────────────────────────────────────
   ngOnInit(): void {
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
         tap(([params, data]) => {
+          // update sort state
           const sort = params.get(SORT) ?? data[DEFAULT_SORT_DATA];
           this.sortState.set(this.sortService.parseSortParam(sort));
+          // reload
           this.load();
         }),
       )
@@ -94,7 +87,7 @@ export class SocietyComponent implements OnInit, OnDestroy {
       .subscribe();
   }
 
-  // ── LOAD & NAVIGATION ─────────────────────────────────────────────────────────
+  // ── DATA LOADING & NAVIGATION ─────────────────────────────────────────────────
   load(): void {
     this.queryBackend().subscribe({
       next: response => this.onResponseSuccess(response),
@@ -113,20 +106,33 @@ export class SocietyComponent implements OnInit, OnDestroy {
     });
   }
 
-  // ── BACKEND CALLS ─────────────────────────────────────────────────────────────
+  // ── BACKEND / SORTING ─────────────────────────────────────────────────────────
   protected queryBackend(): Observable<EntityArrayResponseType> {
     this.isLoading = true;
     const queryObject: any = {
       page: 0,
-      size: 1000, // adjust if you expect more than 1 000 societies
+      size: 1000, // bump this if you ever exceed 1k societies
       sort: this.sortService.buildSortParam(this.sortState()),
     };
     return this.societyService.query(queryObject).pipe(tap(() => (this.isLoading = false)));
   }
 
   protected onResponseSuccess(response: EntityArrayResponseType): void {
-    const body = response.body ?? [];
+    // response.body might be an array (normal) or an object with .content (if
+    // your backend ever wraps in a Page<T>), so normalize here:
+    const raw = response.body;
+    let list: ISociety[] = [];
+
+    if (Array.isArray(raw)) {
+      list = raw;
+    } else if (Array.isArray((raw as any).content)) {
+      list = (raw as any).content;
+    } else {
+      console.warn('Unexpected /api/societies response format', raw);
+    }
+
+    // apply client-side sort
     const { predicate, order } = this.sortState();
-    this.societies = predicate && order ? body.sort(this.sortService.startSort({ predicate, order })) : body;
+    this.societies = predicate && order ? list.sort(this.sortService.startSort({ predicate, order })) : list;
   }
 }

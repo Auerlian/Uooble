@@ -10,10 +10,12 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AlertError } from 'app/shared/alert/alert-error.model';
 import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
+
 import { ISociety } from 'app/entities/society/society.model';
 import { SocietyService } from 'app/entities/society/service/society.service';
-import { SocietyFeedbackService } from '../service/society-feedback.service';
+
 import { ISocietyFeedback } from '../society-feedback.model';
+import { SocietyFeedbackService } from '../service/society-feedback.service';
 import { SocietyFeedbackFormGroup, SocietyFeedbackFormService } from './society-feedback-form.service';
 
 @Component({
@@ -23,34 +25,35 @@ import { SocietyFeedbackFormGroup, SocietyFeedbackFormService } from './society-
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
 export class SocietyFeedbackUpdateComponent implements OnInit {
+  // ── PUBLIC FIELDS ────────────────────────────────────────────────────────────
+  editForm!: SocietyFeedbackFormGroup;
   isSaving = false;
   societyFeedback: ISocietyFeedback | null = null;
-
   societiesSharedCollection: ISociety[] = [];
-
   protected dataUtils = inject(DataUtils);
   protected eventManager = inject(EventManager);
   protected societyFeedbackService = inject(SocietyFeedbackService);
   protected societyFeedbackFormService = inject(SocietyFeedbackFormService);
   protected societyService = inject(SocietyService);
   protected activatedRoute = inject(ActivatedRoute);
-
-  // eslint-disable-next-line @typescript-eslint/member-ordering
-  editForm: SocietyFeedbackFormGroup = this.societyFeedbackFormService.createSocietyFeedbackFormGroup();
-
   compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
 
+  // ── LIFECYCLE ────────────────────────────────────────────────────────────────
   ngOnInit(): void {
+    // initialize form
+    this.editForm = this.societyFeedbackFormService.createSocietyFeedbackFormGroup();
+
+    // load existing entity and relationships
     this.activatedRoute.data.subscribe(({ societyFeedback }) => {
       this.societyFeedback = societyFeedback;
       if (societyFeedback) {
         this.updateForm(societyFeedback);
       }
-
       this.loadRelationshipsOptions();
     });
   }
 
+  // ── FILE UTILITIES ────────────────────────────────────────────────────────────
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);
   }
@@ -70,54 +73,49 @@ export class SocietyFeedbackUpdateComponent implements OnInit {
     window.history.back();
   }
 
+  // ── SAVE HANDLER ──────────────────────────────────────────────────────────────
   save(): void {
     this.isSaving = true;
-    const societyFeedback = this.societyFeedbackFormService.getSocietyFeedback(this.editForm);
-    if (societyFeedback.id !== null) {
-      this.subscribeToSaveResponse(this.societyFeedbackService.update(societyFeedback));
-    } else {
-      this.subscribeToSaveResponse(this.societyFeedbackService.create(societyFeedback));
-    }
-  }
+    const payload = this.societyFeedbackFormService.getSocietyFeedback(this.editForm);
+    const obs: Observable<HttpResponse<ISocietyFeedback>> =
+      payload.id !== null ? this.societyFeedbackService.update(payload) : this.societyFeedbackService.create(payload);
 
-  protected subscribeToSaveResponse(result: Observable<HttpResponse<ISocietyFeedback>>): void {
-    result.pipe(finalize(() => this.onSaveFinalize())).subscribe({
-      next: () => this.onSaveSuccess(),
-      error: () => this.onSaveError(),
+    obs.pipe(finalize(() => (this.isSaving = false))).subscribe({
+      next: () => this.previousState(),
+      error() {
+        // for override
+      },
     });
   }
 
-  protected onSaveSuccess(): void {
-    this.previousState();
-  }
-
-  protected onSaveError(): void {
-    // Api for inheritance.
-  }
-
-  protected onSaveFinalize(): void {
-    this.isSaving = false;
-  }
-
+  // ── FORM INITIALIZATION ───────────────────────────────────────────────────────
   protected updateForm(societyFeedback: ISocietyFeedback): void {
     this.societyFeedback = societyFeedback;
     this.societyFeedbackFormService.resetForm(this.editForm, societyFeedback);
 
-    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing<ISociety>(
+    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing(
       this.societiesSharedCollection,
       societyFeedback.society,
     );
   }
 
+  // ── RELATIONSHIP LOADING ──────────────────────────────────────────────────────
   protected loadRelationshipsOptions(): void {
     this.societyService
-      .query()
-      .pipe(map((res: HttpResponse<ISociety[]>) => res.body ?? []))
+      .query({ page: 0, size: 1000, sort: ['title,asc'] })
       .pipe(
-        map((societies: ISociety[]) =>
-          this.societyService.addSocietyToCollectionIfMissing<ISociety>(societies, this.societyFeedback?.society),
-        ),
+        map((res: HttpResponse<unknown>) => {
+          const b = res.body;
+          if (Array.isArray(b)) {
+            return b as ISociety[];
+          }
+          if (b && typeof b === 'object' && 'content' in b && Array.isArray((b as any).content)) {
+            return (b as any).content as ISociety[];
+          }
+          return [] as ISociety[];
+        }),
+        map((list: ISociety[]) => this.societyService.addSocietyToCollectionIfMissing(list, this.societyFeedback?.society)),
       )
-      .subscribe((societies: ISociety[]) => (this.societiesSharedCollection = societies));
+      .subscribe(coll => (this.societiesSharedCollection = coll));
   }
 }

@@ -1,3 +1,19 @@
-<span class="rating-stars">
-  <fa-icon *ngFor="let s of stars" [icon]="s === 'full' ? solidStar : s === 'half' ? halfStar : emptyStar"> </fa-icon>
+<span
+  class="rating-stars"
+  role="img"
+  [attr.aria-label]="rating + ' out of ' + maxStars + ' stars'"
+  [style.--star-size]="size"
+  [style.--star-color]="color"
+  [style.--star-hover-color]="hoverColor"
+  [style.--star-spacing]="spacing"
+>
+  <fa-icon
+    *ngFor="let s of stars; let i = index; trackBy: trackByIndex"
+    class="star"
+    [ngClass]="s"
+    [icon]="s === 'full' ? solidStar : s === 'half' ? halfStar : emptyStar"
+    tabindex="0"
+    (click)="onRate(i + 1)"
+    (keydown.enter)="onRate(i + 1)"
+  ></fa-icon>
 </span>

@@ -18,7 +18,7 @@
     <div class="society-detail-wrapper">
       <!-- LEFT: the long scrolling content -->
       <div class="detail-main" [class.max-set]="sticky">
-        <jhi-society-info-card [society]="society" [sticky]="sticky"></jhi-society-info-card>
+        <jhi-society-info-card [society]="society" [feedbacks]="society.societyFeedbacks ?? []" [sticky]="sticky"></jhi-society-info-card>
         <jhi-society-calendar [events]="society.events ?? []" [society]="society"></jhi-society-calendar>
         <jhi-society-reviews
           [societyId]="society.id"
