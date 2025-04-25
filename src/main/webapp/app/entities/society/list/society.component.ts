@@ -1,6 +1,6 @@
-import { Component, NgZone, OnInit, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, NgZone, inject } from '@angular/core';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, combineLatest, filter, tap } from 'rxjs';
+import { Observable, Subscription, combineLatest, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import SharedModule from 'app/shared/shared.module';
@@ -29,29 +29,64 @@ import { SocietyDeleteDialogComponent } from '../delete/society-delete-dialog.co
   ],
   styleUrls: ['./society.component.scss'],
 })
-export class SocietyComponent implements OnInit {
-  subscription: Subscription | null = null;
+export class SocietyComponent implements OnInit, OnDestroy {
+  // ── PUBLIC FIELDS ─────────────────────────────────────────────────────────────
   societies: ISociety[] = [];
   isLoading = false;
 
+  /** client‐side sort state (signal-backed) */
   sortState = sortStateSignal({});
 
-  public readonly router = inject(Router);
-  protected readonly societyService = inject(SocietyService);
-  protected readonly activatedRoute = inject(ActivatedRoute);
-  protected readonly sortService = inject(SortService);
-  protected dataUtils = inject(DataUtils);
-  protected modalService = inject(NgbModal);
-  protected ngZone = inject(NgZone);
+  // ── PRIVATE FIELDS ────────────────────────────────────────────────────────────
+  private subscription!: Subscription;
 
-  trackId = (_index: number, item: ISociety): number => this.societyService.getSocietyIdentifier(item);
+  private readonly router = inject(Router);
+  private readonly societyService = inject(SocietyService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly sortService = inject(SortService);
+  private readonly dataUtils = inject(DataUtils);
+  private readonly modalService = inject(NgbModal);
+  private readonly ngZone = inject(NgZone);
+
+  // ── TRACKING & INIT ───────────────────────────────────────────────────────────
+  trackId = (_: number, item: ISociety): number => this.societyService.getSocietyIdentifier(item);
 
   ngOnInit(): void {
     this.subscription = combineLatest([this.activatedRoute.queryParamMap, this.activatedRoute.data])
       .pipe(
-        tap(([params, data]) => this.fillComponentAttributeFromRoute(params, data)),
-        tap(() => {
-          if (this.societies.length === 0) {
+        tap(([params, data]) => {
+          const sort = params.get(SORT) ?? data[DEFAULT_SORT_DATA];
+          this.sortState.set(this.sortService.parseSortParam(sort));
+          this.load();
+        }),
+      )
+      .subscribe();
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  // ── UTILITIES ─────────────────────────────────────────────────────────────────
+  byteSize(base64String: string): string {
+    return this.dataUtils.byteSize(base64String);
+  }
+
+  openFile(base64String: string, contentType: string | null | undefined): void {
+    this.dataUtils.openFile(base64String, contentType);
+  }
+
+  // ── DELETE HANDLER ────────────────────────────────────────────────────────────
+  delete(society: ISociety): void {
+    const modalRef = this.modalService.open(SocietyDeleteDialogComponent, {
+      size: 'lg',
+      backdrop: 'static',
+    });
+    modalRef.componentInstance.society = society;
+    modalRef.closed
+      .pipe(
+        tap(reason => {
+          if (reason === ITEM_DELETED_EVENT) {
             this.load();
           }
         }),
@@ -59,75 +94,39 @@ export class SocietyComponent implements OnInit {
       .subscribe();
   }
 
-  byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
-  }
-
-  openFile(base64String: string, contentType: string | null | undefined): void {
-    return this.dataUtils.openFile(base64String, contentType);
-  }
-
-  delete(society: ISociety): void {
-    const modalRef = this.modalService.open(SocietyDeleteDialogComponent, { size: 'lg', backdrop: 'static' });
-    modalRef.componentInstance.society = society;
-    // unsubscribe not needed because closed completes on modal close
-    modalRef.closed
-      .pipe(
-        filter(reason => reason === ITEM_DELETED_EVENT),
-        tap(() => this.load()),
-      )
-      .subscribe();
-  }
-
+  // ── LOAD & NAVIGATION ─────────────────────────────────────────────────────────
   load(): void {
     this.queryBackend().subscribe({
-      next: (res: EntityArrayResponseType) => {
-        this.onResponseSuccess(res);
-      },
+      next: response => this.onResponseSuccess(response),
     });
   }
 
-  navigateToWithComponentValues(event: SortState): void {
-    this.handleNavigation(event);
-  }
-
-  protected fillComponentAttributeFromRoute(params: ParamMap, data: Data): void {
-    this.sortState.set(this.sortService.parseSortParam(params.get(SORT) ?? data[DEFAULT_SORT_DATA]));
-  }
-
-  protected onResponseSuccess(response: EntityArrayResponseType): void {
-    const dataFromBody = this.fillComponentAttributesFromResponseBody(response.body);
-    this.societies = this.refineData(dataFromBody);
-  }
-
-  protected refineData(data: ISociety[]): ISociety[] {
-    const { predicate, order } = this.sortState();
-    return predicate && order ? data.sort(this.sortService.startSort({ predicate, order })) : data;
-  }
-
-  protected fillComponentAttributesFromResponseBody(data: ISociety[] | null): ISociety[] {
-    return data ?? [];
-  }
-
-  protected queryBackend(): Observable<EntityArrayResponseType> {
-    this.isLoading = true;
-    const queryObject: any = {
-      eagerload: true,
-      sort: this.sortService.buildSortParam(this.sortState()),
-    };
-    return this.societyService.query(queryObject).pipe(tap(() => (this.isLoading = false)));
-  }
-
-  protected handleNavigation(sortState: SortState): void {
+  navigateToWithComponentValues(sortState: SortState): void {
     const queryParamsObj = {
       sort: this.sortService.buildSortParam(sortState),
     };
-
     this.ngZone.run(() => {
       this.router.navigate(['./'], {
         relativeTo: this.activatedRoute,
         queryParams: queryParamsObj,
       });
     });
+  }
+
+  // ── BACKEND CALLS ─────────────────────────────────────────────────────────────
+  protected queryBackend(): Observable<EntityArrayResponseType> {
+    this.isLoading = true;
+    const queryObject: any = {
+      page: 0,
+      size: 1000, // adjust if you expect more than 1 000 societies
+      sort: this.sortService.buildSortParam(this.sortState()),
+    };
+    return this.societyService.query(queryObject).pipe(tap(() => (this.isLoading = false)));
+  }
+
+  protected onResponseSuccess(response: EntityArrayResponseType): void {
+    const body = response.body ?? [];
+    const { predicate, order } = this.sortState();
+    this.societies = predicate && order ? body.sort(this.sortService.startSort({ predicate, order })) : body;
   }
 }

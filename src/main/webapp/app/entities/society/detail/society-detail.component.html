@@ -7,110 +7,24 @@
       [membershipId]="membershipId"
       [isFavorite]="isFavorite"
       [isAdmin]="isAdmin"
+      [sticky]="sticky"
       [showContactPopup]="showContactPopup"
       (contactToggle)="toggleContactPopup()"
       (joinToggle)="toggleMembership()"
       (favoriteToggle)="toggleFavorite()"
       (openMembership)="goToMembership()"
     ></jhi-society-header>
-    <nav class="main-nav" [class.sticky]="sticky">
-      <button class="btn btn-light">Society Info</button>
-      <button class="btn btn-light">Calendar</button>
-      <button class="btn btn-light">Reviews</button>
-    </nav>
+    <jhi-society-nav [sticky]="sticky"></jhi-society-nav>
     <div class="society-detail-wrapper">
       <!-- LEFT: the long scrolling content -->
       <div class="detail-main" [class.max-set]="sticky">
-        <section id="info-section" class="info-card">
-          <div class="info-header section-title">
-            <div class="titles">
-              <h1>{{ society.title }} Info</h1>
-              <h2 *ngIf="society.tagline">{{ society.tagline }}</h2>
-            </div>
-            <div class="badges">
-              <span class="badge category">{{ society.category }}</span>
-              <span class="badge status" [ngClass]="{ open: society.active, closed: !society.active }">
-                {{ society.active ? 'Active' : 'Inactive' }}
-              </span>
-              <div class="rating">
-                <jhi-app-rating-stars [rating]="society.ratingAverage ?? 0"></jhi-app-rating-stars>
-                <small *ngIf="(society.societyFeedbacks?.length ?? 0) > 0"> ({{ society.societyFeedbacks?.length ?? 0 }} reviews) </small>
-              </div>
-            </div>
-          </div>
-
-          <!-- Body: Description & “Why we exist” -->
-          <div class="info-body">
-            <p class="description">{{ society.description }}</p>
-
-            <p *ngIf="society.searchInfo" class="blurb"><strong>Why we exist:</strong> {{ society.searchInfo }}</p>
-
-            <!-- Keywords as Pills -->
-            <div class="tags" *ngIf="society.keywords">
-              <span class="pill" *ngFor="let kw of society.keywords.split(',')">
-                {{ kw.trim() }}
-              </span>
-            </div>
-          </div>
-
-          <!-- Footer: Quick Stats -->
-          <div class="info-stats">
-            <div class="stat">
-              <strong>Members</strong>
-              <span>{{ society.memberships?.length ?? 0 }}</span>
-            </div>
-            <div class="stat">
-              <strong>Events</strong>
-              <span>{{ society.events?.length ?? 0 }}</span>
-            </div>
-          </div>
-        </section>
-        <jhi-society-calendar [events]="society.events ?? []"></jhi-society-calendar>
-        <section id="reviews-section" class="info-card reviews-section">
-          <!-- Section heading, matches other panels -->
-          <h1 class="section-title">{{ society.title }} Reviews</h1>
-
-          <!-- Header: Avg + Count -->
-          <div class="reviews-header-compact">
-            <div class="avg-block">
-              <jhi-app-rating-stars [rating]="society.ratingAverage ?? 0" class="inline-stars"></jhi-app-rating-stars>
-              <span class="avg-value">
-                {{ society.ratingAverage | number: '1.1-1' }}
-              </span>
-            </div>
-            <span class="total-reviews"> {{ society.societyFeedbacks?.length || 0 }} Reviews </span>
-          </div>
-
-          <!-- Feedback form -->
-          <form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()" class="reviews-form">
-            <textarea formControlName="comment" placeholder="Write your review here…" rows="2"></textarea>
-
-            <div class="form-controls">
-              <div class="star-picker">
-                <!-- pick 1–5 stars -->
-                <fa-icon
-                  *ngFor="let s of [1, 2, 3, 4, 5]"
-                  [icon]="faStar"
-                  (click)="feedbackForm.get('rating')!.setValue(s)"
-                  [ngClass]="{ filled: (feedbackForm.get('rating')?.value ?? 0) >= s }"
-                >
-                </fa-icon>
-              </div>
-              <button type="submit" class="btn btn-primary" [disabled]="feedbackForm.invalid">Save Feedback</button>
-            </div>
-          </form>
-
-          <!-- Existing reviews list -->
-          <div class="reviews-list">
-            <div *ngFor="let r of society.societyFeedbacks" class="review-card">
-              <jhi-app-rating-stars [rating]="r.rating ?? 0" class="inline-stars small"></jhi-app-rating-stars>
-              <small class="date">
-                {{ formatForDatePipe(r.createdDate) | date: 'shortDate' }}
-              </small>
-              <p class="comment">{{ r.comment }}</p>
-            </div>
-          </div>
-        </section>
+        <jhi-society-info-card [society]="society" [sticky]="sticky"></jhi-society-info-card>
+        <jhi-society-calendar [events]="society.events ?? []" [society]="society"></jhi-society-calendar>
+        <jhi-society-reviews
+          [societyId]="society.id"
+          [feedbacks]="society.societyFeedbacks ?? []"
+          (submitted)="loadFeedbacks(society.id)"
+        ></jhi-society-reviews>
       </div>
       <aside class="detail-sidebar" [class.sticky]="sticky">
         <jhi-society-contact-card [society]="society" [profiles]="socialMediaProfiles"></jhi-society-contact-card>

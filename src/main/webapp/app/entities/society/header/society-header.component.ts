@@ -33,21 +33,8 @@ export class SocietyHeaderComponent {
   /** Fires when user clicks the “contact” icon */
   @Output() contactToggle = new EventEmitter<void>();
 
-  private readonly stickyThreshold = 133;
-
   /* ---------- template helpers ---------- */
   get noTags(): boolean {
     return (this.society.tags?.length ?? 0) === 0;
-  }
-
-  /** Just emit the event—parent will flip the boolean */
-  public toggleContactPopup(): void {
-    this.contactToggle.emit();
-  }
-
-  /** drive the `.sticky` input from window scroll */
-  @HostListener('window:scroll')
-  onWindowScroll(): void {
-    this.sticky = (window.scrollY || document.documentElement.scrollTop) > this.stickyThreshold;
   }
 }

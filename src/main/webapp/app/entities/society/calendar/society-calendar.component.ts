@@ -12,6 +12,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import { IEvent } from 'app/entities/event/event.model'; // Adjust path if necessary
 import { FaIconComponent, FaIconLibrary } from '@fortawesome/angular-fontawesome';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { ISociety } from '../society.model';
 
 @Component({
   standalone: true,
@@ -25,6 +26,7 @@ import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons
 export class SocietyCalendarComponent {
   activeView: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' = 'dayGridMonth';
   @Input({ required: true }) events: IEvent[] = [];
+  @Input({ required: true }) society!: ISociety;
 
   readonly calendarOptions: CalendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],

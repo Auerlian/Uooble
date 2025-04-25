@@ -2,7 +2,7 @@
 import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy, ChangeDetectorRef, HostListener } from '@angular/core';
 import { RouterModule, Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 
 import SharedModule from 'app/shared/shared.module';
 import { DataUtils } from 'app/core/util/data-util.service';
@@ -21,6 +21,9 @@ import dayjs from 'dayjs';
 import { SocietyContactCardComponent } from '../contact-card/society-contact-card.component';
 import { SocietyContactSheetComponent } from '../contact-sheet/society-contact-sheet.component';
 import { SocietyHeaderComponent } from '../header/society-header.component';
+import { SocietyInfoCardComponent } from '../info-card/society-info-card.component';
+import { SocietyNavComponent } from '../nav/society-nav.component';
+import { SocietyReviewsComponent } from '../reviews/society-reviews.component';
 
 interface ContactItem {
   type: string;
@@ -44,6 +47,9 @@ interface ContactItem {
     SocietyContactCardComponent,
     SocietyContactSheetComponent,
     SocietyHeaderComponent,
+    SocietyInfoCardComponent,
+    SocietyNavComponent,
+    SocietyReviewsComponent,
   ],
 })
 export class SocietyDetailComponent implements OnChanges {
@@ -61,24 +67,28 @@ export class SocietyDetailComponent implements OnChanges {
   showContactPopup = false;
   sticky = false;
 
-  feedbackForm = this.fb.group({
-    comment: [''],
-    rating: [0, Validators.required],
-  });
+  feedbackForm: FormGroup;
 
   readonly faStar = faStar;
   private readonly stickyThreshold = 142;
 
   constructor(
-    private cdr: ChangeDetectorRef,
     private http: HttpClient,
+    private fb: FormBuilder,
     private pageService: PageService,
     private smService: SocialMediaProfileService,
-    private fb: FormBuilder,
     private router: Router,
+    private cdr: ChangeDetectorRef,
     private dataUtils: DataUtils,
     iconLib: FaIconLibrary,
   ) {
+    // Let Angular infer the form‐control types
+    this.feedbackForm = this.fb.group({
+      comment: ['', Validators.required],
+      rating: [null, [Validators.required, Validators.min(1)]],
+    });
+
+    // Register icons
     iconLib.addIcons(faDiscord, faInstagram, faFacebook, faTwitter, faWhatsapp, faYoutube, faGlobe, faEnvelope, faStar);
   }
 
@@ -102,25 +112,25 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  /** Fetches social-media profiles for this society */
-
-  submitFeedback(): void {
+  /** Called when the built-in feedback form is submitted */
+  public submitFeedback(): void {
     if (this.feedbackForm.invalid || !this.society?.id) {
       return;
     }
-    const payload = {
-      comment: this.feedbackForm.value.comment,
-      rating: this.feedbackForm.value.rating,
-      societyId: this.society.id,
-    };
-    this.http.post('/api/society-feedbacks', payload).subscribe(() => {
-      this.loadFeedbacks(this.society!.id);
-      this.feedbackForm.reset({ comment: '', rating: null });
+    const { comment, rating } = this.feedbackForm.value;
+    this.http.post('/api/society-feedbacks', { comment, rating, societyId: this.society.id }).subscribe({
+      next: () => {
+        this.loadFeedbacks(this.society!.id);
+        this.feedbackForm.reset(); // goes back to ['', null]
+      },
+      error: () => alert('Could not save feedback. Please try again.'),
     });
   }
 
+  /** Convert a Dayjs or ISO string into Date for Angular’s date pipe */
   formatForDatePipe(d?: dayjs.Dayjs | string | null): Date | string | null {
-    return d == null ? null : typeof d === 'string' ? d : d.toDate();
+    if (d == null) return null;
+    return typeof d === 'string' ? d : d.toDate();
   }
 
   public isLoggedIn(): boolean {
@@ -157,7 +167,7 @@ export class SocietyDetailComponent implements OnChanges {
         id: number;
         membership: boolean;
         joiningTime?: string;
-      }>(`/api/society-memberships/toggle`, { societyId: this.society.id })
+      }>('/api/society-memberships/toggle', { societyId: this.society.id })
       .subscribe(res => {
         this.isMember = res.membership;
         this.membershipStartTime = res.joiningTime ?? null;
@@ -171,14 +181,21 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  /** Aggregates website, email, and social links */
   public get contactItems(): ContactItem[] {
     const list: ContactItem[] = [];
     if (this.society?.website) {
-      list.push({ type: 'Website', href: this.society.website, display: this.society.website });
+      list.push({
+        type: 'Website',
+        href: this.society.website,
+        display: this.society.website,
+      });
     }
     if (this.society?.email) {
-      list.push({ type: 'Email', href: `mailto:${this.society.email}`, display: this.society.email });
+      list.push({
+        type: 'Email',
+        href: `mailto:${this.society.email}`,
+        display: this.society.email,
+      });
     }
     for (const p of this.socialMediaProfiles) {
       if (p.type && p.url) {
@@ -188,7 +205,6 @@ export class SocietyDetailComponent implements OnChanges {
     return list;
   }
 
-  /** Selects the FontAwesome icon for each contact type */
   public getIcon(type?: string | null): IconDefinition {
     switch (type?.toUpperCase()) {
       case 'DISCORD':
@@ -212,26 +228,32 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  /** Placeholder for other data loaders */
+  /** Made public so the child’s (submitted) can call it */
+  public loadFeedbacks(id: number): void {
+    this.http.get<ISocietyFeedback[]>(`/api/society-feedbacks?societyId.equals=${id}`).subscribe(feeds => {
+      if (this.society) {
+        this.society.societyFeedbacks = feeds;
+        this.cdr.markForCheck();
+      }
+    });
+  }
 
   private loadSocialMediaProfiles(id: number): void {
     this.smService.query().subscribe(response => {
-      const allProfiles = response.body ?? [];
-      this.socialMediaProfiles = allProfiles.filter(profile => profile.society?.id === id);
+      this.socialMediaProfiles = (response.body ?? []).filter(p => p.society?.id === id);
       this.cdr.markForCheck();
     });
   }
 
   private loadPageDetails(id: number): void {
-    /* … */
+    // … your page‐details logic …
   }
+
   private loadMembershipStatus(id: number): void {
-    /* … */
+    // … your membership‐status logic …
   }
+
   private loadUserFavorites(): void {
-    /* … */
-  }
-  private loadFeedbacks(id: number): void {
-    /* … */
+    // … your favorites‐loading logic …
   }
 }

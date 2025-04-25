@@ -124,7 +124,6 @@
   }
 
   .header-text {
-    margin-top: -55px;
     margin-bottom: 0;
     padding: 0;
   }
@@ -132,7 +131,7 @@
   .mobile-header-controls {
     display: flex;
     align-items: center;
-    padding: 0.5rem 0;
+    padding: 16px 0 0.5rem;
     z-index: 500;
 
     .nav-button {
