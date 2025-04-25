@@ -6,9 +6,14 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tech.jhipster.web.util.PaginationUtil;
 
 @RestController
 @RequestMapping("/api/search-engines")
@@ -35,7 +40,8 @@ public class SearchEngineResource {
      * @param tagIds the list of tag IDs for quiz-based filtering (optional).
      * @param startDate the start date for date-based filtering (optional).
      * @param endDate the end date for date-based filtering (optional).
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of search results in body.
+     * @param pageable the pagination information.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the page of search results in body.
      */
     @GetMapping("/query")
     public ResponseEntity<List<SearchResultDTO>> executeSearchQuery(
@@ -44,19 +50,24 @@ public class SearchEngineResource {
         @RequestParam(value = "sortBy", required = false, defaultValue = "similarity") String sortBy,
         @RequestParam(value = "tagIds", required = false) List<Long> tagIds,
         @RequestParam(value = "startDate", required = false) String startDate,
-        @RequestParam(value = "endDate", required = false) String endDate
+        @RequestParam(value = "endDate", required = false) String endDate,
+        Pageable pageable
     ) {
         LOG.debug(
-            "REST request to execute search query: q={}, filterType={}, sortBy={}, tagIds={}, startDate={}, endDate={}",
+            "REST request to execute search query: q={}, filterType={}, sortBy={}, tagIds={}, startDate={}, endDate={}, pageable={}",
             query,
             filterType,
             sortBy,
             tagIds,
             startDate,
-            endDate
+            endDate,
+            pageable
         );
-        List<SearchResultDTO> results = searchService.performSearchQuery(query, filterType, sortBy, tagIds, startDate, endDate);
-        return ResponseEntity.ok(results);
+        Page<SearchResultDTO> page = searchService.performSearchQuery(query, filterType, sortBy, tagIds, startDate, endDate, pageable);
+
+        HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
+
+        return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
     // --- Deprecated/Removed Endpoints ---
     // Consider adding @Deprecated annotation or removing these entirely

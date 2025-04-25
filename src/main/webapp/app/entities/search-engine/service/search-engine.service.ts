@@ -34,6 +34,8 @@ interface SearchQueryParams {
   tagIds?: number[];
   startDate?: string;
   endDate?: string;
+  page?: number;
+  size?: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -46,10 +48,10 @@ export class SearchEngineService {
 
   /**
    * Executes a search query against the backend /query endpoint.
-   * @param params Object containing query parameters (q, filterType, sortBy, tagIds).
-   * @returns Observable<SearchResultDTO[]>
+   * @param params Object containing query parameters (q, filterType, sortBy, tagIds, page, size).
+   * @returns Observable<HttpResponse<SearchResultDTO[]>> containing results and pagination headers.
    */
-  executeQuery(params: SearchQueryParams): Observable<SearchResultDTO[]> {
+  executeQuery(params: SearchQueryParams): Observable<HttpResponse<SearchResultDTO[]>> {
     let httpParams = new HttpParams();
     if (params.q) {
       httpParams = httpParams.set('q', params.q);
@@ -72,8 +74,14 @@ export class SearchEngineService {
         httpParams = httpParams.append('tagIds', id.toString());
       });
     }
+    if (params.page !== undefined) {
+      httpParams = httpParams.set('page', params.page.toString());
+    }
+    if (params.size !== undefined) {
+      httpParams = httpParams.set('size', params.size.toString());
+    }
 
-    return this.http.get<SearchResultDTO[]>(this.queryUrl, { params: httpParams });
+    return this.http.get<SearchResultDTO[]>(this.queryUrl, { params: httpParams, observe: 'response' });
   }
 
   create(searchEngine: NewSearchEngine): Observable<EntityResponseType> {

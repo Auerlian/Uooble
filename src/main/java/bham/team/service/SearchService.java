@@ -17,6 +17,10 @@ import java.util.*;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
@@ -55,32 +59,38 @@ public class SearchService {
      *
      * @param query Optional search term.
      * @param filterType Optional filter ("society", "event", "all"). Defaults to "all".
-     * @param sortBy Optional sort criteria ("similarity", "date"). Defaults to "similarity".
+     * @param sortBy Optional sort criteria ("similarity", "date"). Note: This might be overridden by Pageable's sort.
      * @param tagIds Optional list of tag IDs for quiz-based society filtering.
      * @param startDate Optional start date string (YYYY-MM-DD).
      * @param endDate Optional end date string (YYYY-MM-DD).
-     * @return A list of filtered and sorted search results.
+     * @param pageable Pagination information (page, size, sort).
+     * @return A page of filtered and sorted search results.
      */
-    public List<SearchResultDTO> performSearchQuery(
+    public Page<SearchResultDTO> performSearchQuery(
         String query,
         String filterType,
         String sortBy,
         List<Long> tagIds,
         String startDate,
-        String endDate
+        String endDate,
+        Pageable pageable
     ) {
         log.debug(
-            "Performing search query with query: '{}', filterType: '{}', sortBy: '{}', tagIds: {}, startDate: {}, endDate: {}",
+            "Performing search query with query: '{}', filterType: '{}', sortBy: '{}', tagIds: {}, startDate: {}, endDate: {}, pageable: {}",
             query,
             filterType,
             sortBy,
             tagIds,
             startDate,
-            endDate
+            endDate,
+            pageable
         );
 
         String effectiveFilter = StringUtils.hasText(filterType) ? filterType.toLowerCase() : "all";
-        String effectiveSort = StringUtils.hasText(sortBy) ? sortBy.toLowerCase() : "similarity";
+        // Use Pageable's sort if present, otherwise fallback to explicit sortBy parameter
+        boolean sortExplicitly = !pageable.getSort().isSorted() && StringUtils.hasText(sortBy);
+        String effectiveSort = sortExplicitly ? sortBy.toLowerCase() : null; // Null if pageable sort exists
+
         boolean isQuizSearch = !CollectionUtils.isEmpty(tagIds);
         boolean isTextSearch = StringUtils.hasText(query);
 
@@ -131,21 +141,44 @@ public class SearchService {
 
         // --- Sorting ---
         Comparator<SearchResultDTO> comparator;
-        if ("date".equals(effectiveSort) && (fetchEvents || "event".equals(effectiveFilter))) {
+
+        // Prioritize Pageable sort directions if provided
+        if (pageable.getSort().isSorted()) {
+            comparator = buildComparatorFromPageable(pageable.getSort());
+        }
+        // Fallback to explicit 'sortBy' parameter or default similarity if Pageable sort not provided
+        else if ("date".equals(effectiveSort) && (fetchEvents || "event".equals(effectiveFilter))) {
             // Sort by date descending (Instant comparison), non-events or events without date last
             comparator = Comparator.comparing(
-                (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null, // Use parseInstantSafe
-                Comparator.nullsLast(Comparator.reverseOrder()) // Puts non-events/null-dates last
+                (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null,
+                Comparator.nullsLast(Comparator.reverseOrder())
             ).thenComparing(SearchResultDTO::getScore, Comparator.reverseOrder()); // Secondary sort by score
         } else {
-            // Default to similarity score descending
+            // Default to similarity score descending if no specific sort requested
             comparator = Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder());
         }
 
+        // Apply sorting *before* pagination
         results.sort(comparator);
 
-        log.debug("Search completed, returning {} results.", results.size());
-        return results;
+        // --- Manual Pagination ---
+        int start = (int) pageable.getOffset();
+        int end = Math.min((start + pageable.getPageSize()), results.size());
+
+        List<SearchResultDTO> pageContent = Collections.emptyList();
+        if (start <= end) {
+            pageContent = results.subList(start, end);
+        }
+
+        log.debug(
+            "Search completed, returning page {} of {} results (total {}).",
+            pageable.getPageNumber(),
+            pageContent.size(),
+            results.size()
+        );
+
+        // Create and return Page object
+        return new PageImpl<>(pageContent, pageable, results.size());
     }
 
     // --- Private Helper Methods ---
@@ -281,5 +314,51 @@ public class SearchService {
             log.warn("Could not parse LocalDate string: {}", dateString, e);
             return null;
         }
+    }
+
+    // --- New Helper Method for Pageable Sorting ---
+    private Comparator<SearchResultDTO> buildComparatorFromPageable(Sort sort) {
+        Comparator<SearchResultDTO> comparator = null;
+
+        for (Sort.Order order : sort) {
+            Comparator<SearchResultDTO> currentComparator = null;
+            switch (order.getProperty().toLowerCase()) {
+                case "date":
+                    currentComparator = Comparator.comparing(
+                        (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null,
+                        Comparator.nullsLast(Comparator.naturalOrder()) // nulls last for date
+                    );
+                    break;
+                case "score": // Assuming 'score' maps to 'similarity'
+                case "similarity":
+                    currentComparator = Comparator.comparing(SearchResultDTO::getScore, Comparator.nullsLast(Comparator.naturalOrder()));
+                    break;
+                case "title":
+                    currentComparator = Comparator.comparing(SearchResultDTO::getTitle, String.CASE_INSENSITIVE_ORDER);
+                    break;
+                // Add more cases for other sortable properties if needed
+                default:
+                    log.warn("Unsupported sort property requested by Pageable: {}", order.getProperty());
+                    continue; // Skip unsupported property
+            }
+
+            if (order.isDescending()) {
+                currentComparator = currentComparator.reversed();
+            }
+
+            if (comparator == null) {
+                comparator = currentComparator;
+            } else {
+                comparator = comparator.thenComparing(currentComparator);
+            }
+        }
+
+        // Fallback to score descending if no valid sort properties were found in Pageable
+        if (comparator == null) {
+            log.warn("No valid sort properties found in Pageable, defaulting to score descending.");
+            comparator = Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder());
+        }
+
+        return comparator;
     }
 }
