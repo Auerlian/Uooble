@@ -3,17 +3,17 @@
 /* Logo Styling */
 .uooble-logo {
   font-family: Arial, sans-serif;
-  font-size: 3rem;
+  font-size: calc(3rem * var(--font-coef));
   font-weight: bold;
   letter-spacing: -6px;
   margin: 0 auto;
   margin-bottom: -8px !important;
-  width: 180px;
+  width: auto;
 }
 
 p {
   color: var(--t41-text-color);
-  font-size: 25px;
+  font-size: calc(16px * var(--font-coef));
 }
 
 .uooble-logo .letter {
@@ -26,7 +26,7 @@ h3 {
      if that’s intentional for an inversion effect, it will adjust with theme.
      (Otherwise, you might change it to --t41-text-color) */
   color: var(--t41-background-color) !important;
-  font-size: 1.6rem;
+  font-size: calc(1.6rem * var(--font-coef));
   margin-bottom: 0;
 }
 

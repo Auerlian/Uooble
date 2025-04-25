@@ -64,7 +64,9 @@ export class AccessibilityUpdateComponent implements OnInit {
         ? (this.getCookie('landingPage') as LandingPage)
         : 'HOME',
       language: allowedLanguages.includes(this.getCookie('language') as Language) ? (this.getCookie('language') as Language) : 'ENGLISH',
-      fontSize: allowedFontSizes.includes(this.getCookie('fontSize') as FontSize) ? (this.getCookie('fontSize') as FontSize) : 'DEFAULT',
+      fontSize: allowedFontSizes.includes(this.getCookie('fontSize')?.toUpperCase() as FontSize)
+        ? (this.getCookie('fontSize')?.toUpperCase() as FontSize)
+        : 'DEFAULT',
     };
   }
 

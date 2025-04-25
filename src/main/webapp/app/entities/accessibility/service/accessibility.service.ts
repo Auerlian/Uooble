@@ -114,7 +114,7 @@ export class ThemeService {
     const html = document.documentElement;
 
     // Remove any existing theme class
-    html.classList.remove('default', 'large', 'small');
+    html.classList.remove('default-font', 'large-font', 'small-font');
 
     // Apply the selected theme
     switch (fontsize) {
