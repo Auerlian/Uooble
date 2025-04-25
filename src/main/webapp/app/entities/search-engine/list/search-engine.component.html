@@ -4,18 +4,19 @@
 
 <!-- Removed Search Input -->
 
-<p *ngIf="searchTerm()">Searching for: {{ searchTerm() }}</p>
+<p class="search-info-text">
+  {{ searchTerm() ? 'Searching for: ' + searchTerm() : '' }}
+</p>
 
 <!-- Filter and Sort Controls -->
 <div class="controls-container">
-  <div class="filter-controls btn-group">
+  <div class="filter-controls">
     <span>Filter by:</span>
     <button
       type="button"
       class="btn btn-sm btn-light"
       [class.active]="currentFilter() === 'all'"
       (click)="setFilter('all')"
-      [disabled]="quizTagIds().length > 0"
       title="{{ quizTagIds().length > 0 ? 'Filter locked for quiz results' : 'Show all results' }}"
     >
       All
@@ -44,45 +45,32 @@
     <!-- NEW: Date Range Filter Inputs (only shown for event filter) -->
     <div *ngIf="currentFilter() === 'event'" class="date-range-filter">
       <label for="startDate">From:</label>
-      <input
-        type="date"
-        id="startDate"
-        [ngModel]="startDate()"
-        (ngModelChange)="setStartDate($event)"
-        class="form-control form-control-sm date-input"
-      />
+      <input type="date" id="startDate" [ngModel]="startDate()" (ngModelChange)="setStartDate($event)" class="date-input" />
       <label for="endDate">To:</label>
       <input
         type="date"
         id="endDate"
         [ngModel]="endDate()"
         (ngModelChange)="setEndDate($event)"
-        class="form-control form-control-sm date-input"
+        class="date-input"
         [min]="startDate() ?? ''"
       />
       <!-- Prevent end date before start date -->
-      <button
-        type="button"
-        class="btn btn-sm btn-secondary clear-dates-btn"
-        (click)="clearDates()"
-        *ngIf="startDate() || endDate()"
-        title="Clear date range"
-      >
+      <button type="button" class="clear-dates-btn" (click)="clearDates()" *ngIf="startDate() || endDate()" title="Clear date range">
         &times;
         <!-- Clear Icon -->
       </button>
     </div>
   </div>
 
-  <div class="sort-controls btn-group">
+  <div class="sort-controls">
     <span>Sort by:</span>
     <button
       type="button"
       class="btn btn-sm btn-light"
       [class.active]="currentSort() === 'similarity'"
       (click)="setSort('similarity')"
-      [disabled]="currentFilter() === 'all'"
-      title="{{ currentFilter() === 'all' ? 'Sorting disabled for All results' : 'Sort by similarity score' }}"
+      title="Sort by similarity score"
     >
       Similarity
     </button>
@@ -91,13 +79,11 @@
       class="btn btn-sm btn-light"
       [class.active]="currentSort() === 'date'"
       (click)="setSort('date')"
-      [disabled]="currentFilter() === 'society' || currentFilter() === 'all' || quizTagIds().length > 0"
+      [disabled]="currentFilter() === 'society' || quizTagIds().length > 0"
       title="{{
-        currentFilter() === 'all'
-          ? 'Sorting disabled for All results'
-          : currentFilter() === 'society' || quizTagIds().length > 0
-            ? 'Date sort only available for events'
-            : 'Sort by event date (newest first)'
+        currentFilter() === 'society' || quizTagIds().length > 0
+          ? 'Date sort only available for events'
+          : 'Sort by event date (newest first)'
       }}"
     >
       Date
@@ -105,13 +91,13 @@
   </div>
 </div>
 
-<div *ngIf="isLoading()">Loading...</div>
+<div *ngIf="isLoading()" class="loading-indicator">Loading...</div>
 
-<div *ngIf="!isLoading() && results().length === 0">
-  <p>No results found{{ currentFilter() !== 'all' ? ' for the selected filter' : '' }}.</p>
+<div *ngIf="!isLoading() && results().length === 0" class="no-result-warning">
+  No results found{{ currentFilter() !== 'all' ? ' for the selected filter' : '' }}.
 </div>
 
-<p *ngIf="!isLoading() && results().length > 0">{{ resultCount() }} results found{{ searchTerm() ? '' : ' in ' + elapsedMs() + ' ms' }}</p>
+<p *ngIf="!isLoading() && results().length > 0" class="search-info-text">{{ totalItems() }} results found in {{ elapsedMs() }} ms</p>
 
 <div class="search-results" *ngIf="results().length > 0">
   <!-- Iterate over results() signal -->
@@ -128,7 +114,7 @@
         <h4>{{ result.title }}</h4>
         <p>{{ result.subtitle }}</p>
         <!-- Display score only if it exists and is > 0? -->
-        <p *ngIf="result.score && result.score > 0" class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
+        <p *ngIf="result.score && result.score > 0.01" class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
 
@@ -144,19 +130,17 @@
         <h4>{{ result.title }}</h4>
         <p class="event-society">Hosted by {{ result.societyTitle }}</p>
         <p class="event-location">📍 {{ result.subtitle }}</p>
-        <p class="event-date">📅 {{ result.date | date: 'medium' }}</p>
-        <p class="event-duration">⏱ {{ result.duration }} min</p>
+        <p class="event-date">📅 {{ parseDate(result.date) | formatMediumDate }}</p>
+        <p *ngIf="result.duration" class="event-duration">⏱ {{ result.duration }} min</p>
         <p class="event-price">💸 {{ result.price ? '£' + result.price : 'Free' }}</p>
-        <!-- Display score only if it exists and is > 0? -->
-        <p *ngIf="result.score && result.score > 0" class="similarity-score">Similarity Score: {{ result.score | number: '1.2-2' }}</p>
+        <p *ngIf="result.score && result.score > 0.01" class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
   </ng-container>
 </div>
 
 @if (results().length > 0) {
-  <div class="d-flex justify-content-center">
-    <!-- Pagination Controls -->
+  <div class="pagination-container">
     <ngb-pagination
       [collectionSize]="totalItems()"
       [page]="page()"

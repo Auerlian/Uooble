@@ -309,3 +309,71 @@
     font-size: calc(0.85rem * var(--font-coef));
   }
 }
+
+/* Pagination Container */
+.pagination-container {
+  display: flex; /* Replaces d-flex */
+  justify-content: center; /* Replaces justify-content-center */
+  margin-top: 20px; /* Add some space above pagination */
+}
+
+/* Style pagination links like control buttons */
+.pagination-container ::ng-deep .page-item .page-link {
+  padding: 0.25rem 0.6rem; /* Match .btn-sm padding */
+  font-size: 0.875rem; /* Match .btn-sm font size */
+  color: #212529; /* Default button text color */
+  background-color: #f8f9fa; /* Match btn-light background */
+  border: 1px solid #dee2e6; /* Standard border */
+  transition: all 0.2s ease-in-out;
+  margin: 0 2px; /* Add small horizontal spacing */
+  border-radius: 0.2rem; /* Match button border-radius */
+}
+
+.pagination-container ::ng-deep .page-item .page-link:hover {
+  color: #000;
+  background-color: #e2e6ea;
+  border-color: #dae0e5;
+}
+
+.pagination-container ::ng-deep .page-item.active .page-link {
+  z-index: 3;
+  color: #fff;
+  background-color: #007bff; /* Active button background */
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+.pagination-container ::ng-deep .page-item.disabled .page-link {
+  color: #6c757d;
+  pointer-events: none;
+  background-color: #fff;
+  border-color: #dee2e6;
+  opacity: 0.65;
+}
+
+/* No Results / Loading Indicators */
+.no-result-warning,
+.loading-indicator {
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+}
+
+.no-result-warning {
+  color: #856404;
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+}
+
+.loading-indicator {
+  color: #0c5460;
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+}
+
+/* Search Info Text */
+.search-info-text {
+  margin-bottom: 16px;
+  color: #555;
+}

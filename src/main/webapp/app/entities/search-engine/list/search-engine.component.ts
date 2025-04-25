@@ -3,6 +3,7 @@ import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router'
 import { Observable, Subscription, filter, finalize, tap } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import dayjs from 'dayjs/esm';
 
 import { SearchResultDTO } from '../search-engine.model';
 
@@ -61,51 +62,62 @@ export class SearchEngineComponent implements OnInit {
       const pageParam = params.get('page');
       this.page.set(pageParam ? parseInt(pageParam, 10) : 1);
 
+      // 1. Read all relevant parameters from the URL
       const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
       const sortByParam = params.get('sortBy');
       const startDateParam = params.get('startDate');
       const endDateParam = params.get('endDate');
+      const pageParamNumber = this.page(); // Use page signal value set above
 
-      const newSearchTerm = query ?? '';
-      const newTagIds =
+      // 2. Determine the target state based on URL parameters
+      const targetQuery = query ?? '';
+      const targetTagIds =
         filterTypeParam === 'quizResults' && filterParams.length > 0 ? filterParams.map(Number).filter(id => !isNaN(id)) : [];
 
-      let newFilter: 'all' | 'society' | 'event' = 'all';
-      if (newTagIds.length > 0) {
-        newFilter = 'society';
+      let targetFilter: 'all' | 'society' | 'event' = 'all';
+      if (targetTagIds.length > 0) {
+        targetFilter = 'society'; // Quiz results are always societies
       } else if (filterTypeParam === 'event') {
-        newFilter = 'event';
+        targetFilter = 'event';
       } else if (filterTypeParam === 'society') {
-        newFilter = 'society';
+        targetFilter = 'society';
       }
 
-      let newSort: 'similarity' | 'date' = 'similarity';
-      if (sortByParam === 'date' && newFilter !== 'society') {
-        newSort = 'date';
+      let targetSort: 'similarity' | 'date' = 'similarity';
+      if (sortByParam === 'date' && targetFilter !== 'society') {
+        targetSort = 'date';
       }
 
-      const newStartDate = startDateParam ?? null;
-      const newEndDate = endDateParam ?? null;
+      const targetStartDate = startDateParam ?? null;
+      const targetEndDate = endDateParam ?? null;
+      const targetPage = pageParamNumber;
 
-      this.searchTerm.set(newSearchTerm);
+      // 3. Check if the target state differs from the current signal state
+      const queryChanged = this.searchTerm() !== targetQuery;
+      const filterChanged = this.currentFilter() !== targetFilter;
+      const sortChanged = this.currentSort() !== targetSort;
+      const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(targetTagIds);
+      const dateChanged = this.startDate() !== targetStartDate || this.endDate() !== targetEndDate;
+      // Page change itself doesn't trigger fetch here; it's handled by loadPage -> updateUrl -> ngOnInit
+      const stateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
 
-      const filterChanged = this.currentFilter() !== newFilter;
-      const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(newTagIds);
-      const dateChanged = this.startDate() !== newStartDate || this.endDate() !== newEndDate;
+      // 4. Update signals and fetch if anything *other than just page* changed
+      if (stateChanged) {
+        // Update all signals to reflect the URL state
+        this.searchTerm.set(targetQuery);
+        this.currentFilter.set(targetFilter);
+        this.currentSort.set(targetSort);
+        this.quizTagIds.set(targetTagIds);
+        this.startDate.set(targetStartDate);
+        this.endDate.set(targetEndDate);
+        this.page.set(targetPage); // Set page signal too, although it might already be correct
 
-      this.currentFilter.set(newFilter);
-      this.currentSort.set(newSort);
-      this.quizTagIds.set(newTagIds);
-      this.startDate.set(newStartDate);
-      this.endDate.set(newEndDate);
-
-      if (filterChanged || quizChanged || dateChanged || this.searchTerm() !== newSearchTerm) {
-        this.page.set(1);
-        this.updateUrl(true, {});
+        this.fetchResults(); // Call fetch AFTER updating signals
       } else {
-        this.fetchResults();
+        // If state hasn't changed based on primary params, no fetch needed here
+        // (The initial fetch or fetches triggered by page changes happen elsewhere)
       }
     });
   }
@@ -162,7 +174,7 @@ export class SearchEngineComponent implements OnInit {
     const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
 
     if (newFilter === 'all') {
-      delete queryParams.filterType;
+      queryParams.filterType = null;
     } else {
       queryParams.filterType = newFilter;
     }
@@ -236,6 +248,11 @@ export class SearchEngineComponent implements OnInit {
 
   openFile(base64String: string, contentType: string | null | undefined): void {
     return this.dataUtils.openFile(base64String, contentType);
+  }
+
+  // Helper to convert date string to Dayjs object for the pipe
+  parseDate(dateString: string | null | undefined): dayjs.Dayjs | null {
+    return dateString ? dayjs(dateString) : null;
   }
 
   // --- Private Helper Methods ---
