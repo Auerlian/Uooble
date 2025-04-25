@@ -1,7 +1,9 @@
 import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, filter, tap } from 'rxjs';
+import { Observable, Subscription, filter, finalize, tap } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import dayjs from 'dayjs/esm';
 
 import { SearchResultDTO } from '../search-engine.model';
 
@@ -11,6 +13,8 @@ import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'ap
 import { FormsModule } from '@angular/forms';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { SearchEngineService } from '../service/search-engine.service';
+import { ASC, DESC, SORT, ITEM_DELETED_EVENT } from 'app/config/navigation.constants';
+import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
 
 @Component({
   standalone: true,
@@ -40,6 +44,16 @@ export class SearchEngineComponent implements OnInit {
   startDate = signal<string | null>(null);
   endDate = signal<string | null>(null);
 
+  page = signal(1);
+  itemsPerPage = signal(ITEMS_PER_PAGE);
+  totalItems = signal(0);
+
+  totalPages = computed(() => {
+    const total = this.totalItems();
+    const perPage = this.itemsPerPage();
+    return perPage > 0 ? Math.ceil(total / perPage) : 0;
+  });
+
   resultCount = computed(() => this.results().length);
 
   public readonly router = inject(Router);
@@ -51,41 +65,64 @@ export class SearchEngineComponent implements OnInit {
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
+      // 1. Read page parameter first and update signal
+      const pageParam = params.get('page');
+      const targetPage = pageParam ? parseInt(pageParam, 10) : 1;
+      this.page.set(targetPage); // Update page signal immediately
+
+      // 2. Read other parameters
       const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
       const sortByParam = params.get('sortBy');
       const startDateParam = params.get('startDate');
       const endDateParam = params.get('endDate');
+      // const pageParamNumber = this.page(); // No longer needed here
 
-      const newSearchTerm = query ?? '';
-      const newTagIds =
+      // 3. Determine the target state for filters, sort, query etc.
+      const targetQuery = query ?? '';
+      const targetTagIds =
         filterTypeParam === 'quizResults' && filterParams.length > 0 ? filterParams.map(Number).filter(id => !isNaN(id)) : [];
 
-      let newFilter: 'all' | 'society' | 'event' = 'all';
-      if (newTagIds.length > 0) {
-        newFilter = 'society';
+      let targetFilter: 'all' | 'society' | 'event' = 'all';
+      if (targetTagIds.length > 0) {
+        targetFilter = 'society'; // Quiz results are always societies
       } else if (filterTypeParam === 'event') {
-        newFilter = 'event';
+        targetFilter = 'event';
       } else if (filterTypeParam === 'society') {
-        newFilter = 'society';
+        targetFilter = 'society';
       }
 
-      let newSort: 'similarity' | 'date' = 'similarity';
-      if (sortByParam === 'date' && newFilter !== 'society') {
-        newSort = 'date';
+      let targetSort: 'similarity' | 'date' = 'similarity';
+      if (sortByParam === 'date' && targetFilter !== 'society') {
+        targetSort = 'date';
       }
 
-      const newStartDate = startDateParam ?? null;
-      const newEndDate = endDateParam ?? null;
+      const targetStartDate = startDateParam ?? null;
+      const targetEndDate = endDateParam ?? null;
+      // const targetPage = pageParamNumber; // No longer needed here
 
-      this.searchTerm.set(newSearchTerm);
-      this.currentFilter.set(newFilter);
-      this.currentSort.set(newSort);
-      this.quizTagIds.set(newTagIds);
-      this.startDate.set(newStartDate);
-      this.endDate.set(newEndDate);
+      // 4. Check if the target state for non-page params differs from the current signal state
+      const queryChanged = this.searchTerm() !== targetQuery;
+      const filterChanged = this.currentFilter() !== targetFilter;
+      const sortChanged = this.currentSort() !== targetSort;
+      const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(targetTagIds);
+      const dateChanged = this.startDate() !== targetStartDate || this.endDate() !== targetEndDate;
+      const nonPageStateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
 
+      // 5. Update non-page signals ONLY if they changed
+      if (nonPageStateChanged) {
+        this.searchTerm.set(targetQuery);
+        this.currentFilter.set(targetFilter);
+        this.currentSort.set(targetSort);
+        this.quizTagIds.set(targetTagIds);
+        this.startDate.set(targetStartDate);
+        this.endDate.set(targetEndDate);
+        // Page signal already updated in step 1
+        // Resetting page is handled by updateUrl in setFilter/setSort
+      }
+
+      // 6. ALWAYS fetch results after processing URL parameters
       this.fetchResults();
     });
   }
@@ -97,6 +134,9 @@ export class SearchEngineComponent implements OnInit {
     const serviceParams: any = {
       filterType: this.currentFilter(),
       sortBy: this.currentSort(),
+      // Convert 1-based page index from the UI to 0-based index for the backend API.
+      page: this.page() - 1,
+      size: this.itemsPerPage(),
     };
 
     if (this.searchTerm()) {
@@ -117,38 +157,30 @@ export class SearchEngineComponent implements OnInit {
     }
 
     this.searchEngineService.executeQuery(serviceParams).subscribe({
-      next: res => {
+      next: (res: HttpResponse<SearchResultDTO[]>) => {
         const end = performance.now();
-        this.results.set(res);
+        this.totalItems.set(Number(res.headers.get(TOTAL_COUNT_RESPONSE_HEADER)));
+        this.results.set(res.body ?? []);
         this.elapsedMs.set(Math.round(end - start));
         this.isLoading.set(false);
       },
       error: err => {
         console.error('❌ Failed to fetch results:', err);
         this.results.set([]);
+        this.totalItems.set(0);
         this.elapsedMs.set(0);
         this.isLoading.set(false);
       },
     });
   }
 
-  performSearch(): void {
-    const queryParams: any = { q: this.searchTerm() || null };
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
-  }
-
   setFilter(newFilter: 'all' | 'society' | 'event'): void {
     if (this.quizTagIds().length > 0) return;
 
-    const currentParams = this.activatedRoute.snapshot.queryParams;
-    const queryParams: any = { ...currentParams };
+    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
 
     if (newFilter === 'all') {
-      delete queryParams.filterType;
+      queryParams.filterType = null;
     } else {
       queryParams.filterType = newFilter;
     }
@@ -162,18 +194,13 @@ export class SearchEngineComponent implements OnInit {
       delete queryParams.endDate;
     }
 
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
+    this.updateUrl(true, queryParams);
   }
 
   setSort(newSort: 'similarity' | 'date'): void {
     if (newSort === 'date' && this.currentFilter() === 'society') return;
 
-    const currentParams = this.activatedRoute.snapshot.queryParams;
-    const queryParams: any = { ...currentParams };
+    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
 
     if (newSort === 'similarity') {
       delete queryParams.sortBy;
@@ -181,28 +208,31 @@ export class SearchEngineComponent implements OnInit {
       queryParams.sortBy = newSort;
     }
 
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
+    this.updateUrl(true, queryParams);
   }
 
   setStartDate(date: string | null): void {
-    this.updateDateParams(date, this.endDate());
+    this.updateDateParams(date, this.endDate(), true);
   }
 
   setEndDate(date: string | null): void {
     const currentStartDate = this.startDate();
     if (currentStartDate && date && date < currentStartDate) {
-      this.updateDateParams(currentStartDate, null);
+      this.updateDateParams(currentStartDate, null, true);
     } else {
-      this.updateDateParams(currentStartDate, date);
+      this.updateDateParams(currentStartDate, date, true);
     }
   }
 
   clearDates(): void {
-    this.updateDateParams(null, null);
+    this.updateDateParams(null, null, true);
+  }
+
+  loadPage(page: number): void {
+    if (page !== this.page()) {
+      this.page.set(page);
+      this.updateUrl(false, {});
+    }
   }
 
   // --- Navigation and Utility Methods ---
@@ -226,8 +256,13 @@ export class SearchEngineComponent implements OnInit {
     return this.dataUtils.openFile(base64String, contentType);
   }
 
+  // Helper to convert date string to Dayjs object for the pipe
+  parseDate(dateString: string | null | undefined): dayjs.Dayjs | null {
+    return dateString ? dayjs(dateString) : null;
+  }
+
   // --- Private Helper Methods ---
-  private updateDateParams(newStartDate: string | null, newEndDate: string | null): void {
+  private updateDateParams(newStartDate: string | null, newEndDate: string | null, resetPage: boolean): void {
     const currentParams = this.activatedRoute.snapshot.queryParams;
     const queryParams: any = { ...currentParams };
 
@@ -243,10 +278,24 @@ export class SearchEngineComponent implements OnInit {
       delete queryParams.endDate;
     }
 
+    if (resetPage) {
+      this.page.set(1);
+    }
+
+    this.updateUrl(resetPage, queryParams);
+  }
+
+  private updateUrl(resetPage: boolean, extraParams: any): void {
+    // Always include the current page signal value unless resetting
+    const finalQueryParams = {
+      ...extraParams,
+      page: resetPage ? 1 : this.page(), // Use 1 if resetting, else current page
+    };
+
     this.router.navigate([], {
       relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
+      queryParams: finalQueryParams,
+      queryParamsHandling: 'merge', // Merge with existing params (like search term, etc.)
     });
   }
 }
