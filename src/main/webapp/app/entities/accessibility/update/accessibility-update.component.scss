@@ -11,6 +11,10 @@
   width: 0;
   height: 0;
 }
+.switch:focus-within {
+  outline: 2px solid var(--t41-blue);
+  outline-offset: 2px;
+}
 
 .slider {
   position: absolute;
@@ -67,6 +71,7 @@ input:checked + .slider:before {
 
 select {
   width: max-content;
+  max-height: fit-content !important;
   min-width: 100px;
 }
 
@@ -81,7 +86,7 @@ select {
 
 // END CSS for Rounded Box
 .form-wrapper {
-  width: max-content;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
   margin-top: 29px;
@@ -105,31 +110,28 @@ select {
   max-height: 30px;
 }
 
+dl {
+  display: grid;
+  grid-template-columns: 30% 70%; /* First column for dt, second column for dd */
+  align-items: center;
+  margin: 0 auto;
+  width: fit-content; /* Adjust as needed */
+  gap: 10px 20px; /* Add spacing between rows and columns */
+}
+
 dt {
+  text-align: right; /* Align dt text to the right */
   font-size: calc(24px * var(--font-coef));
-  padding-bottom: 0px !important;
-  padding-top: 0px !important;
-  margin-bottom: 10px !important;
-  margin-top: 10px !important;
+  white-space: nowrap; /* Prevent text wrapping */
+  width: fit-content;
 }
 
 dd {
-  position: relative;
-  margin-bottom: 10px !important;
-  margin-top: 10px !important;
-  padding-bottom: 0px !important;
-  padding-top: 0px !important;
-  border-bottom: none !important;
-  width: fit-content;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-dl {
-  width: fit-content;
-  margin: 0 auto;
+  text-align: left; /* Align dd text to the left */
+  margin: 0;
+  padding-left: 100px;
+  max-width: 150px;
+  align-items: center; /* Vertically align content */
 }
 
 .col-8 {
