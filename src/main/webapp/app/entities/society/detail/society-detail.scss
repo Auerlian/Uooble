@@ -1,0 +1,244 @@
+// society-detail.scss — tidy, complete version (v5)
+// ============================================================
+// 0) Design tokens & helpers
+// ------------------------------------------------------------
+$breakpoint-md: 768px;
+
+// Hover‑lift mixin used on clickable elements
+@mixin hover-lift {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--t41-shadow-color);
+  }
+  &:active {
+    transform: scale(0.95);
+    box-shadow: none !important;
+  }
+}
+
+// Brand colour map
+$platform-colors: (
+  facebook: var(--brand-facebook),
+  instagram: var(--brand-instagram),
+  discord: var(--brand-discord),
+  twitter: var(--brand-twitter),
+  whatsapp: var(--brand-whatsapp),
+  youtube: var(--brand-youtube),
+  website: var(--brand-website),
+  email: var(--brand-email),
+  other: var(--t41-blue-dark),
+);
+
+// Platform‑colour mixin
+@mixin platform-link($color) {
+  border-color: $color;
+  color: $color;
+  .icon,
+  .label,
+  .value {
+    color: $color;
+  }
+  &:hover {
+    background-color: $color;
+    .icon,
+    .label,
+    .value {
+      color: var(--t41-background-color);
+    }
+  }
+}
+
+// 1) Layout wrappers
+// ------------------------------------------------------------
+.society-detail-wrapper {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+}
+.detail-main {
+  @media (min-width: $breakpoint-md) {
+    width: calc(min(100vw, 1200px) - 6rem - 445px);
+  }
+}
+.detail-sidebar {
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  max-width: 445px;
+  width: 445px;
+  overflow: hidden;
+  @media (min-width: $breakpoint-md) {
+    &.sticky {
+      position: fixed;
+      top: 155px;
+      right: max(calc((100vw - 1151px) / 2), 1rem);
+    }
+  }
+  @media (max-width: $breakpoint-md) {
+    display: none;
+  }
+}
+
+// 3) Mobile contact popup
+// ------------------------------------------------------------
+@media (max-width: $breakpoint-md) {
+  .contact-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 998;
+  }
+  .contact-popup {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 120px;
+    max-height: calc(100% - 120px);
+    background: var(--t41-background-color);
+    border: 1px solid var(--t41-border-color);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 999;
+    transform: translateY(100%);
+    animation: slideUp 300ms ease-out forwards;
+    .contact-us {
+      border: none;
+      box-shadow: none;
+    }
+    .close-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--t41-text-color);
+      transition: transform 0.3s;
+      &:hover {
+        transform: rotate(180deg);
+      }
+    }
+    .contact-us h2 {
+      font-size: 1.25rem;
+    }
+    .contact-item {
+      @include hover-lift;
+      @each $name, $color in $platform-colors {
+        &.#{$name} a.contact-link {
+          @include platform-link($color);
+        }
+      }
+    }
+  }
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+// 4) UI atoms
+// ------------------------------------------------------------
+.society-logo {
+  @include hover-lift;
+  height: 120px;
+  border-radius: 20px;
+  border: 1px solid var(--t41-border-color);
+}
+.tag {
+  @include hover-lift;
+  background: var(--t41-background-color);
+  color: var(--t41-text-color);
+  border: 1px solid var(--t41-border-color);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  gap: 4px;
+  &.fake-tag {
+    margin-right: 4px;
+  }
+}
+
+// 7) Global helpers & remaining originals
+// ------------------------------------------------------------
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  max-width: 1200px;
+  margin: auto;
+}
+.header-elements {
+  display: inline-flex;
+}
+.header-text {
+  padding: 14px 14px 0;
+  margin-bottom: -14px;
+}
+.tag-holder {
+  padding-top: 6px;
+  padding-left: 0;
+}
+.flex {
+  display: flex;
+}
+.star.active {
+  background-color: var(--t41-orange);
+}
+
+.main-nav {
+  display: inline-flex;
+  gap: 8px;
+  padding: 20px 0;
+  width: 100%;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  background: var(--t41-background-color);
+  box-shadow: 0 1px 3px var(--t41-shadow-color);
+  &.sticky {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    padding: 12px 0 12px 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-shadow: 0 1px 0 0 var(--t41-shadow-color);
+  }
+}
+
+header:has(.sticky) {
+  margin-bottom: 72px;
+}
+@media (max-width: $breakpoint-md) {
+  header:has(.sticky) {
+    margin-bottom: 92px;
+  }
+  .header-controls,
+  .tag-holder,
+  .main-nav {
+    display: none;
+  }
+  .society-detail-wrapper {
+    padding-top: 0;
+  }
+}
