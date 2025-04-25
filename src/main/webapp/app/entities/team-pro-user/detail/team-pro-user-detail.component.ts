@@ -7,7 +7,7 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { ITeamProUser } from '../team-pro-user.model';
 import { HttpClient } from '@angular/common/http';
 import { ISociety } from 'app/entities/society/society.model';
-import { effect } from '@angular/core';
+import { effect, OnDestroy } from '@angular/core';
 import { LoginService } from 'app/login/login.service';
 import { ISocietyMembership } from 'app/entities/society-membership/society-membership.model';
 
@@ -17,7 +17,7 @@ import { ISocietyMembership } from 'app/entities/society-membership/society-memb
   templateUrl: './team-pro-user-detail.component.html',
   imports: [SharedModule, RouterModule, DurationPipe, FormatMediumDatetimePipe, FormatMediumDatePipe],
 })
-export class TeamProUserDetailComponent {
+export class TeamProUserDetailComponent implements OnDestroy {
   teamProUser = input<ITeamProUser | null>(null);
   favoriteSocieties: ISociety[] = [];
   membershipList: ISocietyMembership[] = [];

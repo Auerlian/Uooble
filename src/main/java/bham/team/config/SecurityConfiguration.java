@@ -80,6 +80,8 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/user-preferences/")).permitAll()
                     // Allow public access for societies
                     .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/societies/**")).permitAll()
+                    .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/social-media-profiles/**")).permitAll()
+                    .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/society-feedbacks/**")).permitAll()
                     // Allow public access for events
                     .requestMatchers(mvc.pattern(HttpMethod.GET, "/api/events/**")).permitAll()
                     // Allow public access for accessibility
@@ -90,15 +92,18 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/tags/by-question")).permitAll()
                     // Allow public access for team-pro-user
                     .requestMatchers(mvc.pattern("/api/team-pro-users/**")).permitAll()
-                    .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
-                    .requestMatchers(mvc.pattern("/api/**")).authenticated()
+                    .requestMatchers(mvc.pattern("/api/society-memberships/status/**")).permitAll()
                     .requestMatchers(mvc.pattern("/v3/api-docs/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/management/health")).permitAll()
                     .requestMatchers(mvc.pattern("/management/health/**")).permitAll()
                     .requestMatchers(mvc.pattern("/management/info")).permitAll()
                     .requestMatchers(mvc.pattern("/management/prometheus")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/pages/**")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/account")).permitAll()
                     .requestMatchers(mvc.pattern("/management/**")).hasAuthority(AuthoritiesConstants.ADMIN)
                     .requestMatchers(mvc.pattern("/api/admin/users/current")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/**")).authenticated()
+                    .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(exceptions ->

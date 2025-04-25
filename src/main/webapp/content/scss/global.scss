@@ -12,6 +12,8 @@
   --t41-inverted-background: #2f343b; /* For inversions if needed */
   --t41-text-color: #333333; /* Dark text for good contrast */
   --t41-shadow-color: rgba(0, 0, 0, 0.1);
+  --t41-border-color: #dadce0;
+  --t41-background-hover: #eaeaea;
 
   /* Accent Colors for Light Mode */
   --t41-blue: #2196f3;
@@ -22,6 +24,16 @@
   --t41-green-dark: #2e7d32;
   --t41-orange: #ff9800;
   --t41-orange-dark: #f57c00;
+
+  /* Brand colours for light mode */
+  --brand-facebook: #1877f2;
+  --brand-instagram: #e1306c;
+  --brand-discord: #5865f2;
+  --brand-twitter: #1da1f2;
+  --brand-whatsapp: #25d366;
+  --brand-youtube: #ff0000;
+  --brand-website: #000000;
+  --brand-email: #d44638;
 }
 
 // Dark Theme with Neon Accents
@@ -31,6 +43,7 @@
   --t41-inverted-background: #f5f5f5; /* Inverted elements */
   --t41-text-color: #e0e0e0; /* Soft light text */
   --t41-shadow-color: rgba(0, 0, 0, 0.5);
+  --t41-border-color: #dadce0;
 
   /* Neon Accent Colors */
   --t41-blue: #00e5ff; /* Bright neon blue */
@@ -41,6 +54,16 @@
   --t41-green-dark: #00c853;
   --t41-orange: #ff9100; /* Neon orange */
   --t41-orange-dark: #ff6d00;
+
+  /* Tweak for dark mode: brighten / pastel-ify as needed */
+  --brand-facebook: #40a9ff;
+  --brand-instagram: #ff80ab;
+  --brand-discord: #7c8fff;
+  --brand-twitter: #6ecbff;
+  --brand-whatsapp: #70e280;
+  --brand-youtube: #ff4d4d;
+  --brand-website: #ffffff;
+  --brand-email: #ff6f61;
 }
 
 // High Contrast Theme
@@ -51,6 +74,7 @@
   --t41-inverted-background: #000000; // Inversions remain black
   --t41-text-color: #ffff00; // Bright yellow text for high visibility
   --t41-shadow-color: rgba(255, 255, 0, 0.8); // Strong yellow-ish shadow
+  --t41-border-color: #ffff00;
 
   /* Accent Colors — All set to yellow for a unified look */
   --t41-blue: #ffff00;
@@ -61,6 +85,16 @@
   --t41-green-dark: #cccc00;
   --t41-orange: #ffff00;
   --t41-orange-dark: #cccc00;
+
+  /* In high contrast, unify to your text color (bright yellow) */
+  --brand-facebook: var(--t41-text-color);
+  --brand-instagram: var(--t41-text-color);
+  --brand-discord: var(--t41-text-color);
+  --brand-twitter: var(--t41-text-color);
+  --brand-whatsapp: var(--t41-text-color);
+  --brand-youtube: var(--t41-text-color);
+  --brand-website: var(--t41-text-color);
+  --brand-email: var(--t41-text-color);
 }
 
 // ========================================================

@@ -5,7 +5,7 @@ import SharedModule from 'app/shared/shared.module';
 import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { IEvent } from '../event.model';
-
+import { Location } from '@angular/common';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 
@@ -22,8 +22,8 @@ export class EventDetailComponent {
   event = input<IEvent | null>(null);
 
   protected dataUtils = inject(DataUtils);
-
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);
@@ -33,8 +33,12 @@ export class EventDetailComponent {
     this.dataUtils.openFile(base64String, contentType);
   }
 
-  previousState(): void {
-    window.history.back();
+  goBack(): void {
+    if (window.history.length > 1) {
+      this.location.back();
+    } else {
+      this.router.navigate(['/']); // Replace with a more relevant fallback if needed
+    }
   }
 
   navigateToEventSearch(filterType: 'events'): void {

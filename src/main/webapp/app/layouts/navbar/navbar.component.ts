@@ -135,7 +135,7 @@ export default class NavbarComponent implements OnInit {
       // eslint-disable-next-line no-console
       console.log(user.id);
       // At this point we should lookup TeamProUser to see which userID matched
-      // eslint-disable-next-line object-shorthand
+
       this.teamProUserService.query().subscribe({
         next: response => {
           const teamProUsers = response.body ?? [];
@@ -144,13 +144,11 @@ export default class NavbarComponent implements OnInit {
           if (matchingUser?.accessibility?.id) {
             this.routeToAccessibility(matchingUser.accessibility.id); // Now `this` refers to the class
           } else {
-            // eslint-disable-next-line no-console
             console.error('No matching user accessibility found');
           }
         },
         // eslint-disable-next-line object-shorthand
         error: err => {
-          // eslint-disable-next-line no-console
           console.error('Error fetching TeamProUsers:', err);
         },
       });
