@@ -52,7 +52,7 @@
   border-radius: 4px;
   margin-bottom: 1rem;
   margin-top: -71px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   text-align: center;
   font-family: Arial, sans-serif;
 }
@@ -72,7 +72,7 @@
 }
 
 .login-heading-white {
-  font-size: 1.8rem;
+  font-size: calc(1.8rem * var(--font-coef));
   margin-bottom: 1.5rem;
   color: var(--t41-text-color);
   font-weight: 600;
@@ -103,7 +103,7 @@
   border: 1px solid var(--t41-border-color, #dadce0);
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   color: var(--t41-text-color);
   font-family: Arial, sans-serif;
 
@@ -154,7 +154,7 @@
 
 .login-links {
   margin-top: 1rem;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   text-align: center;
   color: var(--t41-text-color);
 

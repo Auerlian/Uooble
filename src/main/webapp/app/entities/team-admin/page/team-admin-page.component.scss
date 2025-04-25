@@ -44,7 +44,7 @@
         border: none;
         border-radius: 6px;
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: calc(0.95rem * var(--font-coef));
         text-transform: uppercase;
         transition:
           background-color 0.2s ease,
@@ -106,7 +106,7 @@
     .btn-delete {
       padding: 0.3rem 0.8rem;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: calc(0.9rem * var(--font-coef));
       border-radius: 6px;
       border: none;
       transition:
@@ -159,7 +159,7 @@
         .btn {
           width: auto;
           padding: 0.5rem 0.9rem;
-          font-size: 0.85rem;
+          font-size: calc(0.85rem * var(--font-coef));
         }
       }
     }
@@ -168,7 +168,7 @@
       th,
       td {
         padding: 0.6rem 0.5rem;
-        font-size: 0.85rem;
+        font-size: calc(0.85rem * var(--font-coef));
       }
 
       .btn-group {
@@ -181,7 +181,7 @@
       .btn-delete {
         width: 100%;
         text-align: right;
-        font-size: 0.85rem;
+        font-size: calc(0.85rem * var(--font-coef));
         padding: 0.4rem 0.6rem;
       }
     }

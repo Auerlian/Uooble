@@ -83,7 +83,7 @@
 /* --- Logo Styling --- */
 nav > div > h1.uooble-logo {
   margin: 0;
-  font-size: 1.6em;
+  font-size: calc(1.6em * var(--font-coef));
   font-weight: bold;
   letter-spacing: -3px;
 }
@@ -99,7 +99,7 @@ nav > div > h1.uooble-logo {
   /* Replace hardcoded border with a theme variable, fallback to #ccc */
   border: 1px solid var(--t41-border-color, #ccc);
   border-radius: 20px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
 }
 .search-icon {
   position: absolute;
@@ -229,7 +229,7 @@ nav > div > h1.uooble-logo {
   /* Replace fixed border colour with a variable & fallback */
   border: 1px solid var(--t41-border-color, #dadce0);
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   padding: 0.5rem 1rem;
   background-color: var(--t41-background-color);
   color: var(--t41-text-color);
@@ -448,7 +448,7 @@ nav > div > h1.uooble-logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 0.75rem;
+    font-size: calc(0.75rem * var(--font-coef));
     /* Instead of a fixed colour, use a variable for text colour (fallback to #333) */
     color: var(--t41-text-color, #333);
     padding: 0.5rem 0;
@@ -616,7 +616,7 @@ nav > div > h1.uooble-logo {
 /* --- Logo Styling --- */
 nav > div > h1.uooble-logo {
   margin: 0;
-  font-size: 1.6em;
+  font-size: calc(1.6em * var(--font-coef));
   font-weight: bold;
   letter-spacing: -3px;
 }
@@ -632,7 +632,7 @@ nav > div > h1.uooble-logo {
   /* Replace hardcoded border with a theme variable, fallback to #ccc */
   border: 1px solid var(--t41-border-color, #ccc);
   border-radius: 20px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
 }
 .search-icon {
   position: absolute;
@@ -762,7 +762,7 @@ nav > div > h1.uooble-logo {
   /* Replace fixed border colour with a variable & fallback */
   border: 1px solid var(--t41-border-color, #dadce0);
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   padding: 0.5rem 1rem;
   background-color: var(--t41-background-color);
   color: var(--t41-text-color);
@@ -976,7 +976,7 @@ nav > div > h1.uooble-logo {
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: 0.75rem;
+    font-size: calc(0.75rem * var(--font-coef));
     /* Instead of a fixed colour, use a variable for text colour (fallback to #333) */
     color: var(--t41-text-color, #333);
     padding: 0.5rem 0;

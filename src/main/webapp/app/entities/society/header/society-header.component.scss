@@ -31,7 +31,7 @@
 
     h1 {
       margin: 0;
-      font-size: 2rem;
+      font-size: calc(2rem * var(--font-coef));
       font-weight: 700;
       color: var(--t41-text-color);
       line-height: 1;
@@ -48,7 +48,7 @@
         background: var(--t41-background-color);
         border: 1px solid var(--t41-border-color);
         border-radius: 16px;
-        font-size: 0.85rem;
+        font-size: calc(0.85rem * var(--font-coef));
         font-weight: 600;
         white-space: nowrap;
         display: inline-flex;
@@ -72,7 +72,7 @@
       border: 1px solid var(--t41-border-color);
       border-radius: 24px;
       background: var(--t41-background-color);
-      font-size: 1rem;
+      font-size: calc(1rem * var(--font-coef));
       font-weight: 500;
       color: var(--t41-text-color);
       cursor: pointer;
@@ -205,7 +205,7 @@
       background: var(--t41-background-color);
       border: 1px solid var(--t41-border-color);
       color: var(--t41-text-color);
-      font-size: 1rem;
+      font-size: calc(1rem * var(--font-coef));
       font-weight: 500;
       display: flex;
       align-items: center;
