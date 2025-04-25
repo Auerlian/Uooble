@@ -57,7 +57,7 @@
   <div class="mt-3 text-start w-100">
     <p><strong>📍 Location:</strong> {{ event()?.location }}</p>
     <p class="ticket-price">
-      <strong>💸 Ticket Price:</strong>
+      <strong>🎟️ Ticket Price:</strong>
       <ng-container *ngIf="event()?.ticketPrice === 0; else paid"> FREE </ng-container>
       <ng-template #paid> £{{ event()?.ticketPrice | number: '1.2-2' }} </ng-template>
     </p>
