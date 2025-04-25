@@ -153,3 +153,18 @@
     </div>
   </ng-container>
 </div>
+
+@if (results().length > 0) {
+  <div class="d-flex justify-content-center">
+    <!-- Pagination Controls -->
+    <ngb-pagination
+      [collectionSize]="totalItems()"
+      [page]="page()"
+      [pageSize]="itemsPerPage()"
+      [maxSize]="5"
+      [rotate]="true"
+      [boundaryLinks]="true"
+      (pageChange)="loadPage($event)"
+    ></ngb-pagination>
+  </div>
+}

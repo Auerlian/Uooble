@@ -1,6 +1,7 @@
 import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, filter, tap } from 'rxjs';
+import { Observable, Subscription, filter, finalize, tap } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { SearchResultDTO } from '../search-engine.model';
@@ -11,6 +12,8 @@ import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'ap
 import { FormsModule } from '@angular/forms';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { SearchEngineService } from '../service/search-engine.service';
+import { ASC, DESC, SORT, ITEM_DELETED_EVENT } from 'app/config/navigation.constants';
+import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
 
 @Component({
   standalone: true,
@@ -40,6 +43,10 @@ export class SearchEngineComponent implements OnInit {
   startDate = signal<string | null>(null);
   endDate = signal<string | null>(null);
 
+  page = signal(1);
+  itemsPerPage = signal(ITEMS_PER_PAGE);
+  totalItems = signal(0);
+
   resultCount = computed(() => this.results().length);
 
   public readonly router = inject(Router);
@@ -51,6 +58,9 @@ export class SearchEngineComponent implements OnInit {
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
+      const pageParam = params.get('page');
+      this.page.set(pageParam ? parseInt(pageParam, 10) : 1);
+
       const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
@@ -80,13 +90,23 @@ export class SearchEngineComponent implements OnInit {
       const newEndDate = endDateParam ?? null;
 
       this.searchTerm.set(newSearchTerm);
+
+      const filterChanged = this.currentFilter() !== newFilter;
+      const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(newTagIds);
+      const dateChanged = this.startDate() !== newStartDate || this.endDate() !== newEndDate;
+
       this.currentFilter.set(newFilter);
       this.currentSort.set(newSort);
       this.quizTagIds.set(newTagIds);
       this.startDate.set(newStartDate);
       this.endDate.set(newEndDate);
 
-      this.fetchResults();
+      if (filterChanged || quizChanged || dateChanged || this.searchTerm() !== newSearchTerm) {
+        this.page.set(1);
+        this.updateUrl(true, {});
+      } else {
+        this.fetchResults();
+      }
     });
   }
 
@@ -97,6 +117,8 @@ export class SearchEngineComponent implements OnInit {
     const serviceParams: any = {
       filterType: this.currentFilter(),
       sortBy: this.currentSort(),
+      page: this.page() - 1,
+      size: this.itemsPerPage(),
     };
 
     if (this.searchTerm()) {
@@ -117,35 +139,27 @@ export class SearchEngineComponent implements OnInit {
     }
 
     this.searchEngineService.executeQuery(serviceParams).subscribe({
-      next: res => {
+      next: (res: HttpResponse<SearchResultDTO[]>) => {
         const end = performance.now();
-        this.results.set(res);
+        this.totalItems.set(Number(res.headers.get(TOTAL_COUNT_RESPONSE_HEADER)));
+        this.results.set(res.body ?? []);
         this.elapsedMs.set(Math.round(end - start));
         this.isLoading.set(false);
       },
       error: err => {
         console.error('❌ Failed to fetch results:', err);
         this.results.set([]);
+        this.totalItems.set(0);
         this.elapsedMs.set(0);
         this.isLoading.set(false);
       },
     });
   }
 
-  performSearch(): void {
-    const queryParams: any = { q: this.searchTerm() || null };
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
-  }
-
   setFilter(newFilter: 'all' | 'society' | 'event'): void {
     if (this.quizTagIds().length > 0) return;
 
-    const currentParams = this.activatedRoute.snapshot.queryParams;
-    const queryParams: any = { ...currentParams };
+    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
 
     if (newFilter === 'all') {
       delete queryParams.filterType;
@@ -162,18 +176,13 @@ export class SearchEngineComponent implements OnInit {
       delete queryParams.endDate;
     }
 
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
+    this.updateUrl(true, queryParams);
   }
 
   setSort(newSort: 'similarity' | 'date'): void {
     if (newSort === 'date' && this.currentFilter() === 'society') return;
 
-    const currentParams = this.activatedRoute.snapshot.queryParams;
-    const queryParams: any = { ...currentParams };
+    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
 
     if (newSort === 'similarity') {
       delete queryParams.sortBy;
@@ -181,28 +190,31 @@ export class SearchEngineComponent implements OnInit {
       queryParams.sortBy = newSort;
     }
 
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
-    });
+    this.updateUrl(true, queryParams);
   }
 
   setStartDate(date: string | null): void {
-    this.updateDateParams(date, this.endDate());
+    this.updateDateParams(date, this.endDate(), true);
   }
 
   setEndDate(date: string | null): void {
     const currentStartDate = this.startDate();
     if (currentStartDate && date && date < currentStartDate) {
-      this.updateDateParams(currentStartDate, null);
+      this.updateDateParams(currentStartDate, null, true);
     } else {
-      this.updateDateParams(currentStartDate, date);
+      this.updateDateParams(currentStartDate, date, true);
     }
   }
 
   clearDates(): void {
-    this.updateDateParams(null, null);
+    this.updateDateParams(null, null, true);
+  }
+
+  loadPage(page: number): void {
+    if (page !== this.page()) {
+      this.page.set(page);
+      this.updateUrl(false, {});
+    }
   }
 
   // --- Navigation and Utility Methods ---
@@ -227,7 +239,7 @@ export class SearchEngineComponent implements OnInit {
   }
 
   // --- Private Helper Methods ---
-  private updateDateParams(newStartDate: string | null, newEndDate: string | null): void {
+  private updateDateParams(newStartDate: string | null, newEndDate: string | null, resetPage: boolean): void {
     const currentParams = this.activatedRoute.snapshot.queryParams;
     const queryParams: any = { ...currentParams };
 
@@ -243,10 +255,24 @@ export class SearchEngineComponent implements OnInit {
       delete queryParams.endDate;
     }
 
+    if (resetPage) {
+      this.page.set(1);
+    }
+
+    this.updateUrl(resetPage, queryParams);
+  }
+
+  private updateUrl(resetPage: boolean, extraParams: any): void {
+    // Always include the current page signal value unless resetting
+    const finalQueryParams = {
+      ...extraParams,
+      page: resetPage ? 1 : this.page(), // Use 1 if resetting, else current page
+    };
+
     this.router.navigate([], {
       relativeTo: this.activatedRoute,
-      queryParams,
-      queryParamsHandling: null,
+      queryParams: finalQueryParams,
+      queryParamsHandling: 'merge', // Merge with existing params (like search term, etc.)
     });
   }
 }
