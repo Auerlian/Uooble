@@ -139,6 +139,7 @@ body {
   padding: 0;
   font-family: Arial, sans-serif;
   background-color: var(--t41-background-color);
+  font-size: calc(var(--bs-body-font-size) * var(--font-coef));
   color: var(--t41-text-color);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
