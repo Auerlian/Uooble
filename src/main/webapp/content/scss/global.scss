@@ -192,7 +192,7 @@ a {
 }
 
 .hero h1 {
-  font-size: 2.5rem;
+  font-size: calc(2.5rem * var(--font-coef));
   margin-bottom: 1rem;
 }
 
@@ -206,7 +206,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--font-coef));
   font-weight: 500;
   text-transform: none;
   border-radius: 4px;
@@ -303,7 +303,7 @@ input,
 textarea,
 select {
   font-family: inherit;
-  font-size: 1rem;
+  font-size: calc(1rem * var(--font-coef));
   border: 1px solid #ddd;
   border-radius: 4px;
   padding: 0.5rem;
@@ -327,7 +327,7 @@ select {
   position: relative;
 
   .search-input {
-    font-size: 1rem;
+    font-size: calc(1rem * var(--font-coef));
     border-radius: 24px;
     padding: 0.6rem 1.2rem 0.6rem 3rem; // leave room for icon
     transition:
@@ -344,7 +344,7 @@ select {
     left: 0.2rem;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 1.2rem;
+    font-size: calc(1.2rem * var(--font-coef));
     color: #666;
     pointer-events: none;
     transition:
@@ -545,5 +545,5 @@ html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
 input,
 textarea,
 select {
-  font-size: 16px !important; /* Prevents iOS from zooming in on focus */
+  font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
 }
