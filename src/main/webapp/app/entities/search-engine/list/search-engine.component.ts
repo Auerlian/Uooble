@@ -48,6 +48,12 @@ export class SearchEngineComponent implements OnInit {
   itemsPerPage = signal(ITEMS_PER_PAGE);
   totalItems = signal(0);
 
+  totalPages = computed(() => {
+    const total = this.totalItems();
+    const perPage = this.itemsPerPage();
+    return perPage > 0 ? Math.ceil(total / perPage) : 0;
+  });
+
   resultCount = computed(() => this.results().length);
 
   public readonly router = inject(Router);
@@ -59,19 +65,21 @@ export class SearchEngineComponent implements OnInit {
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
+      // 1. Read page parameter first and update signal
       const pageParam = params.get('page');
-      this.page.set(pageParam ? parseInt(pageParam, 10) : 1);
+      const targetPage = pageParam ? parseInt(pageParam, 10) : 1;
+      this.page.set(targetPage); // Update page signal immediately
 
-      // 1. Read all relevant parameters from the URL
+      // 2. Read other parameters
       const filterTypeParam = params.get('filterType');
       const filterParams = params.getAll('filter');
       const query = params.get('q');
       const sortByParam = params.get('sortBy');
       const startDateParam = params.get('startDate');
       const endDateParam = params.get('endDate');
-      const pageParamNumber = this.page(); // Use page signal value set above
+      // const pageParamNumber = this.page(); // No longer needed here
 
-      // 2. Determine the target state based on URL parameters
+      // 3. Determine the target state for filters, sort, query etc.
       const targetQuery = query ?? '';
       const targetTagIds =
         filterTypeParam === 'quizResults' && filterParams.length > 0 ? filterParams.map(Number).filter(id => !isNaN(id)) : [];
@@ -92,33 +100,30 @@ export class SearchEngineComponent implements OnInit {
 
       const targetStartDate = startDateParam ?? null;
       const targetEndDate = endDateParam ?? null;
-      const targetPage = pageParamNumber;
+      // const targetPage = pageParamNumber; // No longer needed here
 
-      // 3. Check if the target state differs from the current signal state
+      // 4. Check if the target state for non-page params differs from the current signal state
       const queryChanged = this.searchTerm() !== targetQuery;
       const filterChanged = this.currentFilter() !== targetFilter;
       const sortChanged = this.currentSort() !== targetSort;
       const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(targetTagIds);
       const dateChanged = this.startDate() !== targetStartDate || this.endDate() !== targetEndDate;
-      // Page change itself doesn't trigger fetch here; it's handled by loadPage -> updateUrl -> ngOnInit
-      const stateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
+      const nonPageStateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
 
-      // 4. Update signals and fetch if anything *other than just page* changed
-      if (stateChanged) {
-        // Update all signals to reflect the URL state
+      // 5. Update non-page signals ONLY if they changed
+      if (nonPageStateChanged) {
         this.searchTerm.set(targetQuery);
         this.currentFilter.set(targetFilter);
         this.currentSort.set(targetSort);
         this.quizTagIds.set(targetTagIds);
         this.startDate.set(targetStartDate);
         this.endDate.set(targetEndDate);
-        this.page.set(targetPage); // Set page signal too, although it might already be correct
-
-        this.fetchResults(); // Call fetch AFTER updating signals
-      } else {
-        // If state hasn't changed based on primary params, no fetch needed here
-        // (The initial fetch or fetches triggered by page changes happen elsewhere)
+        // Page signal already updated in step 1
+        // Resetting page is handled by updateUrl in setFilter/setSort
       }
+
+      // 6. ALWAYS fetch results after processing URL parameters
+      this.fetchResults();
     });
   }
 

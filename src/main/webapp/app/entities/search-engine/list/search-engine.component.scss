@@ -351,6 +351,37 @@
   opacity: 0.65;
 }
 
+/* --- Pagination Mobile Responsiveness --- */
+@media (max-width: 575.98px) {
+  .pagination-container ::ng-deep .page-item {
+    /* Hide all page items by default on small screens */
+    display: none;
+  }
+
+  .pagination-container ::ng-deep .page-item:nth-child(2), /* Target Previous (usually 2nd item with boundary links) */
+  .pagination-container ::ng-deep .page-item:nth-last-child(2) {
+    /* Target Next (usually 2nd-to-last item with boundary links) */
+    /* Explicitly show the Previous and Next items */
+    display: list-item; /* Or use flex/inline-block */
+
+    /* Make buttons bigger */
+    .page-link {
+      padding: 0.5rem 1rem; /* Larger padding */
+      font-size: 1rem; /* Larger font size */
+    }
+  }
+
+  /* Center the Prev/Next buttons */
+  .pagination-container {
+    justify-content: center; /* Center the buttons */
+    gap: 10px; /* Add space between Prev and Next */
+  }
+
+  .page-indicator {
+    display: block !important; /* Show only on mobile - Force it */
+  }
+}
+
 /* No Results / Loading Indicators */
 .no-result-warning,
 .loading-indicator {
@@ -376,4 +407,13 @@
 .search-info-text {
   margin-bottom: 16px;
   color: #555;
+}
+
+/* Page Indicator Text */
+.page-indicator {
+  display: none; /* Hide by default */
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #6c757d;
 }
