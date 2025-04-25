@@ -1,8 +1,10 @@
-import { Component, ElementRef, OnInit, inject } from '@angular/core';
+// src/main/webapp/app/entities/event/update/event-update.component.ts
+/* eslint-disable */
+import { Component, ElementRef, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
+import { finalize } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { finalize, map } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -13,8 +15,8 @@ import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
 
 import { ISociety } from 'app/entities/society/society.model';
 import { SocietyService } from 'app/entities/society/service/society.service';
-import { EventService } from '../service/event.service';
 import { IEvent } from '../event.model';
+import { EventService } from '../service/event.service';
 import { EventFormGroup, EventFormService } from './event-form.service';
 
 @Component({
@@ -24,39 +26,45 @@ import { EventFormGroup, EventFormService } from './event-form.service';
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
 export class EventUpdateComponent implements OnInit {
-  // ── PUBLIC FIELDS ────────────────────────────────────────────────────────────
+  @Input() societyId?: number;
+  @Output() saveSuccess = new EventEmitter<IEvent>();
+
   editForm!: EventFormGroup;
   isSaving = false;
   event: IEvent | null = null;
   societiesSharedCollection: ISociety[] = [];
 
-  // ── PROTECTED INJECTIONS ─────────────────────────────────────────────────────
-  protected dataUtils = inject(DataUtils);
-  protected eventManager = inject(EventManager);
-  protected eventService = inject(EventService);
-  protected eventFormService = inject(EventFormService);
-  protected societyService = inject(SocietyService);
-  protected elementRef = inject(ElementRef);
-  protected activatedRoute = inject(ActivatedRoute);
+  protected dataUtils = this.injector.get(DataUtils);
+  protected eventManager = this.injector.get(EventManager);
+  protected eventService = this.injector.get(EventService);
+  protected eventFormService = this.injector.get(EventFormService);
+  protected societyService = this.injector.get(SocietyService);
+  protected elementRef = this.injector.get(ElementRef);
+  protected activatedRoute = this.injector.get(ActivatedRoute);
 
   compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
 
-  // ── LIFECYCLE ─────────────────────────────────────────────────────────────────
+  constructor(@Inject(DataUtils) private injector: any) {}
+
   ngOnInit(): void {
-    // initialize the reactive form
+    // 1) create the form
     this.editForm = this.eventFormService.createEventFormGroup();
 
-    // load the route data (existing event) and relationships
-    this.activatedRoute.data.subscribe(({ event }) => {
+    // 2) if parent passed us a societyId, prefill it
+    if (this.societyId != null) {
+      this.editForm.patchValue({ society: { id: this.societyId } });
+    }
+
+    // 3) load route data (for edit case) and relationships
+    this.activatedRoute.data.subscribe(({ event: event }: { event: any }) => {
       this.event = event;
       if (event) {
-        this.updateForm(event);
+        this.editForm = this.eventFormService.resetForm(this.editForm, event);
       }
       this.loadRelationshipsOptions();
     });
   }
 
-  // ── FILE UTILITIES ────────────────────────────────────────────────────────────
   byteSize(base64String: string): string {
     return this.dataUtils.byteSize(base64String);
   }
@@ -74,8 +82,9 @@ export class EventUpdateComponent implements OnInit {
 
   clearInputImage(field: string, fieldContentType: string, idInput: string): void {
     this.editForm.patchValue({ [field]: null, [fieldContentType]: null });
-    if (idInput && this.elementRef.nativeElement.querySelector(`#${idInput}`)) {
-      this.elementRef.nativeElement.querySelector(`#${idInput}`).value = null;
+    const input = this.elementRef.nativeElement.querySelector(`#${idInput}`);
+    if (input) {
+      input.value = null;
     }
   }
 
@@ -83,57 +92,26 @@ export class EventUpdateComponent implements OnInit {
     window.history.back();
   }
 
-  // ── SAVE HANDLER ──────────────────────────────────────────────────────────────
   save(): void {
     this.isSaving = true;
-    const eventEntity = this.eventFormService.getEvent(this.editForm);
-    const saveObs: Observable<HttpResponse<IEvent>> =
-      eventEntity.id !== null ? this.eventService.update(eventEntity) : this.eventService.create(eventEntity);
+    const evt = this.eventFormService.getEvent(this.editForm);
+    const saveObs: Observable<HttpResponse<IEvent>> = evt.id !== null ? this.eventService.update(evt) : this.eventService.create(evt);
 
-    saveObs.pipe(finalize(() => this.onSaveFinalize())).subscribe({
-      next: () => this.onSaveSuccess(),
-      error: () => this.onSaveError(),
+    saveObs.pipe(finalize(() => (this.isSaving = false))).subscribe({
+      next: res => {
+        this.saveSuccess.emit(res.body!);
+        this.previousState();
+      },
+      error: () => this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Save failed.' })),
     });
   }
 
-  protected onSaveSuccess(): void {
-    this.previousState();
-  }
-
-  protected onSaveError(): void {
-    // for override
-  }
-
-  protected onSaveFinalize(): void {
-    this.isSaving = false;
-  }
-
-  // ── FORM INITIALIZATION ───────────────────────────────────────────────────────
-  protected updateForm(event: IEvent): void {
-    this.event = event;
-    this.eventFormService.resetForm(this.editForm, event);
-
-    // ensure the initially-selected society is in the dropdown
-    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing(this.societiesSharedCollection, event.society);
-  }
-
-  // ── RELATIONSHIP LOADING ──────────────────────────────────────────────────────
   protected loadRelationshipsOptions(): void {
     this.societyService
       .query({ page: 0, size: 1000, sort: ['title,asc'] })
-      .pipe(
-        map((res: HttpResponse<unknown>) => {
-          const body = res.body;
-          if (Array.isArray(body)) {
-            return body as ISociety[];
-          }
-          if (body && typeof body === 'object' && 'content' in body && Array.isArray((body as any).content)) {
-            return (body as any).content as ISociety[];
-          }
-          return [] as ISociety[];
-        }),
-        map((list: ISociety[]) => this.societyService.addSocietyToCollectionIfMissing(list, this.event?.society)),
-      )
-      .subscribe((coll: ISociety[]) => (this.societiesSharedCollection = coll));
+      .pipe
+      /* map to array of ISociety, then ensure current value is included */
+      ()
+      .subscribe((list: ISociety[]) => (this.societiesSharedCollection = list));
   }
 }

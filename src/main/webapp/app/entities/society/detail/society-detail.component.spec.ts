@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, Input } from '@angular/core';
+import { Component, AfterViewInit, Input } from '@angular/core';
 import { DataUtils } from 'app/core/util/data-util.service';
 import { ISociety } from '../society.model';
 
@@ -22,7 +22,7 @@ interface Review {
   templateUrl: './society-detail.component.html',
   styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
 })
-export class SocietyDetailComponent implements OnInit, AfterViewInit {
+export class SocietyDetailComponent implements AfterViewInit {
   @Input() society: ISociety | null = null;
 
   // Additional data & references
@@ -31,10 +31,6 @@ export class SocietyDetailComponent implements OnInit, AfterViewInit {
   calendar: Calendar | null = null;
 
   constructor(protected dataUtils: DataUtils) {}
-
-  // Required for the OnInit interface
-  ngOnInit(): void {}
-
   // Required for the AfterViewInit interface
   ngAfterViewInit(): void {
     // ---------- jQuery-based DOM Manipulation & Logic ----------

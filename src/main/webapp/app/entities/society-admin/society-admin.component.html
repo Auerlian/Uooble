@@ -1,0 +1,39 @@
+<!-- src/main/webapp/app/entities/society-admin/society-admin.component.html -->
+<jhi-analytics-tracker-wrapper [pageId]="pageId">
+  <div class="society-page admin-page">
+    <jhi-society-header
+      [society]="soc"
+      [isMember]="isMember"
+      [membershipId]="membershipId"
+      [isFavorite]="isFavorite"
+      [isAdmin]="true"
+      [sticky]="sticky"
+      [showContactPopup]="showContactPopup"
+      (contactToggle)="toggleContactPopup()"
+      (joinToggle)="toggleMembership()"
+      (favoriteToggle)="toggleFavorite()"
+      (openMembership)="goToMembership()"
+    ></jhi-society-header>
+
+    <jhi-society-nav [sticky]="sticky"></jhi-society-nav>
+
+    <div class="society-detail-wrapper">
+      <div class="detail-main" [class.max-set]="sticky">
+        <section class="admin-section">
+          <h2>Edit society</h2>
+          <jhi-society-update (saveSuccess)="onSocietyUpdated($any($event))"></jhi-society-update>
+        </section>
+
+        <section class="admin-section">
+          <h2>Create event</h2>
+          <jhi-event-update [societyId]="soc.id" (saveSuccess)="onEventCreated($any($event))"></jhi-event-update>
+        </section>
+
+        <section class="admin-section">
+          <h2>Analytics</h2>
+          <jhi-analytics-page [societyId]="soc.id"></jhi-analytics-page>
+        </section>
+      </div>
+    </div>
+  </div>
+</jhi-analytics-tracker-wrapper>
