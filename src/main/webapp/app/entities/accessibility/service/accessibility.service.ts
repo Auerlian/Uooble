@@ -82,6 +82,7 @@ export class AccessibilityService {
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private currentTheme = 'light-theme'; // Default theme
+  private currentFontSize = 'default';
 
   setTheme(theme: string): void {
     this.currentTheme = theme;
@@ -106,5 +107,30 @@ export class ThemeService {
 
   getTheme(): string {
     return this.currentTheme;
+  }
+
+  setFontSize(fontsize: string): void {
+    this.currentFontSize = fontsize;
+    const html = document.documentElement;
+
+    // Remove any existing theme class
+    html.classList.remove('default', 'large', 'small');
+
+    // Apply the selected theme
+    switch (fontsize) {
+      case 'large':
+        html.classList.add('large-font');
+        break;
+      case 'small':
+        html.classList.add('small-font');
+        break;
+      default:
+        html.classList.add('default-font');
+        break;
+    }
+  }
+
+  getFontSize(): string {
+    return this.currentFontSize;
   }
 }

@@ -98,6 +98,23 @@
 }
 
 // ========================================================
+// 1.5. Font Size Variables
+// ========================================================
+// Font sizes will use a single font coefficient variable which all text will be multipled by
+
+:root {
+  --font-coef: 1; // Default font size
+}
+
+.small-font {
+  --font-coef: 0.8;
+}
+
+.large-font {
+  --font-coef: 1.2;
+}
+
+// ========================================================
 // 2. Imports
 // ========================================================
 @import 'bootstrap-variables';

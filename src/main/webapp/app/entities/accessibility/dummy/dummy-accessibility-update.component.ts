@@ -121,12 +121,13 @@ export class AccessibilityUpdateComponent implements OnInit {
     const reducedMotion = this.getCookie('reducedMotion') === 'true';
     const landingPage = this.getCookie('landingPage');
     const language = this.getCookie('language');
-    const fontSize = this.getCookie('fontSize');
     if (highContrast) {
       this.themeService.setTheme('high-contrast');
     } else {
       this.themeService.setTheme(darkMode ? 'dark' : 'light');
     }
+    const fontSize = this.getCookie('fontSize')?.toLowerCase() || 'default';
+    this.themeService.setFontSize(fontSize);
   }
 
   save(): void {
