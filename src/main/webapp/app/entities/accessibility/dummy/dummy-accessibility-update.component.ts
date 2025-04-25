@@ -122,7 +122,11 @@ export class AccessibilityUpdateComponent implements OnInit {
     const landingPage = this.getCookie('landingPage');
     const language = this.getCookie('language');
     const fontSize = this.getCookie('fontSize');
-    this.themeService.setTheme(darkMode ? 'dark' : 'light');
+    if (highContrast) {
+      this.themeService.setTheme('high-contrast');
+    } else {
+      this.themeService.setTheme(darkMode ? 'dark' : 'light');
+    }
   }
 
   save(): void {
