@@ -105,12 +105,13 @@ export class AccessibilityUpdateComponent implements OnInit {
     const reducedMotion = this.getCookie('reducedMotion') === 'true';
     const landingPage = this.getCookie('landingPage');
     const language = this.getCookie('language');
-    const fontSize = this.getCookie('fontSize');
     if (highContrast) {
       this.themeService.setTheme('high-contrast');
     } else {
       this.themeService.setTheme(darkMode ? 'dark' : 'light');
     }
+    const fontSize = this.getCookie('fontSize')?.toLowerCase() ?? 'default';
+    this.themeService.setFontSize(fontSize);
   }
 
   save(): void {
@@ -123,7 +124,7 @@ export class AccessibilityUpdateComponent implements OnInit {
       this.setCookie('reducedMotion', accessibility.reducedMotion ? 'true' : 'false', 30);
       this.setCookie('landingPage', accessibility.landingPage ?? '', 30);
       this.setCookie('language', accessibility.language ?? '', 30);
-      this.setCookie('fontSize', accessibility.fontSize ?? '', 30);
+      this.setCookie('fontSize', accessibility.fontSize?.toLowerCase() ?? '', 30);
       this.applyCookies();
     } else {
       this.subscribeToSaveResponse(this.accessibilityService.create(accessibility));

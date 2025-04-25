@@ -31,7 +31,7 @@ body {
 
 /* Uooble logo styling */
 .uooble-logo {
-  font-size: 4rem;
+  font-size: calc(4rem * var(--font-coef));
   font-weight: bold;
   margin: 40px 0 8px;
   /* Optionally, ensure the overall logo text reacts to theme text color */
@@ -146,13 +146,13 @@ body {
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: calc(2rem * var(--font-coef));
   margin: 20px 0;
   color: var(--t41-text-color, #333);
 }
 
 p {
-  font-size: 1.1rem;
+  font-size: calc(1.1rem * var(--font-coef));
   line-height: 1.6;
   margin: 20px;
   color: var(--t41-text-color, #333);
@@ -162,7 +162,7 @@ p {
 .btn-light {
   border: 1px solid var(--t41-border-color, #dadce0);
   border-radius: 4px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   padding: 0.5rem 1rem;
   background-color: var(--t41-box-background, #fff);
   color: var(--t41-text-color, #444);

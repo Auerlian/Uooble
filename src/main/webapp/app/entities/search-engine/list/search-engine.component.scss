@@ -31,7 +31,7 @@
 
 .society-info h4 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--font-coef));
   font-weight: 600;
 }
 
@@ -41,7 +41,7 @@
 }
 
 .similarity-score {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem * var(--font-coef));
   color: #666;
   margin-top: 4px;
 }
@@ -72,7 +72,7 @@
 
 .event-info h4 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: calc(1.2rem * var(--font-coef));
   font-weight: 600;
 }
 
@@ -85,13 +85,13 @@
 .event-location,
 .event-description,
 .event-society {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem * var(--font-coef));
   color: #555;
 }
 
 /* Breadcrumb导航栏整体样式，包含Home › Societies › Results */
 .breadcrumb-nav {
-  font-size: 1.8rem; /* 导航栏字体大小 */
+  font-size: calc(1.8rem * var(--font-coef)); /* 导航栏字体大小 */
   font-weight: 600; /* 导航栏字体加粗程度 */
   margin-bottom: 20px; /* 与下面内容的间距 */
   color: #333; /* 默认字体颜色 */
@@ -156,7 +156,7 @@
 /* Specific adjustments for btn-sm if needed */
 .controls-container .btn-sm {
   padding: 0.25rem 0.6rem;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem * var(--font-coef));
 }
 
 .controls-container button:disabled {
@@ -175,7 +175,7 @@
 
   label {
     font-weight: 500;
-    font-size: 0.9em;
+    font-size: calc(0.9em * var(--font-coef));
     margin-bottom: 0; /* Override default margins if needed */
   }
 
@@ -184,12 +184,12 @@
     max-width: 150px; /* Limit width */
     border: 1px solid #ccc;
     border-radius: 4px;
-    font-size: 0.9em;
+    font-size: calc(0.9em * var(--font-coef));
   }
 
   .clear-dates-btn {
     padding: 0.1rem 0.4rem;
-    font-size: 1.1rem;
+    font-size: calc(1.1rem * var(--font-coef));
     line-height: 1;
     margin-left: 4px;
     background-color: #eee; /* Light grey */
@@ -287,17 +287,17 @@
 
   .society-info h4,
   .event-info h4 {
-    font-size: 1.1rem; /* Slightly smaller headings */
+    font-size: calc(1.1rem * var(--font-coef)); /* Slightly smaller headings */
   }
 
   .society-info p,
   .event-info p {
-    font-size: 0.9rem; /* Adjust paragraph font size */
+    font-size: calc(0.9rem * var(--font-coef)); /* Adjust paragraph font size */
     margin-top: 2px;
   }
 
   .similarity-score {
-    font-size: 0.8rem;
+    font-size: calc(0.8rem * var(--font-coef));
   }
 
   .event-date,
@@ -306,6 +306,6 @@
   .event-society,
   .event-duration,
   .event-price {
-    font-size: 0.85rem;
+    font-size: calc(0.85rem * var(--font-coef));
   }
 }
