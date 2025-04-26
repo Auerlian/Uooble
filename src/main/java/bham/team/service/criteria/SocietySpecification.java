@@ -32,16 +32,11 @@ public class SocietySpecification {
         // Creates a predicate that checks if the query string appears in title, tagline, description, or keywords (case-insensitive for pattern)
         return (root, criteriaQuery, criteriaBuilder) -> {
             String likePattern = "%" + query.toLowerCase() + "%";
-            Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), likePattern); // Lower on VARCHAR is fine
-            Predicate taglineMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("tagline")), likePattern); // Lower on VARCHAR is fine
-            // Remove lower() for CLOB/TextBlob fields
-            Predicate descriptionMatch = criteriaBuilder.like(root.get("description"), likePattern);
-            Predicate keywordsMatch = criteriaBuilder.like(root.get("keywords"), likePattern);
-
-            // Optionally search tag labels as well (requires join)
-            // Join<Society, Tag> tagJoin = root.join("tags", JoinType.LEFT);
-            // Predicate tagLabelMatch = criteriaBuilder.like(criteriaBuilder.lower(tagJoin.get("label")), likePattern);
-            // return criteriaBuilder.or(titleMatch, taglineMatch, descriptionMatch, keywordsMatch, tagLabelMatch);
+            // Explicitly cast to String.class for LIKE operation
+            Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title").as(String.class)), likePattern);
+            Predicate taglineMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("tagline").as(String.class)), likePattern);
+            Predicate descriptionMatch = criteriaBuilder.like(root.get("description").as(String.class), likePattern); // No lower() for CLOB
+            Predicate keywordsMatch = criteriaBuilder.like(root.get("keywords").as(String.class), likePattern); // No lower() for CLOB
 
             return criteriaBuilder.or(titleMatch, taglineMatch, descriptionMatch, keywordsMatch);
         };
