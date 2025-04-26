@@ -3,7 +3,7 @@
 }
 
 #star-rating {
-  font-size: calc(24px * var(--font-coef));
+  font-size: 24px;
   cursor: pointer;
   user-select: none;
 }
@@ -30,7 +30,7 @@
 }
 
 .reviews-header h1 {
-  font-size: calc(2rem * var(--font-coef));
+  font-size: 2rem;
   margin: 0;
 }
 
@@ -40,7 +40,7 @@
 }
 
 #avg-score {
-  font-size: calc(1.5rem * var(--font-coef));
+  font-size: 1.5rem;
   font-weight: bold;
   margin-right: 0.5rem;
 }
@@ -83,7 +83,7 @@
 }
 
 #star-rating {
-  font-size: calc(1.5rem * var(--font-coef));
+  font-size: 1.5rem;
   cursor: pointer;
   user-select: none;
   margin-right: auto;
@@ -107,7 +107,7 @@
   border: none;
   padding: 0.5rem 1.25rem;
   border-radius: 4px;
-  font-size: calc(1rem * var(--font-coef));
+  font-size: 1rem;
   cursor: pointer;
 }
 
@@ -137,12 +137,12 @@
 
 .single-review-header .stars {
   color: #f39c12;
-  font-size: calc(1.25rem * var(--font-coef));
+  font-size: 1.25rem;
   margin-left: 0.25rem;
 }
 
 .single-review-date {
-  font-size: calc(0.9rem * var(--font-coef));
+  font-size: 0.9rem;
   color: #555;
 }
 
@@ -189,7 +189,7 @@
 }
 
 #star-rating {
-  font-size: calc(1.5rem * var(--font-coef));
+  font-size: 1.5rem;
   margin-bottom: 1rem;
   cursor: pointer;
 }
@@ -211,7 +211,7 @@
   border: none;
   padding: 0.6rem 1.2rem;
   border-radius: 4px;
-  font-size: calc(1rem * var(--font-coef));
+  font-size: 1rem;
   cursor: pointer;
 }
 

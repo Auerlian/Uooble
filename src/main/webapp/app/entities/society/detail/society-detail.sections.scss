@@ -1,5 +1,5 @@
 #info-section h1 {
-  font-size: calc(2rem * var(--font-coef));
+  font-size: 2rem;
   margin-bottom: 1rem;
 }
 #info-section p {
@@ -73,12 +73,12 @@
 
 #reviews-section h1 {
   color: var(--t41-text-color);
-  font-size: calc(2rem * var(--font-coef));
+  font-size: 2rem;
   text-decoration: underline;
 }
 
 #average-rating {
-  font-size: calc(1.1rem * var(--font-coef));
+  font-size: 1.1rem;
   margin-bottom: 1rem;
   color: #333;
 }
@@ -98,7 +98,7 @@
   border: 1px solid #ccc;
   border-radius: 4px;
   resize: vertical;
-  font-size: calc(1rem * var(--font-coef));
+  font-size: 1rem;
   font-family: inherit;
   margin-bottom: 1rem;
 }
@@ -110,7 +110,7 @@
   padding: 0.6rem 1.2rem;
   border-radius: 4px;
   cursor: pointer;
-  font-size: calc(1rem * var(--font-coef));
+  font-size: 1rem;
   font-weight: 500;
   transition: background-color 0.3s ease;
 }
