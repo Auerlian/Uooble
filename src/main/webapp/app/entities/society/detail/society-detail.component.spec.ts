@@ -33,7 +33,9 @@ export class SocietyDetailComponent implements OnInit, AfterViewInit {
   constructor(protected dataUtils: DataUtils) {}
 
   // Required for the OnInit interface
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // You can do any initial logic here if needed
+  }
 
   // Required for the AfterViewInit interface
   ngAfterViewInit(): void {
