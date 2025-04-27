@@ -1,201 +1,217 @@
-import { Component, effect, inject, input } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, Input, OnChanges, SimpleChanges, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common'; // ⬅️  NEW
+import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
-import SharedModule from 'app/shared/shared.module';
-import { DurationPipe, FormatMediumDatePipe, FormatMediumDatetimePipe } from 'app/shared/date';
-import { DataUtils } from 'app/core/util/data-util.service';
 import { ISociety } from '../society.model';
+import { ISocietyFeedback } from '../../society-feedback/society-feedback.model';
+import { ISocialMediaProfile } from 'app/entities/social-media-profile/social-media-profile.model';
 
-import { FullCalendarModule } from '@fullcalendar/angular';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin from '@fullcalendar/interaction';
-import { CalendarOptions } from '@fullcalendar/core';
-
-import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
-import { AnalyticsPageComponent } from '../../analytics/page/analytics-page.component';
+import { SocialMediaProfileService } from 'app/entities/social-media-profile/service/social-media-profile.service';
 import { PageService } from 'app/entities/page/service/page.service';
 
-import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
+import { SocietyHeaderComponent } from '../header/society-header.component';
+import { SocietyNavComponent } from '../nav/society-nav.component';
+import { SocietyInfoCardComponent } from '../info-card/society-info-card.component';
+import { SocietyCalendarComponent } from '../calendar/society-calendar.component';
+import { SocietyReviewsComponent } from '../reviews/society-reviews.component';
+import { SocietyContactCardComponent } from '../contact-card/society-contact-card.component';
+import { SocietyContactSheetComponent } from '../contact-sheet/society-contact-sheet.component';
+import { of, Observable, tap, map } from 'rxjs';
 
 @Component({
   standalone: true,
   selector: 'jhi-society-detail',
   templateUrl: './society-detail.component.html',
-  styleUrls: ['./society-detail.main.scss', './society-detail.sections.scss', './society-detail.review.scss'],
-  imports: [SharedModule, RouterModule, FullCalendarModule, AnalyticsPageComponent, AnalyticsTrackerWrapperComponent],
+  styleUrls: ['./society-detail.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    CommonModule, // ⬅️  NEW
+    AnalyticsTrackerWrapperComponent,
+    SocietyHeaderComponent,
+    SocietyNavComponent,
+    SocietyInfoCardComponent,
+    SocietyCalendarComponent,
+    SocietyReviewsComponent,
+    SocietyContactCardComponent,
+    SocietyContactSheetComponent,
+  ],
 })
-export class SocietyDetailComponent {
-  calendarPlugins = [dayGridPlugin, timeGridPlugin, interactionPlugin];
-  calendarEvents = [];
+export class SocietyDetailComponent implements OnChanges {
+  /* ---------- input ---------- */
+  @Input() society: ISociety | null = null;
 
-  calendarOptions: CalendarOptions = {
-    initialView: 'dayGridMonth',
-    plugins: [dayGridPlugin],
-    events: [
-      { title: 'Welcome Fair', date: '2025-03-21' },
-      { title: 'Hackathon', date: '2025-03-25' },
-    ],
-  };
+  /* ---------- UI state ---------- */
+  sticky = false;
+  showContactPopup = false;
 
-  activeSection = 'info';
-
-  society = input<ISociety | null>(null);
-  pageId?: number;
+  /* ---------- user / membership ---------- */
+  isMember = false;
+  membershipId: number | null = null;
+  isAdmin = false;
   isFavorite = false;
   userId = -1;
-  isMember = false;
-  membershipStartTime: string | null = null;
-  membershipId: number | null = null;
 
-  protected dataUtils = inject(DataUtils);
+  /* ---------- auxiliary data ---------- */
+  pageId?: number;
+  socialMediaProfiles: ISocialMediaProfile[] = [];
 
-  private readonly http = inject(HttpClient);
-  private readonly router = inject(Router); // 注入 router
+  private readonly stickyThreshold = 142;
 
-  constructor(protected pageService: PageService) {
-    // 👇 react to input signal updates
-    effect(() => {
-      const soc = this.society(); // get the current society
-      if (soc?.id) {
-        this.pageService.getBySociety(soc.id).subscribe(res => {
-          const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
-          if (detailPage) {
-            this.pageId = detailPage.id;
-          }
-        });
-        this.http.get<{ id?: number; membership: boolean; joiningTime?: string }>(`/api/society-memberships/status/${soc.id}`).subscribe({
-          next: res => {
-            this.isMember = res.membership;
-            this.membershipStartTime = res.joiningTime ?? null;
-            this.membershipId = res.id ?? null; // ✅ 这行加上就能保存 ID 了
-          },
-          error: err => {
-            console.warn('获取membership状态失败', err);
-            this.isMember = false;
-            this.membershipStartTime = null;
-          },
-        });
-        // 获取用户ID并获取收藏状态
-        this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
-          next: res => {
-            this.userId = res.id;
-            this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe({
-              next: favorites => {
-                this.isFavorite = favorites.some(fav => fav.id === soc.id);
-              },
-              error: err => {
-                console.warn('获取收藏列表失败', err);
-                this.isFavorite = false;
-              },
-            });
-          },
-          error: err => {
-            console.warn('获取用户ID失败', err);
-            this.userId = -1;
-          },
-        });
+  constructor(
+    private http: HttpClient,
+    private smService: SocialMediaProfileService,
+    private pageService: PageService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  /* ---------- lifecycle ---------- */
+  ngOnChanges(_: SimpleChanges): void {
+    if (!this.society?.id) return;
+    const id = this.society.id;
+
+    /* data that does NOT depend on the logged-in user */
+    this.loadStaticSocietyData(id);
+
+    /* chain user-dependent fetches after we’re sure we have userId */
+    this.ensureUserId().subscribe(() => {
+      this.refreshFavoriteFlag(id);
+      this.loadMembershipStatus(id);
+    });
+  }
+
+  /* ---------- host listener (order satisfies eslint) ---------- */
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    const nowSticky = (window.scrollY || document.documentElement.scrollTop) > this.stickyThreshold;
+    if (nowSticky !== this.sticky) {
+      this.sticky = nowSticky;
+      this.cdr.markForCheck();
+    }
+  }
+
+  /* ---------- data loaders (public first → eslint happy) ---------- */
+  loadFeedbacks(id: number): void {
+    this.http.get<ISocietyFeedback[]>(`/api/society-feedbacks?societyId.equals=${id}`).subscribe(feeds => {
+      if (this.society) {
+        this.society.societyFeedbacks = feeds;
+        this.cdr.markForCheck();
       }
     });
-    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe({
-      next: res => {
-        this.userId = res.id;
-      },
-      error: err => {
-        console.warn('获取用户ID失败', err);
-        this.userId = -1;
-      },
-    });
   }
 
-  setActiveSection(section: string): void {
-    this.activeSection = section;
-  }
-
-  byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
-  }
-
-  openFile(base64String: string, contentType: string | null | undefined): void {
-    this.dataUtils.openFile(base64String, contentType);
-  }
-
-  previousState(): void {
-    window.history.back();
-  }
-
-  getIcon(platform: string): string {
-    switch (platform.toUpperCase()) {
-      case 'DISCORD':
-        return 'assets/icons/discord.png';
-      case 'INSTAGRAM':
-        return 'assets/icons/instagram.png';
-      case 'FACEBOOK':
-        return 'assets/icons/facebook.png';
-      case 'TWITTER':
-        return 'assets/icons/twitter.png';
-      case 'WHATSAPP':
-        return 'assets/icons/whatsapp.png';
-      case 'YOUTUBE':
-        return 'assets/icons/youtube.png';
-      default:
-        return 'assets/icons/other.png';
-    }
-  }
-
-  getAverageRating(feedbacks: any[] | null | undefined): number {
-    if (!feedbacks || feedbacks.length === 0) {
-      return 0;
-    }
-    const sum = feedbacks.reduce((acc: number, curr: { rating: number }) => acc + curr.rating, 0);
-    const avg = sum / feedbacks.length;
-    return Math.round(avg * 10) / 10;
+  /* ---------- child-component outputs ---------- */
+  toggleContactPopup(): void {
+    this.showContactPopup = !this.showContactPopup;
   }
 
   toggleFavorite(): void {
-    const society = this.society();
-    if (!society?.id) return;
-    /* 从前端获取当前 TeamProUser 主键 ID 的逻辑 */
-    const url = `/api/team-pro-users/${this.userId}/favorites/${society.id}`;
+    if (!this.society?.id || !this.guardLoggedIn('manage favourites')) return;
 
-    if (!this.isFavorite) {
-      this.http.post(url, {}).subscribe({
-        next: () => {
-          this.isFavorite = true;
-        },
-        error: err => console.error('收藏失败', err),
-      });
-    } else {
-      this.http.delete(url).subscribe({
-        next: () => {
-          this.isFavorite = false;
-        },
-        error: err => console.error('取消收藏失败', err),
-      });
-    }
+    const url = `/api/team-pro-users/${this.userId}/favorites/${this.society.id}`;
+    const req = this.isFavorite ? this.http.delete(url) : this.http.post(url, {});
+
+    req.subscribe({
+      next: () => {
+        this.isFavorite = !this.isFavorite;
+        this.cdr.markForCheck();
+      },
+      error: () => alert('Updating favourites failed.'),
+    });
   }
 
   toggleMembership(): void {
-    const society = this.society();
-    if (!society?.id) return;
+    if (!this.society?.id || !this.guardLoggedIn('change membership')) return;
+
     this.http
-      .post<{ id: number; membership: boolean; joiningTime?: string }>(`/api/society-memberships/toggle`, {
-        societyId: society.id,
-      })
+      .post<{ id: number; membership: boolean; societyrank?: string }>('/api/society-memberships/toggle', { societyId: this.society.id })
       .subscribe({
         next: res => {
           this.isMember = res.membership;
-          this.membershipStartTime = res.joiningTime ?? null;
-          this.membershipId = res.id; // 👈 保存返回的 ID
+          this.membershipId = res.id;
+          this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+          this.cdr.markForCheck();
         },
-        error: err => console.error('Failed to join society', err),
+        error: () => alert('Updating membership failed.'),
       });
   }
 
   goToMembership(): void {
-    if (this.membershipId !== null) {
+    if (this.membershipId != null) {
       this.router.navigate(['/society-membership', this.membershipId, 'view']);
     }
+  }
+
+  /* ---------- private helpers ---------- */
+  private guardLoggedIn(action: string): boolean {
+    if (this.isLoggedIn()) return true;
+    alert(`Please log in to ${action}`);
+    return false;
+  }
+
+  private isLoggedIn(): boolean {
+    return !!localStorage.getItem('authenticationToken');
+  }
+
+  private loadSocialMediaProfiles(id: number): void {
+    this.smService.query().subscribe(response => {
+      this.socialMediaProfiles = (response.body ?? []).filter(p => p.society?.id === id);
+      this.cdr.markForCheck();
+    });
+  }
+
+  private loadPageDetails(id: number): void {
+    this.pageService.getBySociety(id).subscribe(res => {
+      this.pageId = res.body?.find(p => p.title?.toLowerCase().includes('detail'))?.id;
+      this.cdr.markForCheck();
+    });
+  }
+
+  private loadUserFavorites(): void {
+    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe(user => {
+      this.userId = user.id;
+      this.http.get<ISociety[]>(`/api/team-pro-users/${user.id}/favorites`).subscribe(favs => {
+        this.isFavorite = !!this.society && favs.some(f => f.id === this.society!.id);
+        this.cdr.markForCheck();
+      });
+    });
+  }
+
+  private loadStaticSocietyData(id: number): void {
+    this.loadPageDetails(id);
+    this.loadSocialMediaProfiles(id);
+    this.loadFeedbacks(id);
+  }
+
+  /* ---------- replace the helper ---------- */
+  private ensureUserId(): Observable<void> {
+    // already cached → return a completed Observable
+    if (this.userId !== -1) {
+      return of(void 0);
+    }
+
+    // fetch once then cache
+    return this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
+      tap(res => (this.userId = res.id)),
+      map(() => void 0), // map to void so both branches match
+    );
+  }
+
+  private refreshFavoriteFlag(societyId: number): void {
+    this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe(favs => {
+      this.isFavorite = favs.some(f => f.id === societyId);
+      this.cdr.markForCheck();
+    });
+  }
+
+  private loadMembershipStatus(id: number): void {
+    this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${id}`).subscribe(res => {
+      this.isMember = res.membership;
+      this.membershipId = res.id ?? null;
+      this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+      this.cdr.markForCheck();
+    });
   }
 }
