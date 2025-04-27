@@ -1,0 +1,55 @@
+<section #reviews id="reviews-section" class="reviews-section info-card">
+  <!-- heading -->
+  <h1 class="section-title">Society Reviews</h1>
+
+  <!-- compact header with average + total -->
+  <div class="reviews-header-compact">
+    <div class="avg-block">
+      <jhi-app-rating-stars [rating]="ratingAverage" class="inline-stars"></jhi-app-rating-stars>
+      <span class="avg-value">
+        {{ ratingAverage | number: '1.1-1' }}
+      </span>
+    </div>
+    <span class="total-reviews"> {{ reviewCount }} Reviews </span>
+  </div>
+
+  <!-- if not logged in, show notice -->
+  <div *ngIf="!isLoggedIn" class="review-notice">
+    <small>Please sign in to submit a review.</small>
+  </div>
+
+  <!-- only signed-in users can submit -->
+  <form *ngIf="isLoggedIn" [formGroup]="feedbackForm" class="reviews-form" (ngSubmit)="submit()">
+    <textarea formControlName="comment" rows="2" placeholder="Write your review here…" aria-label="Review comment"></textarea>
+
+    <div class="form-controls">
+      <!-- star picker -->
+      <div class="star-picker" role="radiogroup" aria-label="Select rating">
+        <button
+          type="button"
+          *ngFor="let s of [1, 2, 3, 4, 5]"
+          class="star-btn"
+          (click)="feedbackForm.controls.rating.setValue(s)"
+          [attr.aria-checked]="feedbackForm.controls.rating.value === s"
+          [class.filled]="(feedbackForm.controls.rating.value ?? 0) >= s"
+          role="radio"
+        >
+          <fa-icon [icon]="faStar"></fa-icon>
+        </button>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="feedbackForm.invalid">Save Feedback</button>
+    </div>
+  </form>
+
+  <!-- existing reviews -->
+  <div class="reviews-list">
+    <div *ngFor="let r of ownFeedbacks; trackBy: trackById" class="review-card">
+      <jhi-app-rating-stars [rating]="r.rating ?? 0" class="inline-stars small"></jhi-app-rating-stars>
+      <small class="date">
+        {{ toNativeDate(r.createdDate) | date: 'shortDate' : 'Europe/London' : 'en-GB' }}
+      </small>
+      <p class="comment">{{ r.comment }}</p>
+    </div>
+  </div>
+</section>

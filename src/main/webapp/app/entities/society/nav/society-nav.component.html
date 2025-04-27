@@ -1,0 +1,14 @@
+<!-- society-nav.component.html -->
+<nav class="main-nav" [class.sticky]="sticky">
+  <button class="btn btn-light" [class.active]="activeSection === 'info'" type="button" (click)="scrollTo('info-section')">
+    Society Info
+  </button>
+
+  <button class="btn btn-light" [class.active]="activeSection === 'calendar'" type="button" (click)="scrollTo('calendar-section')">
+    Calendar
+  </button>
+
+  <button class="btn btn-light" [class.active]="activeSection === 'reviews'" type="button" (click)="scrollTo('reviews-section')">
+    Reviews
+  </button>
+</nav>

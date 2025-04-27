@@ -1,0 +1,13 @@
+<div class="contact-us" aria-label="Contact us">
+  <h2>Connect with us</h2>
+
+  <ul class="contact-list">
+    <li *ngFor="let item of items; trackBy: trackByType" class="contact-item" [ngClass]="item.type.toLowerCase()">
+      <a class="contact-link" [href]="item.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Visit our ' + item.type">
+        <fa-icon [icon]="iconFor(item.type)" aria-hidden="true"></fa-icon>
+        <span class="label">{{ item.type }}</span>
+        <span class="value">{{ item.display }}</span>
+      </a>
+    </li>
+  </ul>
+</div>
