@@ -1,39 +1,161 @@
 <!-- src/main/webapp/app/entities/society-admin/society-admin.component.html -->
-<jhi-analytics-tracker-wrapper [pageId]="pageId">
-  <div class="society-page admin-page">
-    <jhi-society-header
-      [society]="soc"
-      [isMember]="isMember"
-      [membershipId]="membershipId"
-      [isFavorite]="isFavorite"
-      [isAdmin]="true"
-      [sticky]="sticky"
-      [showContactPopup]="showContactPopup"
-      (contactToggle)="toggleContactPopup()"
-      (joinToggle)="toggleMembership()"
-      (favoriteToggle)="toggleFavorite()"
-      (openMembership)="goToMembership()"
-    ></jhi-society-header>
+<div class="admin-dashboard" *ngIf="society">
+  <!-- Page Title -->
+  <h1>Admin Dashboard: {{ society?.title }}</h1>
 
-    <jhi-society-nav [sticky]="sticky"></jhi-society-nav>
+  <!-- 1) Main Nav -->
+  <nav class="main-nav">
+    <button *ngFor="let t of tabs" [class.selected]="selectedTab === t" (click)="selectTab(t)">
+      {{ t }}
+    </button>
+  </nav>
 
-    <div class="society-detail-wrapper">
-      <div class="detail-main" [class.max-set]="sticky">
-        <section class="admin-section">
-          <h2>Edit society</h2>
-          <jhi-society-update (saveSuccess)="onSocietyUpdated($any($event))"></jhi-society-update>
-        </section>
-
-        <section class="admin-section">
-          <h2>Create event</h2>
-          <jhi-event-update [societyId]="soc.id" (saveSuccess)="onEventCreated($any($event))"></jhi-event-update>
-        </section>
-
-        <section class="admin-section">
-          <h2>Analytics</h2>
-          <jhi-analytics-page [societyId]="soc.id"></jhi-analytics-page>
-        </section>
+  <!-- 2) DETAILS PANEL -->
+  <section *ngIf="selectedTab === 'Details'" class="info-card">
+    <div class="info-header">
+      <div class="titles">
+        <h1>Details</h1>
+        <h2>Edit core society info</h2>
+      </div>
+      <div class="badges">
+        <span class="badge category">{{ society?.category }}</span>
+        <span class="badge status" [ngClass]="society?.active ? 'open' : 'closed'">
+          {{ society?.active ? 'Active' : 'Inactive' }}
+        </span>
       </div>
     </div>
-  </div>
-</jhi-analytics-tracker-wrapper>
+
+    <div class="info-body">
+      <form [formGroup]="detailsForm" (ngSubmit)="saveDetails()">
+        <div class="form-group">
+          <label>Title</label>
+          <input formControlName="title" />
+        </div>
+        <div class="form-group">
+          <label>Tagline</label>
+          <input formControlName="tagline" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea formControlName="description"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input formControlName="email" />
+        </div>
+        <div class="form-group">
+          <label>Search Info</label>
+          <input formControlName="searchInfo" />
+        </div>
+        <div class="form-group">
+          <label>Website</label>
+          <input formControlName="website" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select formControlName="category">
+            <option *ngFor="let c of ['ACADEMIC', 'SPORTS', 'HOBBY', 'POLITICAL', 'CAREER', 'IDENTITY', 'OTHER']" [value]="c">
+              {{ c }}
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" formControlName="active" />
+            Active
+          </label>
+        </div>
+        <div class="form-group">
+          <label>Keywords (comma-separated)</label>
+          <textarea formControlName="keywords"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="detailsForm.invalid">Save Details</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3) EVENTS PANEL -->
+  <section *ngIf="selectedTab === 'Events'" class="info-card">
+    <div class="info-header">
+      <div class="titles">
+        <h1>Events</h1>
+        <h2>Manage society events</h2>
+      </div>
+    </div>
+    <div class="info-body">
+      <button class="btn btn-accent" (click)="createEvent()">+ New Event</button>
+      <ul class="list-group">
+        <li *ngFor="let ev of events">
+          <span>{{ ev.title }} — {{ ev.date?.toDate() | date: 'short' }}</span>
+          <button class="btn btn-danger" (click)="editEvent(ev)">Edit</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4) ANALYTICS PANEL -->
+  <section *ngIf="selectedTab === 'Analytics'" class="info-card">
+    <div class="info-header">
+      <div class="titles">
+        <h1>Analytics</h1>
+        <h2>Overview metrics</h2>
+      </div>
+    </div>
+    <div class="info-body">
+      <div class="info-stats">
+        <div class="stat">
+          <strong>Members</strong>
+          <span>{{ totalMembers }}</span>
+        </div>
+        <div class="stat">
+          <strong>Events</strong>
+          <span>{{ totalEvents }}</span>
+        </div>
+        <div class="stat">
+          <strong>Avg. Rating</strong>
+          <span>{{ averageRating | number: '1.1-2' }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) MEMBERS PANEL -->
+  <section *ngIf="selectedTab === 'Members'" class="info-card">
+    <div class="info-header">
+      <div class="titles">
+        <h1>Members</h1>
+        <h2>Manage society members</h2>
+      </div>
+    </div>
+    <div class="info-body">
+      <ul class="list-group">
+        <li *ngFor="let m of memberships">
+          <span>{{ m.user?.username }} ({{ m.societyrank }})</span>
+          <button class="btn btn-danger" (click)="removeMember(m)">Remove</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6) FEEDBACK PANEL -->
+  <section *ngIf="selectedTab === 'Feedback'" class="info-card">
+    <div class="info-header">
+      <div class="titles">
+        <h1>Feedback</h1>
+        <h2>Manage user feedback</h2>
+      </div>
+    </div>
+    <div class="info-body">
+      <ul class="list-group">
+        <li *ngFor="let f of feedbacks">
+          <div class="d-flex justify-content-between">
+            <small>{{ f.createdDate?.toDate() | date: 'short' }}</small>
+            <button class="btn btn-danger btn-sm" (click)="deleteFeedback(f)">Delete</button>
+          </div>
+          <p class="mb-1"><strong>Rating:</strong> {{ f.rating }}</p>
+          <p class="mb-0">{{ f.comment }}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>

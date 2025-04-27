@@ -94,14 +94,12 @@ export class HomeComponent implements OnInit, OnDestroy {
       const randomSociety = societies[Math.floor(Math.random() * societies.length)];
       this.router.navigate(['/society', randomSociety.id, 'view']);
     } else {
-      //eslint-disable-next-line no-console
-      console.warn('No societies available to navigate to.'); // eslint-disable-line no-console
+      console.warn('No societies available to navigate to.');
     }
   }
 
   private handleSocietyError(err: any): void {
-    //eslint-disable-next-line no-console
-    console.error('Error fetching societies:', err); // eslint-disable-line no-console
+    console.error('Error fetching societies:', err);
   }
 
   // Dynamically changes the search bar's border color.

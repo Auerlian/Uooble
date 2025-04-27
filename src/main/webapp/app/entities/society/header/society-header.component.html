@@ -67,7 +67,14 @@
     </button>
 
     <!-- admin -->
-    <button *ngIf="isAdmin" class="btn-light" type="button" (click)="openMembership.emit()">
+    <button
+      class="btn-light"
+      *ngIf="isAdmin"
+      type="button"
+      [routerLink]="['/society-admin', society.id]"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
       <span class="icon admin" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 479.79 479.79">
           <path
@@ -125,7 +132,14 @@
   </button>
 
   <!-- admin -->
-  <button class="nav-button" *ngIf="isAdmin" type="button" (click)="openMembership.emit()">
+  <button
+    class="nav-button"
+    *ngIf="isAdmin"
+    type="button"
+    [routerLink]="['/society-admin', society.id]"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
     <span class="icon admin" aria-hidden="true">
       <svg width="36" height="36" viewBox="0 0 479.79 479.79">
         <path

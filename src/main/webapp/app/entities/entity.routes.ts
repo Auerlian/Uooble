@@ -18,7 +18,7 @@ const routes: Routes = [
     loadChildren: () => import('./society-feedback/society-feedback.routes'),
   },
   {
-    path: 'society-admin',
+    path: 'society-admin/:id',
     component: SocietyAdminComponent,
   },
   {

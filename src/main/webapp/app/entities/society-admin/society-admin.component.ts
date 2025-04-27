@@ -1,104 +1,140 @@
-// src/main/webapp/app/entities/society-admin/society-admin.component.ts
+// society-admin.component.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { SocietyService } from '../society/service/society.service';
+import { EventService } from '../event/service/event.service';
+import { SocietyMembershipService } from '../society-membership/service/society-membership.service';
+import { SocietyFeedbackService } from '../society-feedback/service/society-feedback.service';
 
-import { AnalyticsTrackerWrapperComponent } from '../analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
-import { SocietyHeaderComponent } from '../society/header/society-header.component';
-import { SocietyNavComponent } from '../society/nav/society-nav.component';
-import { SocietyUpdateComponent } from '../society/update/society-update.component';
-import { EventUpdateComponent } from '../event/update/event-update.component';
-import { AnalyticsPageComponent } from '../analytics/page/analytics-page.component';
-
-import { ISociety } from 'app/entities/society/society.model';
-import { IEvent } from 'app/entities/event/event.model';
-import { ISocietyMembership } from 'app/entities/society-membership/society-membership.model';
-import { SocietyService } from 'app/entities/society/service/society.service';
+import { ISociety } from '../society/society.model';
+import { IEvent } from '../event/event.model';
+import { ISocietyMembership } from '../society-membership/society-membership.model';
+import { ISocietyFeedback } from '../society-feedback/society-feedback.model';
 
 @Component({
   selector: 'jhi-society-admin',
-  standalone: true,
-  imports: [
-    CommonModule,
-    AnalyticsTrackerWrapperComponent,
-    SocietyHeaderComponent,
-    SocietyNavComponent,
-    SocietyUpdateComponent,
-    EventUpdateComponent,
-    AnalyticsPageComponent,
-  ],
   templateUrl: './society-admin.component.html',
   styleUrls: ['./society-admin.component.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule, // for routerLink / navigate
+  ],
+  standalone: true,
 })
 export class SocietyAdminComponent implements OnInit {
-  pageId = Date.now();
-  society?: ISociety;
+  societyId!: number;
+  society: ISociety | null = null;
+  detailsForm!: FormGroup;
 
-  isMember = false;
-  membershipId: number | null = null;
-  // you can re-enable this if you wire up favorites
-  isFavorite = false;
+  // for the manual tabs:
+  tabs = ['Details', 'Events', 'Analytics', 'Members', 'Feedback'];
+  selectedTab = this.tabs[0];
 
-  sticky = false;
-  showContactPopup = false;
+  events: IEvent[] = [];
+  memberships: ISocietyMembership[] = [];
+  feedbacks: ISocietyFeedback[] = [];
 
-  soc!: ISociety;
+  totalMembers = 0;
+  totalEvents = 0;
+  averageRating = 0;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private fb: FormBuilder,
     private societyService: SocietyService,
+    private eventService: EventService,
+    private membershipService: SocietyMembershipService,
+    private feedbackService: SocietyFeedbackService,
   ) {}
 
   ngOnInit(): void {
-    // support both /society-admin/123 and /society-admin?id=123
-    this.route.paramMap.subscribe(params => {
-      const idParam = params.get('id') ?? params.get('societyId');
-      if (!idParam) return;
-
-      const id = Number(idParam);
-      this.societyService.find(id).subscribe(resp => {
-        this.society = resp.body!;
-
-        // pick out any membership entity where membership===true
-        const member: ISocietyMembership | undefined = this.society.memberships?.find(m => m.membership);
-        this.membershipId = member?.id ?? null;
-        this.isMember = !!member;
-
-        // if you expose `favoritebyuser` on ISociety and know current user,
-        // you could do something similar here for isFavorite.
-      });
-    });
+    this.societyId = +this.route.snapshot.paramMap.get('id')!;
+    this.buildForm();
+    this.loadAll();
   }
 
-  // UI helpers
-  toggleContactPopup(): void {
-    this.showContactPopup = !this.showContactPopup;
+  selectTab(tab: string): void {
+    this.selectedTab = tab;
   }
 
-  toggleMembership(): void {
-    this.isMember = !this.isMember;
-    // TODO: call your SocietyMembershipService to join/leave,
-    //       then refresh `this.society!.memberships`
+  saveDetails(): void {
+    if (this.detailsForm.invalid || !this.society) {
+      return;
+    }
+    const updated: ISociety = { ...this.society, ...this.detailsForm.value };
+    this.societyService.update(updated).subscribe(() => this.loadAll());
   }
 
-  toggleFavorite(): void {
-    this.isFavorite = !this.isFavorite;
-    // TODO: call your favorite service here
+  createEvent(): void {
+    void this.router.navigate(['/event/new'], { queryParams: { societyId: this.societyId } });
   }
 
-  goToMembership(): void {
-    if (this.membershipId != null) {
-      this.router.navigate(['/membership', this.membershipId]);
+  editEvent(ev: IEvent): void {
+    void this.router.navigate(['/event', ev.id, 'edit']);
+  }
+
+  removeMember(m: ISocietyMembership): void {
+    const name = m.user?.username ?? 'that user';
+    if (confirm(`Remove membership for ${name}?`)) {
+      this.membershipService.delete(m.id).subscribe(() => this.loadAll());
     }
   }
 
-  // Callbacks from child components
-  onSocietyUpdated(updated: ISociety): void {
-    this.society = updated;
+  deleteFeedback(f: ISocietyFeedback): void {
+    if (confirm(`Delete feedback from ${f.createdDate?.toLocaleString() || 'unknown date'}?`)) {
+      this.feedbackService.delete(f.id).subscribe(() => this.loadAll());
+    }
   }
 
-  onEventCreated(event: IEvent): void {
-    this.society?.events?.unshift(event);
+  private buildForm(): void {
+    this.detailsForm = this.fb.group({
+      title: ['', Validators.required],
+      tagline: [''],
+      description: [''],
+      email: ['', [Validators.required, Validators.email]],
+      searchInfo: [''],
+      website: [''],
+      category: ['OTHER'],
+      active: [true],
+      keywords: [''],
+    });
+  }
+
+  private loadAll(): void {
+    // Society
+    this.societyService.find(this.societyId).subscribe(res => {
+      this.society = res.body;
+      if (this.society) {
+        this.detailsForm.patchValue(this.society);
+      }
+    });
+
+    // Events
+    this.eventService.query({ 'societyId.equals': this.societyId }).subscribe(res => {
+      this.events = res.body ?? [];
+      this.totalEvents = this.events.length;
+    });
+
+    // Memberships
+    this.membershipService.query({ 'societyId.equals': this.societyId }).subscribe(res => {
+      this.memberships = res.body ?? [];
+      this.totalMembers = this.memberships.length;
+    });
+
+    // Feedback
+    this.feedbackService.query({ 'societyId.equals': this.societyId }).subscribe(res => {
+      this.feedbacks = res.body ?? [];
+      this.computeAverageRating();
+    });
+  }
+
+  private computeAverageRating(): void {
+    const ratings = this.feedbacks.map(f => f.rating).filter((r): r is number => r != null);
+    this.averageRating = ratings.length ? ratings.reduce((sum, r) => sum + r, 0) / ratings.length : 0;
   }
 }

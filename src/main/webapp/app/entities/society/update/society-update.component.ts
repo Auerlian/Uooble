@@ -1,10 +1,9 @@
-// src/main/webapp/app/entities/society/update/society-update.component.ts
-/* eslint-disable */
-import { Component, ElementRef, EventEmitter, Inject, OnInit, Output } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ElementRef } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
-import { finalize, map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
+import { finalize, map, takeUntil } from 'rxjs/operators';
 
 import SharedModule from 'app/shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -12,54 +11,50 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AlertError } from 'app/shared/alert/alert-error.model';
 import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
-
 import { ITag } from 'app/entities/tag/tag.model';
 import { TagService } from 'app/entities/tag/service/tag.service';
 import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
 import { SocietyCategory } from 'app/entities/enumerations/society-category.model';
 import { ISociety } from '../society.model';
 import { SocietyService } from '../service/society.service';
-import { SocietyFormGroup, SocietyFormService } from './society-form.service';
+import { SocietyFormService, SocietyFormGroup } from './society-form.service';
 
 @Component({
   standalone: true,
   selector: 'jhi-society-update',
   templateUrl: './society-update.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
-export class SocietyUpdateComponent implements OnInit {
-  @Output() saveSuccess = new EventEmitter<ISociety>();
-
+export class SocietyUpdateComponent implements OnInit, OnDestroy {
   isSaving = false;
   society: ISociety | null = null;
   societyCategoryValues = Object.keys(SocietyCategory);
   tagsSharedCollection: ITag[] = [];
 
-  // --- Admin Management Properties ---
+  // Admin Management Properties
   societyAdmins: ITeamProUser[] = [];
   adminSearchQuery = '';
   adminSearchResults: ITeamProUser[] = [];
   isLoadingAdmins = false;
   isSearchingAdmins = false;
   adminSearchAttempted = false;
-  // -----------------------------------
-
-  protected dataUtils = this.injector.get(DataUtils);
-  protected eventManager = this.injector.get(EventManager);
-  protected societyService = this.injector.get(SocietyService);
-  protected societyFormService = this.injector.get(SocietyFormService);
-  protected tagService = this.injector.get(TagService);
-  protected elementRef = this.injector.get(ElementRef);
-  protected activatedRoute = this.injector.get(ActivatedRoute);
-
+  public societyFormService = inject(SocietyFormService);
   editForm: SocietyFormGroup = this.societyFormService.createSocietyFormGroup();
+
+  // DI via inject()
+  private destroy$ = new Subject<void>();
+  private dataUtils = inject(DataUtils);
+  private eventManager = inject(EventManager);
+  private societyService = inject(SocietyService);
+  private tagService = inject(TagService);
+  private elementRef = inject(ElementRef);
+  private activatedRoute = inject(ActivatedRoute);
 
   compareTag = (o1: ITag | null, o2: ITag | null): boolean => this.tagService.compareTag(o1, o2);
 
-  constructor(@Inject(DataUtils) private injector: any) {}
-
   ngOnInit(): void {
-    this.activatedRoute.data.subscribe(({ society: society }: { society: any }) => {
+    this.activatedRoute.data.pipe(takeUntil(this.destroy$)).subscribe(({ society }) => {
       this.society = society;
       if (society) {
         this.updateForm(society);
@@ -67,6 +62,11 @@ export class SocietyUpdateComponent implements OnInit {
       }
       this.loadRelationshipsOptions();
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   byteSize(base64String: string): string {
@@ -85,11 +85,12 @@ export class SocietyUpdateComponent implements OnInit {
   }
 
   clearInputImage(field: string, fieldContentType: string, idInput: string): void {
-    this.editForm.patchValue({ [field]: null, [fieldContentType]: null });
-    const input = this.elementRef.nativeElement.querySelector(`#${idInput}`);
-    if (input) {
-      input.value = null;
-    }
+    this.editForm.patchValue({
+      [field]: null,
+      [fieldContentType]: null,
+    });
+    const input = this.elementRef.nativeElement.querySelector(`#${idInput}`) as HTMLInputElement;
+    input.value = '';
   }
 
   previousState(): void {
@@ -100,37 +101,94 @@ export class SocietyUpdateComponent implements OnInit {
     this.isSaving = true;
     const soc = this.societyFormService.getSociety(this.editForm);
     const saveObs: Observable<HttpResponse<ISociety>> = soc.id !== null ? this.societyService.update(soc) : this.societyService.create(soc);
+    this.subscribeToSaveResponse(saveObs);
+  }
 
-    saveObs.pipe(finalize(() => (this.isSaving = false))).subscribe({
-      next: res => {
-        this.saveSuccess.emit(res.body!);
-        this.previousState();
+  // Admin Management Methods
+  searchAdmins(): void {
+    const query = this.adminSearchQuery.trim();
+    if (query.length < 2) {
+      this.adminSearchResults = [];
+      this.adminSearchAttempted = false;
+      return;
+    }
+    this.isSearchingAdmins = true;
+    this.adminSearchAttempted = true;
+    this.adminSearchResults = [];
+
+    this.societyService
+      .searchUsers(query)
+      .pipe(finalize(() => (this.isSearchingAdmins = false)))
+      .subscribe({
+        next: (res: HttpResponse<ITeamProUser[]>) => {
+          const currentIds = this.societyAdmins.map(a => a.id);
+          this.adminSearchResults = (res.body ?? []).filter(u => !currentIds.includes(u.id));
+        },
+        error: () =>
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to search users.' })),
+      });
+  }
+
+  addAdmin(user: ITeamProUser): void {
+    if (this.society?.id) {
+      this.societyService.addSocietyAdmin(this.society.id, user.id).subscribe({
+        next: () => {
+          this.societyAdmins = [...this.societyAdmins, user];
+          this.adminSearchResults = this.adminSearchResults.filter(u => u.id !== user.id);
+        },
+        error: () =>
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to add admin.' })),
+      });
+    }
+  }
+
+  removeAdmin(user: ITeamProUser): void {
+    if (this.society?.id) {
+      this.societyService.removeSocietyAdmin(this.society.id, user.id).subscribe({
+        next: () => {
+          this.societyAdmins = this.societyAdmins.filter(a => a.id !== user.id);
+        },
+        error: () =>
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to remove admin.' })),
+      });
+    }
+  }
+
+  protected subscribeToSaveResponse(result: Observable<HttpResponse<ISociety>>): void {
+    result.pipe(finalize(() => (this.isSaving = false))).subscribe({
+      next: () => this.previousState(),
+      error() {
+        /* Api for inheritance */
       },
-      error: () => this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Save failed.' })),
     });
   }
 
-  searchAdmins(): void {
-    /* unchanged */
-  }
-  addAdmin(user: ITeamProUser): void {
-    /* unchanged */
-  }
-  removeAdmin(user: ITeamProUser): void {
-    /* unchanged */
-  }
-
-  protected updateForm(society: ISociety): void {
-    this.society = society;
-    this.societyFormService.resetForm(this.editForm, society);
-    this.tagsSharedCollection = this.tagService.addTagToCollectionIfMissing(this.tagsSharedCollection, ...(society.tags ?? []));
+  protected updateForm(soc: ISociety): void {
+    this.society = soc;
+    this.societyFormService.resetForm(this.editForm, soc);
+    this.tagsSharedCollection = this.tagService.addTagToCollectionIfMissing(this.tagsSharedCollection, ...(soc.tags ?? []));
   }
 
   protected loadRelationshipsOptions(): void {
-    /* unchanged */
+    this.tagService
+      .query()
+      .pipe(map(res => res.body ?? []))
+      .pipe(map(tags => this.tagService.addTagToCollectionIfMissing(tags, ...(this.society?.tags ?? []))))
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(tags => (this.tagsSharedCollection = tags));
   }
 
   protected loadSocietyAdmins(societyId: number): void {
-    /* unchanged */
+    this.isLoadingAdmins = true;
+    this.societyService
+      .getSocietyAdmins(societyId)
+      .pipe(finalize(() => (this.isLoadingAdmins = false)))
+      .subscribe({
+        next: (res: HttpResponse<ITeamProUser[]>) => {
+          this.societyAdmins = res.body ?? [];
+        },
+        error: () =>
+          this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Failed to load admins.' })),
+      });
   }
 }
