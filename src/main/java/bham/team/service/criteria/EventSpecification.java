@@ -36,9 +36,10 @@ public class EventSpecification {
         // Checks if the query string appears in title, description, or location (case-insensitive)
         return (root, criteriaQuery, criteriaBuilder) -> {
             String likePattern = "%" + query.toLowerCase() + "%";
-            Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), likePattern);
-            Predicate descriptionMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("description")), likePattern);
-            Predicate locationMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("location")), likePattern);
+            // Explicitly cast to String.class for LIKE operation
+            Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title").as(String.class)), likePattern);
+            Predicate descriptionMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("description").as(String.class)), likePattern);
+            Predicate locationMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("location").as(String.class)), likePattern);
             return criteriaBuilder.or(titleMatch, descriptionMatch, locationMatch);
         };
     }
