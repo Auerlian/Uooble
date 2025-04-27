@@ -37,7 +37,7 @@ public class RecommendationService {
         List<Society> societies = societyRepository.findAll();
 
         // 权重设定（可根据实际需求微调）
-        Map<String, Double> weights = Map.of("title", 0.4, "tagline", 0.25, "description", 0.15, "tags", 0.2);
+        Map<String, Double> weights = Map.of("title", 0.3, "tagline", 0.5, "description", 0.15, "tags", 0.05);
 
         List<Pair<Society, Double>> scored = new ArrayList<>();
 
