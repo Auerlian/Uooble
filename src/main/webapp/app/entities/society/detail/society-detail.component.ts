@@ -1,14 +1,21 @@
 import { Component, Input, OnChanges, SimpleChanges, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common'; // ⬅️  NEW
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { forkJoin, mapTo, Observable, of } from 'rxjs';
+import { switchMap, tap, map, finalize, shareReplay } from 'rxjs/operators';
 
 import { ISociety } from '../society.model';
 import { ISocietyFeedback } from '../../society-feedback/society-feedback.model';
 import { ISocialMediaProfile } from 'app/entities/social-media-profile/social-media-profile.model';
+import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
 
 import { SocialMediaProfileService } from 'app/entities/social-media-profile/service/social-media-profile.service';
 import { PageService } from 'app/entities/page/service/page.service';
+import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
+import { AuthServerProvider } from 'app/core/auth/auth-jwt.service';
+import { ApplicationConfigService } from 'app/core/config/application-config.service';
+import { SocietyService } from 'app/entities/society/service/society.service';
 
 import { AnalyticsTrackerWrapperComponent } from 'app/entities/analytics/analytics-tracker-wrapper/analytics-tracker-wrapper.component';
 import { SocietyHeaderComponent } from '../header/society-header.component';
@@ -18,7 +25,8 @@ import { SocietyCalendarComponent } from '../calendar/society-calendar.component
 import { SocietyReviewsComponent } from '../reviews/society-reviews.component';
 import { SocietyContactCardComponent } from '../contact-card/society-contact-card.component';
 import { SocietyContactSheetComponent } from '../contact-sheet/society-contact-sheet.component';
-import { of, Observable, tap, map } from 'rxjs';
+import { EventWithContent } from '../../../core/util/event-manager.service';
+import { AlertError } from '../../../shared/alert/alert-error.model';
 
 @Component({
   standalone: true,
@@ -27,7 +35,7 @@ import { of, Observable, tap, map } from 'rxjs';
   styleUrls: ['./society-detail.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    CommonModule, // ⬅️  NEW
+    CommonModule,
     AnalyticsTrackerWrapperComponent,
     SocietyHeaderComponent,
     SocietyNavComponent,
@@ -39,25 +47,28 @@ import { of, Observable, tap, map } from 'rxjs';
   ],
 })
 export class SocietyDetailComponent implements OnChanges {
-  /* ---------- input ---------- */
   @Input() society: ISociety | null = null;
 
-  /* ---------- UI state ---------- */
   sticky = false;
   showContactPopup = false;
 
-  /* ---------- user / membership ---------- */
   isMember = false;
   membershipId: number | null = null;
   isAdmin = false;
   isFavorite = false;
   userId = -1;
 
-  /* ---------- auxiliary data ---------- */
+  // New: store admins list
+  societyAdmins: ITeamProUser[] = [];
+
   pageId?: number;
   socialMediaProfiles: ISocialMediaProfile[] = [];
 
   private readonly stickyThreshold = 142;
+  private userId$ = this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
+    map(r => r.id),
+    shareReplay(1),
+  );
 
   constructor(
     private http: HttpClient,
@@ -65,24 +76,30 @@ export class SocietyDetailComponent implements OnChanges {
     private pageService: PageService,
     private router: Router,
     private cdr: ChangeDetectorRef,
+    private authServer: AuthServerProvider,
+    private config: ApplicationConfigService,
+    private teamProUserService: TeamProUserService,
+    private societyService: SocietyService, // Injected service to fetch admins
   ) {}
 
-  /* ---------- lifecycle ---------- */
-  ngOnChanges(_: SimpleChanges): void {
+  ngOnChanges(changes: SimpleChanges): void {
     if (!this.society?.id) return;
     const id = this.society.id;
 
-    /* data that does NOT depend on the logged-in user */
-    this.loadStaticSocietyData(id);
+    const member$ = this.loadMembershipStatus$(id);
 
-    /* chain user-dependent fetches after we’re sure we have userId */
-    this.ensureUserId().subscribe(() => {
-      this.refreshFavoriteFlag(id);
-      this.loadMembershipStatus(id);
+    const fav$ = this.userId$.pipe(switchMap(uid => this.loadFavoriteFlag$(uid, id)));
+    const admin$ = this.userId$.pipe(switchMap(uid => this.loadAdmins$(uid, id)));
+
+    forkJoin([member$, fav$, admin$]).subscribe(() => {
+      this.cdr.markForCheck();
     });
+
+    this.loadPageDetails(id);
+    this.loadSocialMediaProfiles(id);
+    this.loadFeedbacks(id);
   }
 
-  /* ---------- host listener (order satisfies eslint) ---------- */
   @HostListener('window:scroll')
   onWindowScroll(): void {
     const nowSticky = (window.scrollY || document.documentElement.scrollTop) > this.stickyThreshold;
@@ -92,7 +109,6 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  /* ---------- data loaders (public first → eslint happy) ---------- */
   loadFeedbacks(id: number): void {
     this.http.get<ISocietyFeedback[]>(`/api/society-feedbacks?societyId.equals=${id}`).subscribe(feeds => {
       if (this.society) {
@@ -102,40 +118,55 @@ export class SocietyDetailComponent implements OnChanges {
     });
   }
 
-  /* ---------- child-component outputs ---------- */
   toggleContactPopup(): void {
     this.showContactPopup = !this.showContactPopup;
   }
 
   toggleFavorite(): void {
-    if (!this.society?.id || !this.guardLoggedIn('manage favourites')) return;
-
-    const url = `/api/team-pro-users/${this.userId}/favorites/${this.society.id}`;
-    const req = this.isFavorite ? this.http.delete(url) : this.http.post(url, {});
-
-    req.subscribe({
-      next: () => {
-        this.isFavorite = !this.isFavorite;
-        this.cdr.markForCheck();
-      },
-      error: () => alert('Updating favourites failed.'),
+    if (!this.society?.id) {
+      return;
+    }
+    this.guardLoggedInAndPro('manage favourites').subscribe(can => {
+      if (!can) {
+        return;
+      }
+      const url = `/api/team-pro-users/${this.userId}/favorites/${this.society!.id}`;
+      const req = this.isFavorite ? this.http.delete(url) : this.http.post(url, {});
+      req.subscribe({
+        next: () => {
+          this.isFavorite = !this.isFavorite;
+          this.cdr.markForCheck();
+        },
+        error: () => alert('Updating favourites failed.'),
+      });
     });
   }
 
   toggleMembership(): void {
-    if (!this.society?.id || !this.guardLoggedIn('change membership')) return;
+    if (!this.society?.id) {
+      return;
+    }
+    this.guardLoggedInAndPro('change membership').subscribe(can => {
+      if (!can) {
+        return;
+      }
 
-    this.http
-      .post<{ id: number; membership: boolean; societyrank?: string }>('/api/society-memberships/toggle', { societyId: this.society.id })
-      .subscribe({
-        next: res => {
-          this.isMember = res.membership;
-          this.membershipId = res.id;
-          this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
-          this.cdr.markForCheck();
-        },
-        error: () => alert('Updating membership failed.'),
-      });
+      this.http
+        .post<{
+          id: number;
+          membership: boolean;
+          societyrank?: string;
+        }>('/api/society-memberships/toggle', { societyId: this.society!.id })
+        .subscribe({
+          next: res => {
+            this.isMember = res.membership;
+            this.membershipId = res.id;
+            this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+            this.cdr.markForCheck();
+          },
+          error: () => alert('Updating membership failed.'),
+        });
+    });
   }
 
   goToMembership(): void {
@@ -144,15 +175,93 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  /* ---------- private helpers ---------- */
-  private guardLoggedIn(action: string): boolean {
-    if (this.isLoggedIn()) return true;
-    alert(`Please log in to ${action}`);
-    return false;
+  private loadMembershipStatus$(socId: number): Observable<void> {
+    return this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${socId}`).pipe(
+      tap(res => {
+        this.isMember = res.membership;
+        this.membershipId = res.id ?? null;
+        this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+      }),
+      map(() => void 0),
+    );
   }
 
-  private isLoggedIn(): boolean {
-    return !!localStorage.getItem('authenticationToken');
+  private loadFavoriteFlag$(userId: number, socId: number): Observable<void> {
+    return this.http.get<ISociety[]>(`/api/team-pro-users/${userId}/favorites`).pipe(
+      tap(favs => (this.isFavorite = favs.some(f => f.id === socId))),
+      map(() => void 0),
+    );
+  }
+
+  private loadAdmins$(userId: number, socId: number): Observable<void> {
+    return this.societyService.getSocietyAdmins(socId).pipe(
+      tap(res => {
+        this.societyAdmins = res.body ?? [];
+        if (this.societyAdmins.some(a => a.id === userId)) {
+          this.isAdmin = true;
+        }
+      }),
+      map(() => void 0),
+    );
+  }
+
+  private loadSocietyAdmins(id: number): void {
+    this.societyService.getSocietyAdmins(id).subscribe({
+      next: (res: HttpResponse<ITeamProUser[]>) => {
+        this.societyAdmins = res.body ?? [];
+        this.checkAdminFromList();
+        this.cdr.markForCheck();
+      },
+      error: () => console.error('Failed to load society admins'),
+    });
+  }
+
+  private checkAdminFromList(): void {
+    if (this.userId !== -1 && this.societyAdmins.some(admin => admin.id === this.userId)) {
+      this.isAdmin = true;
+    }
+  }
+
+  private loadMembershipStatus(id: number): void {
+    this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${id}`).subscribe(res => {
+      this.isMember = res.membership;
+      this.membershipId = res.id ?? null;
+      this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+      this.checkAdminFromList(); // Ensure list-based admin status
+      this.cdr.markForCheck();
+    });
+  }
+
+  private loadStaticSocietyData(id: number): void {
+    this.loadPageDetails(id);
+    this.loadSocialMediaProfiles(id);
+    this.loadFeedbacks(id);
+  }
+
+  private guardLoggedInAndPro(action: string): Observable<boolean> {
+    const token = this.authServer.getToken();
+    if (!token) {
+      alert(`Please log in to ${action}`);
+      return of(false);
+    }
+
+    return this.http.get<any>(this.config.getEndpointFor('api/account')).pipe(
+      switchMap(account => {
+        const userId = account?.id as number | undefined;
+        if (!userId) {
+          alert(`Unable to determine your user identity to ${action}`);
+          return of(false);
+        }
+        return this.teamProUserService.query({ 'sysuserId.equals': userId }).pipe(
+          map((resp: HttpResponse<ITeamProUser[]>) => (resp.body?.length ?? 0) > 0),
+          tap(hasPro => {
+            if (!hasPro) {
+              alert(`You need a Team Pro account to ${action}`);
+            }
+          }),
+        );
+      }),
+    );
   }
 
   private loadSocialMediaProfiles(id: number): void {
@@ -169,48 +278,19 @@ export class SocietyDetailComponent implements OnChanges {
     });
   }
 
-  private loadUserFavorites(): void {
-    this.http.get<{ id: number }>('/api/team-pro-users/me').subscribe(user => {
-      this.userId = user.id;
-      this.http.get<ISociety[]>(`/api/team-pro-users/${user.id}/favorites`).subscribe(favs => {
-        this.isFavorite = !!this.society && favs.some(f => f.id === this.society!.id);
-        this.cdr.markForCheck();
-      });
-    });
-  }
-
-  private loadStaticSocietyData(id: number): void {
-    this.loadPageDetails(id);
-    this.loadSocialMediaProfiles(id);
-    this.loadFeedbacks(id);
-  }
-
-  /* ---------- replace the helper ---------- */
   private ensureUserId(): Observable<void> {
-    // already cached → return a completed Observable
     if (this.userId !== -1) {
       return of(void 0);
     }
-
-    // fetch once then cache
     return this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
       tap(res => (this.userId = res.id)),
-      map(() => void 0), // map to void so both branches match
+      map(() => void 0), // map back to void
     );
   }
 
   private refreshFavoriteFlag(societyId: number): void {
     this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe(favs => {
       this.isFavorite = favs.some(f => f.id === societyId);
-      this.cdr.markForCheck();
-    });
-  }
-
-  private loadMembershipStatus(id: number): void {
-    this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${id}`).subscribe(res => {
-      this.isMember = res.membership;
-      this.membershipId = res.id ?? null;
-      this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
       this.cdr.markForCheck();
     });
   }

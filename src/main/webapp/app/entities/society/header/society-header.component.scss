@@ -91,6 +91,17 @@
           transition:
             transform 0.3s,
             fill 0.3s;
+          fill: var(--t41-text-color);
+          &.star {
+            stroke-width: 2;
+            stroke: var(--t41-text-color);
+            fill: var(--t41-orange);
+            fill-opacity: 0;
+          }
+          &.favorite {
+            fill-opacity: 1;
+            stroke: var(--t41-orange);
+          }
         }
       }
 
@@ -155,6 +166,17 @@
         transition:
           transform 0.3s,
           fill 0.3s;
+        fill: var(--t41-text-color);
+        &.star-mobile {
+          stroke-width: 2;
+          stroke: var(--t41-text-color);
+          fill: var(--t41-orange);
+          fill-opacity: 0;
+        }
+        &.favorite {
+          fill-opacity: 1;
+          stroke: var(--t41-orange);
+        }
       }
 
       &:hover {
@@ -175,7 +197,8 @@
     }
 
     /* Join button: larger pill, text left of icon */
-    .nav-button:has(.add) {
+    .nav-button:has(.add),
+    .nav-button:has(.tick) {
       flex: 0 0 auto;
       padding: 0.2rem 2.2rem;
       border-radius: 20px;
@@ -187,6 +210,8 @@
       display: flex;
       align-items: center;
       gap: 1rem;
+      text-wrap: wrap;
+      width: 100px;
 
       .icon {
         order: 2;
