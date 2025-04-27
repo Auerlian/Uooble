@@ -45,7 +45,7 @@ export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
     headerToolbar: false,
     initialView: 'dayGridMonth',
     nowIndicator: true,
-    weekNumbers: true,
+    weekNumbers: false,
     dayMaxEventRows: 4,
     contentHeight: 'auto',
     eventClick: info => this.onEventClick(info),
@@ -57,7 +57,7 @@ export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
   };
 
   @ViewChild('fc') private calendarComp!: FullCalendarComponent;
-
+  private viewInitialized = false;
   private readonly router = inject(Router);
   private readonly changeDetector = inject(ChangeDetectorRef);
 
@@ -67,12 +67,15 @@ export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
 
   /** On input changes, refetch events so that eventSources getter runs again */
   ngOnChanges(changes: SimpleChanges): void {
-    this.calendarComp.getApi().refetchEvents();
-    this.changeDetector.markForCheck();
+    if (this.viewInitialized) {
+      this.calendarComp.getApi().refetchEvents();
+      this.changeDetector.markForCheck();
+    }
   }
 
   /** Once the calendar DOM/API is ready, immediately set the title */
   ngAfterViewInit(): void {
+    this.viewInitialized = true;
     const api = this.calendarComp.getApi();
     const initialView: ViewApi = api.view;
     this.updateCalendarTitle(initialView);
