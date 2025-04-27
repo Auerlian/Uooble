@@ -116,6 +116,12 @@
   box-sizing: border-box;
 }
 
+@media (min-width: 768px) {
+  html {
+    padding-top: 60px !important;
+  }
+}
+
 html,
 body {
   margin: 0;
