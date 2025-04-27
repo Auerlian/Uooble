@@ -33,6 +33,8 @@
           [questionIndex]="i"
           [selectedOptions]="getSelectedOptions(i)"
           (toggleOption)="onOptionToggled($event)"
+          (enterPressed)="goToQuestion(currentQuestionIndex + 1)"
+          [isLastQuestion]="i === questions.length - 1"
         ></jhi-quiz-question>
       </div>
     </div>

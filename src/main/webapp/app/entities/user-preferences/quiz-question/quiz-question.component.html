@@ -7,10 +7,15 @@
   <div class="options-grid">
     <button
       *ngFor="let tag of question.options; let i = index"
-      (click)="onToggle(tag)"
+      class="option-btn"
       [class.selected]="isSelected(tag)"
       [class.full-width]="isFullWidth(i)"
-      class="option-btn"
+      (keydown.enter)="isLastQuestion ? next.emit() : null"
+      tabindex="0"
+      role="button"
+      [attr.aria-pressed]="isSelected(tag)"
+      (click)="onToggle(tag)"
+      (keydown)="onKeydown($event, tag)"
     >
       {{ tag.label }}
     </button>
