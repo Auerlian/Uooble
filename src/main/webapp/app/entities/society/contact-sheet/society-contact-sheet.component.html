@@ -1,0 +1,22 @@
+<!-- dimmed backdrop -->
+<div class="contact-backdrop" (click)="closed.emit()"></div>
+
+<!-- slide-up sheet -->
+<aside class="contact-popup">
+  <!-- close button -->
+  <button class="close-btn" aria-label="Close" type="button" (click)="closed.emit()">✕</button>
+
+  <div class="contact-us">
+    <h2>Connect with us</h2>
+
+    <ul class="contact-list">
+      <li *ngFor="let item of items; trackBy: trackByType" class="contact-item" [ngClass]="item.type.toLowerCase()">
+        <a class="contact-link" [href]="item.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Visit our ' + item.type">
+          <fa-icon class="icon" [icon]="iconFor(item.type)" aria-hidden="true"></fa-icon>
+          <span class="label">{{ item.type }}</span>
+          <span class="value">{{ item.display }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>

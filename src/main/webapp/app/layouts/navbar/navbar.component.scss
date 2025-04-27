@@ -882,6 +882,13 @@ nav > div > h1.uooble-logo {
   .user-signed-out .navbar.signed-in {
     display: none;
   }
+  .navbar.custom-navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+  }
 }
 
 /* --- Mobile Navigation (Applied Only on Small Screens) --- */

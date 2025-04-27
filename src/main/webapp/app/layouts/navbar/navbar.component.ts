@@ -107,16 +107,11 @@ export default class NavbarComponent implements OnInit {
     }
   }
 
-  collapseNavbar(): void {
-    this.isNavbarCollapsed.set(true);
-  }
-
   login(): void {
     this.router.navigate(['/login']);
   }
 
   logout(): void {
-    this.collapseNavbar();
     this.loginService.logout();
     this.router.navigate(['']);
   }
@@ -156,10 +151,6 @@ export default class NavbarComponent implements OnInit {
       // guest hitting button will end up here
       this.router.navigate(['/accessibility', 'dummy']);
     }
-  }
-
-  toggleNavbar(): void {
-    this.isNavbarCollapsed.update(isNavbarCollapsed => !isNavbarCollapsed);
   }
 
   goToProfile(): void {

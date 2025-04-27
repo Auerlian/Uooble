@@ -208,7 +208,7 @@
             [compareWith]="compareTag"
           >
             @for (tagOption of tagsSharedCollection; track $index) {
-              <option [ngValue]="tagOption">{{ tagOption.id }}</option>
+              <option [ngValue]="tagOption">{{ tagOption.label }}</option>
             }
           </select>
         </div>
