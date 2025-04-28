@@ -195,4 +195,57 @@
       </ul>
     </div>
   </section>
+  <section *ngIf="selectedTab === 'Social Media'" class="panel-card social-media-panel">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Social Media</h2>
+        <p>Manage social media profiles</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <form [formGroup]="socialMediaForm" (ngSubmit)="addSocialMedia()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="smpType">Platform</label>
+            <select id="smpType" formControlName="type">
+              <option *ngFor="let platform of socialMediaPlatforms" [value]="platform">
+                {{ platform }}
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="smpUrl">URL</label>
+            <input id="smpUrl" type="url" formControlName="url" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="socialMediaForm.invalid">Add Profile</button>
+      </form>
+      <ul class="contact-list">
+        <li *ngFor="let sm of socialMediaProfiles" class="contact-item" [ngClass]="sm.type?.toLowerCase()">
+          <a class="contact-link" [href]="sm.url" target="_blank">
+            <i
+              class="icon"
+              [ngClass]="
+                {
+                  website: 'fa fa-globe',
+                  email: 'fa fa-envelope',
+                  instagram: 'fa fa-instagram',
+                  discord: 'fa fa-discord',
+                  twitter: 'fa fa-twitter',
+                  whatsapp: 'fa fa-whatsapp',
+                  youtube: 'fa fa-youtube',
+                  other: 'fa fa-link',
+                }[sm.type!.toLowerCase()]
+              "
+            ></i>
+            <span class="label">{{ sm.type }}</span>
+            <span class="value">{{ sm.url }}</span>
+          </a>
+          <button class="btn btn-danger" (click)="deleteSocialMedia(sm)">
+            Delete {{ sm.type!.charAt(0).toUpperCase() + sm.type!.slice(1).toLowerCase() }} Link
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
 </div>

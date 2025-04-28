@@ -41,12 +41,7 @@ public class SocietyMembershipResource {
     private String applicationName;
 
     private final SocietyMembershipRepository societyMembershipRepository;
-
     private final bham.team.service.SocietyMembershipService societyMembershipService;
-
-    private final TeamProUserRepository teamProUserRepository;
-
-    private final bham.team.service.SocietySecurityService societySecurityService;
 
     public SocietyMembershipResource(
         SocietyMembershipRepository societyMembershipRepository,
@@ -56,8 +51,6 @@ public class SocietyMembershipResource {
     ) {
         this.societyMembershipRepository = societyMembershipRepository;
         this.societyMembershipService = societyMembershipService;
-        this.teamProUserRepository = teamProUserRepository;
-        this.societySecurityService = societySecurityService;
     }
 
     /**
@@ -205,14 +198,19 @@ public class SocietyMembershipResource {
 
     @GetMapping("/status/{societyId}")
     public ResponseEntity<Map<String, Object>> getMembershipStatus(@PathVariable Long societyId) {
-        Optional<SocietyMembership> optional = societyMembershipService.getMembershipForCurrentUser(societyId);
         Map<String, Object> response = new HashMap<>();
-        if (optional.isPresent()) {
-            SocietyMembership membership = optional.orElseThrow();
-            response.put("id", membership.getId());
-            response.put("membership", membership.getMembership());
-            response.put("joiningTime", membership.getJoiningTime());
-        } else {
+        try {
+            Optional<SocietyMembership> optional = societyMembershipService.getMembershipForCurrentUser(societyId);
+            if (optional.isPresent()) {
+                SocietyMembership membership = optional.get();
+                response.put("id", membership.getId());
+                response.put("membership", membership.getMembership());
+                response.put("joiningTime", membership.getJoiningTime());
+            } else {
+                response.put("membership", false);
+            }
+        } catch (BadRequestAlertException e) {
+            // No TeamProUser found for the current login—treat as “not a member”
             response.put("membership", false);
         }
         return ResponseEntity.ok(response);
