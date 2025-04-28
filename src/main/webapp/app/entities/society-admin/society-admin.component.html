@@ -94,29 +94,9 @@
   </section>
 
   <!-- 4) ANALYTICS PANEL -->
-  <section *ngIf="selectedTab === 'Analytics'" class="info-card">
-    <div class="info-header">
-      <div class="titles">
-        <h1>Analytics</h1>
-        <h2>Overview metrics</h2>
-      </div>
-    </div>
-    <div class="info-body">
-      <div class="info-stats">
-        <div class="stat">
-          <strong>Members</strong>
-          <span>{{ totalMembers }}</span>
-        </div>
-        <div class="stat">
-          <strong>Events</strong>
-          <span>{{ totalEvents }}</span>
-        </div>
-        <div class="stat">
-          <strong>Avg. Rating</strong>
-          <span>{{ averageRating | number: '1.1-2' }}</span>
-        </div>
-      </div>
-    </div>
+  <section *ngIf="selectedTab === 'Analytics'" class="info-card admin-section">
+    <h2>Analytics</h2>
+    <jhi-analytics-page [societyId]="society.id"></jhi-analytics-page>
   </section>
 
   <!-- 5) MEMBERS PANEL -->

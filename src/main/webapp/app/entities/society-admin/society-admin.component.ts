@@ -13,6 +13,7 @@ import { ISociety } from '../society/society.model';
 import { IEvent } from '../event/event.model';
 import { ISocietyMembership } from '../society-membership/society-membership.model';
 import { ISocietyFeedback } from '../society-feedback/society-feedback.model';
+import { AnalyticsPageComponent } from '../analytics/page/analytics-page.component';
 
 @Component({
   selector: 'jhi-society-admin',
@@ -21,7 +22,9 @@ import { ISocietyFeedback } from '../society-feedback/society-feedback.model';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    RouterModule, // for routerLink / navigate
+    RouterModule,
+    AnalyticsPageComponent,
+    // for routerLink / navigate
   ],
   standalone: true,
 })

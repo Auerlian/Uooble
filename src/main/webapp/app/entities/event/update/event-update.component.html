@@ -1,187 +1,144 @@
+<!-- src/main/webapp/app/entities/event/update/event-update.component.html -->
 <div class="d-flex justify-content-center">
   <div class="col-8">
-    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+    <form [formGroup]="editForm" (ngSubmit)="save()" novalidate name="editForm">
       <h2 id="jhi-event-heading" data-cy="EventCreateUpdateHeading">Create or edit a Event</h2>
 
-      <div>
-        <jhi-alert-error></jhi-alert-error>
+      <jhi-alert-error></jhi-alert-error>
 
-        @if (editForm.controls.id.value !== null) {
-          <div class="mb-3">
-            <label class="form-label" for="field_id">ID</label>
-            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
-          </div>
-        }
+      <!-- ID (readonly if present) -->
+      <div class="mb-3" *ngIf="editForm.get('id')?.value !== null">
+        <label class="form-label" for="field_id">ID</label>
+        <input type="number" class="form-control" id="field_id" data-cy="id" formControlName="id" readonly />
+      </div>
 
-        @let titleRef = editForm.get('title')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_title">Title</label>
-          <input type="text" class="form-control" name="title" id="field_title" data-cy="title" formControlName="title" />
-          @if (titleRef.invalid && (titleRef.dirty || titleRef.touched)) {
-            <div>
-              @if (editForm.get('title')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_description">Description</label>
-          <input
-            type="text"
-            class="form-control"
-            name="description"
-            id="field_description"
-            data-cy="description"
-            formControlName="description"
-          />
-        </div>
-
-        @let locationRef = editForm.get('location')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_location">Location</label>
-          <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
-          @if (locationRef.invalid && (locationRef.dirty || locationRef.touched)) {
-            <div>
-              @if (editForm.get('location')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
-
-        @let dateRef = editForm.get('date')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_date">Date</label>
-          <div class="d-flex">
-            <input
-              id="field_date"
-              data-cy="date"
-              type="datetime-local"
-              class="form-control"
-              name="date"
-              formControlName="date"
-              placeholder="YYYY-MM-DD HH:mm"
-            />
-          </div>
-          @if (dateRef.invalid && (dateRef.dirty || dateRef.touched)) {
-            <div>
-              @if (editForm.get('date')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              <small class="form-text text-danger" [hidden]="!editForm.get('date')?.errors?.datetimelocal"
-                >This field should be a date and time.</small
-              >
-            </div>
-          }
-        </div>
-
-        @let durationRef = editForm.get('duration')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_duration">Duration</label>
-          <input type="number" class="form-control" name="duration" id="field_duration" data-cy="duration" formControlName="duration" />
-          @if (durationRef.invalid && (durationRef.dirty || durationRef.touched)) {
-            <div>
-              @if (editForm.get('duration')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              <small class="form-text text-danger" [hidden]="!editForm.get('duration')?.errors?.number"
-                >This field should be a number.</small
-              >
-            </div>
-          }
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_ticketPrice">Ticket Price</label>
-          <input
-            type="number"
-            class="form-control"
-            name="ticketPrice"
-            id="field_ticketPrice"
-            data-cy="ticketPrice"
-            formControlName="ticketPrice"
-          />
-        </div>
-
-        @let eventPosterRef = editForm.get('eventPoster')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_eventPoster">Event Poster</label>
-          <div>
-            @if (eventPosterRef.value) {
-              <img
-                [src]="'data:' + editForm.get('eventPosterContentType')!.value + ';base64,' + eventPosterRef.value"
-                style="max-height: 100px"
-                alt="event"
-              />
-            }
-            @if (eventPosterRef.value) {
-              <div class="form-text text-danger clearfix">
-                <span class="pull-start">{{ editForm.get('eventPosterContentType')!.value }}, {{ byteSize(eventPosterRef.value!) }}</span>
-                <button
-                  type="button"
-                  (click)="clearInputImage('eventPoster', 'eventPosterContentType', 'file_eventPoster')"
-                  class="btn btn-secondary btn-xs pull-end"
-                >
-                  <fa-icon icon="times"></fa-icon>
-                </button>
-              </div>
-            }
-            <input
-              type="file"
-              id="file_eventPoster"
-              data-cy="eventPoster"
-              (change)="setFileData($event, 'eventPoster', true)"
-              accept="image/*"
-            />
-          </div>
-          <input
-            type="hidden"
-            class="form-control"
-            name="eventPoster"
-            id="field_eventPoster"
-            data-cy="eventPoster"
-            formControlName="eventPoster"
-          />
-          <input
-            type="hidden"
-            class="form-control"
-            name="eventPosterContentType"
-            id="field_eventPosterContentType"
-            formControlName="eventPosterContentType"
-          />
-        </div>
-
-        <div class="mb-3">
-          <label class="form-label" for="field_society">Society</label>
-          <select
-            class="form-control"
-            id="field_society"
-            data-cy="society"
-            name="society"
-            formControlName="society"
-            [compareWith]="compareSociety"
-          >
-            <option [ngValue]="null"></option>
-            @for (societyOption of societiesSharedCollection; track $index) {
-              <option [ngValue]="societyOption">{{ societyOption.id }}</option>
-            }
-          </select>
+      <!-- Title -->
+      <div class="mb-3">
+        <label class="form-label" for="field_title">Title</label>
+        <input type="text" class="form-control" id="field_title" data-cy="title" formControlName="title" />
+        <div *ngIf="editForm.get('title')?.invalid && (editForm.get('title')?.dirty || editForm.get('title')?.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('title')?.errors?.['required']">This field is required.</small>
         </div>
       </div>
 
-      <div>
-        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+      <!-- Description -->
+      <div class="mb-3">
+        <label class="form-label" for="field_description">Description</label>
+        <input type="text" class="form-control" id="field_description" data-cy="description" formControlName="description" />
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label class="form-label" for="field_location">Location</label>
+        <input type="text" class="form-control" id="field_location" data-cy="location" formControlName="location" />
+        <div *ngIf="editForm.get('location')?.invalid && (editForm.get('location')?.dirty || editForm.get('location')?.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('location')?.errors?.['required']">This field is required.</small>
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="mb-3">
+        <label class="form-label" for="field_date">Date</label>
+        <div class="d-flex">
+          <input
+            type="datetime-local"
+            class="form-control"
+            id="field_date"
+            data-cy="date"
+            formControlName="date"
+            placeholder="YYYY-MM-DD HH:mm"
+          />
+        </div>
+        <div *ngIf="editForm.get('date')?.invalid && (editForm.get('date')?.dirty || editForm.get('date')?.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('date')?.errors?.['required']">This field is required.</small>
+          <small class="form-text text-danger" *ngIf="editForm.get('date')?.errors?.['datetimelocal']"
+            >This field should be a valid date and time.</small
+          >
+        </div>
+      </div>
+
+      <!-- Duration -->
+      <div class="mb-3">
+        <label class="form-label" for="field_duration">Duration</label>
+        <input type="number" class="form-control" id="field_duration" data-cy="duration" formControlName="duration" />
+        <div *ngIf="editForm.get('duration')?.invalid && (editForm.get('duration')?.dirty || editForm.get('duration')?.touched)">
+          <small class="form-text text-danger" *ngIf="editForm.get('duration')?.errors?.['required']">This field is required.</small>
+          <small class="form-text text-danger" *ngIf="editForm.get('duration')?.errors?.['number']">This field should be a number.</small>
+        </div>
+      </div>
+
+      <!-- Ticket Price -->
+      <div class="mb-3">
+        <label class="form-label" for="field_ticketPrice">Ticket Price</label>
+        <input type="number" class="form-control" id="field_ticketPrice" data-cy="ticketPrice" formControlName="ticketPrice" />
+      </div>
+
+      <!-- Event Poster -->
+      <div class="mb-3">
+        <label class="form-label" for="field_eventPoster">Event Poster</label>
+        <div>
+          <img
+            *ngIf="editForm.get('eventPoster')?.value"
+            [src]="'data:' + editForm.get('eventPosterContentType')?.value + ';base64,' + editForm.get('eventPoster')?.value"
+            style="max-height: 100px"
+            alt="event poster"
+          />
+          <div class="form-text text-danger clearfix" *ngIf="editForm.get('eventPoster')?.value">
+            <span class="pull-start">
+              {{ editForm.get('eventPosterContentType')?.value }},
+              {{ byteSize(editForm.get('eventPoster')?.value!) }}
+            </span>
+            <button
+              type="button"
+              class="btn btn-secondary btn-xs pull-end"
+              (click)="clearInputImage('eventPoster', 'eventPosterContentType', 'file_eventPoster')"
+            >
+              <fa-icon icon="times"></fa-icon>
+            </button>
+          </div>
+          <input
+            type="file"
+            id="file_eventPoster"
+            data-cy="eventPoster"
+            (change)="setFileData($event, 'eventPoster', true)"
+            accept="image/*"
+          />
+        </div>
+        <input type="hidden" id="field_eventPoster" data-cy="eventPoster" formControlName="eventPoster" />
+        <input type="hidden" id="field_eventPosterContentType" formControlName="eventPosterContentType" />
+      </div>
+
+      <!-- Society (typeahead) -->
+      <div class="mb-3">
+        <label class="form-label" for="field_society">Society</label>
+        <input
+          id="field_society"
+          class="form-control"
+          [formControl]="societySearch"
+          [ngbTypeahead]="searchSocieties"
+          [resultFormatter]="formatterSociety"
+          [inputFormatter]="formatterSociety"
+          (selectItem)="onSocietySelect($event)"
+          autocomplete="off"
+        />
+        <div class="form-text">
+          Start typing to search among
+          {{ societiesSharedCollection.length }}
+          societies.
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-end">
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary me-2" (click)="previousState()">
           <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
         </button>
-
         <button
           type="submit"
           id="save-entity"
           data-cy="entityCreateSaveButton"
-          [disabled]="editForm.invalid || isSaving"
           class="btn btn-primary"
+          [disabled]="editForm.invalid || isSaving"
         >
           <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
         </button>
