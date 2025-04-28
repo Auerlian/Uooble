@@ -6,7 +6,7 @@
   </nav>
 </div>
 
-<div class="event-detail-container p-4 bg-light rounded shadow-sm">
+<div class="event-detail-container p-4 bg-light rounded">
   <!-- Back To Events Button -->
   <div class="back-button-wrapper d-flex justify-content-between w-100 mt-3">
     <button (click)="goBack()" class="btn btn-light"><fa-icon icon="arrow-left"></fa-icon> Back</button>
@@ -29,7 +29,7 @@
       <a
         *ngIf="event()?.society"
         [routerLink]="['/society', event()?.society?.id, 'view']"
-        class="society-name-link text-muted mb-0 text-decoration-none"
+        class="society-name-link mb-0 text-decoration-none"
       >
         {{ event()?.society?.title }}
       </a>
@@ -41,7 +41,7 @@
     <p>
       <strong>📅 {{ event()?.date?.format('dddd D MMMM YYYY - HH:mm') }}</strong> ({{ event()?.duration }} hr)
     </p>
-    <p *ngIf="countdown" class="text-muted">
+    <p *ngIf="countdown" class="text-start">
       ⏳ Starts in: <strong>{{ countdown }}</strong>
     </p>
   </div>

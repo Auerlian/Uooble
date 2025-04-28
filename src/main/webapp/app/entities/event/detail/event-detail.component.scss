@@ -1,5 +1,5 @@
 .event-header {
-  margin: 1rem auto;
+  margin: 0.5rem auto;
   width: 80%;
   padding: 0.5rem 0;
 }
@@ -26,6 +26,8 @@
 }
 
 .event-detail-container {
+  background-color: var(--t41-box-background) !important;
+  border: 1.5px solid var(--t41-shadow-color);
   width: 80%;
   margin: 0 auto;
   padding: 1.5rem;
@@ -56,13 +58,14 @@
 }
 
 .society-name-link {
+  color: var(--t41-text-color);
   transition:
     color 0.3s ease,
     text-decoration 0.3s ease;
   cursor: pointer;
 
   &:hover {
-    color: #0d6efd !important; // Bootstrap primary blue
+    color: #0d6efd; // Bootstrap primary blue
     text-decoration: underline !important;
   }
 }
