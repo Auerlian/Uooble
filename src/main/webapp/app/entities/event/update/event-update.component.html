@@ -33,7 +33,7 @@
           >
             <option [ngValue]="null"></option>
             @for (societyOption of societiesSharedCollection; track $index) {
-              <option [ngValue]="societyOption">{{ societyOption.id }}</option>
+              <option [ngValue]="societyOption">{{ societyOption.id }} - {{ societyOption.title }}</option>
             }
           </select>
         </div>
