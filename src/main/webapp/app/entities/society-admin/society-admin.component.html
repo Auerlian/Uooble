@@ -1,139 +1,196 @@
 <!-- src/main/webapp/app/entities/society-admin/society-admin.component.html -->
 <div class="admin-dashboard" *ngIf="society">
-  <!-- Page Title -->
-  <h1>Admin Dashboard: {{ society?.title }}</h1>
+  <!-- Page Header -->
+  <header class="admin-header">
+    <h1 class="admin-title">Admin Dashboard: {{ society.title }}</h1>
+  </header>
 
-  <!-- 1) Main Nav -->
-  <nav class="main-nav">
-    <button *ngFor="let t of tabs" [class.selected]="selectedTab === t" (click)="selectTab(t)">
-      {{ t }}
+  <!-- Main Navigation Tabs -->
+  <nav class="admin-tabs">
+    <button *ngFor="let tab of tabs" class="tab-btn" [class.tab-selected]="selectedTab === tab" (click)="selectTab(tab)">
+      {{ tab }}
     </button>
   </nav>
 
-  <!-- 2) DETAILS PANEL -->
-  <section *ngIf="selectedTab === 'Details'" class="info-card">
-    <div class="info-header">
-      <div class="titles">
-        <h1>Details</h1>
-        <h2>Edit core society info</h2>
+  <!-- DETAILS PANEL -->
+  <section *ngIf="selectedTab === 'Details'" class="panel-card">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Details</h2>
+        <p>Edit core society info</p>
       </div>
-      <div class="badges">
-        <span class="badge category">{{ society?.category }}</span>
-        <span class="badge status" [ngClass]="society?.active ? 'open' : 'closed'">
-          {{ society?.active ? 'Active' : 'Inactive' }}
+      <div class="panel-badges">
+        <span class="badge category">{{ society.category }}</span>
+        <span class="badge status" [ngClass]="society.active ? 'open' : 'closed'">
+          {{ society.active ? 'Active' : 'Inactive' }}
         </span>
       </div>
     </div>
-
-    <div class="info-body">
+    <div class="panel-body panel-body--details">
       <form [formGroup]="detailsForm" (ngSubmit)="saveDetails()">
-        <div class="form-group">
-          <label>Title</label>
-          <input formControlName="title" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input id="title" formControlName="title" />
+          </div>
+
+          <div class="form-group">
+            <label for="tagline">Tagline</label>
+            <input id="tagline" formControlName="tagline" />
+          </div>
+
+          <div class="form-group full-span">
+            <label for="description">Description</label>
+            <textarea id="description" formControlName="description"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="searchInfo">Search Info</label>
+            <input id="searchInfo" formControlName="searchInfo" />
+          </div>
+
+          <div class="form-group">
+            <label for="website">Website</label>
+            <input id="website" type="url" formControlName="website" />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" formControlName="category">
+              <option *ngFor="let c of ['ACADEMIC', 'SPORTS', 'HOBBY', 'POLITICAL', 'CAREER', 'IDENTITY', 'OTHER']" [value]="c">
+                <span>{{ c }}</span>
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group checkbox">
+            <input id="active" type="checkbox" formControlName="active" />
+            <label for="active">Active</label>
+          </div>
+
+          <div class="form-group full-span">
+            <label for="keywords">Keywords (comma-separated)</label>
+            <textarea id="keywords" formControlName="keywords"></textarea>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Tagline</label>
-          <input formControlName="tagline" />
-        </div>
-        <div class="form-group">
-          <label>Description</label>
-          <textarea formControlName="description"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Email</label>
-          <input formControlName="email" />
-        </div>
-        <div class="form-group">
-          <label>Search Info</label>
-          <input formControlName="searchInfo" />
-        </div>
-        <div class="form-group">
-          <label>Website</label>
-          <input formControlName="website" />
-        </div>
-        <div class="form-group">
-          <label>Category</label>
-          <select formControlName="category">
-            <option *ngFor="let c of ['ACADEMIC', 'SPORTS', 'HOBBY', 'POLITICAL', 'CAREER', 'IDENTITY', 'OTHER']" [value]="c">
-              {{ c }}
-            </option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>
-            <input type="checkbox" formControlName="active" />
-            Active
-          </label>
-        </div>
-        <div class="form-group">
-          <label>Keywords (comma-separated)</label>
-          <textarea formControlName="keywords"></textarea>
-        </div>
+
         <button type="submit" class="btn btn-primary" [disabled]="detailsForm.invalid">Save Details</button>
       </form>
     </div>
   </section>
 
-  <!-- 3) EVENTS PANEL -->
-  <section *ngIf="selectedTab === 'Events'" class="info-card">
-    <div class="info-header">
-      <div class="titles">
-        <h1>Events</h1>
-        <h2>Manage society events</h2>
+  <!-- EVENTS PANEL -->
+  <section *ngIf="selectedTab === 'Events'" class="panel-card events-panel">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Events</h2>
+        <p>Manage society events</p>
       </div>
     </div>
-    <div class="info-body">
-      <button class="btn btn-accent" (click)="createEvent()">+ New Event</button>
+    <div class="panel-body">
+      <button class="btn btn-primary" (click)="createEvent()">+ New Event</button>
       <ul class="list-group">
-        <li *ngFor="let ev of events">
-          <span>{{ ev.title }} — {{ ev.date?.toDate() | date: 'short' }}</span>
-          <button class="btn btn-danger" (click)="editEvent(ev)">Edit</button>
-        </li>
-      </ul>
-    </div>
-  </section>
+        <li *ngFor="let ev of events" class="event-card" (click)="editEvent(ev)">
+          <div class="event-card__info">
+            <h3 class="event-card__title">{{ ev.title }}</h3>
 
-  <!-- 4) ANALYTICS PANEL -->
-  <section *ngIf="selectedTab === 'Analytics'" class="info-card admin-section">
-    <h2>Analytics</h2>
-    <jhi-analytics-page [societyId]="society.id"></jhi-analytics-page>
-  </section>
+            <div class="event-card__meta">
+              <span class="event-card__date">
+                {{ ev.date?.toDate() | date: 'mediumDate' }}
+              </span>
+              &bull;
+              <span class="event-card__time">
+                {{ ev.date?.toDate() | date: 'shortTime' }}
+              </span>
+            </div>
 
-  <!-- 5) MEMBERS PANEL -->
-  <section *ngIf="selectedTab === 'Members'" class="info-card">
-    <div class="info-header">
-      <div class="titles">
-        <h1>Members</h1>
-        <h2>Manage society members</h2>
-      </div>
-    </div>
-    <div class="info-body">
-      <ul class="list-group">
-        <li *ngFor="let m of memberships">
-          <span>{{ m.user?.username }} ({{ m.societyrank }})</span>
-          <button class="btn btn-danger" (click)="removeMember(m)">Remove</button>
-        </li>
-      </ul>
-    </div>
-  </section>
+            <p class="event-card__location">📍 {{ ev.location }}</p>
 
-  <!-- 6) FEEDBACK PANEL -->
-  <section *ngIf="selectedTab === 'Feedback'" class="info-card">
-    <div class="info-header">
-      <div class="titles">
-        <h1>Feedback</h1>
-        <h2>Manage user feedback</h2>
-      </div>
-    </div>
-    <div class="info-body">
-      <ul class="list-group">
-        <li *ngFor="let f of feedbacks">
-          <div class="d-flex justify-content-between">
-            <small>{{ f.createdDate?.toDate() | date: 'short' }}</small>
-            <button class="btn btn-danger btn-sm" (click)="deleteFeedback(f)">Delete</button>
+            <p class="event-card__duration">⏱️ Duration: {{ ev.duration }} min</p>
+
+            <p class="event-card__price" *ngIf="ev.ticketPrice != null">💷 {{ ev.ticketPrice | currency }}</p>
+
+            <p class="event-card__description" *ngIf="ev.description">
+              {{ ev.description | slice: 0 : 100 }}<span *ngIf="ev.description.length > 100">…</span>
+            </p>
           </div>
-          <p class="mb-1"><strong>Rating:</strong> {{ f.rating }}</p>
-          <p class="mb-0">{{ f.comment }}</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ANALYTICS PANEL -->
+  <section *ngIf="selectedTab === 'Analytics'" class="panel-card">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Analytics</h2>
+      </div>
+    </div>
+    <div class="panel-body">
+      <jhi-analytics-page [societyId]="society.id"></jhi-analytics-page>
+    </div>
+  </section>
+
+  <!-- MEMBERS PANEL -->
+  <section *ngIf="selectedTab === 'Members'" class="panel-card members-panel">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Members</h2>
+        <p>Manage society members</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <ul class="list-group">
+        <li *ngFor="let m of memberships" class="member-card">
+          <div class="member-card__top">
+            <h3 class="member-card__user">{{ m.user?.username }}</h3>
+            <span class="member-card__rank">{{ m.societyrank | titlecase }}</span>
+          </div>
+
+          <div class="member-card__meta">
+            <p class="member-card__joined">📅 Joined: {{ m.joiningTime?.toDate() | date: 'mediumDate' }}</p>
+            <p class="member-card__status">
+              Status:
+              <span [ngClass]="m.membership ? 'status-active' : 'status-inactive'">
+                {{ m.membership ? 'Active' : 'Inactive' }}
+              </span>
+            </p>
+          </div>
+
+          <button class="btn btn-danger member-card__remove" (click)="removeMember(m)">Remove</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEEDBACK PANEL -->
+  <section *ngIf="selectedTab === 'Feedback'" class="panel-card feedback-panel">
+    <div class="panel-header">
+      <div class="panel-titles">
+        <h2>Feedback</h2>
+        <p>Manage user feedback</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <ul class="list-group">
+        <li *ngFor="let f of feedbacks" class="feedback-card">
+          <div class="feedback-card__header">
+            <small class="feedback-card__date">
+              {{ f.createdDate?.toDate() | date: 'short' }}
+            </small>
+          </div>
+
+          <div class="feedback-card__body">
+            <p class="feedback-card__rating"><strong>Rating:</strong> {{ f.rating }}</p>
+            <p class="feedback-card__comment">{{ f.comment }}</p>
+          </div>
+
+          <button class="btn btn-danger feedback-card__delete" (click)="deleteFeedback(f)">Delete</button>
         </li>
       </ul>
     </div>

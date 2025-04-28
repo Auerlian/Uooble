@@ -16,6 +16,7 @@ import { SocietyService } from 'app/entities/society/service/society.service';
 import { IEvent } from '../event.model';
 import { EventService } from '../service/event.service';
 import { EventFormGroup, EventFormService } from './event-form.service';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   standalone: true,
@@ -24,6 +25,7 @@ import { EventFormGroup, EventFormService } from './event-form.service';
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
 export class EventUpdateComponent implements OnInit, AfterViewInit {
+  faTrash = faTrash;
   @Input() societyId?: number;
   @Output() saveSuccess = new EventEmitter<IEvent>();
 
@@ -135,6 +137,16 @@ export class EventUpdateComponent implements OnInit, AfterViewInit {
     });
   }
 
+  confirmDelete(): void {
+    if (!this.event?.id) {
+      return;
+    }
+    // simple browser confirm
+    if (window.confirm('Are you sure you want to delete this event?')) {
+      this.deleteEvent(this.event.id);
+    }
+  }
+
   protected loadRelationshipsOptions(): void {
     this.isLoadingSocieties = true;
 
@@ -176,6 +188,17 @@ export class EventUpdateComponent implements OnInit, AfterViewInit {
         error: () => {
           this.societiesSharedCollection = [];
         },
+      });
+  }
+
+  private deleteEvent(id: number): void {
+    this.isSaving = true; // reuse flag if you like
+    this.eventService
+      .delete(id)
+      .pipe(finalize(() => (this.isSaving = false)))
+      .subscribe({
+        next: () => this.previousState(),
+        error: () => this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Delete failed.' })),
       });
   }
 
