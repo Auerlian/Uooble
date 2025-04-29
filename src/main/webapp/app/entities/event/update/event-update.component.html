@@ -21,21 +21,24 @@
         </div>
       </div>
 
+      <!-- Society (typeahead) -->
       <div class="mb-3">
         <label class="form-label" for="field_society">Society</label>
-        <select
-          class="form-control"
+        <input
           id="field_society"
-          data-cy="society"
-          name="society"
-          formControlName="society"
-          [compareWith]="compareSociety"
-        >
-          <option [ngValue]="null"></option>
-          @for (societyOption of societiesSharedCollection; track $index) {
-            <option [ngValue]="societyOption">{{ societyOption.id }} - {{ societyOption.title }}</option>
-          }
-        </select>
+          class="form-control"
+          [formControl]="societySearch"
+          [ngbTypeahead]="searchSocieties"
+          [resultFormatter]="formatterSociety"
+          [inputFormatter]="formatterSociety"
+          (selectItem)="onSocietySelect($event)"
+          autocomplete="off"
+        />
+        <div class="form-text">
+          Start typing to search among
+          {{ societiesSharedCollection.length }}
+          societies.
+        </div>
       </div>
 
       <!-- Date -->
