@@ -35,6 +35,7 @@
           <td>{{ society.category }}</td>
           <td class="text-end">
             <div class="btn-group">
+              <button type="button" [routerLink]="['/society-admin', society.id]" class="btn btn-edit">SOCIETY ADMIN PAGE</button>
               <button type="button" [routerLink]="['/society', society.id, 'edit']" class="btn btn-edit">EDIT</button>
               <button type="button" (click)="delete(society)" class="btn btn-delete">DELETE</button>
             </div>

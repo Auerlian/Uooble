@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { SocietyAdminComponent } from './society-admin/society-admin.component';
 
 const routes: Routes = [
   {
@@ -15,6 +16,10 @@ const routes: Routes = [
     path: 'society-feedback',
     data: { pageTitle: 'SocietyFeedbacks' },
     loadChildren: () => import('./society-feedback/society-feedback.routes'),
+  },
+  {
+    path: 'society-admin/:id',
+    component: SocietyAdminComponent,
   },
   {
     path: 'event',

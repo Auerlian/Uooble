@@ -1,21 +1,22 @@
-import { Component, ElementRef, OnInit, inject } from '@angular/core';
+import { Component, OnInit, AfterViewInit, Input, Output, EventEmitter } from '@angular/core';
+import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { HttpResponse } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, ParamMap } from '@angular/router';
+import { map, finalize, debounceTime, distinctUntilChanged, startWith, take } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { finalize, map } from 'rxjs/operators';
+import { NgbTypeaheadSelectItemEvent } from '@ng-bootstrap/ng-bootstrap';
 
 import SharedModule from 'app/shared/shared.module';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
 import { AlertError } from 'app/shared/alert/alert-error.model';
 import { EventManager, EventWithContent } from 'app/core/util/event-manager.service';
 import { DataUtils, FileLoadError } from 'app/core/util/data-util.service';
 
 import { ISociety } from 'app/entities/society/society.model';
 import { SocietyService } from 'app/entities/society/service/society.service';
-import { EventService } from '../service/event.service';
 import { IEvent } from '../event.model';
+import { EventService } from '../service/event.service';
 import { EventFormGroup, EventFormService } from './event-form.service';
+import { faTrash } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   standalone: true,
@@ -23,117 +24,201 @@ import { EventFormGroup, EventFormService } from './event-form.service';
   templateUrl: './event-update.component.html',
   imports: [SharedModule, FormsModule, ReactiveFormsModule],
 })
-export class EventUpdateComponent implements OnInit {
-  // ── PUBLIC FIELDS ────────────────────────────────────────────────────────────
+export class EventUpdateComponent implements OnInit, AfterViewInit {
+  faTrash = faTrash;
+  @Input() societyId?: number;
+  @Output() saveSuccess = new EventEmitter<IEvent>();
+
   editForm!: EventFormGroup;
   isSaving = false;
   event: IEvent | null = null;
+  isLoadingSocieties = false;
+
+  // all societies loaded once
   societiesSharedCollection: ISociety[] = [];
 
-  // ── PROTECTED INJECTIONS ─────────────────────────────────────────────────────
-  protected dataUtils = inject(DataUtils);
-  protected eventManager = inject(EventManager);
-  protected eventService = inject(EventService);
-  protected eventFormService = inject(EventFormService);
-  protected societyService = inject(SocietyService);
-  protected elementRef = inject(ElementRef);
-  protected activatedRoute = inject(ActivatedRoute);
+  // the FormControl the user types into
+  societySearch = new FormControl<string>('', { nonNullable: true });
 
-  compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
+  // suggestions stream for the typeahead
+  societySuggestions!: Observable<ISociety[]>;
 
-  // ── LIFECYCLE ─────────────────────────────────────────────────────────────────
+  constructor(
+    private dataUtils: DataUtils,
+    private eventManager: EventManager,
+    private eventService: EventService,
+    private eventFormService: EventFormService,
+    private societyService: SocietyService,
+    private activatedRoute: ActivatedRoute,
+  ) {}
+
+  searchSocieties = (text$: Observable<string>): Observable<ISociety[]> =>
+    text$.pipe(
+      debounceTime(200),
+      distinctUntilChanged(),
+      map(term => {
+        const list = Array.isArray(this.societiesSharedCollection) ? this.societiesSharedCollection : [];
+        return list.filter(s => s.title?.toLowerCase().includes(term.toLowerCase())).slice(0, 10);
+      }),
+    );
+
+  /** Format display in the suggestion list and in the input */
+  formatterSociety = (s: string | ISociety): string => {
+    if (typeof s === 'string') {
+      return s;
+    }
+    return s.title ?? '';
+  };
+
+  onSocietySelect(event: NgbTypeaheadSelectItemEvent<ISociety>): void {
+    this.editForm.patchValue({ society: event.item });
+    this.societySearch.setValue(event.item.title ?? '', { emitEvent: false });
+  }
+
   ngOnInit(): void {
-    // initialize the reactive form
     this.editForm = this.eventFormService.createEventFormGroup();
 
-    // load the route data (existing event) and relationships
-    this.activatedRoute.data.subscribe(({ event }) => {
-      this.event = event;
+    this.activatedRoute.queryParamMap.pipe(take(1)).subscribe(params => {
+      const sid = params.get('societyId');
+      if (sid) {
+        this.societyId = +sid;
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.activatedRoute.data.pipe(take(1)).subscribe(({ event }) => {
       if (event) {
-        this.updateForm(event);
+        this.event = event;
+        this.eventFormService.resetForm(this.editForm, event);
+        if (event.society?.id != null) {
+          this.societyId = event.society.id;
+          // and set the visible input
+          this.societySearch.setValue(event.society.title ?? '', { emitEvent: false });
+        }
       }
       this.loadRelationshipsOptions();
     });
   }
 
-  // ── FILE UTILITIES ────────────────────────────────────────────────────────────
-  byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
-  }
+  compareSociety = (o1: ISociety | null, o2: ISociety | null): boolean => this.societyService.compareSociety(o1, o2);
 
-  openFile(base64String: string, contentType: string | null | undefined): void {
-    this.dataUtils.openFile(base64String, contentType);
+  // … the rest is unchanged …
+  byteSize(b64: string): string {
+    return this.dataUtils.byteSize(b64);
   }
-
-  setFileData(event: Event, field: string, isImage: boolean): void {
-    this.dataUtils.loadFileToForm(event, this.editForm, field, isImage).subscribe({
+  openFile(b64: string, ct?: string): void {
+    this.dataUtils.openFile(b64, ct);
+  }
+  setFileData(evt: Event, f: string, img: boolean): void {
+    this.dataUtils.loadFileToForm(evt, this.editForm, f, img).subscribe({
       error: (err: FileLoadError) =>
         this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: err.message })),
     });
   }
-
-  clearInputImage(field: string, fieldContentType: string, idInput: string): void {
-    this.editForm.patchValue({ [field]: null, [fieldContentType]: null });
-    if (idInput && this.elementRef.nativeElement.querySelector(`#${idInput}`)) {
-      this.elementRef.nativeElement.querySelector(`#${idInput}`).value = null;
-    }
+  clearInputImage(f: string, fct: string, id: string): void {
+    this.editForm.patchValue({ [f]: null, [fct]: null });
+    const inp = document.querySelector<HTMLInputElement>(`#${id}`);
+    if (inp) inp.value = '';
   }
-
   previousState(): void {
     window.history.back();
   }
-
-  // ── SAVE HANDLER ──────────────────────────────────────────────────────────────
   save(): void {
     this.isSaving = true;
-    const eventEntity = this.eventFormService.getEvent(this.editForm);
-    const saveObs: Observable<HttpResponse<IEvent>> =
-      eventEntity.id !== null ? this.eventService.update(eventEntity) : this.eventService.create(eventEntity);
-
-    saveObs.pipe(finalize(() => this.onSaveFinalize())).subscribe({
-      next: () => this.onSaveSuccess(),
-      error: () => this.onSaveError(),
+    const evt = this.eventFormService.getEvent(this.editForm);
+    const obs: Observable<HttpResponse<IEvent>> = evt.id !== null ? this.eventService.update(evt) : this.eventService.create(evt);
+    obs.pipe(finalize(() => (this.isSaving = false))).subscribe({
+      next: res => {
+        this.saveSuccess.emit(res.body!);
+        this.previousState();
+      },
+      error: () => this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Save failed.' })),
     });
   }
 
-  protected onSaveSuccess(): void {
-    this.previousState();
+  confirmDelete(): void {
+    if (!this.event?.id) {
+      return;
+    }
+    // simple browser confirm
+    if (window.confirm('Are you sure you want to delete this event?')) {
+      this.deleteEvent(this.event.id);
+    }
   }
 
-  protected onSaveError(): void {
-    // for override
-  }
-
-  protected onSaveFinalize(): void {
-    this.isSaving = false;
-  }
-
-  // ── FORM INITIALIZATION ───────────────────────────────────────────────────────
-  protected updateForm(event: IEvent): void {
-    this.event = event;
-    this.eventFormService.resetForm(this.editForm, event);
-
-    // ensure the initially-selected society is in the dropdown
-    this.societiesSharedCollection = this.societyService.addSocietyToCollectionIfMissing(this.societiesSharedCollection, event.society);
-  }
-
-  // ── RELATIONSHIP LOADING ──────────────────────────────────────────────────────
   protected loadRelationshipsOptions(): void {
+    this.isLoadingSocieties = true;
+
     this.societyService
-      .query({ page: 0, size: 1000, sort: ['title,asc'] })
+      .query({ page: 0, size: 10000, sort: ['title,asc'] })
       .pipe(
-        map((res: HttpResponse<unknown>) => {
-          const body = res.body;
-          if (Array.isArray(body)) {
-            return body as ISociety[];
+        // unwrap { content: ISociety[] } if your backend wraps it
+        map((res: HttpResponse<any>) => {
+          const json = res.body;
+          if (Array.isArray(json)) {
+            return json as ISociety[];
           }
-          if (body && typeof body === 'object' && 'content' in body && Array.isArray((body as any).content)) {
-            return (body as any).content as ISociety[];
+          if (json && Array.isArray(json.content)) {
+            return json.content as ISociety[];
           }
-          return [] as ISociety[];
+          return [];
         }),
-        map((list: ISociety[]) => this.societyService.addSocietyToCollectionIfMissing(list, this.event?.society)),
+        finalize(() => (this.isLoadingSocieties = false)),
       )
-      .subscribe((coll: ISociety[]) => (this.societiesSharedCollection = coll));
+      .subscribe({
+        next: (list: ISociety[]) => {
+          this.societiesSharedCollection = list;
+
+          // rebuild the typeahead off the loaded list
+          this.societySuggestions = this.societySearch.valueChanges.pipe(
+            startWith(''),
+            debounceTime(200),
+            distinctUntilChanged(),
+            map(text => list.filter(s => s.title?.toLowerCase().includes(text.toLowerCase())).slice(0, 10)),
+          );
+
+          if (this.societyId != null) {
+            const found = list.find(s => s.id === this.societyId);
+            if (found) {
+              this.selectSociety(found);
+            }
+          }
+        },
+        error: () => {
+          this.societiesSharedCollection = [];
+        },
+      });
+  }
+
+  private deleteEvent(id: number): void {
+    this.isSaving = true; // reuse flag if you like
+    this.eventService
+      .delete(id)
+      .pipe(finalize(() => (this.isSaving = false)))
+      .subscribe({
+        next: () => this.previousState(),
+        error: () => this.eventManager.broadcast(new EventWithContent<AlertError>('teamproject24App.error', { message: 'Delete failed.' })),
+      });
+  }
+
+  private applyQuerySocietyId(): void {
+    // only run once
+    this.activatedRoute.queryParamMap.pipe(take(1)).subscribe(params => {
+      const sid = params.get('societyId');
+      if (!sid) {
+        return;
+      }
+      const wantedId = +sid;
+      const existing = this.societiesSharedCollection.find(s => s.id === wantedId);
+      if (existing) {
+        this.selectSociety(existing);
+      }
+    });
+  }
+
+  private selectSociety(soc: ISociety): void {
+    this.editForm.patchValue({ society: soc });
+    this.societySearch.setValue(soc.title ?? '', { emitEvent: false });
   }
 }

@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 import { UserRouteAccessService } from 'app/core/auth/user-route-access.service';
 import { ASC } from 'app/config/navigation.constants';
 import SocietyResolve from './route/society-routing-resolve.service';
+import { SocietyDeleteDialogComponent } from './delete/society-delete-dialog.component';
 
 const societyRoute: Routes = [
   {
@@ -36,6 +37,20 @@ const societyRoute: Routes = [
       society: SocietyResolve,
     },
     canActivate: [UserRouteAccessService],
+  },
+  {
+    path: ':id/delete',
+    component: SocietyDeleteDialogComponent,
+    canActivate: [UserRouteAccessService],
+    outlet: 'popup',
+    data: { authorities: ['ROLE_USER'], pageTitle: 'Societies' },
+  },
+  // ← your new admin page
+  {
+    path: 'admin/:id',
+    loadComponent: () => import('../society-admin/society-admin.component').then(m => m.SocietyAdminComponent),
+    canActivate: [UserRouteAccessService],
+    data: { authorities: ['ROLE_SOCIETY_ADMIN'], pageTitle: 'Society Administration' },
   },
 ];
 

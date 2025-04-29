@@ -4,13 +4,14 @@ import { CommonModule } from '@angular/common';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { ISociety } from 'app/entities/society/society.model';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'jhi-society-header',
   templateUrl: './society-header.component.html',
   styleUrls: ['./society-header.component.scss'],
-  imports: [CommonModule, FontAwesomeModule],
+  imports: [CommonModule, FontAwesomeModule, RouterLinkActive, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SocietyHeaderComponent {

@@ -228,14 +228,17 @@ button {
     transform 0.2s ease;
 
   &:hover:not(.user-dropdown-toggle):not(.search-icon) {
-    background-color: #f1f3f4;
+    background-color: var(--t41-background-color);
+    color: var(--t41-blue);
+    border-color: var(--t41-blue);
     box-shadow: none;
     transform: translateY(-1px);
   }
-
   &:active:not(.user-dropdown-toggle):not(.search-icon) {
     transform: translateY(1px);
     box-shadow: none;
+    background-color: var(--t41-blue-dark);
+    color: var(--t41-background-color);
   }
 
   &:focus {
@@ -543,7 +546,8 @@ html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
   border-color: var(--t41-green) !important;
 }
 
-.btn-group .btn-delete:hover {
+.btn-group .btn-delete:hover,
+.btn-danger:hover {
   background-color: var(--t41-background-color) !important;
   color: var(--t41-red) !important;
   border-color: var(--t41-red) !important;
@@ -553,4 +557,5 @@ input,
 textarea,
 select {
   font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
+  background: var(--t41-background-color);
 }

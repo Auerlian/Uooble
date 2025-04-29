@@ -14,6 +14,7 @@ import { SocialMediaProfileService } from 'app/entities/social-media-profile/ser
 import { PageService } from 'app/entities/page/service/page.service';
 import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
 import { AuthServerProvider } from 'app/core/auth/auth-jwt.service';
+import { AccountService } from 'app/core/auth/account.service';
 import { ApplicationConfigService } from 'app/core/config/application-config.service';
 import { SocietyService } from 'app/entities/society/service/society.service';
 
@@ -63,7 +64,7 @@ export class SocietyDetailComponent implements OnChanges {
 
   pageId?: number;
   socialMediaProfiles: ISocialMediaProfile[] = [];
-
+  private globalAdmin = false;
   private readonly stickyThreshold = 142;
   private userId$ = this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
     map(r => r.id),
@@ -79,10 +80,25 @@ export class SocietyDetailComponent implements OnChanges {
     private authServer: AuthServerProvider,
     private config: ApplicationConfigService,
     private teamProUserService: TeamProUserService,
-    private societyService: SocietyService, // Injected service to fetch admins
-  ) {}
+    private societyService: SocietyService,
+    private accountService: AccountService,
+  ) {
+    this.accountService.getAuthenticationState().subscribe(account => {
+      if (account?.authorities) {
+        this.globalAdmin = account.authorities.some((auth: any) =>
+          typeof auth === 'string' ? auth === 'ROLE_ADMIN' : auth.name === 'ROLE_ADMIN',
+        );
+      }
+    });
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
+    if (this.globalAdmin) {
+      this.isAdmin = true;
+      this.cdr.markForCheck();
+      return;
+    }
+
     if (!this.society?.id) return;
     const id = this.society.id;
 
@@ -92,6 +108,9 @@ export class SocietyDetailComponent implements OnChanges {
     const admin$ = this.userId$.pipe(switchMap(uid => this.loadAdmins$(uid, id)));
 
     forkJoin([member$, fav$, admin$]).subscribe(() => {
+      if (this.globalAdmin) {
+        this.isAdmin = true;
+      }
       this.cdr.markForCheck();
     });
 

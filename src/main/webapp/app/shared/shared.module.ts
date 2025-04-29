@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule, NgbTypeaheadModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { AlertComponent } from './alert/alert.component';
 import { AlertErrorComponent } from './alert/alert-error.component';
@@ -10,8 +10,8 @@ import { ThemeSwitcherComponent } from 'app/entities/accessibility/theme-switche
  * Application wide Module
  */
 @NgModule({
-  imports: [AlertComponent, AlertErrorComponent, CommonModule],
+  imports: [AlertComponent, AlertErrorComponent, CommonModule, NgbTypeaheadModule],
   declarations: [ThemeSwitcherComponent],
-  exports: [CommonModule, NgbModule, FontAwesomeModule, AlertComponent, AlertErrorComponent, ThemeSwitcherComponent],
+  exports: [CommonModule, NgbModule, FontAwesomeModule, AlertComponent, AlertErrorComponent, ThemeSwitcherComponent, NgbTypeaheadModule],
 })
 export default class SharedModule {}
