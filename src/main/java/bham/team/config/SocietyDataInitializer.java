@@ -1,9 +1,11 @@
 package bham.team.config;
 
+import bham.team.domain.Page;
 import bham.team.domain.SocialMediaProfile;
 import bham.team.domain.Society;
 import bham.team.domain.enumeration.SocialMediaPlatform;
 import bham.team.domain.enumeration.SocietyCategory;
+import bham.team.repository.PageRepository;
 import bham.team.repository.SocialMediaProfileRepository;
 import bham.team.repository.SocietyRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -24,10 +26,16 @@ public class SocietyDataInitializer implements CommandLineRunner {
 
     private final SocietyRepository societyRepository;
     private final SocialMediaProfileRepository socialMediaProfileRepository;
+    private final PageRepository pageRepository;
 
-    public SocietyDataInitializer(SocietyRepository societyRepository, SocialMediaProfileRepository socialMediaProfileRepository) {
+    public SocietyDataInitializer(
+        SocietyRepository societyRepository,
+        SocialMediaProfileRepository socialMediaProfileRepository,
+        PageRepository pageRepository
+    ) {
         this.societyRepository = societyRepository;
         this.socialMediaProfileRepository = socialMediaProfileRepository;
+        this.pageRepository = pageRepository;
     }
 
     @Override
@@ -78,6 +86,13 @@ public class SocietyDataInitializer implements CommandLineRunner {
 
             Society saved = societyRepository.save(s);
             inserted++;
+
+            // Create and save the detail Page
+            Page detailPage = new Page();
+            detailPage.setTitle(saved.getTitle() + " Details");
+            detailPage.setPageURL("/societies/" + saved.getId());
+            detailPage.setSociety(saved);
+            pageRepository.save(detailPage);
 
             // Save social media profiles
             List<Map<String, String>> profiles = (List<Map<String, String>>) soc.get("socialMediaProfiles");

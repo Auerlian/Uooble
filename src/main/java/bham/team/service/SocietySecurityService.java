@@ -58,7 +58,7 @@ public class SocietySecurityService {
             // Or potentially check if they are a system admin even without a TeamProUser profile? Depends on requirements.
             return false;
         }
-        Long userId = teamProUserOpt.get().getId(); // Safe due to isEmpty check
+        Long userId = teamProUserOpt.orElseThrow(() -> new RuntimeException("TeamProUser not found for login: " + login)).getId();
 
         // Find the user's membership for this society
         Optional<SocietyMembership> membershipOpt = societyMembershipRepository.findByUser_IdAndSociety_Id(userId, societyId);
@@ -68,7 +68,9 @@ public class SocietySecurityService {
             return false;
         }
 
-        SocietyMembership membership = membershipOpt.get(); // Safe due to isEmpty check
+        SocietyMembership membership = membershipOpt.orElseThrow(() ->
+            new RuntimeException("Membership not found for user " + userId + " in society " + societyId)
+        );
         UserSocietyAuthorityType rank = membership.getSocietyrank();
 
         boolean isAdminOrOwner = rank == UserSocietyAuthorityType.ADMIN || rank == UserSocietyAuthorityType.OWNER;

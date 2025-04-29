@@ -167,6 +167,92 @@
             align-self: start;
           }
         }
+
+        // ## TAG MANAGEMENT STYLES START ##
+        /* hr {
+          margin: 1.5rem 0;
+          border: none;
+          border-top: 1px solid var(--t41-border-color);
+        } */
+
+        /* h4 {
+          margin-bottom: 1rem;
+        } */
+
+        // Apply margin directly to the new label if needed via class or inline
+        label.form-label:has(+ .add-tag-form) {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: bold;
+        }
+
+        .add-tag-form {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+          margin-bottom: 1rem;
+
+          input[type='text'] {
+            flex-grow: 1;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--t41-border-color);
+            border-radius: 4px;
+            font-size: 0.95rem;
+          }
+
+          button {
+            white-space: nowrap;
+          }
+        }
+
+        .current-tags-container {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          border: 1px solid var(--t41-border-color);
+          padding: 0.75rem;
+          border-radius: 4px;
+          min-height: 50px;
+          background-color: var(--t41-background-color);
+          margin-bottom: 1.5rem;
+        }
+
+        .no-tags-message {
+          color: var(--t41-text-secondary);
+          font-style: italic;
+          align-self: center;
+          padding: 0.5rem;
+        }
+
+        .tag-chip {
+          display: inline-flex;
+          align-items: center;
+          background-color: var(--t41-accent-bg);
+          color: var(--t41-accent-text);
+          padding: 0.25rem 0.75rem;
+          border-radius: 12px;
+          font-size: 0.85rem;
+          font-weight: 500;
+          border: 1px solid var(--t41-border-color);
+
+          .remove-chip-btn {
+            background: none;
+            border: none;
+            color: inherit;
+            opacity: 0.7;
+            margin-left: 0.5rem;
+            padding: 0;
+            font-size: 1.2em;
+            line-height: 1;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+
+            &:hover {
+              opacity: 1;
+            }
+          }
+        }
+        // ## TAG MANAGEMENT STYLES END ##
       }
 
       .list-group {
@@ -559,4 +645,78 @@
       }
     }
   }
+
+  // Tags Panel Styles - REMOVE OR COMMENT OUT
+  /*
+  .tags-panel {
+    .panel-body {
+      gap: 1.5rem;
+    }
+
+    .add-tag-form {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+
+      input[type='text'] {
+        flex-grow: 1;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--t41-border-color);
+        border-radius: 4px;
+        font-size: 0.95rem;
+      }
+
+      button {
+        white-space: nowrap;
+      }
+    }
+
+    .current-tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border: 1px solid var(--t41-border-color);
+      padding: 0.75rem;
+      border-radius: 4px;
+      min-height: 50px;
+      background-color: var(--t41-background-color);
+    }
+
+    .no-tags-message {
+      color: var(--t41-text-secondary);
+      font-style: italic;
+      align-self: center;
+      padding: 0.5rem;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--t41-accent-bg);
+      color: var(--t41-accent-text);
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--t41-border-color);
+
+      .remove-chip-btn {
+        background: none;
+        border: none;
+        color: inherit;
+        opacity: 0.7;
+        margin-left: 0.5rem;
+        padding: 0;
+        font-size: 1.2em;
+        line-height: 1;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+  }
+  */
 }

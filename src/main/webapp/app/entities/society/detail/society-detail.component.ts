@@ -93,27 +93,49 @@ export class SocietyDetailComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    // eslint-disable-next-line no-console
+    console.log('SocietyDetailComponent: ngOnChanges triggered', changes);
+
+    // Set isAdmin immediately if user is a global admin
+    // eslint-disable-next-line no-console
+    console.log('SocietyDetailComponent: Checking globalAdmin status:', this.globalAdmin);
     if (this.globalAdmin) {
+      // eslint-disable-next-line no-console
+      console.log('SocietyDetailComponent: User is global admin, setting isAdmin = true upfront.');
       this.isAdmin = true;
-      this.cdr.markForCheck();
-      return;
+    } else {
+      // Reset isAdmin if not global admin (will be set by forkJoin if they are society admin/owner)
+      this.isAdmin = false;
     }
 
-    if (!this.society?.id) return;
+    // eslint-disable-next-line no-console
+    console.log('SocietyDetailComponent: Checking society input:', this.society);
+    if (!this.society?.id) {
+      // eslint-disable-next-line no-console
+      console.log('SocietyDetailComponent: Society input is invalid or has no ID, returning.');
+      return;
+    }
     const id = this.society.id;
+    // eslint-disable-next-line no-console
+    console.log(`SocietyDetailComponent: Proceeding with data loading for society ID: ${id}`);
 
+    // Always load these, isAdmin will be overridden later if globalAdmin is true
     const member$ = this.loadMembershipStatus$(id);
-
     const fav$ = this.userId$.pipe(switchMap(uid => this.loadFavoriteFlag$(uid, id)));
     const admin$ = this.userId$.pipe(switchMap(uid => this.loadAdmins$(uid, id)));
 
     forkJoin([member$, fav$, admin$]).subscribe(() => {
-      if (this.globalAdmin) {
-        this.isAdmin = true;
-      }
-      this.cdr.markForCheck();
+      // eslint-disable-next-line no-console
+      console.log('SocietyDetailComponent: Base data loaded (membership, fav, admins).');
+      // If NOT a global admin, isAdmin would have been set by member$ or admin$ observables
+      // If a global admin, isAdmin is already true and doesn't need changing here.
+      // eslint-disable-next-line no-console
+      console.log(`SocietyDetailComponent: Final isAdmin status after checks: ${this.isAdmin}`);
+      this.cdr.markForCheck(); // Ensure change detection runs
     });
 
+    // eslint-disable-next-line no-console
+    console.log(`SocietyDetailComponent: Calling loadPageDetails(${id})`);
     this.loadPageDetails(id);
     this.loadSocialMediaProfiles(id);
     this.loadFeedbacks(id);
@@ -291,9 +313,30 @@ export class SocietyDetailComponent implements OnChanges {
   }
 
   private loadPageDetails(id: number): void {
-    this.pageService.getBySociety(id).subscribe(res => {
-      this.pageId = res.body?.find(p => p.title?.toLowerCase().includes('detail'))?.id;
-      this.cdr.markForCheck();
+    // eslint-disable-next-line no-console
+    console.log('Attempting to load page details for society ID:', id);
+    this.pageService.getBySociety(id).subscribe({
+      next: res => {
+        // eslint-disable-next-line no-console
+        console.log('Received page data response:', res.body);
+        const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
+        // eslint-disable-next-line no-console
+        console.log('Found detail page:', detailPage);
+        this.pageId = detailPage?.id;
+        // eslint-disable-next-line no-console
+        console.log('Set pageId to:', this.pageId);
+        if (this.pageId === undefined) {
+          // eslint-disable-next-line no-console
+          console.warn('Could not find a detail page for society ID:', id);
+        }
+        this.cdr.markForCheck();
+      },
+      error: err => {
+        // eslint-disable-next-line no-console
+        console.error('Error loading page details:', err);
+        this.pageId = undefined; // Explicitly ensure pageId remains undefined on error
+        this.cdr.markForCheck(); // Still need to trigger CD potentially
+      },
     });
   }
 
