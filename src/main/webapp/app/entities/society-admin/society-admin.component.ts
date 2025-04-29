@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { SocietyService } from '../society/service/society.service';
@@ -22,12 +22,14 @@ import { EMPTY, forkJoin } from 'rxjs';
 import { catchError, take } from 'rxjs/operators';
 import { TeamAdminService } from '../team-admin/service/team-admin.service';
 import { AccountService } from 'app/core/auth/account.service';
+import { TagService } from '../tag/service/tag.service';
+import { ITag } from '../tag/tag.model';
 
 @Component({
   selector: 'jhi-society-admin',
   templateUrl: './society-admin.component.html',
   styleUrls: ['./society-admin.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, AnalyticsPageComponent],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule, AnalyticsPageComponent],
   standalone: true,
 })
 export class SocietyAdminComponent implements OnInit {
@@ -55,6 +57,11 @@ export class SocietyAdminComponent implements OnInit {
   isAdmin = false;
   globalAdmin = false;
 
+  // Tag Management Properties
+  allTags: ITag[] = [];
+  currentTags: ITag[] = [];
+  tagInput = '';
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -67,6 +74,7 @@ export class SocietyAdminComponent implements OnInit {
     private feedbackService: SocietyFeedbackService,
     private socialMediaService: SocialMediaProfileService,
     private accountService: AccountService,
+    private tagService: TagService,
   ) {}
 
   ngOnInit(): void {
@@ -98,7 +106,11 @@ export class SocietyAdminComponent implements OnInit {
     if (this.detailsForm.invalid || !this.society) {
       return;
     }
-    const updated: ISociety = { ...this.society, ...this.detailsForm.value };
+    const updated: ISociety = {
+      ...this.society,
+      ...this.detailsForm.value,
+      tags: this.currentTags,
+    };
     this.societyService.update(updated).subscribe(() => this.loadAll());
   }
 
@@ -154,6 +166,30 @@ export class SocietyAdminComponent implements OnInit {
     }
   }
 
+  // --- Tag Management Methods ---
+
+  addTag(): void {
+    const tagName = this.tagInput.trim().toLowerCase();
+    if (!tagName) return;
+
+    const tagToAdd = this.allTags.find(t => t.label?.toLowerCase() === tagName);
+
+    if (tagToAdd && !this.currentTags.some(t => t.id === tagToAdd.id)) {
+      this.currentTags.push(tagToAdd);
+      // Optionally: Save immediately or wait for Save Details button
+      // this.saveDetails(); // Example: if you want immediate save
+    }
+    this.tagInput = ''; // Clear input
+  }
+
+  removeTag(tagToRemove: ITag): void {
+    this.currentTags = this.currentTags.filter(t => t.id !== tagToRemove.id);
+    // Optionally: Save immediately or wait for Save Details button
+    // this.saveDetails(); // Example: if you want immediate save
+  }
+
+  // --- End Tag Management Methods ---
+
   private buildForm(): void {
     this.detailsForm = this.fb.group({
       title: ['', Validators.required],
@@ -178,11 +214,17 @@ export class SocietyAdminComponent implements OnInit {
   }
 
   private loadAll(): void {
+    // Load all available tags
+    this.tagService.query().subscribe(res => {
+      this.allTags = res.body ?? [];
+    });
+
     // Society
     this.societyService.find(this.societyId).subscribe(res => {
       this.society = res.body;
       if (this.society) {
         this.detailsForm.patchValue(this.society);
+        this.currentTags = [...(this.society.tags ?? [])];
       }
     });
 

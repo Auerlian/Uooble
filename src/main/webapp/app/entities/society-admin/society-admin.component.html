@@ -81,6 +81,28 @@
 
         <button type="submit" class="btn btn-primary" [disabled]="detailsForm.invalid">Save Details</button>
       </form>
+
+      <!-- ## TAG MANAGEMENT UI START ## -->
+      <label class="form-label" style="margin-top: 1.5rem">Manage Tags</label>
+
+      <!-- Add Tag Input -->
+      <div class="add-tag-form">
+        <input type="text" placeholder="Enter tag name..." [(ngModel)]="tagInput" (keyup.enter)="addTag()" list="availableTags" />
+        <datalist id="availableTags">
+          <option *ngFor="let tag of allTags" [value]="tag.label"></option>
+        </datalist>
+        <button class="btn btn-primary" (click)="addTag()" [disabled]="!tagInput.trim()">Add Tag</button>
+      </div>
+
+      <!-- Current Tags (Chips) -->
+      <div class="current-tags-container">
+        <span *ngIf="currentTags.length === 0" class="no-tags-message">No tags assigned.</span>
+        <div *ngFor="let tag of currentTags" class="tag-chip">
+          <span>{{ tag.label }}</span>
+          <button class="remove-chip-btn" (click)="removeTag(tag)">&times;</button>
+        </div>
+      </div>
+      <!-- ## TAG MANAGEMENT UI END ## -->
     </div>
   </section>
 
@@ -195,6 +217,7 @@
       </ul>
     </div>
   </section>
+
   <section *ngIf="selectedTab === 'Social Media'" class="panel-card social-media-panel">
     <div class="panel-header">
       <div class="panel-titles">
