@@ -1,4 +1,4 @@
-import { Component, NgZone, OnInit, inject } from '@angular/core';
+import { Component, NgZone, OnInit, inject, Renderer2 } from '@angular/core';
 import { ActivatedRoute, Data, ParamMap, Router, RouterModule } from '@angular/router';
 import { Observable, Subscription, combineLatest, filter, tap } from 'rxjs';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -35,9 +35,12 @@ export class TeamAdminComponent implements OnInit {
   searchTerm = '';
   currentTab = 'user';
 
+  fontSize: number = 16;
+
   private router = inject(Router);
   private teamAdminService = inject(TeamAdminService);
   private modalService = inject(NgbModal);
+  private renderer = inject(Renderer2);
 
   ngOnInit(): void {
     this.loadAdmins();
@@ -85,5 +88,28 @@ export class TeamAdminComponent implements OnInit {
       return;
     }
     this.router.navigate(['/team-admin', id, 'edit']);
+  }
+
+  // --------- 🔥 辅助功能新增的方法 ---------
+
+  toggleHighContrast(): void {
+    const body = document.body;
+    if (body.classList.contains('high-contrast')) {
+      this.renderer.removeClass(body, 'high-contrast');
+    } else {
+      this.renderer.addClass(body, 'high-contrast');
+    }
+  }
+
+  increaseFontSize(): void {
+    this.fontSize += 2;
+    this.renderer.setStyle(document.body, 'font-size', `${this.fontSize}px`);
+  }
+
+  decreaseFontSize(): void {
+    if (this.fontSize > 10) {
+      this.fontSize -= 2;
+      this.renderer.setStyle(document.body, 'font-size', `${this.fontSize}px`);
+    }
   }
 }
