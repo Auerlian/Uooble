@@ -168,7 +168,11 @@ export class EventUpdateComponent implements OnInit, AfterViewInit {
       )
       .subscribe({
         next: (list: ISociety[]) => {
-          this.societiesSharedCollection = list;
+          // ignore case when sorting societies by title
+          this.societiesSharedCollection = list.sort((a, b) => {
+            if (!a.title || !b.title) return 0;
+            return a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
+          });
 
           // rebuild the typeahead off the loaded list
           this.societySuggestions = this.societySearch.valueChanges.pipe(

@@ -21,22 +21,22 @@
         </div>
       </div>
 
-        <div class="mb-3">
-          <label class="form-label" for="field_society">Society</label>
-          <select
-            class="form-control"
-            id="field_society"
-            data-cy="society"
-            name="society"
-            formControlName="society"
-            [compareWith]="compareSociety"
-          >
-            <option [ngValue]="null"></option>
-            @for (societyOption of societiesSharedCollection; track $index) {
-              <option [ngValue]="societyOption">{{ societyOption.id }} - {{ societyOption.title }}</option>
-            }
-          </select>
-        </div>
+      <div class="mb-3">
+        <label class="form-label" for="field_society">Society</label>
+        <select
+          class="form-control"
+          id="field_society"
+          data-cy="society"
+          name="society"
+          formControlName="society"
+          [compareWith]="compareSociety"
+        >
+          <option [ngValue]="null"></option>
+          @for (societyOption of societiesSharedCollection; track $index) {
+            <option [ngValue]="societyOption">{{ societyOption.id }} - {{ societyOption.title }}</option>
+          }
+        </select>
+      </div>
 
       <!-- Date -->
       <div class="mb-3">
@@ -59,126 +59,123 @@
         </div>
       </div>
 
-        @let durationRef = editForm.get('duration')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_duration">Duration</label>
-          <input type="number" class="form-control" name="duration" id="field_duration" data-cy="duration" formControlName="duration" />
-          @if (durationRef.invalid && (durationRef.dirty || durationRef.touched)) {
-            <div>
-              @if (editForm.get('duration')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              <small class="form-text text-danger" [hidden]="!editForm.get('duration')?.errors?.number"
-                >This field should be a number.</small
-              >
-              @if (editForm.get('duration')?.errors?.min) {
-                <small class="form-text text-danger">Duration must be at least 1 hour.</small>
-              }
-              @if (editForm.get('duration')?.errors?.max) {
-                <small class="form-text text-danger">Duration cannot exceed 24 hours.</small>
-              }
-            </div>
-          }
-        </div>
-
-        @let eventPosterRef = editForm.get('eventPoster')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_eventPoster">Event Poster</label>
+      @let durationRef = editForm.get('duration')!;
+      <div class="mb-3">
+        <label class="form-label" for="field_duration">Duration</label>
+        <input type="number" class="form-control" name="duration" id="field_duration" data-cy="duration" formControlName="duration" />
+        @if (durationRef.invalid && (durationRef.dirty || durationRef.touched)) {
           <div>
-            @if (eventPosterRef.value) {
-              <img
-                [src]="'data:' + editForm.get('eventPosterContentType')!.value + ';base64,' + eventPosterRef.value"
-                style="max-height: 100px"
-                alt="event"
-              />
+            @if (editForm.get('duration')?.errors?.required) {
+              <small class="form-text text-danger">This field is required.</small>
             }
-            @if (eventPosterRef.value) {
-              <div class="form-text text-danger clearfix">
-                <span class="pull-start">{{ editForm.get('eventPosterContentType')!.value }}, {{ byteSize(eventPosterRef.value!) }}</span>
-                <button
-                  type="button"
-                  (click)="clearInputImage('eventPoster', 'eventPosterContentType', 'file_eventPoster')"
-                  class="btn btn-secondary btn-xs pull-end"
-                >
-                  <fa-icon icon="times"></fa-icon>
-                </button>
-              </div>
+            <small class="form-text text-danger" [hidden]="!editForm.get('duration')?.errors?.number">This field should be a number.</small>
+            @if (editForm.get('duration')?.errors?.min) {
+              <small class="form-text text-danger">Duration must be at least 1 hour.</small>
             }
-            <input
-              type="file"
-              id="file_eventPoster"
-              data-cy="eventPoster"
-              (change)="setFileData($event, 'eventPoster', true)"
-              accept="image/*"
-            />
+            @if (editForm.get('duration')?.errors?.max) {
+              <small class="form-text text-danger">Duration cannot exceed 24 hours.</small>
+            }
           </div>
+        }
+      </div>
+
+      @let eventPosterRef = editForm.get('eventPoster')!;
+      <div class="mb-3">
+        <label class="form-label" for="field_eventPoster">Event Poster</label>
+        <div>
+          @if (eventPosterRef.value) {
+            <img
+              [src]="'data:' + editForm.get('eventPosterContentType')!.value + ';base64,' + eventPosterRef.value"
+              style="max-height: 100px"
+              alt="event"
+            />
+          }
+          @if (eventPosterRef.value) {
+            <div class="form-text text-danger clearfix">
+              <span class="pull-start">{{ editForm.get('eventPosterContentType')!.value }}, {{ byteSize(eventPosterRef.value!) }}</span>
+              <button
+                type="button"
+                (click)="clearInputImage('eventPoster', 'eventPosterContentType', 'file_eventPoster')"
+                class="btn btn-secondary btn-xs pull-end"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+          }
           <input
-            type="hidden"
-            class="form-control"
-            name="eventPoster"
-            id="field_eventPoster"
+            type="file"
+            id="file_eventPoster"
             data-cy="eventPoster"
-            formControlName="eventPoster"
-          />
-          <input
-            type="hidden"
-            class="form-control"
-            name="eventPosterContentType"
-            id="field_eventPosterContentType"
-            formControlName="eventPosterContentType"
+            (change)="setFileData($event, 'eventPoster', true)"
+            accept="image/*"
           />
         </div>
+        <input
+          type="hidden"
+          class="form-control"
+          name="eventPoster"
+          id="field_eventPoster"
+          data-cy="eventPoster"
+          formControlName="eventPoster"
+        />
+        <input
+          type="hidden"
+          class="form-control"
+          name="eventPosterContentType"
+          id="field_eventPosterContentType"
+          formControlName="eventPosterContentType"
+        />
+      </div>
 
-        @let locationRef = editForm.get('location')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_location">Location</label>
-          <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
-          @if (locationRef.invalid && (locationRef.dirty || locationRef.touched)) {
-            <div>
-              @if (editForm.get('location')?.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-            </div>
-          }
-        </div>
+      @let locationRef = editForm.get('location')!;
+      <div class="mb-3">
+        <label class="form-label" for="field_location">Location</label>
+        <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
+        @if (locationRef.invalid && (locationRef.dirty || locationRef.touched)) {
+          <div>
+            @if (editForm.get('location')?.errors?.required) {
+              <small class="form-text text-danger">This field is required.</small>
+            }
+          </div>
+        }
+      </div>
 
-        @let ticketPriceRef = editForm.get('ticketPrice')!;
-        <div class="mb-3">
-          <label class="form-label" for="field_ticketPrice">Ticket Price</label>
-          <input
-            type="number"
-            class="form-control"
-            name="ticketPrice"
-            id="field_ticketPrice"
-            data-cy="ticketPrice"
-            formControlName="ticketPrice"
-          />
-          @if (ticketPriceRef.invalid && (ticketPriceRef.dirty || ticketPriceRef.touched)) {
-            <div>
-              @if (ticketPriceRef.errors?.required) {
-                <small class="form-text text-danger">This field is required.</small>
-              }
-              @if (ticketPriceRef.errors?.min) {
-                <small class="form-text text-danger">Ticket price cannot be negative.</small>
-              }
-              @if (ticketPriceRef.errors?.maxTwoDecimals) {
-                <small class="form-text text-danger">Maximum of two decimal places allowed.</small>
-              }
-            </div>
-          }
-        </div>
+      @let ticketPriceRef = editForm.get('ticketPrice')!;
+      <div class="mb-3">
+        <label class="form-label" for="field_ticketPrice">Ticket Price</label>
+        <input
+          type="number"
+          class="form-control"
+          name="ticketPrice"
+          id="field_ticketPrice"
+          data-cy="ticketPrice"
+          formControlName="ticketPrice"
+        />
+        @if (ticketPriceRef.invalid && (ticketPriceRef.dirty || ticketPriceRef.touched)) {
+          <div>
+            @if (ticketPriceRef.errors?.required) {
+              <small class="form-text text-danger">This field is required.</small>
+            }
+            @if (ticketPriceRef.errors?.min) {
+              <small class="form-text text-danger">Ticket price cannot be negative.</small>
+            }
+            @if (ticketPriceRef.errors?.maxTwoDecimals) {
+              <small class="form-text text-danger">Maximum of two decimal places allowed.</small>
+            }
+          </div>
+        }
+      </div>
 
-        <div class="mb-3">
-          <label class="form-label" for="field_description">Description</label>
-          <textarea
-            class="form-control"
-            name="description"
-            id="field_description"
-            data-cy="description"
-            formControlName="description"
-            rows="6"
-          ></textarea>
-        </div>
+      <div class="mb-3">
+        <label class="form-label" for="field_description">Description</label>
+        <textarea
+          class="form-control"
+          name="description"
+          id="field_description"
+          data-cy="description"
+          formControlName="description"
+          rows="6"
+        ></textarea>
       </div>
 
       <!-- Buttons -->
