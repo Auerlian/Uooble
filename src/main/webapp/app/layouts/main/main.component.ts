@@ -5,6 +5,7 @@ import { AccountService } from 'app/core/auth/account.service';
 import { AppPageTitleStrategy } from 'app/app-page-title-strategy';
 import FooterComponent from '../footer/footer.component';
 import PageRibbonComponent from '../profiles/page-ribbon.component';
+import SharedModule from '../../shared/shared.module';
 
 @Component({
   standalone: true,
@@ -12,7 +13,7 @@ import PageRibbonComponent from '../profiles/page-ribbon.component';
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss'],
   providers: [AppPageTitleStrategy],
-  imports: [RouterOutlet, FooterComponent, PageRibbonComponent],
+  imports: [RouterOutlet, FooterComponent, PageRibbonComponent, SharedModule],
 })
 export default class MainComponent implements OnInit {
   private readonly router = inject(Router);

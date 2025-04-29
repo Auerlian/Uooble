@@ -17,8 +17,8 @@ export class SocietyNavComponent implements AfterViewInit {
   /** which button is lit */
   activeSection: 'info' | 'calendar' | 'reviews' | null = null;
 
-  private readonly scrollOffset = 155;
-  private readonly activationOffset = 155;
+  private readonly scrollOffset = 154;
+  private readonly activationOffset = 154;
 
   /** typed list of your three sections */
   private sectionEls: { el: HTMLElement; key: 'info' | 'calendar' | 'reviews' }[] = [];
