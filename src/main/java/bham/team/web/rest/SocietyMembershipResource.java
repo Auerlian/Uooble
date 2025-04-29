@@ -210,7 +210,7 @@ public class SocietyMembershipResource {
                 response.put("membership", false);
             }
         } catch (BadRequestAlertException e) {
-            // No TeamProUser found for the current login—treat as “not a member”
+            // No TeamProUser found for the current login—treat as "not a member"
             response.put("membership", false);
         }
         return ResponseEntity.ok(response);
@@ -251,7 +251,10 @@ public class SocietyMembershipResource {
     public ResponseEntity<SocietyMembership> addSocietyAdmin(@PathVariable Long societyId, @PathVariable Long userId) {
         LOG.debug("REST request to add user ID: {} as admin for Society ID: {}", userId, societyId);
         try {
-            SocietyMembership membership = societyMembershipService.addAdminForSociety(societyId, userId);
+            // Use orElseThrow to handle potential RuntimeExceptions from the service layer
+            SocietyMembership membership = Optional.ofNullable(societyMembershipService.addAdminForSociety(societyId, userId)).orElseThrow(
+                () -> new RuntimeException("Failed to add admin for society: " + societyId + ", user: " + userId)
+            );
             return ResponseEntity.ok(membership);
         } catch (RuntimeException e) {
             // Consider more specific exception handling (e.g., UserNotFound, SocietyNotFound)
@@ -272,7 +275,10 @@ public class SocietyMembershipResource {
     public ResponseEntity<SocietyMembership> removeSocietyAdmin(@PathVariable Long societyId, @PathVariable Long userId) {
         LOG.debug("REST request to remove admin rights from user ID: {} for Society ID: {}", userId, societyId);
         try {
-            SocietyMembership membership = societyMembershipService.removeAdminForSociety(societyId, userId);
+            // Use orElseThrow to handle potential RuntimeExceptions from the service layer
+            SocietyMembership membership = Optional.ofNullable(
+                societyMembershipService.removeAdminForSociety(societyId, userId)
+            ).orElseThrow(() -> new RuntimeException("Failed to remove admin for society: " + societyId + ", user: " + userId));
             return ResponseEntity.ok(membership);
         } catch (RuntimeException e) {
             // Consider more specific exception handling

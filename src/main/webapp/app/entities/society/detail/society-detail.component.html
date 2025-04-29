@@ -1,5 +1,6 @@
 <!-- society-detail.component.html -->
-<jhi-analytics-tracker-wrapper *ngIf="society" [pageId]="pageId">
+<!-- Render wrapper only when both society and pageId are available -->
+<jhi-analytics-tracker-wrapper *ngIf="society && pageId !== undefined" [pageId]="pageId">
   <div class="society-page">
     <jhi-society-header
       [society]="society"
