@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -102,81 +103,180 @@ public class SearchService {
         LocalDate parsedStartDate = parseLocalDateSafe(startDate);
         LocalDate parsedEndDate = parseLocalDateSafe(endDate);
 
-        // --- Branch Logic: Handle text query separately for scoring/sorting ---
+        // --- Branch Logic ---
 
-        if (isTextSearch) {
+        // 1. Pure Quiz Search (Tags provided, No text query)
+        if (isQuizSearch && !isTextSearch) {
+            log.debug("Performing pure quiz search with tagIds: {}", tagIds);
+            // Filter MUST be society for quiz results
+            if (!"society".equals(effectiveFilter) && !"all".equals(effectiveFilter)) {
+                log.warn("Quiz search requested but filterType is not 'society' or 'all'. Returning empty page.");
+                return new PageImpl<>(Collections.emptyList(), pageable, 0);
+            }
+
+            // Fetch ALL societies matching ANY of the tags (no pagination yet)
+            Specification<Society> spec = SocietySpecification.createSpecification(null, tagIds);
+            List<Society> societyCandidates = societyRepository.findAll(spec);
+            log.debug("Found {} society candidates for quiz scoring.", societyCandidates.size());
+
+            // Calculate scores based on tag matches
+            List<SearchResultDTO> scoredResults = calculateQuizScores(societyCandidates, tagIds);
+
+            // Sort by score descending (highest match count first)
+            scoredResults.sort(Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder()));
+
+            // Apply Manual Pagination
+            int start = (int) pageable.getOffset();
+            int end = Math.min((start + pageable.getPageSize()), scoredResults.size());
+            List<SearchResultDTO> pageContent = (start <= end && !scoredResults.isEmpty())
+                ? scoredResults.subList(start, end)
+                : Collections.emptyList();
+
+            log.debug(
+                "Returning page {} (size {}) of quiz results. Total candidates before pagination: {}",
+                pageable.getPageNumber(),
+                pageContent.size(),
+                scoredResults.size()
+            );
+
+            return new PageImpl<>(pageContent, pageable, scoredResults.size());
+            // 2. Text Search (Query provided, Tags are optional filters)
+        } else if (isTextSearch) {
+            log.debug("Performing text search with query: '{}'", query);
             // *** HYBRID APPROACH for Text Queries ***
 
             List<SearchResultDTO> scoredResults = new ArrayList<>();
-            long totalScoredCandidates = 0;
+            // long totalScoredCandidates = 0; // No longer needed, using scoredResults.size()
 
-            // 1. Fetch Candidates from DB based on filter type
+            // Fetch Candidates from DB based on filter type AND potentially tags
             if ("society".equals(effectiveFilter) || "all".equals(effectiveFilter)) {
-                Specification<Society> societySpec = SocietySpecification.createSpecification(query, tagIds);
-                List<Society> societyCandidates = societyRepository.findAll(societySpec); // Correct call for JpaSpecificationExecutor
-                log.debug("Fetched {} society candidates for scoring.", societyCandidates.size());
+                // Pass tagIds to specification even in text search for potential pre-filtering
+                Specification<Society> societySpec = SocietySpecification.createSpecification(query, isQuizSearch ? tagIds : null);
+                List<Society> societyCandidates = societyRepository.findAll(societySpec);
+                log.debug("Fetched {} society candidates for text scoring.", societyCandidates.size());
                 List<SearchResultDTO> societyDTOs = societyCandidates
                     .stream()
-                    .map(s -> mapSocietyToDTO(s, computeSocietyScore(s, query))) // Calculate score
+                    .map(s -> mapSocietyToDTO(s, computeSocietyScore(s, query))) // Calculate text score
+                    .filter(dto -> dto.getScore() >= MIN_SIMILARITY_THRESHOLD) // Filter by minimum score
                     .collect(Collectors.toList());
                 scoredResults.addAll(societyDTOs);
-                totalScoredCandidates += societyCandidates.size(); // Using candidate size before potential filtering
+                // totalScoredCandidates += societyCandidates.size();
             }
 
             if ("event".equals(effectiveFilter) || "all".equals(effectiveFilter)) {
                 // Apply date filter within the specification for events
                 Specification<Event> eventSpec = EventSpecification.createSpecification(query, parsedStartDate, parsedEndDate);
-                List<Event> eventCandidates = eventRepository.findAll(eventSpec); // Correct call for JpaSpecificationExecutor
-                log.debug("Fetched {} event candidates for scoring.", eventCandidates.size());
+                List<Event> eventCandidates = eventRepository.findAll(eventSpec);
+                log.debug("Fetched {} event candidates for text scoring.", eventCandidates.size());
                 List<SearchResultDTO> eventDTOs = eventCandidates
                     .stream()
-                    .map(e -> mapEventToDTO(e, computeEventScore(e, query))) // Calculate score
+                    .map(e -> mapEventToDTO(e, computeEventScore(e, query))) // Calculate text score
+                    .filter(dto -> dto.getScore() >= MIN_SIMILARITY_THRESHOLD) // Filter by minimum score
                     .collect(Collectors.toList());
                 scoredResults.addAll(eventDTOs);
-                totalScoredCandidates += eventCandidates.size(); // Add event candidate count
+                // totalScoredCandidates += eventCandidates.size();
             }
 
-            // 2. Sort all scored candidates by score descending
-            scoredResults.sort(Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder()));
+            // Sort all scored candidates by score descending (or by Pageable if specified)
+            Comparator<SearchResultDTO> comparator;
+            if (pageable.getSort().isSorted()) {
+                log.debug("Sorting text search results using Pageable sort: {}", pageable.getSort());
+                comparator = buildComparatorFromPageable(pageable.getSort());
+            } else if ("date".equals(effectiveSort) && !"society".equals(effectiveFilter)) {
+                log.debug("Sorting text search results by date (newest first)");
+                comparator = Comparator.comparing(
+                    (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null,
+                    Comparator.nullsLast(Comparator.reverseOrder()) // Newest first
+                );
+            } else {
+                log.debug("Sorting text search results by similarity score descending (default)");
+                comparator = Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder());
+            }
+            scoredResults.sort(comparator);
 
-            // 3. Apply Manual Pagination
+            // Apply Manual Pagination
             int start = (int) pageable.getOffset();
             int end = Math.min((start + pageable.getPageSize()), scoredResults.size());
-            List<SearchResultDTO> pageContent = (start <= end) ? scoredResults.subList(start, end) : Collections.emptyList();
+            List<SearchResultDTO> pageContent = (start <= end && !scoredResults.isEmpty())
+                ? scoredResults.subList(start, end)
+                : Collections.emptyList();
 
             log.debug(
-                "Returning page {} (size {}) of scored results. Total candidates before pagination: {}",
+                "Returning page {} (size {}) of scored text results. Total candidates after filtering/before pagination: {}",
                 pageable.getPageNumber(),
                 pageContent.size(),
-                scoredResults.size() // Log size of list before subList
+                scoredResults.size()
             );
 
-            // 4. Return PageImpl
-            // Use scoredResults.size() as total elements for pagination display
+            // Return PageImpl
             return new PageImpl<>(pageContent, pageable, scoredResults.size());
+            // 3. No Text Query, No Tags (General Browsing/Filtering)
         } else {
-            // *** OPTIMIZED DB PAGINATION for Non-Text Queries ***
-            log.debug("No text query present, using DB pagination approach.");
+            log.debug("Performing non-text, non-quiz search (DB pagination). Filter: {}", effectiveFilter);
+            // *** OPTIMIZED DB PAGINATION for Non-Text, Non-Quiz Queries ***
 
             if ("society".equals(effectiveFilter)) {
-                Specification<Society> spec = SocietySpecification.createSpecification(null, tagIds); // No query text
-                Page<Society> societyPage = societyRepository.findAll(spec, pageable); // Correct call for JpaSpecificationExecutor
-                log.debug("Found {} societies (no query) for page {}", societyPage.getNumberOfElements(), pageable.getPageNumber());
+                Specification<Society> spec = SocietySpecification.createSpecification(null, null); // No query, no tags
+                Page<Society> societyPage = societyRepository.findAll(spec, pageable);
+                log.debug("Found {} societies (no query/tags) for page {}", societyPage.getNumberOfElements(), pageable.getPageNumber());
                 return societyPage.map(society -> mapSocietyToDTO(society, 0.0));
             } else if ("event".equals(effectiveFilter)) {
-                Specification<Event> spec = EventSpecification.createSpecification(null, parsedStartDate, parsedEndDate); // No query text
-                Page<Event> eventPage = eventRepository.findAll(spec, pageable); // Correct call for JpaSpecificationExecutor
+                Specification<Event> spec = EventSpecification.createSpecification(null, parsedStartDate, parsedEndDate); // No query
+                // Apply Pageable sort for date if requested
+                Pageable effectiveEventPageable = pageable;
+                if (pageable.getSort().isUnsorted() && "date".equals(effectiveSort)) {
+                    effectiveEventPageable = PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        Sort.by(Sort.Direction.DESC, "date")
+                    );
+                } else if (pageable.getSort().isSorted() && pageable.getSort().getOrderFor("date") != null) {
+                    // Keep existing date sort from pageable
+                } else if (pageable.getSort().isSorted()) {
+                    // Keep other sorts from pageable
+                } else {
+                    // Default sort for events if nothing else specified: date descending
+                    effectiveEventPageable = PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        Sort.by(Sort.Direction.DESC, "date")
+                    );
+                }
+
+                Page<Event> eventPage = eventRepository.findAll(spec, effectiveEventPageable);
                 log.debug("Found {} events (no query) for page {}", eventPage.getNumberOfElements(), pageable.getPageNumber());
                 return eventPage.map(event -> mapEventToDTO(event, 0.0));
-            } else { // "all" filter, no query
+            } else { // "all" filter, no query, no tags
                 // Fetch pages separately using DB pagination
-                Specification<Society> societySpec = SocietySpecification.createSpecification(null, tagIds);
-                Page<Society> societyPage = societyRepository.findAll(societySpec, pageable); // Correct call
+                Specification<Society> societySpec = SocietySpecification.createSpecification(null, null);
+                // Use pageable directly for societies (default sort is usually ID or irrelevant)
+                Page<Society> societyPage = societyRepository.findAll(societySpec, pageable);
+
+                // Apply date sorting logic for events as above
                 Specification<Event> eventSpec = EventSpecification.createSpecification(null, parsedStartDate, parsedEndDate);
-                Page<Event> eventPage = eventRepository.findAll(eventSpec, pageable); // Correct call
+                Pageable effectiveEventPageable = pageable;
+                if (pageable.getSort().isUnsorted() && "date".equals(effectiveSort)) {
+                    effectiveEventPageable = PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        Sort.by(Sort.Direction.DESC, "date")
+                    );
+                } else if (pageable.getSort().isSorted() && pageable.getSort().getOrderFor("date") != null) {
+                    // Keep existing date sort
+                } else if (pageable.getSort().isSorted()) {
+                    // Keep other sorts
+                } else {
+                    // Default sort for events: date descending
+                    effectiveEventPageable = PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        Sort.by(Sort.Direction.DESC, "date")
+                    );
+                }
+                Page<Event> eventPage = eventRepository.findAll(eventSpec, effectiveEventPageable);
 
                 log.debug(
-                    "Found {} societies and {} events (no query) for 'all' filter page {}",
+                    "Found {} societies and {} events (no query/tags) for 'all' filter page {}",
                     societyPage.getNumberOfElements(),
                     eventPage.getNumberOfElements(),
                     pageable.getPageNumber()
@@ -192,11 +292,23 @@ public class SearchService {
                     .stream()
                     .map(e -> mapEventToDTO(e, 0.0))
                     .collect(Collectors.toList());
+
+                // Combine and potentially sort if Pageable requested cross-type sorting (e.g., title)
                 List<SearchResultDTO> combinedContent = Stream.concat(societyDTOs.stream(), eventDTOs.stream()).collect(
                     Collectors.toList()
                 );
+                if (pageable.getSort().isSorted() && pageable.getSort().getOrderFor("date") == null) {
+                    // Apply pageable sort if it's not date (handled by DB)
+                    combinedContent.sort(buildComparatorFromPageable(pageable.getSort()));
+                    // Note: This sort happens *after* fetching pages, so it only sorts the current page items.
+                    // True cross-type sorting with DB pagination is complex.
+                }
+
                 long combinedTotal = societyPage.getTotalElements() + eventPage.getTotalElements();
 
+                // We need to be careful with manual sorting and pagination here.
+                // For simplicity, returning combined content without re-sorting if DB handled date.
+                // If a non-date sort was requested, we sort just the combined items on the current page.
                 return new PageImpl<>(combinedContent, pageable, combinedTotal);
             }
         }
