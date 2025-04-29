@@ -11,6 +11,7 @@ const societyRoute: Routes = [
     loadComponent: () => import('./list/society.component').then(m => m.SocietyComponent),
     data: {
       defaultSort: `id,${ASC}`,
+      breadcrumb: 'Societies',
     },
     // canActivate: [UserRouteAccessService],
   },
@@ -20,6 +21,9 @@ const societyRoute: Routes = [
     resolve: {
       society: SocietyResolve,
     },
+    data: {
+      breadcrumb: '{{society.title}}',
+    },
     // canActivate: [UserRouteAccessService],
   },
   {
@@ -28,6 +32,9 @@ const societyRoute: Routes = [
     resolve: {
       society: SocietyResolve,
     },
+    data: {
+      breadcrumb: 'New Society',
+    },
     canActivate: [UserRouteAccessService],
   },
   {
@@ -35,6 +42,9 @@ const societyRoute: Routes = [
     loadComponent: () => import('./update/society-update.component').then(m => m.SocietyUpdateComponent),
     resolve: {
       society: SocietyResolve,
+    },
+    data: {
+      breadcrumb: 'Edit {{society.title}}',
     },
     canActivate: [UserRouteAccessService],
   },
@@ -45,7 +55,6 @@ const societyRoute: Routes = [
     outlet: 'popup',
     data: { authorities: ['ROLE_USER'], pageTitle: 'Societies' },
   },
-  // ← your new admin page
   {
     path: 'admin/:id',
     loadComponent: () => import('../society-admin/society-admin.component').then(m => m.SocietyAdminComponent),

@@ -65,7 +65,7 @@ export class SocietyDetailComponent implements OnChanges {
   pageId?: number;
   socialMediaProfiles: ISocialMediaProfile[] = [];
   private globalAdmin = false;
-  private readonly stickyThreshold = 142;
+  private readonly stickyThreshold = 210;
   private userId$ = this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
     map(r => r.id),
     shareReplay(1),

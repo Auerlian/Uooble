@@ -10,6 +10,7 @@ const eventRoute: Routes = [
     loadComponent: () => import('./list/event.component').then(m => m.EventComponent),
     data: {
       defaultSort: `date,${ASC}`,
+      breadcrumb: 'Events',
     },
     // canActivate: [UserRouteAccessService],
   },
@@ -19,6 +20,9 @@ const eventRoute: Routes = [
     resolve: {
       event: EventResolve,
     },
+    data: {
+      breadcrumb: '{{event.title}}',
+    },
     // canActivate: [UserRouteAccessService],
   },
   {
@@ -27,6 +31,9 @@ const eventRoute: Routes = [
     resolve: {
       event: EventResolve,
     },
+    data: {
+      breadcrumb: 'New Event',
+    },
     canActivate: [UserRouteAccessService],
   },
   {
@@ -34,6 +41,9 @@ const eventRoute: Routes = [
     loadComponent: () => import('./update/event-update.component').then(m => m.EventUpdateComponent),
     resolve: {
       event: EventResolve,
+    },
+    data: {
+      breadcrumb: 'Edit {{event.title}}',
     },
     canActivate: [UserRouteAccessService],
   },

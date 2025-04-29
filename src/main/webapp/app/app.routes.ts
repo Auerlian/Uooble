@@ -10,21 +10,31 @@ const routes: Routes = [
     path: 'gdpr-policy',
     loadComponent: () => import('./gdpr-policy/gdpr-policy.component'),
     title: 'GDPR Policy',
+    data: {
+      breadcrumb: 'GDPR Policy',
+    },
   },
   {
     path: '',
     loadComponent: () => import('./home/home.component').then(m => m.HomeComponent),
     title: 'Uooble, The UoB Society Search Engine',
+    data: {
+      breadcrumb: 'Home',
+    },
   },
   {
     path: '',
     loadComponent: () => import('./layouts/navbar/navbar.component'),
     outlet: 'navbar',
+    data: {
+      breadcrumb: 'Home',
+    },
   },
   {
     path: 'admin',
     data: {
       authorities: [Authority.ADMIN],
+      breadcrumb: 'Admin',
     },
     canActivate: [UserRouteAccessService],
     loadChildren: () => import('./admin/admin.routes'),
@@ -32,15 +42,24 @@ const routes: Routes = [
   {
     path: 'account',
     loadChildren: () => import('./account/account.route'),
+    data: {
+      breadcrumb: 'Register',
+    },
   },
   {
     path: 'login',
     loadComponent: () => import('./login/login.component'),
     title: 'login.title',
+    data: {
+      breadcrumb: 'Login',
+    },
   },
   {
     path: 'team',
     component: TeamComponent,
+    data: {
+      breadcrumb: 'Team',
+    },
   },
   {
     path: '',
