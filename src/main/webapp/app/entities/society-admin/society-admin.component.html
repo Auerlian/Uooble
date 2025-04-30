@@ -133,9 +133,9 @@
 
             <p class="event-card__location">📍 {{ ev.location }}</p>
 
-            <p class="event-card__duration">⏱️ Duration: {{ ev.duration }} min</p>
+            <p class="event-card__duration">⏱️ Duration: {{ ev.duration }} hr</p>
 
-            <p class="event-card__price" *ngIf="ev.ticketPrice != null">💷 {{ ev.ticketPrice | currency }}</p>
+            <p class="event-card__price">💷 {{ ev.ticketPrice != null && ev.ticketPrice !== 0 ? (ev.ticketPrice | currency) : 'FREE' }}</p>
 
             <p class="event-card__description" *ngIf="ev.description">
               {{ ev.description | slice: 0 : 100 }}<span *ngIf="ev.description.length > 100">…</span>

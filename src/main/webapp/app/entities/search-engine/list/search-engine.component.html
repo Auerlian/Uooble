@@ -131,8 +131,8 @@
         <p class="event-society">Hosted by {{ result.societyTitle }}</p>
         <p class="event-location">📍 {{ result.subtitle }}</p>
         <p class="event-date">📅 {{ parseDate(result.date) | formatMediumDate }}</p>
-        <p *ngIf="result.duration" class="event-duration">⏱ {{ result.duration }} min</p>
-        <p class="event-price">💸 {{ result.price ? '£' + result.price : 'Free' }}</p>
+        <p *ngIf="result.duration" class="event-duration">⏱ {{ result.duration }} hr</p>
+        <p class="event-price">💸 {{ result.price && +result.price !== 0 ? '£' + result.price : 'FREE' }}</p>
         <p *ngIf="result.score && result.score > 0.01" class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
