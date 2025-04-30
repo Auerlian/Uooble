@@ -3,11 +3,13 @@ package bham.team.config;
 import bham.team.domain.Page;
 import bham.team.domain.SocialMediaProfile;
 import bham.team.domain.Society;
+import bham.team.domain.Tag;
 import bham.team.domain.enumeration.SocialMediaPlatform;
 import bham.team.domain.enumeration.SocietyCategory;
 import bham.team.repository.PageRepository;
 import bham.team.repository.SocialMediaProfileRepository;
 import bham.team.repository.SocietyRepository;
+import bham.team.repository.TagRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
@@ -15,8 +17,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
@@ -27,15 +32,18 @@ public class SocietyDataInitializer implements CommandLineRunner {
     private final SocietyRepository societyRepository;
     private final SocialMediaProfileRepository socialMediaProfileRepository;
     private final PageRepository pageRepository;
+    private final TagRepository tagRepository;
 
     public SocietyDataInitializer(
         SocietyRepository societyRepository,
         SocialMediaProfileRepository socialMediaProfileRepository,
-        PageRepository pageRepository
+        PageRepository pageRepository,
+        TagRepository tagRepository
     ) {
         this.societyRepository = societyRepository;
         this.socialMediaProfileRepository = socialMediaProfileRepository;
         this.pageRepository = pageRepository;
+        this.tagRepository = tagRepository;
     }
 
     @Override
@@ -74,6 +82,23 @@ public class SocietyDataInitializer implements CommandLineRunner {
             s.setSearchInfo(""); // Optional
             s.setTagline(null); // Optional
             s.setSocietyPicture(null); // Optional
+
+            // Add tags to society
+            List<String> tagLabels = (List<String>) soc.get("tags");
+            if (tagLabels != null && !tagLabels.isEmpty()) {
+                Set<Tag> tags = new HashSet<>(tagRepository.findByLabelIn(tagLabels));
+                if (tags.size() != tagLabels.size()) {
+                    Set<String> foundLabels = tags.stream().map(Tag::getLabel).collect(Collectors.toSet());
+                    List<String> missingLabels = tagLabels
+                        .stream()
+                        .filter(label -> !foundLabels.contains(label))
+                        .collect(Collectors.toList());
+                    System.err.println("⚠️ Warning: Could not find tags for society '" + title + "': " + missingLabels);
+                }
+                s.setTags(tags);
+            } else {
+                s.setTags(new HashSet<>()); // Initialize with empty set if no tags specified
+            }
 
             // Load logo from file
             String logoPath = (String) soc.get("logo");
