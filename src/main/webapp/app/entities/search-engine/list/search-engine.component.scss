@@ -1,419 +1,441 @@
-.search-results {
+/* Theme Variables */
+:root {
+  /* Base Backgrounds & Text */
+  --t41-background-color: #fffbf6;
+  --t41-box-background: #ffffff;
+  --t41-inverted-background: #2f343b;
+  --t41-text-color: #333333;
+  --t41-shadow-color: rgba(0, 0, 0, 0.1);
+  --t41-border-color: #dadce0;
+  --t41-background-hover: #eaeaea;
+
+  /* Accent Colors */
+  --t41-blue: #2196f3;
+  --t41-blue-dark: #1976d2;
+  --t41-red: #f44336;
+  --t41-red-dark: #d32f2f;
+  --t41-green: #34a853;
+  --t41-green-dark: #2e7d32;
+  --t41-orange: #ff9800;
+  --t41-orange-dark: #f57c00;
+
+  /* Brand Colours */
+  --brand-facebook: #1877f2;
+  --brand-instagram: #e1306c;
+  --brand-discord: #5865f2;
+  --brand-twitter: #1da1f2;
+  --brand-whatsapp: #25d366;
+  --brand-youtube: #ff0000;
+  --brand-website: #000000;
+  --brand-email: #d44638;
+}
+
+/* Hover-lift Mixin */
+@mixin hover-lift {
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 6px var(--t41-shadow-color);
+    border-color: var(--t41-blue);
+    color: var(--t41-blue);
+  }
+  &:active {
+    transform: scale(0.95);
+    box-shadow: none !important;
+  }
+}
+
+/* Placeholders */
+%card-shell {
+  box-sizing: border-box;
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--t41-box-background);
+  border: 1px solid var(--t41-border-color);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px var(--t41-shadow-color);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.society-card {
-  display: flex;
-  align-items: center;
-  background: #f9f9f9;
-  padding: 12px;
-  border-radius: 8px;
+  gap: 1rem;
   cursor: pointer;
-  transition: background 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  @include hover-lift;
 }
 
-.society-card:hover {
-  background: #ececec;
+%badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border: 1px solid var(--t41-border-color);
+  background: var(--t41-box-background);
+  color: var(--t41-text-color);
 }
 
-.society-logo {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  margin-right: 16px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-
-.society-info h4 {
+%card-title {
   margin: 0;
-  font-size: calc(1.2rem * var(--font-coef));
+  font-size: 1.25rem;
   font-weight: 600;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-.society-info p {
-  margin: 4px 0 0;
+%card-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
   color: #555;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 
-.similarity-score {
-  font-size: calc(0.85rem * var(--font-coef));
-  color: #666;
-  margin-top: 4px;
+/* Layout Containers */
+.search-results {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
-.event-card {
-  display: flex;
-  align-items: center;
-  background: #f9f9f9;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.event-card:hover {
-  background: #ececec;
-}
-
-.event-poster {
-  width: 60px;
-  height: 60px;
-  object-fit: cover;
-  margin-right: 16px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-
-.event-info h4 {
-  margin: 0;
-  font-size: calc(1.2rem * var(--font-coef));
-  font-weight: 600;
-}
-
-.event-info p {
-  margin: 4px 0 0;
-  color: #555;
-}
-
-.event-date,
-.event-location,
-.event-description,
-.event-society {
-  font-size: calc(0.9rem * var(--font-coef));
-  color: #555;
-}
-
-/* Breadcrumb导航栏整体样式，包含Home › Societies › Results */
-.breadcrumb-nav {
-  font-size: calc(1.8rem * var(--font-coef)); /* 导航栏字体大小 */
-  font-weight: 600; /* 导航栏字体加粗程度 */
-  margin-bottom: 20px; /* 与下面内容的间距 */
-  color: #333; /* 默认字体颜色 */
-}
-
-/* Breadcrumb导航栏中的链接样式（如Home和Societies链接） */
-.breadcrumb-nav a {
-  color: inherit; /* 继承父元素颜色 */
-  text-decoration: none; /* 去除下划线 */
-  transition: color 0.2s; /* 鼠标悬浮时颜色过渡效果 */
-}
-
-/* 鼠标悬浮时Breadcrumb导航链接颜色 */
-.breadcrumb-nav a:hover {
-  color: #007bff; /* 悬浮时变蓝色 */
-}
-
-/* Breadcrumb导航栏中的箭头分隔符（›） */
-.separator {
-  margin: 0 8px; /* 两边的间距 */
-  color: #888; /* 箭头颜色浅灰色 */
-}
-
-/* Breadcrumb导航栏当前页面文字样式（Results，不可点击） */
-.breadcrumb-nav .current {
-  pointer-events: none; /* 禁止鼠标交互 */
-  color: #000; /* 当前页面颜色更深 */
-}
-
-/* New styles for Filter and Sort Controls */
 .controls-container {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
-  padding: 8px;
-  background-color: #f1f1f1;
-  border-radius: 4px;
-  flex-wrap: wrap; /* Allow wrapping on smaller screens */
-  gap: 12px; /* Adjust gap for slightly better wrapping */
+  background: var(--t41-box-background);
+  border: 1px solid var(--t41-border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  gap: 1rem;
 }
 
 .filter-controls,
 .sort-controls {
   display: flex;
   align-items: center;
-  gap: 8px; /* Spacing between label and buttons, and between buttons */
+  gap: 0.5rem;
 }
 
-.filter-controls span,
-.sort-controls span {
+.controls-container span {
   font-weight: 500;
-  margin-right: 4px;
+  color: var(--t41-text-color);
 }
 
-/* Style buttons for better visual feedback */
 .controls-container button {
+  background: var(--t41-background-color);
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+  &[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  &.active {
+    background: var(--t41-blue);
+    color: #fff;
+    border-color: var(--t41-blue-dark);
+  }
 }
 
-/* Specific adjustments for btn-sm if needed */
-.controls-container .btn-sm {
-  padding: 0.25rem 0.6rem;
-  font-size: calc(0.875rem * var(--font-coef));
-}
-
-.controls-container button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-/* Styles for Date Range Filter */
+/* Date Range Filter */
 .date-range-filter {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: 16px; /* Add some space from the filter buttons */
-  flex-wrap: wrap; /* Allow date inputs themselves to wrap if needed */
-  gap: 6px; /* Slightly smaller gap for wrapped items */
-
+  gap: 0.5rem;
+  flex-wrap: wrap;
   label {
     font-weight: 500;
-    font-size: calc(0.9em * var(--font-coef));
-    margin-bottom: 0; /* Override default margins if needed */
+    color: var(--t41-text-color);
   }
-
   .date-input {
-    padding: 0.25rem 0.5rem;
-    max-width: 150px; /* Limit width */
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: calc(0.9em * var(--font-coef));
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--t41-border-color);
+    border-radius: 0.25rem;
+    max-width: 150px;
+    font-size: 0.9rem;
   }
-
   .clear-dates-btn {
-    padding: 0.1rem 0.4rem;
-    font-size: calc(1.1rem * var(--font-coef));
+    @include hover-lift;
+    background: var(--t41-background-hover);
+    border: 1px solid var(--t41-border-color);
+    color: var(--t41-text-color);
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.25rem;
+    font-size: 1.1rem;
     line-height: 1;
-    margin-left: 4px;
-    background-color: #eee; /* Light grey */
-    color: #555;
-    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+}
 
-    &:hover {
-      background-color: #ddd;
-      color: #333;
+/* Loading & Empty States */
+.loading-indicator,
+.no-result-warning {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.loading-indicator {
+  background: var(--t41-background-hover);
+  color: var(--t41-inverted-background);
+  border-color: var(--t41-border-color);
+}
+
+.no-result-warning {
+  background: var(--t41-orange);
+  color: #fff;
+}
+
+.search-info-text {
+  margin-bottom: 1rem;
+  color: var(--t41-text-color);
+}
+
+.page-indicator {
+  text-align: center;
+  margin-top: 0.5rem;
+  color: var(--t41-text-color);
+  font-size: 0.9rem;
+  display: none;
+}
+
+/* Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.pagination-container ::ng-deep .page-item .page-link {
+  @extend %badge;
+  margin: 0 0.2rem;
+  background: var(--t41-box-background);
+  border-color: var(--t41-border-color);
+}
+
+.pagination-container ::ng-deep .page-item.active .page-link {
+  background: var(--t41-blue);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Cards */
+.society-card {
+  @extend %card-shell;
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  &__logo {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid var(--t41-border-color);
+  }
+  &__titles {
+    flex: 1;
+    color: var(--t41-text-color);
+    h4 {
+      @extend %card-title;
+    }
+    p {
+      @extend %card-subtitle;
+    }
+  }
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    .category {
+      @extend %badge;
+      background: var(--t41-orange);
+      border-color: var(--t41-orange-dark);
+      color: #fff;
+    }
+    .status {
+      @extend %badge;
+    }
+    .status.active {
+      background: var(--t41-green);
+      border-color: var(--t41-green-dark);
+      color: #fff;
+    }
+    .status.closed {
+      background: var(--t41-red);
+      border-color: var(--t41-red-dark);
+      color: #fff;
+    }
+    .society-card__rating {
+      margin-left: auto;
+    }
+    small {
+      color: #777;
+      font-size: 0.85rem;
+    }
+  }
+  &__stats {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid var(--t41-border-color);
+    padding-top: 1rem;
+    margin-top: auto;
+    .stat {
+      text-align: center;
+      strong {
+        display: block;
+        font-size: 0.9rem;
+        color: #555;
+      }
+      span {
+        font-size: 1.1rem;
+        font-weight: bold;
+      }
     }
   }
 }
 
-/* --- Mobile Responsiveness --- */
+.event-card {
+  @extend .society-card;
+  &__header {
+    @extend .society-card__header;
+  }
+  &__poster {
+    @extend .society-card__logo;
+  }
+  &__titles {
+    @extend .society-card__titles;
+  }
+  &__title {
+    @extend %card-title;
+  }
+  &__host {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  &__badges {
+    @extend .society-card__badges;
+  }
+  &__stats {
+    .similarity-score {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+  }
+}
 
-/* Adjust controls on smaller screens (e.g., < 768px) */
-@media (max-width: 767.98px) {
+/* Responsive Breakpoints */
+@media (max-width: 575.98px) {
+  .search-results {
+    grid-template-columns: 1fr;
+  }
+
   .controls-container {
-    flex-direction: column; /* Stack filter/sort groups vertically */
-    align-items: stretch; /* Stretch groups to full width */
-    gap: 16px; /* Increase gap when stacked */
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .filter-controls,
   .sort-controls {
-    flex-wrap: wrap; /* Allow buttons within groups to wrap */
-    justify-content: center; /* Center buttons when wrapped */
-    gap: 6px 8px; /* Adjust gap for wrapped buttons */
+    justify-content: center;
   }
 
   .date-range-filter {
-    display: grid; /* Use Grid Layout */
-    grid-template-columns: auto 1fr auto; /* Col 1: Labels, Col 2: Inputs, Col 3: Clear Button */
-    grid-template-rows: auto auto; /* Two rows for the dates */
-    gap: 8px 6px; /* Row gap, Column gap */
-    margin-left: 0;
-    width: 100%;
-    align-items: center; /* Vertically center items within grid cells */
-    margin-top: 16px; /* ADDED: Creates space above the date filter grid */
-
-    /* Explicit placement (optional but good for clarity) */
-    label[for='startDate'] {
-      grid-column: 1;
-      grid-row: 1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 0.5rem;
+    label {
       justify-self: end;
-    } /* Align label text right */
-    input#startDate {
-      grid-column: 2;
-      grid-row: 1;
+    }
+    input {
       width: 100%;
-      max-width: none;
-    } /* Input takes full width */
-
-    label[for='endDate'] {
-      grid-column: 1;
-      grid-row: 2;
-      justify-self: end;
-    } /* Align label text right */
-    input#endDate {
-      grid-column: 2;
-      grid-row: 2;
-      width: 100%;
-      max-width: none;
-    } /* Input takes full width */
-
+    }
     .clear-dates-btn {
-      grid-column: 3; /* Place in 3rd column */
-      grid-row: 1 / span 2; /* Span both rows */
-      align-self: center; /* Vertically center in spanned rows */
-      flex-shrink: 0;
-      margin-left: 0; /* Remove margin if set previously */
+      grid-row: 1 / span 2;
+      align-self: center;
     }
   }
-}
 
-/* Adjust cards on smaller screens (e.g., < 576px) */
-@media (max-width: 575.98px) {
   .society-card,
   .event-card {
-    padding: 10px; /* Reduce padding */
-    flex-direction: column; /* Stack image and info */
-    align-items: flex-start; /* Align items to start */
-    gap: 10px;
-  }
+    padding: 1rem;
+    gap: 0.75rem;
 
-  .society-logo,
-  .event-poster {
-    width: 100%; /* Make image full width */
-    max-height: 150px; /* Limit image height */
-    object-fit: cover; /* Maintain aspect ratio */
-    margin-right: 0; /* Remove margin */
-    margin-bottom: 10px; /* Add bottom margin */
-    border-radius: 4px; /* Slightly smaller radius */
-  }
-
-  .society-info h4,
-  .event-info h4 {
-    font-size: calc(1.1rem * var(--font-coef)); /* Slightly smaller headings */
-  }
-
-  .society-info p,
-  .event-info p {
-    font-size: calc(0.9rem * var(--font-coef)); /* Adjust paragraph font size */
-    margin-top: 2px;
-  }
-
-  .similarity-score {
-    font-size: calc(0.8rem * var(--font-coef));
-  }
-
-  .event-date,
-  .event-location,
-  .event-description,
-  .event-society,
-  .event-duration,
-  .event-price {
-    font-size: calc(0.85rem * var(--font-coef));
-  }
-}
-
-/* Pagination Container */
-.pagination-container {
-  display: flex; /* Replaces d-flex */
-  justify-content: center; /* Replaces justify-content-center */
-  margin-top: 20px; /* Add some space above pagination */
-}
-
-/* Style pagination links like control buttons */
-.pagination-container ::ng-deep .page-item .page-link {
-  padding: 0.25rem 0.6rem; /* Match .btn-sm padding */
-  font-size: 0.875rem; /* Match .btn-sm font size */
-  color: #212529; /* Default button text color */
-  background-color: #f8f9fa; /* Match btn-light background */
-  border: 1px solid #dee2e6; /* Standard border */
-  transition: all 0.2s ease-in-out;
-  margin: 0 2px; /* Add small horizontal spacing */
-  border-radius: 0.2rem; /* Match button border-radius */
-}
-
-.pagination-container ::ng-deep .page-item .page-link:hover {
-  color: #000;
-  background-color: #e2e6ea;
-  border-color: #dae0e5;
-}
-
-.pagination-container ::ng-deep .page-item.active .page-link {
-  z-index: 3;
-  color: #fff;
-  background-color: #007bff; /* Active button background */
-  border-color: #007bff;
-  font-weight: bold;
-}
-
-.pagination-container ::ng-deep .page-item.disabled .page-link {
-  color: #6c757d;
-  pointer-events: none;
-  background-color: #fff;
-  border-color: #dee2e6;
-  opacity: 0.65;
-}
-
-/* --- Pagination Mobile Responsiveness --- */
-@media (max-width: 575.98px) {
-  .pagination-container ::ng-deep .page-item {
-    /* Hide all page items by default on small screens */
-    display: none;
-  }
-
-  .pagination-container ::ng-deep .page-item:nth-child(2), /* Target Previous (usually 2nd item with boundary links) */
-  .pagination-container ::ng-deep .page-item:nth-last-child(2) {
-    /* Target Next (usually 2nd-to-last item with boundary links) */
-    /* Explicitly show the Previous and Next items */
-    display: list-item; /* Or use flex/inline-block */
-
-    /* Make buttons bigger */
-    .page-link {
-      padding: 0.5rem 1rem; /* Larger padding */
-      font-size: 1rem; /* Larger font size */
+    /* Keep icons as fixed squares on mobile */
+    &__header {
+      flex-direction: column;
+      align-items: center;
     }
-  }
 
-  /* Center the Prev/Next buttons */
-  .pagination-container {
-    justify-content: center; /* Center the buttons */
-    gap: 10px; /* Add space between Prev and Next */
+    &__logo,
+    &__poster {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 0.75rem auto;
+      object-fit: cover;
+      border-radius: 0.5rem;
+    }
   }
 
   .page-indicator {
-    display: block !important; /* Show only on mobile - Force it */
+    display: block;
   }
 }
-
-/* No Results / Loading Indicators */
-.no-result-warning,
-.loading-indicator {
+.controls-container {
+  flex-direction: column;
+  align-items: stretch;
+}
+.filter-controls,
+.sort-controls {
+  justify-content: center;
+}
+.date-range-filter {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 0.5rem;
+  label {
+    justify-self: end;
+  }
+  input {
+    width: 100%;
+  }
+  .clear-dates-btn {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+.society-card,
+.event-card {
   padding: 1rem;
-  margin-top: 1rem;
-  border: 1px solid transparent;
-  border-radius: 0.25rem;
+  gap: 0.75rem;
+  &__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  &__logo,
+  &__poster {
+    width: 100%;
+    max-height: 150px;
+    margin-bottom: 0.75rem;
+  }
 }
-
-.no-result-warning {
-  color: #856404;
-  background-color: #fff3cd;
-  border-color: #ffeeba;
-}
-
-.loading-indicator {
-  color: #0c5460;
-  background-color: #d1ecf1;
-  border-color: #bee5eb;
-}
-
-/* Search Info Text */
-.search-info-text {
-  margin-bottom: 16px;
-  color: #555;
-}
-
-/* Page Indicator Text */
 .page-indicator {
-  display: none; /* Hide by default */
-  text-align: center;
-  margin-top: 8px;
-  font-size: 0.9rem;
-  color: #6c757d;
+  display: block;
 }

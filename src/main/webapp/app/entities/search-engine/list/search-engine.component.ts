@@ -15,22 +15,15 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { SearchEngineService } from '../service/search-engine.service';
 import { ASC, DESC, SORT, ITEM_DELETED_EVENT } from 'app/config/navigation.constants';
 import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
+import { RatingStarsComponent } from '../../../shared/rating-stars/rating-stars.component';
+import { ISocietyFeedback } from 'app/entities/society-feedback/society-feedback.model';
 
 @Component({
   standalone: true,
   selector: 'jhi-search-engine',
   templateUrl: './search-engine.component.html',
   styleUrls: ['./search-engine.component.scss'],
-  imports: [
-    RouterModule,
-    FormsModule,
-    SharedModule,
-    SortDirective,
-    SortByDirective,
-    DurationPipe,
-    FormatMediumDatetimePipe,
-    FormatMediumDatePipe,
-  ],
+  imports: [RouterModule, FormsModule, SharedModule, FormatMediumDatePipe, RatingStarsComponent],
 })
 export class SearchEngineComponent implements OnInit {
   searchTerm = signal('');
@@ -55,6 +48,7 @@ export class SearchEngineComponent implements OnInit {
   });
 
   resultCount = computed(() => this.results().length);
+  feedbacks: ISocietyFeedback[] = [];
 
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
@@ -248,12 +242,29 @@ export class SearchEngineComponent implements OnInit {
     }
   }
 
-  byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
+  memberCountFor(r: SearchResultDTO): number {
+    return r.memberCount;
   }
 
-  openFile(base64String: string, contentType: string | null | undefined): void {
-    return this.dataUtils.openFile(base64String, contentType);
+  eventCountFor(r: SearchResultDTO): number {
+    return r.eventCount;
+  }
+
+  ownFeedbacks(id: number): ISocietyFeedback[] {
+    return this.feedbacks.filter(f => f.society?.id === id);
+  }
+
+  reviewCountFor(id: number): number {
+    return this.ownFeedbacks(id).length;
+  }
+
+  ratingAverageFor(id: number): number {
+    const arr = this.ownFeedbacks(id);
+    return arr.length ? arr.reduce((sum, f) => sum + (f.rating ?? 0), 0) / arr.length : 0;
+  }
+
+  trackByResult(_: number, r: SearchResultDTO): number | undefined {
+    return r.id;
   }
 
   // Helper to convert date string to Dayjs object for the pipe

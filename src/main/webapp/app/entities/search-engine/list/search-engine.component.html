@@ -120,20 +120,29 @@
 
     <!-- Event Card -->
     <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
-      <img
-        *ngIf="result.image && result.imageContentType"
-        [src]="'data:' + result.imageContentType + ';base64,' + result.image"
-        alt="Event Poster"
-        class="event-poster"
-      />
-      <div class="event-info">
-        <h4>{{ result.title }}</h4>
-        <p class="event-society">Hosted by {{ result.societyTitle }}</p>
-        <p class="event-location">📍 {{ result.subtitle }}</p>
-        <p class="event-date">📅 {{ parseDate(result.date) | formatMediumDate }}</p>
-        <p *ngIf="result.duration" class="event-duration">⏱ {{ result.duration }} hr</p>
-        <p class="event-price">💸 {{ result.price && +result.price !== 0 ? '£' + result.price : 'FREE' }}</p>
-        <p *ngIf="result.score && result.score > 0.01" class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
+      <div class="event-card__header">
+        <img
+          *ngIf="result.image && result.imageContentType"
+          [src]="'data:' + result.imageContentType + ';base64,' + result.image"
+          alt="Event Poster"
+          class="event-card__poster"
+        />
+        <div class="event-card__titles">
+          <h4 class="event-card__title">{{ result.title }}</h4>
+          <p class="event-card__host">
+            Hosted by <strong>{{ result.societyTitle }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="event-card__badges">
+        <span class="badge">📅 {{ parseDate(result.date) | formatMediumDate }}</span>
+        <span class="badge">⏱ {{ result.duration }} min</span>
+        <span class="badge">💸 {{ result.price ? '£' + result.price : 'Free' }}</span>
+      </div>
+
+      <div class="event-card__stats" *ngIf="result.score && result.score > 0">
+        <p class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
       </div>
     </div>
   </ng-container>

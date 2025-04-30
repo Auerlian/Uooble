@@ -11,6 +11,10 @@ export interface ISearchEngine {
 }
 
 export interface SearchResultDTO {
+  category: string;
+  active: any;
+  memberCount: number;
+  eventCount: number;
   id: number;
   type: 'SOCIETY' | 'EVENT';
   title: string;

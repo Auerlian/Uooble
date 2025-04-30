@@ -136,6 +136,7 @@ export class SocietyDetailComponent implements OnChanges {
 
     // eslint-disable-next-line no-console
     console.log(`SocietyDetailComponent: Calling loadPageDetails(${id})`);
+    this.pageId = id;
     this.loadPageDetails(id);
     this.loadSocialMediaProfiles(id);
     this.loadFeedbacks(id);
@@ -322,17 +323,15 @@ export class SocietyDetailComponent implements OnChanges {
         const detailPage = res.body?.find(p => p.title?.toLowerCase().includes('detail'));
         // eslint-disable-next-line no-console
         console.log('Found detail page:', detailPage);
-        this.pageId = detailPage?.id;
+        this.pageId = detailPage?.id ?? this.pageId;
         // eslint-disable-next-line no-console
         console.log('Set pageId to:', this.pageId);
         if (this.pageId === undefined) {
-          // eslint-disable-next-line no-console
           console.warn('Could not find a detail page for society ID:', id);
         }
         this.cdr.markForCheck();
       },
       error: err => {
-        // eslint-disable-next-line no-console
         console.error('Error loading page details:', err);
         this.pageId = undefined; // Explicitly ensure pageId remains undefined on error
         this.cdr.markForCheck(); // Still need to trigger CD potentially
