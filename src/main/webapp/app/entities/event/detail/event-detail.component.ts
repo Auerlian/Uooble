@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, OnDestroy } from '@angular/core';
+import { Component, ElementRef, ViewChild, inject, input, OnInit, OnDestroy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 
 import SharedModule from 'app/shared/shared.module';
@@ -25,13 +25,15 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   isDescriptionExpanded = false;
   isLightboxOpen = false;
-
   countdown: string | null = null;
 
+  @ViewChild('lightboxOverlay') lightboxOverlayRef?: ElementRef<HTMLDivElement>;
+
   protected dataUtils = inject(DataUtils);
+
+  private previouslyFocusedElement: HTMLElement | null = null;
   private readonly router = inject(Router);
   private readonly location = inject(Location);
-
   private countdownIntervalId: any;
 
   ngOnInit(): void {
@@ -77,11 +79,52 @@ export class EventDetailComponent implements OnInit, OnDestroy {
   }
 
   openPosterLightbox(): void {
+    this.previouslyFocusedElement = document.activeElement as HTMLElement;
     this.isLightboxOpen = true;
+
+    // Delay slightly to allow *ngIf to render
+    setTimeout(() => {
+      this.lightboxOverlayRef?.nativeElement.focus();
+    });
   }
 
   closePosterLightbox(): void {
     this.isLightboxOpen = false;
+
+    // Restore focus to previous element (poster image)
+    setTimeout(() => {
+      this.previouslyFocusedElement?.focus();
+    });
+  }
+
+  onLightboxKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Tab') {
+      const focusableElements = this.lightboxOverlayRef?.nativeElement.querySelectorAll<HTMLElement>(
+        'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])',
+      );
+
+      if (!focusableElements || focusableElements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const focusable = Array.from(focusableElements);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      const isShift = event.shiftKey;
+
+      if (isShift && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!isShift && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+      // Otherwise, let Tab or Shift+Tab behave normally within lightbox
+    } else if (event.key === 'Escape') {
+      this.closePosterLightbox();
+    }
   }
 
   private updateCountdown(): void {

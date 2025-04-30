@@ -41,12 +41,27 @@
       class="event-poster img-fluid rounded shadow-sm"
       alt="Event Poster"
       (click)="openPosterLightbox()"
+      (keydown.enter)="openPosterLightbox()"
+      (keydown.space)="openPosterLightbox()"
+      tabindex="0"
       style="cursor: zoom-in"
     />
   </div>
 
   <!-- Lightbox Overlay -->
-  <div class="lightbox-overlay" *ngIf="isLightboxOpen" (click)="closePosterLightbox()">
+  <div
+    class="lightbox-overlay"
+    *ngIf="isLightboxOpen"
+    (click)="closePosterLightbox()"
+    (keydown)="onLightboxKeydown($event)"
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    #lightboxOverlay
+  >
+    <!-- Prettier Close Button -->
+    <button type="button" (click)="closePosterLightbox()" class="lightbox-close-button" aria-label="Close lightbox">×</button>
+
     <img
       [src]="'data:' + event()!.eventPosterContentType + ';base64,' + event()!.eventPoster"
       class="lightbox-img"
