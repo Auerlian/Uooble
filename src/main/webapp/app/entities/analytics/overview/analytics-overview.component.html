@@ -1,26 +1,77 @@
 <!-- Tab Bar -->
-<div class="tab-bar">
-  <button [class.active]="selectedTab === 'Days'" (click)="onTabChange('Days')">Days</button>
-  <button [class.active]="selectedTab === 'Weeks'" (click)="onTabChange('Weeks')">Weeks</button>
-  <button [class.active]="selectedTab === 'Months'" (click)="onTabChange('Months')">Months</button>
+<div class="tab-bar" role="tablist" aria-label="Select Time Frame" (keydown)="onKeydown($event)">
+  <button
+    #tabButton
+    role="tab"
+    id="tab-days"
+    [attr.aria-selected]="selectedTab === 'Days'"
+    [attr.aria-controls]="'panel-timeframe'"
+    [tabindex]="selectedTab === 'Days' ? 0 : -1"
+    [class.active]="selectedTab === 'Days'"
+    (click)="onTabChange('Days', 0)"
+  >
+    Days
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-weeks"
+    [attr.aria-selected]="selectedTab === 'Weeks'"
+    [attr.aria-controls]="'panel-timeframe'"
+    [tabindex]="selectedTab === 'Weeks' ? 0 : -1"
+    [class.active]="selectedTab === 'Weeks'"
+    (click)="onTabChange('Weeks', 1)"
+  >
+    Weeks
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-months"
+    [attr.aria-selected]="selectedTab === 'Months'"
+    [attr.aria-controls]="'panel-timeframe'"
+    [tabindex]="selectedTab === 'Months' ? 0 : -1"
+    [class.active]="selectedTab === 'Months'"
+    (click)="onTabChange('Months', 2)"
+  >
+    Months
+  </button>
 </div>
 
-<!-- BAR CHART: full width on top -->
-<div class="chart-container">
-  <div echarts [options]="chartOptionBar" style="width: 100%; height: 350px"></div>
-</div>
-
-<!-- Second row: average time on the left, line chart on the right -->
-<div class="split-container">
-  <!-- text container: three lines -->
-  <div class="text-container">
-    <h2>Users stay for an average of</h2>
-    <h1>{{ averageTime }}</h1>
-    <h2>{{ timeUnit }}</h2>
+<!-- Content Area for Tab Panel -->
+<div role="tabpanel" id="panel-timeframe" [attr.aria-labelledby]="'tab-' + selectedTab.toLowerCase()" tabindex="0">
+  <!-- BAR CHART: full width on top -->
+  <div class="chart-container">
+    <div
+      echarts
+      [options]="chartOptionBar"
+      style="width: 100%; height: 350px"
+      role="img"
+      [attr.aria-label]="'Bar chart showing views over the selected time frame: ' + selectedTab"
+      tabindex="0"
+    ></div>
   </div>
 
-  <!-- line chart container on the right -->
-  <div class="chart-container">
-    <div echarts [options]="chartOptionLine" style="width: 100%; height: 350px"></div>
+  <!-- Second row: average time on the left, line chart on the right -->
+  <div class="split-container">
+    <!-- text container: three lines -->
+    <div class="text-container" role="status" tabindex="0" [attr.aria-label]="averageTimeLabel">
+      <!-- Inner elements are just for visual display -->
+      <h2 id="avg-time-prefix" aria-hidden="true">Users stay for an average of</h2>
+      <h1 id="avg-time-value" aria-hidden="true">{{ averageTime }}</h1>
+      <h2 id="avg-time-unit" aria-hidden="true">{{ timeUnit }}</h2>
+    </div>
+
+    <!-- line chart container on the right -->
+    <div class="chart-container">
+      <div
+        echarts
+        [options]="chartOptionLine"
+        style="width: 100%; height: 350px"
+        role="img"
+        aria-label="Line chart showing distribution of time spent on pages in seconds"
+        tabindex="0"
+      ></div>
+    </div>
   </div>
 </div>

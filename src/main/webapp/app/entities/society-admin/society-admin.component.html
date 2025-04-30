@@ -6,14 +6,33 @@
   </header>
 
   <!-- Main Navigation Tabs -->
-  <nav class="admin-tabs">
-    <button *ngFor="let tab of tabs" class="tab-btn" [class.tab-selected]="selectedTab === tab" (click)="selectTab(tab)">
+  <nav class="admin-tabs" role="tablist" aria-label="Society Admin Sections" (keydown)="onKeydown($event)">
+    <button
+      #tabButton
+      *ngFor="let tab of tabs; let i = index"
+      role="tab"
+      [id]="'admin-tab-' + i"
+      [attr.aria-controls]="'admin-panel-' + i"
+      [attr.aria-selected]="selectedTab === tab"
+      [tabindex]="selectedTab === tab ? 0 : -1"
+      class="tab-btn"
+      [class.tab-selected]="selectedTab === tab"
+      (click)="selectTab(tab, i)"
+    >
       {{ tab }}
     </button>
   </nav>
 
   <!-- DETAILS PANEL -->
-  <section *ngIf="selectedTab === 'Details'" class="panel-card">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-0'"
+    [attr.aria-labelledby]="'admin-tab-0'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Details'"
+    class="panel-card"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Details</h2>
@@ -107,7 +126,15 @@
   </section>
 
   <!-- EVENTS PANEL -->
-  <section *ngIf="selectedTab === 'Events'" class="panel-card events-panel">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-1'"
+    [attr.aria-labelledby]="'admin-tab-1'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Events'"
+    class="panel-card events-panel"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Events</h2>
@@ -147,7 +174,15 @@
   </section>
 
   <!-- ANALYTICS PANEL -->
-  <section *ngIf="selectedTab === 'Analytics'" class="panel-card">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-5'"
+    [attr.aria-labelledby]="'admin-tab-5'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Analytics'"
+    class="panel-card"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Analytics</h2>
@@ -159,7 +194,15 @@
   </section>
 
   <!-- MEMBERS PANEL -->
-  <section *ngIf="selectedTab === 'Members'" class="panel-card members-panel">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-3'"
+    [attr.aria-labelledby]="'admin-tab-3'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Members'"
+    class="panel-card members-panel"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Members</h2>
@@ -191,7 +234,15 @@
   </section>
 
   <!-- FEEDBACK PANEL -->
-  <section *ngIf="selectedTab === 'Feedback'" class="panel-card feedback-panel">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-4'"
+    [attr.aria-labelledby]="'admin-tab-4'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Feedback'"
+    class="panel-card feedback-panel"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Feedback</h2>
@@ -218,7 +269,15 @@
     </div>
   </section>
 
-  <section *ngIf="selectedTab === 'Social Media'" class="panel-card social-media-panel">
+  <section
+    #tabPanel
+    role="tabpanel"
+    [id]="'admin-panel-2'"
+    [attr.aria-labelledby]="'admin-tab-2'"
+    tabindex="0"
+    *ngIf="selectedTab === 'Social Media'"
+    class="panel-card social-media-panel"
+  >
     <div class="panel-header">
       <div class="panel-titles">
         <h2>Social Media</h2>

@@ -23,6 +23,13 @@
       color: #007bff; /* Active tab text color */
       border-bottom-color: #007bff; /* Underline in blue */
     }
+
+    /* Focus style for keyboard navigation */
+    &:focus-visible {
+      outline: 2px solid #0056b3; /* Use the same distinct blue outline */
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
   }
 }
 

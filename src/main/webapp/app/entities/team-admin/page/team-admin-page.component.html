@@ -1,26 +1,81 @@
 <!-- Tabs -->
-<div class="tabs">
-  <button class="btn-light" (click)="setTab('user')" [class.active]="activeTab === 'user'">User</button>
-  <button class="btn-light" (click)="setTab('society')" [class.active]="activeTab === 'society'">Society</button>
-  <button class="btn-light" (click)="setTab('events')" [class.active]="activeTab === 'events'">Events</button>
-  <button class="btn-light" (click)="setTab('analytics')" [class.active]="activeTab === 'analytics'">Analytics</button>
+<div class="tabs" role="tablist" aria-label="Admin Sections" (keydown)="onKeydown($event)">
+  <button
+    #tabButton
+    role="tab"
+    id="tab-user"
+    class="btn-light"
+    [attr.aria-selected]="activeTab === 'user'"
+    [attr.aria-controls]="'panel-user'"
+    [tabindex]="activeTab === 'user' ? 0 : -1"
+    (click)="setTab('user', 0)"
+    [class.active]="activeTab === 'user'"
+  >
+    User
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-society"
+    class="btn-light"
+    [attr.aria-selected]="activeTab === 'society'"
+    [attr.aria-controls]="'panel-society'"
+    [tabindex]="activeTab === 'society' ? 0 : -1"
+    (click)="setTab('society', 1)"
+    [class.active]="activeTab === 'society'"
+  >
+    Society
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-events"
+    class="btn-light"
+    [attr.aria-selected]="activeTab === 'events'"
+    [attr.aria-controls]="'panel-events'"
+    [tabindex]="activeTab === 'events' ? 0 : -1"
+    (click)="setTab('events', 2)"
+    [class.active]="activeTab === 'events'"
+  >
+    Events
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-analytics"
+    class="btn-light"
+    [attr.aria-selected]="activeTab === 'analytics'"
+    [attr.aria-controls]="'panel-analytics'"
+    [tabindex]="activeTab === 'analytics' ? 0 : -1"
+    (click)="setTab('analytics', 3)"
+    [class.active]="activeTab === 'analytics'"
+  >
+    Analytics
+  </button>
 </div>
 
 <!-- Tab Content -->
 <div class="tab-content">
-  <div *ngIf="activeTab === 'user'">
+  <div #tabPanel role="tabpanel" id="panel-user" [attr.aria-labelledby]="'tab-user'" tabindex="0" *ngIf="activeTab === 'user'">
     <!-- User tab content goes here -->
     <jhi-user-mgmt></jhi-user-mgmt>
   </div>
-  <div *ngIf="activeTab === 'society'">
+  <div #tabPanel role="tabpanel" id="panel-society" [attr.aria-labelledby]="'tab-society'" tabindex="0" *ngIf="activeTab === 'society'">
     <!-- Society tab content goes here -->
     <jhi-society></jhi-society>
   </div>
-  <div *ngIf="activeTab === 'events'">
+  <div #tabPanel role="tabpanel" id="panel-events" [attr.aria-labelledby]="'tab-events'" tabindex="0" *ngIf="activeTab === 'events'">
     <!-- Events tab content goes here -->
     <jhi-event></jhi-event>
   </div>
-  <div *ngIf="activeTab === 'analytics'">
+  <div
+    #tabPanel
+    role="tabpanel"
+    id="panel-analytics"
+    [attr.aria-labelledby]="'tab-analytics'"
+    tabindex="0"
+    *ngIf="activeTab === 'analytics'"
+  >
     <!-- Analytics tab content goes here -->
     <jhi-sitewide-analytics></jhi-sitewide-analytics>
   </div>

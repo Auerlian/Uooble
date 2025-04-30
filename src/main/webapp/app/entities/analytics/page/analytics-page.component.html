@@ -1,11 +1,37 @@
 <!-- Tabs -->
-<div class="tabs">
-  <button (click)="setTab('overview')" [class.active]="activeTab === 'overview'">Overview</button>
-  <button (click)="setTab('leaderboard')" [class.active]="activeTab === 'leaderboard'">Leaderboard</button>
+<div class="tabs" role="tablist" aria-label="Analytics Tabs" (keydown)="onKeydown($event)">
+  <button
+    #tabButton
+    role="tab"
+    id="tab-overview"
+    [attr.aria-selected]="activeTab === 'overview'"
+    [attr.aria-controls]="'panel-overview'"
+    [tabindex]="activeTab === 'overview' ? 0 : -1"
+    (click)="setTab('overview', 0)"
+    [class.active]="activeTab === 'overview'"
+  >
+    Overview
+  </button>
+  <button
+    #tabButton
+    role="tab"
+    id="tab-leaderboard"
+    [attr.aria-selected]="activeTab === 'leaderboard'"
+    [attr.aria-controls]="'panel-leaderboard'"
+    [tabindex]="activeTab === 'leaderboard' ? 0 : -1"
+    (click)="setTab('leaderboard', 1)"
+    [class.active]="activeTab === 'leaderboard'"
+  >
+    Leaderboard
+  </button>
 </div>
 
 <!-- Tab Content -->
 <div class="tab-content">
-  <jhi-analytics-overview *ngIf="activeTab === 'overview'" [societyId]="societyId"></jhi-analytics-overview>
-  <jhi-analytics-leaderboard *ngIf="activeTab === 'leaderboard'"></jhi-analytics-leaderboard>
+  <div role="tabpanel" id="panel-overview" [attr.aria-labelledby]="'tab-overview'" *ngIf="activeTab === 'overview'" tabindex="0">
+    <jhi-analytics-overview [societyId]="societyId"></jhi-analytics-overview>
+  </div>
+  <div role="tabpanel" id="panel-leaderboard" [attr.aria-labelledby]="'tab-leaderboard'" *ngIf="activeTab === 'leaderboard'" tabindex="0">
+    <jhi-analytics-leaderboard></jhi-analytics-leaderboard>
+  </div>
 </div>

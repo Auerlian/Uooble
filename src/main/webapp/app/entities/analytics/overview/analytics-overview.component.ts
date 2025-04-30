@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChildren, QueryList, ElementRef, AfterViewInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { EChartsOption } from 'echarts';
 
@@ -40,15 +40,20 @@ interface SocietyAnalyticsDTO {
   imports: [NgxEchartsDirective],
   providers: [provideEchartsCore({ echarts })],
 })
-export class AnalyticsOverviewComponent implements OnInit {
+export class AnalyticsOverviewComponent implements OnInit, AfterViewInit {
   @Input() societyId!: number;
+  @ViewChildren('tabButton') tabButtons!: QueryList<ElementRef>;
 
   public averageTime = 0;
   public timeUnit = 'Seconds';
   public selectedTab: TimeFrame = 'Days';
+  public averageTimeLabel = '';
 
   public chartOptionBar: EChartsOption = {};
   public chartOptionLine: EChartsOption = {};
+
+  private readonly tabs: TimeFrame[] = ['Days', 'Weeks', 'Months'];
+  private activeTabIndex = 0; // Index for 'Days'
 
   private dataByTimeFrame: Record<TimeFrame, { categories: string[]; series: number[] }> = {
     Days: { categories: [], series: [] },
@@ -62,9 +67,41 @@ export class AnalyticsOverviewComponent implements OnInit {
     this.loadAnalytics();
   }
 
-  public onTabChange(tab: TimeFrame): void {
+  ngAfterViewInit(): void {
+    this.updateTabIndices();
+  }
+
+  public onTabChange(tab: TimeFrame, index: number): void {
     this.selectedTab = tab;
+    this.activeTabIndex = index;
     this.updateBarChart();
+    this.updateTabIndices();
+  }
+
+  onKeydown(event: KeyboardEvent): void {
+    let nextIndex: number | null = null;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        nextIndex = (this.activeTabIndex + 1) % this.tabs.length;
+        break;
+      case 'ArrowLeft':
+        nextIndex = (this.activeTabIndex - 1 + this.tabs.length) % this.tabs.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = this.tabs.length - 1;
+        break;
+    }
+
+    if (nextIndex !== null && nextIndex !== this.activeTabIndex) {
+      event.preventDefault();
+      this.onTabChange(this.tabs[nextIndex], nextIndex);
+      // Focus the newly selected tab button
+      this.tabButtons.toArray()[nextIndex].nativeElement.focus();
+    }
   }
 
   private loadAnalytics(): void {
@@ -91,11 +128,16 @@ export class AnalyticsOverviewComponent implements OnInit {
         this.averageTime = Math.round(data.averageTimeSpentSeconds);
         this.timeUnit = 'Seconds';
       }
+      this.updateAverageTimeLabel();
 
       // Update both charts
       this.updateBarChart();
       this.updateLineChart(data.timeSpentDistributionBins);
     });
+  }
+
+  private updateAverageTimeLabel(): void {
+    this.averageTimeLabel = `Users stay for an average of ${this.averageTime} ${this.timeUnit}`;
   }
 
   private updateBarChart(): void {
@@ -117,6 +159,10 @@ export class AnalyticsOverviewComponent implements OnInit {
           name: 'Views',
           type: 'bar',
           data: series,
+          label: {
+            formatter: params => `Value for ${String(params.name)}: ${String(params.value)}`,
+            show: false,
+          },
         },
       ],
     };
@@ -143,8 +189,21 @@ export class AnalyticsOverviewComponent implements OnInit {
           type: 'line',
           data: values,
           smooth: true,
+          label: {
+            formatter: params => `Value for ${String(params.name)}: ${String(params.value)}`,
+            show: false,
+          },
         },
       ],
     };
+  }
+
+  private updateTabIndices(): void {
+    setTimeout(() => {
+      this.tabButtons.forEach((button, index) => {
+        const tabIndex = index === this.activeTabIndex ? 0 : -1;
+        button.nativeElement.setAttribute('tabindex', tabIndex.toString());
+      });
+    });
   }
 }
