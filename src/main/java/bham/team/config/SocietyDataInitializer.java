@@ -1,11 +1,13 @@
 package bham.team.config;
 
+import bham.team.domain.Event;
 import bham.team.domain.Page;
 import bham.team.domain.SocialMediaProfile;
 import bham.team.domain.Society;
 import bham.team.domain.Tag;
 import bham.team.domain.enumeration.SocialMediaPlatform;
 import bham.team.domain.enumeration.SocietyCategory;
+import bham.team.repository.EventRepository;
 import bham.team.repository.PageRepository;
 import bham.team.repository.SocialMediaProfileRepository;
 import bham.team.repository.SocietyRepository;
@@ -13,10 +15,12 @@ import bham.team.repository.TagRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -36,17 +40,20 @@ public class SocietyDataInitializer implements CommandLineRunner {
     private final SocialMediaProfileRepository socialMediaProfileRepository;
     private final PageRepository pageRepository;
     private final TagRepository tagRepository;
+    private final EventRepository eventRepository;
 
     public SocietyDataInitializer(
         SocietyRepository societyRepository,
         SocialMediaProfileRepository socialMediaProfileRepository,
         PageRepository pageRepository,
-        TagRepository tagRepository
+        TagRepository tagRepository,
+        EventRepository eventRepository
     ) {
         this.societyRepository = societyRepository;
         this.socialMediaProfileRepository = socialMediaProfileRepository;
         this.pageRepository = pageRepository;
         this.tagRepository = tagRepository;
+        this.eventRepository = eventRepository;
     }
 
     @Override
@@ -121,6 +128,87 @@ public class SocietyDataInitializer implements CommandLineRunner {
             detailPage.setPageURL("/societies/" + saved.getId());
             detailPage.setSociety(saved);
             pageRepository.save(detailPage);
+
+            // Save events
+            List<Map<String, Object>> eventDataList = (List<Map<String, Object>>) soc.get("events");
+            if (eventDataList != null) {
+                for (Map<String, Object> eventData : eventDataList) {
+                    try {
+                        Event event = new Event();
+
+                        String eventTitle = (String) eventData.get("title");
+                        String eventLocation = (String) eventData.get("location");
+                        String dateStr = (String) eventData.get("date");
+                        Integer eventDuration = (Integer) eventData.get("duration");
+
+                        if (eventTitle == null || eventTitle.isBlank()) {
+                            System.err.println("⚠️ Skipping event for society '" + title + "' due to missing title.");
+                            continue;
+                        }
+                        if (eventLocation == null || eventLocation.isBlank()) {
+                            System.err.println(
+                                "⚠️ Skipping event '" + eventTitle + "' for society '" + title + "' due to missing location."
+                            );
+                            continue;
+                        }
+                        if (dateStr == null || dateStr.isBlank()) {
+                            System.err.println("⚠️ Skipping event '" + eventTitle + "' for society '" + title + "' due to missing date.");
+                            continue;
+                        }
+                        if (eventDuration == null) {
+                            System.err.println(
+                                "⚠️ Skipping event '" + eventTitle + "' for society '" + title + "' due to missing duration."
+                            );
+                            continue;
+                        }
+
+                        event.setTitle(eventTitle);
+                        event.setLocation(eventLocation);
+                        event.setDuration(eventDuration);
+                        event.setDate(Instant.parse(dateStr)); // Parse date string
+
+                        event.setDescription((String) eventData.get("description"));
+
+                        Object priceObj = eventData.get("ticketPrice");
+                        if (priceObj instanceof Number) {
+                            event.setTicketPrice(BigDecimal.valueOf(((Number) priceObj).doubleValue()));
+                        } else {
+                            event.setTicketPrice(null); // Explicitly set to null if not present or not a number
+                        }
+
+                        // Load event poster from file
+                        String posterPathStr = (String) eventData.get("eventPosterPath");
+                        if (posterPathStr != null && !posterPathStr.isBlank()) {
+                            try {
+                                Path path = Paths.get(new ClassPathResource("import/" + posterPathStr).getURI());
+                                byte[] imageBytes = Files.readAllBytes(path);
+                                event.setEventPoster(imageBytes);
+                                event.setEventPosterContentType(Files.probeContentType(path));
+                            } catch (Exception e) {
+                                System.err.println(
+                                    "⚠️ Error loading event poster '" +
+                                    posterPathStr +
+                                    "' for event '" +
+                                    eventTitle +
+                                    "': " +
+                                    e.getMessage()
+                                );
+                            }
+                        }
+
+                        event.setSociety(saved); // Link event to the saved society
+                        eventRepository.save(event);
+                    } catch (DateTimeParseException e) {
+                        System.err.println("⚠️ Error parsing date for event in society '" + title + "': " + e.getMessage());
+                    } catch (ClassCastException e) {
+                        System.err.println("⚠️ Error casting field type for event in society '" + title + "': " + e.getMessage());
+                    } catch (Exception e) {
+                        // Catch other potential errors during event processing
+                        System.err.println("⚠️ Unexpected error processing event for society '" + title + "': " + e.getMessage());
+                        e.printStackTrace(); // Optional: print stack trace for debugging
+                    }
+                }
+            }
 
             // Save social media profiles
             List<Map<String, String>> profiles = (List<Map<String, String>>) soc.get("socialMediaProfiles");
