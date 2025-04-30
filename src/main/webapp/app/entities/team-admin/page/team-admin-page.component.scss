@@ -3,6 +3,39 @@
   margin-top: 4px;
   margin-bottom: 20px;
   display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  /* Styles for the buttons directly inside .tabs */
+  button[role='tab'] {
+    background: none;
+    border: none; // Base state has no border
+    padding: 10px 15px;
+    margin: 0;
+    font-size: calc(1rem * var(--font-coef));
+    font-weight: 600;
+    color: #555;
+    cursor: pointer;
+    position: relative;
+    border-bottom: 3px solid transparent; // Reserve space, but keep transparent initially
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+
+    // Style for the active/selected tab
+    &.active {
+      color: #007bff; // Active text color
+      border-bottom-color: #007bff; // Make the bottom border visible and colored
+      font-weight: 700; // Make active tab slightly bolder
+    }
+
+    // Hover style for non-active tabs
+    &:hover:not(.active) {
+      color: #000;
+      border-bottom-color: #ccc; // Subtle underline on hover for non-active
+    }
+  }
 }
 
 /* Tab content container */
@@ -17,18 +50,7 @@
        border: none;
        background: none;
     */
-}
 
-// team-admin-page.component.scss
-
-.tabs {
-  display: flex;
-  justify-content: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.tab-content {
   .toolbar {
     margin-bottom: 1rem;
 

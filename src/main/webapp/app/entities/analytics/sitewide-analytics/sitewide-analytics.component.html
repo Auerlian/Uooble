@@ -9,16 +9,35 @@
 
   <!-- Bar Chart -->
   <div class="chart-container">
-    <div echarts [options]="chartOptionBar" style="width: 100%; height: 350px"></div>
+    <div
+      echarts
+      [options]="chartOptionBar"
+      style="width: 100%; height: 350px"
+      role="img"
+      aria-label="Bar chart showing daily unique visitors for the last 7 days"
+      tabindex="0"
+    ></div>
   </div>
 
   <!-- Pie Charts Row -->
   <div class="charts-row">
     <div class="chart-half">
-      <div echarts [options]="chartOptionPieBrowsers"></div>
+      <div
+        echarts
+        [options]="chartOptionPieBrowsers"
+        role="img"
+        aria-label="Pie chart showing visitor distribution by browser"
+        tabindex="0"
+      ></div>
     </div>
     <div class="chart-half">
-      <div echarts [options]="chartOptionPieDevices"></div>
+      <div
+        echarts
+        [options]="chartOptionPieDevices"
+        role="img"
+        aria-label="Pie chart showing visitor distribution by device type"
+        tabindex="0"
+      ></div>
     </div>
   </div>
 </div>

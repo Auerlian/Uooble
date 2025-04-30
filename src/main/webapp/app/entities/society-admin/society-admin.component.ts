@@ -1,5 +1,5 @@
 // society-admin.component.ts
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChildren, QueryList, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -32,13 +32,13 @@ import { ITag } from '../tag/tag.model';
   imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule, AnalyticsPageComponent],
   standalone: true,
 })
-export class SocietyAdminComponent implements OnInit {
+export class SocietyAdminComponent implements OnInit, AfterViewInit {
+  // --- Public Properties ---
   societyId!: number;
   society: ISociety | null = null;
   detailsForm!: FormGroup;
   socialMediaForm!: FormGroup;
 
-  // for the manual tabs:
   tabs = ['Details', 'Events', 'Social Media', 'Members', 'Feedback', 'Analytics'];
   selectedTab = this.tabs[0];
 
@@ -61,6 +61,13 @@ export class SocietyAdminComponent implements OnInit {
   allTags: ITag[] = [];
   currentTags: ITag[] = [];
   tagInput = '';
+
+  // --- View Queries ---
+  @ViewChildren('tabButton') tabButtons!: QueryList<ElementRef>;
+  @ViewChildren('tabPanel') tabPanels!: QueryList<ElementRef>;
+
+  // --- Private Properties ---
+  private activeTabIndex = 0; // Track index for keyboard nav
 
   constructor(
     private route: ActivatedRoute,
@@ -98,8 +105,41 @@ export class SocietyAdminComponent implements OnInit {
       });
   }
 
-  selectTab(tab: string): void {
+  ngAfterViewInit(): void {
+    this.updateTabIndices();
+  }
+
+  selectTab(tab: string, index: number): void {
     this.selectedTab = tab;
+    this.activeTabIndex = index;
+    this.updateTabIndices();
+  }
+
+  onKeydown(event: KeyboardEvent): void {
+    let nextIndex: number | null = null;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        nextIndex = (this.activeTabIndex + 1) % this.tabs.length;
+        break;
+      case 'ArrowLeft':
+        nextIndex = (this.activeTabIndex - 1 + this.tabs.length) % this.tabs.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = this.tabs.length - 1;
+        break;
+    }
+
+    if (nextIndex !== null && nextIndex !== this.activeTabIndex) {
+      event.preventDefault();
+      this.selectTab(this.tabs[nextIndex], nextIndex);
+      this.tabButtons.forEach((button, index) => {
+        button.nativeElement.setAttribute('tabindex', index === this.activeTabIndex ? '0' : '-1');
+      });
+    }
   }
 
   saveDetails(): void {
@@ -176,16 +216,12 @@ export class SocietyAdminComponent implements OnInit {
 
     if (tagToAdd && !this.currentTags.some(t => t.id === tagToAdd.id)) {
       this.currentTags.push(tagToAdd);
-      // Optionally: Save immediately or wait for Save Details button
-      // this.saveDetails(); // Example: if you want immediate save
     }
-    this.tagInput = ''; // Clear input
+    this.tagInput = '';
   }
 
   removeTag(tagToRemove: ITag): void {
     this.currentTags = this.currentTags.filter(t => t.id !== tagToRemove.id);
-    // Optionally: Save immediately or wait for Save Details button
-    // this.saveDetails(); // Example: if you want immediate save
   }
 
   // --- End Tag Management Methods ---
@@ -204,8 +240,6 @@ export class SocietyAdminComponent implements OnInit {
     });
   }
 
-  // src/main/webapp/app/entities/society-admin/society-admin.component.ts
-
   private buildSocialMediaForm(): void {
     this.socialMediaForm = this.fb.group({
       type: [null, Validators.required],
@@ -214,12 +248,10 @@ export class SocietyAdminComponent implements OnInit {
   }
 
   private loadAll(): void {
-    // Load all available tags
     this.tagService.query().subscribe(res => {
       this.allTags = res.body ?? [];
     });
 
-    // Society
     this.societyService.find(this.societyId).subscribe(res => {
       this.society = res.body;
       if (this.society) {
@@ -228,27 +260,23 @@ export class SocietyAdminComponent implements OnInit {
       }
     });
 
-    // Events
     this.eventService.query().subscribe(res => {
       const all = res.body ?? [];
       this.events = all.filter(e => e.society?.id === this.societyId);
       this.totalEvents = this.events.length;
     });
 
-    // Social media profiles
     this.socialMediaService.query().subscribe(res => {
       const all = res.body ?? [];
       this.socialMediaProfiles = all.filter(smp => smp.society?.id === this.societyId);
     });
 
-    // Memberships
     this.membershipService.query().subscribe(res => {
       const all = res.body ?? [];
       this.memberships = all.filter(m => m.society?.id === this.societyId);
       this.totalMembers = this.memberships.length;
     });
 
-    // Feedback
     this.feedbackService.query().subscribe(res => {
       const all = res.body ?? [];
       this.feedbacks = all.filter(f => f.society?.id === this.societyId);
@@ -267,7 +295,6 @@ export class SocietyAdminComponent implements OnInit {
       .pipe(
         take(1),
         catchError(() => {
-          // not even a Team-Pro user → redirect out
           this.router.navigate(['/society', this.societyId, 'view']);
           return EMPTY;
         }),
@@ -280,21 +307,29 @@ export class SocietyAdminComponent implements OnInit {
           admins: this.societyService.getSocietyAdmins(this.societyId),
         }).subscribe(({ membership, admins }) => {
           const isSocAdm = !!membership.societyrank && membership.societyrank !== 'NORMAL';
-          // only those returned by getSocietyAdmins for THIS society count
           const isSysAdm = (admins.body ?? []).some(u => u.id === this.userId);
 
           this.isAdmin = isSocAdm || isSysAdm;
           if (!this.isAdmin) {
-            // kick out non-admins
             this.router.navigate(['/society', this.societyId, 'view']);
             return;
           }
 
-          // real admins only get here
           this.buildForm();
           this.buildSocialMediaForm();
           this.loadAll();
         });
       });
+  }
+
+  private updateTabIndices(): void {
+    setTimeout(() => {
+      this.tabButtons.forEach((button, index) => {
+        button.nativeElement.setAttribute('tabindex', index === this.activeTabIndex ? '0' : '-1');
+      });
+      this.tabPanels.forEach((panel, index) => {
+        panel.nativeElement.setAttribute('tabindex', index === this.activeTabIndex ? '0' : '-1');
+      });
+    }, 0);
   }
 }
