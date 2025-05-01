@@ -131,16 +131,6 @@
         <p class="event-date">📅 {{ parseDate(result.date) | formatMediumDate }}</p>
         <p *ngIf="result.score && result.score > 0.01" class="similarity-score">{{ result.score * 100 | number: '1.0-0' }}% Match</p>
       </div>
-
-      <div class="event-card__badges">
-        <span class="badge">📅 {{ parseDate(result.date) | formatMediumDate }}</span>
-        <span class="badge">⏱ {{ result.duration }} min</span>
-        <span class="badge">💸 {{ result.price ? '£' + result.price : 'Free' }}</span>
-      </div>
-
-      <div class="event-card__stats" *ngIf="result.score && result.score > 0">
-        <p class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
-      </div>
     </div>
   </ng-container>
 </div>
