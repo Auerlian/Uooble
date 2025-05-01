@@ -46,5 +46,6 @@
     <include file="config/liquibase/changelog/20250227112013_added_entity_constraints_Admin.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <include file="config/liquibase/changelog/20250424_update_description_length_event.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20250501_event_duration_decimal.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

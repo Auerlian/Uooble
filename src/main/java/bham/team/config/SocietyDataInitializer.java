@@ -139,7 +139,7 @@ public class SocietyDataInitializer implements CommandLineRunner {
                         String eventTitle = (String) eventData.get("title");
                         String eventLocation = (String) eventData.get("location");
                         String dateStr = (String) eventData.get("date");
-                        Integer eventDuration = (Integer) eventData.get("duration");
+                        BigDecimal eventDuration = (BigDecimal) eventData.get("duration");
 
                         if (eventTitle == null || eventTitle.isBlank()) {
                             System.err.println("⚠️ Skipping event for society '" + title + "' due to missing title.");
