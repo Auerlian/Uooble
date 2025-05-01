@@ -51,7 +51,7 @@ public class SearchService {
         "tags",
         0.2
     );
-    private static final Map<String, Double> EVENT_WEIGHTS = Map.of("title", 0.5, "description", 0.3, "location", 0.2);
+    private static final Map<String, Double> EVENT_WEIGHTS = Map.of("title", 0.4, "description", 0.3, "location", 0.3);
     private static final double MIN_SIMILARITY_THRESHOLD = 0.1; // Minimum score for text search results
 
     public SearchService(SocietyRepository societyRepository, EventRepository eventRepository) {
@@ -146,7 +146,8 @@ public class SearchService {
             // *** HYBRID APPROACH for Text Queries ***
 
             List<SearchResultDTO> scoredResults = new ArrayList<>();
-            // long totalScoredCandidates = 0; // No longer needed, using scoredResults.size()
+            List<SearchResultDTO> societyDTOs = new ArrayList<>();
+            List<SearchResultDTO> eventDTOs = new ArrayList<>();
 
             // Fetch Candidates from DB based on filter type AND potentially tags
             if ("society".equals(effectiveFilter) || "all".equals(effectiveFilter)) {
@@ -154,13 +155,11 @@ public class SearchService {
                 Specification<Society> societySpec = SocietySpecification.createSpecification(query, isQuizSearch ? tagIds : null);
                 List<Society> societyCandidates = societyRepository.findAll(societySpec);
                 log.debug("Fetched {} society candidates for text scoring.", societyCandidates.size());
-                List<SearchResultDTO> societyDTOs = societyCandidates
+                societyDTOs = societyCandidates
                     .stream()
                     .map(s -> mapSocietyToDTO(s, computeSocietyScore(s, query))) // Calculate text score
                     .filter(dto -> dto.getScore() >= MIN_SIMILARITY_THRESHOLD) // Filter by minimum score
                     .collect(Collectors.toList());
-                scoredResults.addAll(societyDTOs);
-                // totalScoredCandidates += societyCandidates.size();
             }
 
             if ("event".equals(effectiveFilter) || "all".equals(effectiveFilter)) {
@@ -168,48 +167,79 @@ public class SearchService {
                 Specification<Event> eventSpec = EventSpecification.createSpecification(query, parsedStartDate, parsedEndDate);
                 List<Event> eventCandidates = eventRepository.findAll(eventSpec);
                 log.debug("Fetched {} event candidates for text scoring.", eventCandidates.size());
-                List<SearchResultDTO> eventDTOs = eventCandidates
+                eventDTOs = eventCandidates
                     .stream()
                     .map(e -> mapEventToDTO(e, computeEventScore(e, query))) // Calculate text score
                     .filter(dto -> dto.getScore() >= MIN_SIMILARITY_THRESHOLD) // Filter by minimum score
                     .collect(Collectors.toList());
-                scoredResults.addAll(eventDTOs);
-                // totalScoredCandidates += eventCandidates.size();
             }
 
-            // Sort all scored candidates by score descending (or by Pageable if specified)
+            // Determine Comparator
             Comparator<SearchResultDTO> comparator;
             if (pageable.getSort().isSorted()) {
                 log.debug("Sorting text search results using Pageable sort: {}", pageable.getSort());
                 comparator = buildComparatorFromPageable(pageable.getSort());
             } else if ("date".equals(effectiveSort) && !"society".equals(effectiveFilter)) {
-                log.debug("Sorting text search results by date (newest first)");
-                comparator = Comparator.comparing(
+                log.debug("Sorting text search results by date (newest first) - Events prioritized");
+                // Special handling for date sort - primarily affects events
+                // Sort events by date, societies by score (or title?) as fallback before interleaving
+                Comparator<SearchResultDTO> eventDateComparator = Comparator.comparing(
                     (SearchResultDTO dto) -> dto.getType() == SearchResultType.EVENT ? parseInstantSafe(dto.getDate()) : null,
                     Comparator.nullsLast(Comparator.reverseOrder()) // Newest first
                 );
+                Comparator<SearchResultDTO> societyScoreComparator = Comparator.comparing(
+                    SearchResultDTO::getScore,
+                    Comparator.reverseOrder()
+                );
+
+                eventDTOs.sort(eventDateComparator);
+                societyDTOs.sort(societyScoreComparator); // Sort societies by score when main sort is date
+
+                // Set comparator to null to skip general sort below, as we sorted individually
+                comparator = null;
             } else {
                 log.debug("Sorting text search results by similarity score descending (default)");
                 comparator = Comparator.comparing(SearchResultDTO::getScore, Comparator.reverseOrder());
             }
-            scoredResults.sort(comparator);
 
-            // Apply Manual Pagination
+            // Sort individual lists if a general comparator exists (i.e., not the special date case)
+            if (comparator != null) {
+                societyDTOs.sort(comparator);
+                eventDTOs.sort(comparator);
+            }
+
+            // --- Interleave the sorted lists ---
+            List<SearchResultDTO> interleavedResults = new ArrayList<>();
+            int societyIdx = 0;
+            int eventIdx = 0;
+            while (societyIdx < societyDTOs.size() || eventIdx < eventDTOs.size()) {
+                if (societyIdx < societyDTOs.size()) {
+                    interleavedResults.add(societyDTOs.get(societyIdx++));
+                }
+                if (eventIdx < eventDTOs.size()) {
+                    interleavedResults.add(eventDTOs.get(eventIdx++));
+                }
+            }
+
+            // Apply Manual Pagination to the interleaved list
             int start = (int) pageable.getOffset();
-            int end = Math.min((start + pageable.getPageSize()), scoredResults.size());
-            List<SearchResultDTO> pageContent = (start <= end && !scoredResults.isEmpty())
-                ? scoredResults.subList(start, end)
+            int end = Math.min((start + pageable.getPageSize()), interleavedResults.size());
+            List<SearchResultDTO> pageContent = (start <= end && !interleavedResults.isEmpty())
+                ? interleavedResults.subList(start, end)
                 : Collections.emptyList();
 
+            // Calculate total elements based on filtered lists before interleaving/pagination
+            long totalElements = societyDTOs.size() + eventDTOs.size();
+
             log.debug(
-                "Returning page {} (size {}) of scored text results. Total candidates after filtering/before pagination: {}",
+                "Returning page {} (size {}) of interleaved text results. Total candidates after filtering/before pagination: {}",
                 pageable.getPageNumber(),
                 pageContent.size(),
-                scoredResults.size()
+                totalElements // Use total from filtered lists
             );
 
             // Return PageImpl
-            return new PageImpl<>(pageContent, pageable, scoredResults.size());
+            return new PageImpl<>(pageContent, pageable, totalElements); // Use totalElements
             // 3. No Text Query, No Tags (General Browsing/Filtering)
         } else {
             log.debug("Performing non-text, non-quiz search (DB pagination). Filter: {}", effectiveFilter);
@@ -306,10 +336,14 @@ public class SearchService {
 
                 long combinedTotal = societyPage.getTotalElements() + eventPage.getTotalElements();
 
+                // Truncate the combined list to the requested page size
+                int desiredPageSize = pageable.getPageSize();
+                List<SearchResultDTO> pageContent = combinedContent.stream().limit(desiredPageSize).collect(Collectors.toList());
+
                 // We need to be careful with manual sorting and pagination here.
                 // For simplicity, returning combined content without re-sorting if DB handled date.
                 // If a non-date sort was requested, we sort just the combined items on the current page.
-                return new PageImpl<>(combinedContent, pageable, combinedTotal);
+                return new PageImpl<>(pageContent, pageable, combinedTotal); // Use truncated pageContent
             }
         }
     }
