@@ -1,6 +1,7 @@
 import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, filter, finalize, tap } from 'rxjs';
+import { Observable, Subscription, filter, finalize, of, tap } from 'rxjs';
+import { catchError, map, shareReplay } from 'rxjs/operators';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs/esm';
@@ -17,6 +18,18 @@ import { ASC, DESC, SORT, ITEM_DELETED_EVENT } from 'app/config/navigation.const
 import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
 import { RatingStarsComponent } from '../../../shared/rating-stars/rating-stars.component';
 import { ISocietyFeedback } from 'app/entities/society-feedback/society-feedback.model';
+import { HttpClient } from '@angular/common/http';
+
+interface Tag {
+  id: number;
+  label: string;
+}
+
+interface Society {
+  id: number;
+  name: string;
+  tags?: Tag[];
+}
 
 @Component({
   standalone: true,
@@ -49,6 +62,7 @@ export class SearchEngineComponent implements OnInit {
 
   resultCount = computed(() => this.results().length);
   feedbacks: ISocietyFeedback[] = [];
+  readonly ceil = Math.ceil;
 
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
@@ -56,6 +70,10 @@ export class SearchEngineComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+
+  private tagCache = new Map<number, Observable<Tag[]>>();
+
+  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
@@ -119,6 +137,19 @@ export class SearchEngineComponent implements OnInit {
       // 6. ALWAYS fetch results after processing URL parameters
       this.fetchResults();
     });
+  }
+
+  getTags(id: number): Observable<Tag[]> {
+    if (!this.tagCache.has(id)) {
+      const req$ = this.http.get<Society>(`/api/societies/${id}`).pipe(
+        map(soc => soc.tags ?? []),
+        shareReplay({ bufferSize: 1, refCount: false }),
+        catchError(() => of([])),
+      );
+
+      this.tagCache.set(id, req$);
+    }
+    return this.tagCache.get(id)!;
   }
 
   fetchResults(): void {

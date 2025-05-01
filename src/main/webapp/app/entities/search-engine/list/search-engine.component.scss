@@ -1,235 +1,421 @@
-/***** design tokens *****/
-$bg: #ffffff;
-$border: #d1d1d1;
-$shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-$shadow-hov: 0 6px 16px rgba(0, 0, 0, 0.08);
-$star: #f59e0b;
-$green: #27ae60;
-$red: #dc2626;
-$text-dark: #1e1e1e;
-$text-muted: #6b7280;
-
-/***** helpers *****/
-@mixin soft-card {
-  background: $bg;
-  border: 2px solid $border;
-  border-radius: 2rem;
-  box-shadow: $shadow;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+@mixin hover-lift {
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: $shadow-hov;
+    transform: translateY(-1px);
+    border-color: var(--t41-blue);
+    box-shadow: none;
   }
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.95);
+    box-shadow: none !important;
   }
 }
 
-@mixin badge($bg, $fg: #fff) {
-  display: inline-block;
-  padding: 0.2rem 1rem;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  border-radius: 999px;
-  background: $bg;
-  color: $fg;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  user-select: none;
-}
-
-/***** GRID LAYOUT *****/
-/* wrapper element for multiple cards */
-.society-grid {
+.search-results {
   display: grid;
-  gap: 1.5rem;
-  /* 1 card on very small, scaling up to max 4 */
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 1200px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  @media (min-width: 1536px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  justify-content: center;
 }
 
-/***** CARD *****/
-.society-card {
-  @include soft-card;
+.society-card,
+.event-card {
+  @include hover-lift;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.75rem 2rem;
+  background: var(--t41-background-color);
+  border: 1px solid var(--t41-border-color);
+  padding: 12px;
+  border-radius: 8px;
   cursor: pointer;
-
-  /* logo */
-  .logo {
-    flex: 0 0 136px;
-    img {
-      width: 136px;
-      height: 136px;
-      object-fit: cover;
-      border-radius: 1.5rem;
-    }
-  }
-
-  /* content column */
-  .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .name {
-    margin: 0;
-    font-size: 2rem;
-    line-height: 1.1;
-    color: $text-dark;
-  }
-
-  .rating {
-    margin: 0.25rem 0 0.75rem;
-    font-size: 1.25rem;
-    color: $star;
-    .star {
-      margin-right: 4px;
-      &:not(.filled) {
-        opacity: 0.3;
-      }
-    }
-  }
-
-  .tags {
-    display: flex;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    .tag {
-      @include badge(#fff, $text-dark);
-      border: 2px solid $border;
-      &.active {
-        @include badge($green);
-      }
-      &.closed {
-        @include badge($red);
-      }
-    }
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0 0 1rem;
-    padding: 0;
-    list-style: none;
-    li {
-      @include badge(#f3f4f6, $text-muted);
-      text-transform: none;
-    }
-  }
-
-  .stats {
-    display: flex;
-    gap: 3rem;
-    .stat {
-      text-align: center;
-      font-weight: 700;
-      .label {
-        display: block;
-        font-size: 0.9rem;
-        color: $text-dark;
-      }
-      .value {
-        font-size: 1.5rem;
-        margin-top: 0.25rem;
-      }
-    }
-  }
-
-  /* actions */
-  .actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.5rem;
-    .btn-primary {
-      padding: 0.35rem 0.9rem;
-      font-size: 1rem;
-      border: 0;
-      border-radius: 0.5rem;
-      background: $green;
-      color: #fff;
-      cursor: pointer;
-      &:hover {
-        background: darken($green, 6%);
-      }
-    }
-    .fav-btn {
-      background: none;
-      border: 0;
-      font-size: 1.4rem;
-      color: $red;
-      cursor: pointer;
-    }
-  }
-
-  /* stack on mobile but KEEP big logo */
-  @media (max-width: 640px) {
-    flex-direction: column;
-    text-align: center;
-    .actions {
-      flex-direction: row;
-      justify-content: center;
-      width: 100%;
-    }
-  }
+  box-shadow: 0 2px 6px var(--t41-shadow-color);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
-/* GRID WRAPPER – drop this on the container that lists society cards */
-.society-grid {
-  display: grid;
-  gap: 1.5rem; /* gutter */
-  /* 1 → 4 cards per row, fluid between break-points */
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (min-width: 1200px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  @media (min-width: 1536px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* CARD tweaks (only the bits you asked for)  -------------------- */
-
-/* keep logo big on every screen */
-.society-card .logo img {
-  width: 136px;
-  height: 136px;
+.society-logo {
+  width: 120px;
+  height: 120px;
   object-fit: cover;
-  border-radius: 1.5rem;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
-/* mobile column layout but DON’T shrink the image */
-@media (max-width: 640px) {
-  .society-card {
-    flex-direction: column;
-    text-align: center;
+.society-info h4 {
+  margin: 0;
+  font-size: calc(1.2rem * var(--font-coef));
+  font-weight: 600;
+}
+
+.society-info p {
+  margin: 4px 0 0;
+  color: var(--t41-text-color);
+}
+
+.similarity-score {
+  font-size: calc(0.85rem * var(--font-coef));
+  color: #666;
+  margin-top: 4px;
+}
+
+.event-card {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.event-poster {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.event-info h4 {
+  margin: 0;
+  font-size: calc(1.2rem * var(--font-coef));
+  font-weight: 600;
+}
+
+.event-info p {
+  margin: 4px 0 0;
+  color: var(--t41-text-color);
+}
+
+.event-date,
+.event-location,
+.event-description,
+.event-society {
+  font-size: calc(0.9rem * var(--font-coef));
+  color: var(--t41-text-color);
+}
+
+/* Breadcrumb导航栏整体样式，包含Home › Societies › Results */
+.breadcrumb-nav {
+  font-size: calc(1.8rem * var(--font-coef)); /* 导航栏字体大小 */
+  font-weight: 600; /* 导航栏字体加粗程度 */
+  margin-bottom: 20px; /* 与下面内容的间距 */
+  color: #333; /* 默认字体颜色 */
+}
+
+/* Breadcrumb导航栏中的链接样式（如Home和Societies链接） */
+.breadcrumb-nav a {
+  color: inherit; /* 继承父元素颜色 */
+  text-decoration: none; /* 去除下划线 */
+  transition: color 0.2s; /* 鼠标悬浮时颜色过渡效果 */
+}
+
+/* 鼠标悬浮时Breadcrumb导航链接颜色 */
+.breadcrumb-nav a:hover {
+  color: #007bff; /* 悬浮时变蓝色 */
+}
+
+/* Breadcrumb导航栏中的箭头分隔符（›） */
+.separator {
+  margin: 0 8px; /* 两边的间距 */
+  color: #888; /* 箭头颜色浅灰色 */
+}
+
+/* Breadcrumb导航栏当前页面文字样式（Results，不可点击） */
+.breadcrumb-nav .current {
+  pointer-events: none; /* 禁止鼠标交互 */
+  color: #000; /* 当前页面颜色更深 */
+}
+
+/* New styles for Filter and Sort Controls */
+.controls-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 8px;
+  background-color: #f1f1f1;
+  border-radius: 4px;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  gap: 12px; /* Adjust gap for slightly better wrapping */
+}
+
+.filter-controls,
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Spacing between label and buttons, and between buttons */
+}
+
+.filter-controls span,
+.sort-controls span {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+/* Style buttons for better visual feedback */
+.controls-container button {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Specific adjustments for btn-sm if needed */
+.controls-container .btn-sm {
+  padding: 0.25rem 0.6rem;
+  font-size: calc(0.875rem * var(--font-coef));
+}
+
+.controls-container button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Styles for Date Range Filter */
+.date-range-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px; /* Add some space from the filter buttons */
+  flex-wrap: wrap; /* Allow date inputs themselves to wrap if needed */
+  gap: 6px; /* Slightly smaller gap for wrapped items */
+
+  label {
+    font-weight: 500;
+    font-size: calc(0.9em * var(--font-coef));
+    margin-bottom: 0; /* Override default margins if needed */
   }
 
-  .society-card .actions {
-    flex-direction: row;
-    justify-content: center;
-    width: 100%;
+  .date-input {
+    padding: 0.25rem 0.5rem;
+    max-width: 150px; /* Limit width */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: calc(0.9em * var(--font-coef));
   }
+
+  .clear-dates-btn {
+    padding: 0.1rem 0.4rem;
+    font-size: calc(1.1rem * var(--font-coef));
+    line-height: 1;
+    margin-left: 4px;
+    background-color: #eee; /* Light grey */
+    color: var(--t41-text-color);
+    border: 1px solid #ccc;
+
+    &:hover {
+      background-color: #ddd;
+      color: #333;
+    }
+  }
+}
+
+/* --- Mobile Responsiveness --- */
+
+/* Adjust controls on smaller screens (e.g., < 768px) */
+@media (max-width: 767.98px) {
+  .controls-container {
+    flex-direction: column; /* Stack filter/sort groups vertically */
+    align-items: stretch; /* Stretch groups to full width */
+    gap: 16px; /* Increase gap when stacked */
+  }
+
+  .filter-controls,
+  .sort-controls {
+    flex-wrap: wrap; /* Allow buttons within groups to wrap */
+    justify-content: center; /* Center buttons when wrapped */
+    gap: 6px 8px; /* Adjust gap for wrapped buttons */
+  }
+
+  .date-range-filter {
+    display: grid; /* Use Grid Layout */
+    grid-template-columns: auto 1fr auto; /* Col 1: Labels, Col 2: Inputs, Col 3: Clear Button */
+    grid-template-rows: auto auto; /* Two rows for the dates */
+    gap: 8px 6px; /* Row gap, Column gap */
+    margin-left: 0;
+    width: 100%;
+    align-items: center; /* Vertically center items within grid cells */
+    margin-top: 16px; /* ADDED: Creates space above the date filter grid */
+
+    /* Explicit placement (optional but good for clarity) */
+    label[for='startDate'] {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: end;
+    } /* Align label text right */
+    input#startDate {
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    label[for='endDate'] {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: end;
+    } /* Align label text right */
+    input#endDate {
+      grid-column: 2;
+      grid-row: 2;
+      width: 100%;
+      max-width: none;
+    } /* Input takes full width */
+
+    .clear-dates-btn {
+      grid-column: 3; /* Place in 3rd column */
+      grid-row: 1 / span 2; /* Span both rows */
+      align-self: center; /* Vertically center in spanned rows */
+      flex-shrink: 0;
+      margin-left: 0; /* Remove margin if set previously */
+    }
+  }
+}
+
+/* Adjust cards on smaller screens (e.g., < 576px) */
+@media (max-width: 575.98px) {
+  .society-card,
+  .event-card {
+    padding: 0;
+    gap: 10px;
+
+    &:hover {
+      padding: 0;
+    }
+  }
+
+  .society-info h4,
+  .event-info h4 {
+    font-size: calc(1.1rem * var(--font-coef)); /* Slightly smaller headings */
+  }
+
+  .society-info p,
+  .event-info p {
+    font-size: calc(0.9rem * var(--font-coef)); /* Adjust paragraph font size */
+    margin-top: 2px;
+  }
+
+  .similarity-score {
+    font-size: calc(0.8rem * var(--font-coef));
+  }
+
+  .event-date,
+  .event-location,
+  .event-description,
+  .event-society,
+  .event-duration,
+  .event-price {
+    font-size: calc(0.85rem * var(--font-coef));
+  }
+}
+
+/* Pagination Container */
+.pagination-container {
+  display: flex; /* Replaces d-flex */
+  justify-content: center; /* Replaces justify-content-center */
+  margin-top: 20px; /* Add some space above pagination */
+}
+
+/* Style pagination links like control buttons */
+.pagination-container ::ng-deep .page-item .page-link {
+  padding: 0.25rem 0.6rem; /* Match .btn-sm padding */
+  font-size: 0.875rem; /* Match .btn-sm font size */
+  color: #212529; /* Default button text color */
+  background-color: #f8f9fa; /* Match btn-light background */
+  border: 1px solid #dee2e6; /* Standard border */
+  transition: all 0.2s ease-in-out;
+  margin: 0 2px; /* Add small horizontal spacing */
+  border-radius: 0.2rem; /* Match button border-radius */
+}
+
+.pagination-container ::ng-deep .page-item .page-link:hover {
+  color: #000;
+  background-color: #e2e6ea;
+  border-color: #dae0e5;
+}
+
+.pagination-container ::ng-deep .page-item.active .page-link {
+  z-index: 3;
+  color: #fff;
+  background-color: #007bff; /* Active button background */
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+.pagination-container ::ng-deep .page-item.disabled .page-link {
+  color: #6c757d;
+  pointer-events: none;
+  background-color: #fff;
+  border-color: #dee2e6;
+  opacity: 0.65;
+}
+
+/* --- Pagination Mobile Responsiveness --- */
+@media (max-width: 575.98px) {
+  .pagination-container ::ng-deep .page-item {
+    /* Hide all page items by default on small screens */
+    display: none;
+  }
+
+  .pagination-container ::ng-deep .page-item:nth-child(2), /* Target Previous (usually 2nd item with boundary links) */
+  .pagination-container ::ng-deep .page-item:nth-last-child(2) {
+    /* Target Next (usually 2nd-to-last item with boundary links) */
+    /* Explicitly show the Previous and Next items */
+    display: list-item; /* Or use flex/inline-block */
+
+    /* Make buttons bigger */
+    .page-link {
+      padding: 0.5rem 1rem; /* Larger padding */
+      font-size: 1rem; /* Larger font size */
+    }
+  }
+
+  /* Center the Prev/Next buttons */
+  .pagination-container {
+    justify-content: center; /* Center the buttons */
+    gap: 10px; /* Add space between Prev and Next */
+  }
+
+  .page-indicator {
+    display: block !important; /* Show only on mobile - Force it */
+  }
+}
+
+/* No Results / Loading Indicators */
+.no-result-warning,
+.loading-indicator {
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+}
+
+.no-result-warning {
+  color: #856404;
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+}
+
+.loading-indicator {
+  color: #0c5460;
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+}
+
+/* Search Info Text */
+.search-info-text {
+  margin-bottom: 16px;
+  color: var(--t41-text-color);
+}
+
+/* Page Indicator Text */
+.page-indicator {
+  display: none; /* Hide by default */
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #6c757d;
 }
