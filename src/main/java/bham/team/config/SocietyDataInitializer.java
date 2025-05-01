@@ -4,12 +4,14 @@ import bham.team.domain.Event;
 import bham.team.domain.Page;
 import bham.team.domain.SocialMediaProfile;
 import bham.team.domain.Society;
+import bham.team.domain.SocietyFeedback;
 import bham.team.domain.Tag;
 import bham.team.domain.enumeration.SocialMediaPlatform;
 import bham.team.domain.enumeration.SocietyCategory;
 import bham.team.repository.EventRepository;
 import bham.team.repository.PageRepository;
 import bham.team.repository.SocialMediaProfileRepository;
+import bham.team.repository.SocietyFeedbackRepository;
 import bham.team.repository.SocietyRepository;
 import bham.team.repository.TagRepository;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -41,19 +43,22 @@ public class SocietyDataInitializer implements CommandLineRunner {
     private final PageRepository pageRepository;
     private final TagRepository tagRepository;
     private final EventRepository eventRepository;
+    private final SocietyFeedbackRepository societyFeedbackRepository;
 
     public SocietyDataInitializer(
         SocietyRepository societyRepository,
         SocialMediaProfileRepository socialMediaProfileRepository,
         PageRepository pageRepository,
         TagRepository tagRepository,
-        EventRepository eventRepository
+        EventRepository eventRepository,
+        SocietyFeedbackRepository societyFeedbackRepository
     ) {
         this.societyRepository = societyRepository;
         this.socialMediaProfileRepository = socialMediaProfileRepository;
         this.pageRepository = pageRepository;
         this.tagRepository = tagRepository;
         this.eventRepository = eventRepository;
+        this.societyFeedbackRepository = societyFeedbackRepository;
     }
 
     @Override
@@ -87,10 +92,24 @@ public class SocietyDataInitializer implements CommandLineRunner {
             s.setWebsite((String) soc.get("website"));
             s.setActive((Boolean) soc.getOrDefault("active", true));
             s.setRatingAverage(0.0f);
-            s.setCategory(SocietyCategory.OTHER); // Default
             s.setKeywords(""); // Optional
             s.setSearchInfo(""); // Optional
             s.setTagline(null); // Optional
+
+            // Process category
+            String categoryStr = (String) soc.get("category");
+            if (categoryStr != null && !categoryStr.isBlank()) {
+                try {
+                    s.setCategory(SocietyCategory.valueOf(categoryStr.toUpperCase()));
+                } catch (IllegalArgumentException e) {
+                    System.err.println("⚠️ Invalid category '" + categoryStr + "' for society '" + title + "'. Using OTHER.");
+                    s.setCategory(SocietyCategory.OTHER);
+                }
+            } else {
+                System.out.println("ℹ️ No category specified for society '" + title + "'. Using OTHER.");
+                s.setCategory(SocietyCategory.OTHER); // Default if missing or blank
+            }
+
             s.setSocietyPicture(null); // Optional
 
             // Add tags to society
@@ -223,6 +242,50 @@ public class SocietyDataInitializer implements CommandLineRunner {
                         sm.setUrl(url);
                         sm.setSociety(saved);
                         socialMediaProfileRepository.save(sm);
+                    }
+                }
+            }
+
+            // Save feedbacks
+            List<Map<String, Object>> feedbackDataList = (List<Map<String, Object>>) soc.get("feedbacks");
+            if (feedbackDataList != null) {
+                for (Map<String, Object> feedbackData : feedbackDataList) {
+                    try {
+                        SocietyFeedback feedback = new SocietyFeedback();
+
+                        String comment = (String) feedbackData.get("comment");
+                        Object ratingObj = feedbackData.get("rating");
+                        String createdDateStr = (String) feedbackData.get("createdDate");
+
+                        if (ratingObj == null) {
+                            System.err.println("⚠️ Skipping feedback for society '" + title + "' due to missing rating.");
+                            continue;
+                        }
+                        if (createdDateStr == null || createdDateStr.isBlank()) {
+                            System.err.println("⚠️ Skipping feedback for society '" + title + "' due to missing createdDate.");
+                            continue;
+                        }
+
+                        feedback.setComment(comment); // Comment can be null/blank
+
+                        if (ratingObj instanceof Number) {
+                            feedback.setRating(((Number) ratingObj).floatValue());
+                        } else {
+                            System.err.println("⚠️ Invalid rating type for feedback in society '" + title + "'. Skipping feedback.");
+                            continue;
+                        }
+
+                        feedback.setCreatedDate(Instant.parse(createdDateStr));
+                        feedback.setSociety(saved); // Link feedback to the saved society
+
+                        societyFeedbackRepository.save(feedback);
+                    } catch (DateTimeParseException e) {
+                        System.err.println("⚠️ Error parsing createdDate for feedback in society '" + title + "': " + e.getMessage());
+                    } catch (ClassCastException e) {
+                        System.err.println("⚠️ Error casting field type for feedback in society '" + title + "': " + e.getMessage());
+                    } catch (Exception e) {
+                        System.err.println("⚠️ Unexpected error processing feedback for society '" + title + "': " + e.getMessage());
+                        e.printStackTrace();
                     }
                 }
             }

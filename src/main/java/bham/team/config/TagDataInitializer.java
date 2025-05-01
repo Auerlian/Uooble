@@ -46,6 +46,7 @@ public class TagDataInitializer implements CommandLineRunner {
             Pair.of("Club Nights", 2),
             Pair.of("Technology", 2),
             Pair.of("Art", 2),
+            Pair.of("Music", 2),
             Pair.of("Academic", 2),
             Pair.of("Gaming", 2),
             Pair.of("Online", 3),
