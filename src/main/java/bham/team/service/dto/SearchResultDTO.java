@@ -1,5 +1,9 @@
 package bham.team.service.dto;
 
+import bham.team.domain.enumeration.SocietyCategory;
+import java.time.Instant;
+import java.util.List;
+
 public class SearchResultDTO {
 
     public enum SearchResultType {
@@ -19,12 +23,21 @@ public class SearchResultDTO {
     private Long societyId;
     private String societyTitle;
 
+    private SocietyCategory category;
+    private Boolean active;
+
     // Event-specific fields
     private String date; // ISO string
     private Integer duration; // in minutes
     private String price; // string to support formatting from BigDecimal
 
     public SearchResultDTO() {}
+
+    private List<String> keywords;
+    private Instant nextEventDate;
+    private Boolean isMember;
+    private Boolean isFaved;
+    private Float rating;
 
     public SearchResultDTO(
         SearchResultType type,
@@ -34,11 +47,18 @@ public class SearchResultDTO {
         Double score,
         byte[] image,
         String imageContentType,
+        SocietyCategory category,
+        Boolean active,
+        List<String> keywords,
+        Instant nextEventDate,
+        Boolean isMember,
+        Boolean isFaved,
         Long societyId,
         String societyTitle,
         String date,
         Integer duration,
-        String price
+        String price,
+        Float rating
     ) {
         this.type = type;
         this.id = id;
@@ -47,11 +67,21 @@ public class SearchResultDTO {
         this.score = score;
         this.image = image;
         this.imageContentType = imageContentType;
+        this.category = category;
+        this.active = active;
+
+        this.keywords = keywords;
+        this.nextEventDate = nextEventDate;
+        this.isMember = isMember;
+        this.isFaved = isFaved;
+
         this.societyId = societyId;
         this.societyTitle = societyTitle;
+
         this.date = date;
         this.duration = duration;
         this.price = price;
+        this.rating = rating;
     }
 
     // Getters...
@@ -84,6 +114,30 @@ public class SearchResultDTO {
         return imageContentType;
     }
 
+    public SocietyCategory getCategory() {
+        return category;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
+
+    public List<String> getKeywords() {
+        return keywords;
+    }
+
+    public Instant getNextEventDate() {
+        return nextEventDate;
+    }
+
+    public Boolean getIsMember() {
+        return isMember;
+    }
+
+    public Boolean getIsFaved() {
+        return isFaved;
+    }
+
     public Long getSocietyId() {
         return societyId;
     }
@@ -102,5 +156,9 @@ public class SearchResultDTO {
 
     public String getPrice() {
         return price;
+    }
+
+    public Float getrating() {
+        return rating;
     }
 }

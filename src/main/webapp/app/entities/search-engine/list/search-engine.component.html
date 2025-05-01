@@ -1,14 +1,12 @@
-<!-- Removed Breadcrumb Navigation -->
+<!-- Breadcrumb removed -->
 
 <h2>Search Results</h2>
-
-<!-- Removed Search Input -->
 
 <p class="search-info-text">
   {{ searchTerm() ? 'Searching for: ' + searchTerm() : '' }}
 </p>
 
-<!-- Filter and Sort Controls -->
+<!-- Filter & Sort Controls -->
 <div class="controls-container">
   <div class="filter-controls">
     <span>Filter by:</span>
@@ -42,7 +40,6 @@
       Events
     </button>
 
-    <!-- NEW: Date Range Filter Inputs (only shown for event filter) -->
     <div *ngIf="currentFilter() === 'event'" class="date-range-filter">
       <label for="startDate">From:</label>
       <input type="date" id="startDate" [ngModel]="startDate()" (ngModelChange)="setStartDate($event)" class="date-input" />
@@ -55,10 +52,8 @@
         class="date-input"
         [min]="startDate() ?? ''"
       />
-      <!-- Prevent end date before start date -->
       <button type="button" class="clear-dates-btn" (click)="clearDates()" *ngIf="startDate() || endDate()" title="Clear date range">
         &times;
-        <!-- Clear Icon -->
       </button>
     </div>
   </div>
@@ -92,46 +87,69 @@
 </div>
 
 <div *ngIf="isLoading()" class="loading-indicator">Loading...</div>
-
 <div *ngIf="!isLoading() && results().length === 0" class="no-result-warning">
   No results found{{ currentFilter() !== 'all' ? ' for the selected filter' : '' }}.
 </div>
 
 <p *ngIf="!isLoading() && results().length > 0" class="search-info-text">{{ totalItems() }} results found in {{ elapsedMs() }} ms</p>
 
-<div class="search-results" *ngIf="results().length > 0">
-  <!-- Iterate over results() signal -->
-  <ng-container *ngFor="let result of results()">
-    <!-- Society Card -->
-    <div *ngIf="result.type === 'SOCIETY'" class="society-card" (click)="goToSociety(result.id)" title="Click to view society">
-      <img
-        *ngIf="result.image && result.imageContentType"
-        [src]="'data:' + result.imageContentType + ';base64,' + result.image"
-        alt="Society Logo"
-        class="society-logo"
-      />
-      <div class="society-info">
-        <h4>{{ result.title }}</h4>
-        <p>{{ result.subtitle }}</p>
-        <!-- Display score only if it exists and is > 0? -->
-        <p *ngIf="result.score && result.score > 0.01" class="similarity-score">Score: {{ result.score | number: '1.2-2' }}</p>
-      </div>
-    </div>
-
-    <!-- Event Card -->
-    <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
-      <div class="event-card__header">
+<div class="search-results society-grid" *ngIf="results().length > 0">
+  <ng-container *ngFor="let result of results(); trackBy: trackByResult">
+    <div class="society-card" (click)="goToSociety(result.id)" title="Open society page">
+      <!-- logo ---------------------------------------- -->
+      <div class="logo">
         <img
           *ngIf="result.image && result.imageContentType"
           [src]="'data:' + result.imageContentType + ';base64,' + result.image"
-          alt="Event Poster"
-          class="event-card__poster"
+          [alt]="result.title + ' logo'"
         />
-        <div class="event-card__titles">
-          <h4 class="event-card__title">{{ result.title }}</h4>
-          <p class="event-card__host">
-            Hosted by <strong>{{ result.societyTitle }}</strong>
-          </p>
+      </div>
+
+      <!-- main content -------------------------------- -->
+      <div class="content">
+        <h3 class="name">{{ result.title }}</h3>
+
+        <!-- ★ rating (expects result.rating 0-5, can be float) -->
+        <div
+          class="rating"
+          *ngIf="result.rating !== undefined && result.rating !== null"
+          [attr.aria-label]="result.rating + ' out of 5 stars'"
+        >
+          <ng-container *ngFor="let s of [1, 2, 3, 4, 5]; let i = index">
+            <!-- filled if rating is >= star number -->
+            <span class="star" [class.filled]="i + 1 <= result.rating">★</span>
+          </ng-container>
+        </div>
+
+        <!-- status / category tags --------------------- -->
+        <div class="tags">
+          <span class="tag active" *ngIf="result.active">Active</span>
+          <span class="tag closed" *ngIf="!result.active">Closed</span>
+          <span class="tag other" *ngIf="result.category">{{ result.category }}</span>
+          <span class="tag next" *ngIf="result.nextEventDate" title="Next scheduled event">
+            📅 {{ parseDate(result.nextEventDate) | formatMediumDate }}
+          </span>
+        </div>
+        <ul class="chips">
+          <!-- fake placeholders when no tags -->
+          <li class="tag fake-tag" *ngIf="result.tags?.length" aria-hidden="true">👊</li>
+          <li class="tag fake-tag" *ngIf="result.tags?.length" aria-hidden="true">🇺🇸</li>
+          <li class="tag fake-tag" *ngIf="result.tags?.length" aria-hidden="true">🔥</li>
+          <li class="tag" *ngFor="let tag of result.tags">
+            {{ tag.label }}
+          </li>
+        </ul>
+
+        <!-- stats -------------------------------------- -->
+        <div class="stats" *ngIf="memberCountFor(result) || eventCountFor(result)">
+          <div class="stat">
+            <span class="label">Members</span>
+            <span class="value">{{ memberCountFor(result) }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Events</span>
+            <span class="value">{{ eventCountFor(result) }}</span>
+          </div>
         </div>
       </div>
 
@@ -148,10 +166,8 @@
   </ng-container>
 </div>
 
-<!-- Pagination Controls -->
-<!-- @if (results().length > 0 && totalPages() > 1) { Temporarily comment out condition -->
-<div class="pagination-container">
-  <!-- Use SCSS class for layout -->
+<!-- Pagination -->
+<div class="pagination-container" *ngIf="totalPages() > 1">
   <ngb-pagination
     [collectionSize]="totalItems()"
     [page]="page()"
@@ -162,8 +178,4 @@
     (pageChange)="loadPage($event)"
   ></ngb-pagination>
 </div>
-<!-- Page X of Y Indicator -->
-<div class="page-indicator">
-  <span>Page {{ page() }} of {{ totalPages() }}</span>
-</div>
-<!-- } Temporarily comment out condition -->
+<div class="page-indicator">Page {{ page() }} of {{ totalPages() }}</div>

@@ -272,6 +272,16 @@ export class SearchEngineComponent implements OnInit {
     return dateString ? dayjs(dateString) : null;
   }
 
+  toggleFavourite(result: SearchResultDTO): void {
+    result.isFaved = !result.isFaved;
+    this.searchEngineService.toggleFavourite(result.id, result.isFaved).subscribe({ error: () => (result.isFaved = !result.isFaved) });
+  }
+
+  toggleMembership(result: SearchResultDTO): void {
+    result.isMember = !result.isMember;
+    this.searchEngineService.toggleMembership(result.id).subscribe({ error: () => (result.isMember = !result.isMember) });
+  }
+
   // --- Private Helper Methods ---
   private updateDateParams(newStartDate: string | null, newEndDate: string | null, resetPage: boolean): void {
     const currentParams = this.activatedRoute.snapshot.queryParams;

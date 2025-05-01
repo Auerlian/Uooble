@@ -1,5 +1,6 @@
 import dayjs from 'dayjs/esm';
 import { ITeamProUser } from 'app/entities/team-pro-user/team-pro-user.model';
+import { ITag } from '../tag/tag.model';
 
 export interface ISearchEngine {
   id: number;
@@ -11,6 +12,12 @@ export interface ISearchEngine {
 }
 
 export interface SearchResultDTO {
+  tags?: ITag[] | null;
+  rating: number;
+  isMember?: boolean;
+  keywords?: string[];
+  isFaved?: boolean;
+  nextEventDate?: string;
   category: string;
   active: any;
   memberCount: number;

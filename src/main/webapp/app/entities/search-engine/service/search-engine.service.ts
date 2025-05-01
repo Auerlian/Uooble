@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, mapTo } from 'rxjs';
 
 import dayjs from 'dayjs/esm';
 
@@ -152,11 +152,19 @@ export class SearchEngineService {
     return searchEngineCollection;
   }
 
+  toggleFavourite(societyId: number, targetState: boolean): Observable<boolean> {
+    const url = `/api/team-pro-users/me/favorites/${societyId}`;
+    const req = targetState ? this.http.post<unknown>(url, {}) : this.http.delete<unknown>(url);
+
+    return req.pipe(map(() => targetState));
+  }
+
+  toggleMembership(societyId: number): Observable<boolean> {
+    return this.http.post<{ membership: boolean }>('/api/society-memberships/toggle', { societyId }).pipe(map(res => res.membership));
+  }
+
   protected convertDateFromClient<T extends ISearchEngine | NewSearchEngine | PartialUpdateSearchEngine>(searchEngine: T): RestOf<T> {
-    return {
-      ...searchEngine,
-      searchTime: searchEngine.searchTime?.toJSON() ?? null,
-    };
+    return { ...searchEngine, searchTime: searchEngine.searchTime?.toJSON() ?? null };
   }
 
   protected convertDateFromServer(restSearchEngine: RestSearchEngine): ISearchEngine {
