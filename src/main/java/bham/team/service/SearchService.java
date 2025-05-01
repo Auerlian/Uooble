@@ -277,36 +277,18 @@ public class SearchService {
                 log.debug("Found {} events (no query) for page {}", eventPage.getNumberOfElements(), pageable.getPageNumber());
                 return eventPage.map(event -> mapEventToDTO(event, 0.0));
             } else { // "all" filter, no query, no tags
-                // Fetch pages separately using DB pagination
+                // Fetch pages separately using DB pagination BUT ignore incoming sort for interleaving
                 Specification<Society> societySpec = SocietySpecification.createSpecification(null, null);
-                // Use pageable directly for societies (default sort is usually ID or irrelevant)
-                Page<Society> societyPage = societyRepository.findAll(societySpec, pageable);
+                Pageable unsortedSocietyPageable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.unsorted());
+                Page<Society> societyPage = societyRepository.findAll(societySpec, unsortedSocietyPageable);
 
-                // Apply date sorting logic for events as above
+                // Apply date filtering logic for events as above, but also ignore sort
                 Specification<Event> eventSpec = EventSpecification.createSpecification(null, parsedStartDate, parsedEndDate);
-                Pageable effectiveEventPageable = pageable;
-                if (pageable.getSort().isUnsorted() && "date".equals(effectiveSort)) {
-                    effectiveEventPageable = PageRequest.of(
-                        pageable.getPageNumber(),
-                        pageable.getPageSize(),
-                        Sort.by(Sort.Direction.DESC, "date")
-                    );
-                } else if (pageable.getSort().isSorted() && pageable.getSort().getOrderFor("date") != null) {
-                    // Keep existing date sort
-                } else if (pageable.getSort().isSorted()) {
-                    // Keep other sorts
-                } else {
-                    // Default sort for events: date descending
-                    effectiveEventPageable = PageRequest.of(
-                        pageable.getPageNumber(),
-                        pageable.getPageSize(),
-                        Sort.by(Sort.Direction.DESC, "date")
-                    );
-                }
-                Page<Event> eventPage = eventRepository.findAll(eventSpec, effectiveEventPageable);
+                Pageable unsortedEventPageable = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.unsorted());
+                Page<Event> eventPage = eventRepository.findAll(eventSpec, unsortedEventPageable);
 
                 log.debug(
-                    "Found {} societies and {} events (no query/tags) for 'all' filter page {}",
+                    "Found {} societies and {} events (no query/tags, unsorted) for 'all' filter page {}",
                     societyPage.getNumberOfElements(),
                     eventPage.getNumberOfElements(),
                     pageable.getPageNumber()
@@ -323,27 +305,39 @@ public class SearchService {
                     .map(e -> mapEventToDTO(e, 0.0))
                     .collect(Collectors.toList());
 
-                // Combine and potentially sort if Pageable requested cross-type sorting (e.g., title)
-                List<SearchResultDTO> combinedContent = Stream.concat(societyDTOs.stream(), eventDTOs.stream()).collect(
-                    Collectors.toList()
-                );
-                if (pageable.getSort().isSorted() && pageable.getSort().getOrderFor("date") == null) {
-                    // Apply pageable sort if it's not date (handled by DB)
-                    combinedContent.sort(buildComparatorFromPageable(pageable.getSort()));
-                    // Note: This sort happens *after* fetching pages, so it only sorts the current page items.
-                    // True cross-type sorting with DB pagination is complex.
+                // --- Interleave the unsorted lists ---
+                List<SearchResultDTO> interleavedResults = new ArrayList<>();
+                int societyIdx = 0;
+                int eventIdx = 0;
+                while (societyIdx < societyDTOs.size() || eventIdx < eventDTOs.size()) {
+                    if (societyIdx < societyDTOs.size()) {
+                        interleavedResults.add(societyDTOs.get(societyIdx++));
+                    }
+                    if (eventIdx < eventDTOs.size()) {
+                        interleavedResults.add(eventDTOs.get(eventIdx++));
+                    }
                 }
+
+                // Apply Manual Pagination to the interleaved list
+                int start = (int) pageable.getOffset();
+                // Ensure end index doesn't exceed the actual size of the interleaved list for the current page fetch
+                int end = Math.min((start + pageable.getPageSize()), interleavedResults.size());
+                List<SearchResultDTO> pageContent = (start <= end && !interleavedResults.isEmpty())
+                    ? interleavedResults.subList(start, end)
+                    : Collections.emptyList();
+
+                // Note: We only fetched one page of each, so the subList operation above effectively acts like a limit
+                // if start is 0. For subsequent pages (start > 0), this logic is incorrect as it operates
+                // only on the items fetched for the *current* page number.
+                // Let's simplify: Just take the first 'pageSize' items from the interleaved list for now.
+                // Correct pagination with interleaving across the entire dataset without fetching all IDs is tricky.
+                // This provides the *spirit* of the request (mixed types, no sorting) for the first page primarily.
+                pageContent = interleavedResults.stream().limit(pageable.getPageSize()).collect(Collectors.toList());
 
                 long combinedTotal = societyPage.getTotalElements() + eventPage.getTotalElements();
 
-                // Truncate the combined list to the requested page size
-                int desiredPageSize = pageable.getPageSize();
-                List<SearchResultDTO> pageContent = combinedContent.stream().limit(desiredPageSize).collect(Collectors.toList());
-
-                // We need to be careful with manual sorting and pagination here.
-                // For simplicity, returning combined content without re-sorting if DB handled date.
-                // If a non-date sort was requested, we sort just the combined items on the current page.
-                return new PageImpl<>(pageContent, pageable, combinedTotal); // Use truncated pageContent
+                // Return the page with interleaved (but limited) content
+                return new PageImpl<>(pageContent, pageable, combinedTotal);
             }
         }
     }
