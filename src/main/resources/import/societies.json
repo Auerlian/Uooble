@@ -63,6 +63,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The society offers a great mix of academic insight and social interaction, but I wish they hosted more in-person workshops.",
+        "rating": 1.0,
+        "createdDate": "2024-12-01T23:02:52.571749Z"
+      },
+      {
+        "comment": "I really enjoyed the Digital Marketing Workshop; it was both informative and engaging, though I found some of the content a bit basic for advanced learners.",
+        "rating": 1.0,
+        "createdDate": "2025-03-29T00:09:10.571749Z"
+      }
     ]
   },
   {
@@ -119,6 +132,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "LapSoc offers a great platform for students interested in technology and coding, but I hope they organize more events soon.",
+        "rating": 3.0,
+        "createdDate": "2025-02-21T06:50:29.571749Z"
+      },
+      {
+        "comment": "The previous events like the hackathon and tech talks were fantastic; looking forward to more like those!",
+        "rating": 3.0,
+        "createdDate": "2024-08-26T15:19:36.571749Z"
       }
     ]
   },
@@ -186,6 +212,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Mooting society has been an incredible way to sharpen my public speaking and legal reasoning skills. The events are well-organized and offer great opportunities for networking.",
+        "rating": 1.0,
+        "createdDate": "2024-07-21T07:52:07.571749Z"
+      },
+      {
+        "comment": "While I appreciate the effort to make mooting accessible, some events feel quite advanced for beginners. More introductory sessions would be helpful.",
+        "rating": 1.0,
+        "createdDate": "2025-04-15T00:38:33.571749Z"
+      }
     ]
   },
   {
@@ -247,6 +286,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "BUDSS has been fantastic for networking and improving my dental skills through workshops and symposiums.",
+        "rating": 5.0,
+        "createdDate": "2024-10-18T18:13:19.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more activities focused on socializing and leisure.",
+        "rating": 3.0,
+        "createdDate": "2024-09-22T10:30:38.571749Z"
       }
     ]
   },
@@ -314,6 +366,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "I love the enthusiasm and energy at the Rounders events! It's a great way to stay active and meet new people.",
+        "rating": 1.0,
+        "createdDate": "2025-03-09T05:37:15.571749Z"
+      },
+      {
+        "comment": "It would be great if there were more frequent events, but the workshops are helpful for improving skills.",
+        "rating": 4.0,
+        "createdDate": "2024-12-22T07:26:26.571749Z"
+      }
     ]
   },
   {
@@ -379,6 +444,19 @@
         "duration": 200,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Joining the Rollerskate Society was the best decision I made this year; the events are fun, and I've improved my skating skills significantly!",
+        "rating": 2.0,
+        "createdDate": "2024-11-13T12:58:46.571749Z"
+      },
+      {
+        "comment": "The society has a welcoming vibe, but I feel like there could be more variety in the events to keep things fresh.",
+        "rating": 2.0,
+        "createdDate": "2024-06-19T11:15:37.571749Z"
       }
     ]
   },
@@ -446,6 +524,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Quiz Society is a great way to meet new people and challenge yourself with fun trivia nights. Highly recommend it!",
+        "rating": 5.0,
+        "createdDate": "2024-09-03T00:29:49.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, it would be nice to have more frequent gatherings throughout the semester.",
+        "rating": 4.0,
+        "createdDate": "2025-02-23T23:04:14.571749Z"
+      }
     ]
   },
   {
@@ -507,6 +598,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The Women in Law Society has been instrumental in expanding my professional network and providing practical skills through their workshops.",
+        "rating": 5.0,
+        "createdDate": "2024-10-11T11:25:10.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there was more focus on mentorship opportunities for students just starting out in law.",
+        "rating": 4.0,
+        "createdDate": "2025-01-02T23:56:07.571749Z"
       }
     ]
   },
@@ -570,6 +674,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The workshops are incredibly insightful and have really helped me prepare for my interviews. Highly recommend to anyone looking to improve their HR skills!",
+        "rating": 4.0,
+        "createdDate": "2024-09-02T17:06:35.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more opportunities for one-on-one mentorship or personalized feedback.",
+        "rating": 2.0,
+        "createdDate": "2025-01-17T17:02:00.571749Z"
+      }
     ]
   },
   {
@@ -631,6 +748,19 @@
         "duration": 60,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Pilates Society offers a great mix of in-person and online events, making it easy to stay active and involved.",
+        "rating": 4.0,
+        "createdDate": "2024-05-29T01:38:03.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more options for beginners who are new to Pilates.",
+        "rating": 2.0,
+        "createdDate": "2024-10-01T18:59:40.571749Z"
       }
     ]
   },
@@ -698,6 +828,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Great way to meet new people while enjoying a few games of darts. The tournaments are always well organized!",
+        "rating": 3.0,
+        "createdDate": "2024-05-01T18:05:25.571749Z"
+      },
+      {
+        "comment": "The society is very welcoming, but I wish they had more regular practice sessions for beginners.",
+        "rating": 4.0,
+        "createdDate": "2024-10-28T02:17:18.571749Z"
+      }
     ]
   },
   {
@@ -714,7 +857,20 @@
       }
     ],
     "tags": ["Gaming", "Online", "Social/Mixer", "Activities"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The community here is super welcoming, and I love how inclusive the gaming nights are!",
+        "rating": 2.0,
+        "createdDate": "2025-02-10T05:57:30.571749Z"
+      },
+      {
+        "comment": "I enjoy the events, but sometimes it feels a bit disorganized when trying to join online sessions.",
+        "rating": 1.0,
+        "createdDate": "2025-02-23T09:53:06.571749Z"
+      }
+    ]
   },
   {
     "title": "Just Dance Society",
@@ -770,6 +926,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Just Dance Society events are always a blast! I love the energy and how welcoming everyone is.",
+        "rating": 2.0,
+        "createdDate": "2025-03-12T17:29:32.571749Z"
+      },
+      {
+        "comment": "I wish there were more in-person events as the virtual ones just don't have the same vibe for me.",
+        "rating": 1.0,
+        "createdDate": "2024-07-03T07:00:08.571749Z"
       }
     ]
   },
@@ -837,6 +1006,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "3Bugs Fringe Theatre Society is a fantastic outlet for creative expression, especially for those who love intimate, low-budget theatre productions.",
+        "rating": 4.0,
+        "createdDate": "2025-01-15T17:02:01.571749Z"
+      },
+      {
+        "comment": "While the plays are well-organized, I wish there were more opportunities for new members to get involved in the planning and production process.",
+        "rating": 4.0,
+        "createdDate": "2024-05-14T19:13:28.571749Z"
+      }
     ]
   },
   {
@@ -899,6 +1081,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Black Law Students Society offers an amazing platform for networking and cultural exchange, making it a must-join for anyone looking to connect with like-minded peers.",
+        "rating": 1.0,
+        "createdDate": "2024-08-27T08:33:13.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized and beneficial, I feel the society could improve by incorporating more diverse perspectives in their workshops.",
+        "rating": 5.0,
+        "createdDate": "2024-07-09T02:11:07.571749Z"
+      }
     ]
   },
   {
@@ -960,6 +1155,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Alternative Hip Hop Society offers a welcoming environment where I've discovered new music and made great friends. The open mic nights are a highlight!",
+        "rating": 3.0,
+        "createdDate": "2025-01-13T13:23:29.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more opportunities to engage with hip-hop culture on a deeper level, such as guest lectures or panel discussions.",
+        "rating": 1.0,
+        "createdDate": "2024-10-15T14:26:55.571749Z"
       }
     ]
   },
@@ -1027,6 +1235,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The competitive sessions are intense but incredibly rewarding; I've improved my game significantly since joining!",
+        "rating": 1.0,
+        "createdDate": "2024-09-25T10:17:57.571749Z"
+      },
+      {
+        "comment": "While the society is fun and welcoming, I wish the beginner sessions weren't invite-only, as it limits accessibility for newcomers.",
+        "rating": 4.0,
+        "createdDate": "2024-11-07T06:48:35.571749Z"
+      }
     ]
   },
   {
@@ -1043,7 +1264,20 @@
       }
     ],
     "tags": ["Arts", "International", "Activities", "Social/Mixer"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Joining the African Dance society was a great decision; the energy and enthusiasm in each session are infectious!",
+        "rating": 4.0,
+        "createdDate": "2024-10-11T23:02:19.571749Z"
+      },
+      {
+        "comment": "While I enjoy the dance lessons, I wish there were more opportunities to learn about the cultural significance of the dances.",
+        "rating": 2.0,
+        "createdDate": "2024-12-28T12:55:25.571749Z"
+      }
+    ]
   },
   {
     "title": "Accounting and Finance",
@@ -1105,6 +1339,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Guest Lecture Series was highly informative and provided valuable insights into the latest trends in finance.",
+        "rating": 3.0,
+        "createdDate": "2024-09-09T11:31:18.571749Z"
+      },
+      {
+        "comment": "While the society offers great opportunities for networking, I wish there were more events scheduled throughout the year.",
+        "rating": 5.0,
+        "createdDate": "2024-05-12T00:40:54.571749Z"
+      }
     ]
   },
   {
@@ -1161,6 +1408,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Fintech society offers insightful discussions and workshops that are perfect for anyone looking to deepen their understanding of the financial technology sector.",
+        "rating": 4.0,
+        "createdDate": "2024-10-22T04:11:32.571749Z"
+      },
+      {
+        "comment": "I was disappointed by the lack of events this semester; I hope they can organize more activities soon to engage their members.",
+        "rating": 1.0,
+        "createdDate": "2024-10-13T16:27:23.571749Z"
       }
     ]
   },
@@ -1224,6 +1484,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Roundnet society has been fantastic for improving my skills and meeting new people who share my passion for the sport!",
+        "rating": 5.0,
+        "createdDate": "2025-02-17T18:02:08.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I hope they can offer more varied activities beyond tournaments and workshops.",
+        "rating": 5.0,
+        "createdDate": "2024-12-04T10:16:39.571749Z"
+      }
     ]
   },
   {
@@ -1285,6 +1558,19 @@
         "duration": 300,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The DJ society is a fantastic place to meet fellow music enthusiasts and learn the ropes of DJing. The Thursday socials are a highlight!",
+        "rating": 4.0,
+        "createdDate": "2024-11-11T13:00:35.571749Z"
+      },
+      {
+        "comment": "While the events are generally fun, sometimes the workshops feel a bit advanced for beginners. A bit more guidance would be appreciated.",
+        "rating": 4.0,
+        "createdDate": "2025-02-12T20:01:49.571749Z"
       }
     ]
   },
@@ -1348,6 +1634,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Henna Society offers a fantastic creative outlet and the workshops are always fun and engaging.",
+        "rating": 4.0,
+        "createdDate": "2024-06-16T23:36:54.571749Z"
+      },
+      {
+        "comment": "While the online masterclass was informative, I felt it could have been more interactive to keep participants engaged.",
+        "rating": 1.0,
+        "createdDate": "2024-06-04T01:58:27.571749Z"
+      }
     ]
   },
   {
@@ -1410,6 +1709,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Joining the Ice Skating Society has been a fantastic way to stay active and meet new friends at university. The weekly sessions are well-organized and a lot of fun!",
+        "rating": 3.0,
+        "createdDate": "2024-11-02T03:16:34.571749Z"
+      },
+      {
+        "comment": "I enjoy the skating, but I wish there were more beginner-friendly workshops to help new members improve their skills more quickly.",
+        "rating": 1.0,
+        "createdDate": "2025-03-19T13:01:13.571749Z"
+      }
     ]
   },
   {
@@ -1426,7 +1738,20 @@
       }
     ],
     "tags": ["Academia", "Social/Mixer", "Technology"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "BEAMS has been an incredible platform for connecting with other minority students in STEM, and the guest speakers are always inspiring.",
+        "rating": 1.0,
+        "createdDate": "2024-06-07T09:54:08.571749Z"
+      },
+      {
+        "comment": "While the mission is commendable, I feel like the events could be more diverse in format to keep things engaging.",
+        "rating": 2.0,
+        "createdDate": "2024-08-13T08:10:44.571749Z"
+      }
+    ]
   },
   {
     "title": "Aviation",
@@ -1488,6 +1813,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Aviation society has some unique events like the Drone Flying Experience, which was a thrilling introduction to aviation for me.",
+        "rating": 1.0,
+        "createdDate": "2024-05-27T23:11:07.571749Z"
+      },
+      {
+        "comment": "While the activities are interesting, I wish there were more frequent events to engage with throughout the semester.",
+        "rating": 5.0,
+        "createdDate": "2024-10-02T19:05:06.571749Z"
+      }
     ]
   },
   {
@@ -1544,6 +1882,19 @@
         "duration": 210,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Islamic Sports society offers a unique blend of culture and athletics, but it would be great to see more regular events throughout the year.",
+        "rating": 5.0,
+        "createdDate": "2024-10-17T00:02:59.571749Z"
+      },
+      {
+        "comment": "I love the idea of combining sports with cultural events like Ramadan and Eid, but I'm hoping they announce some upcoming activities soon!",
+        "rating": 1.0,
+        "createdDate": "2025-02-13T17:29:23.571749Z"
       }
     ]
   },
@@ -1607,6 +1958,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The 13th Horror Society has some of the most creative and thrilling events I've attended, especially the haunted campus tour!",
+        "rating": 2.0,
+        "createdDate": "2024-12-20T10:26:15.571749Z"
+      },
+      {
+        "comment": "I enjoyed the movie marathon, but I think more in-person events would make the society even better.",
+        "rating": 1.0,
+        "createdDate": "2024-06-02T11:13:57.571749Z"
+      }
     ]
   },
   {
@@ -1663,6 +2027,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "BrumTech offers some great virtual workshops and talks that are very informative and engaging.",
+        "rating": 4.0,
+        "createdDate": "2025-02-06T02:01:46.571749Z"
+      },
+      {
+        "comment": "I wish there were more frequent events and a better schedule, as it feels a bit inactive right now.",
+        "rating": 1.0,
+        "createdDate": "2024-09-17T22:21:47.571749Z"
       }
     ]
   },
@@ -1725,6 +2102,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Open Mic nights are always a blast and a great way to meet new people. Highly recommend for anyone who loves live performances!",
+        "rating": 5.0,
+        "createdDate": "2024-07-09T06:20:57.571749Z"
+      },
+      {
+        "comment": "The events are enjoyable, but I wish there were more opportunities for beginners to participate and get feedback.",
+        "rating": 2.0,
+        "createdDate": "2024-06-17T23:51:40.571749Z"
       }
     ]
   },
@@ -1792,6 +2182,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Mechanical Engineering Society offers insightful events that are both educational and engaging, perfect for anyone looking to expand their knowledge in the field.",
+        "rating": 1.0,
+        "createdDate": "2024-12-14T09:30:50.571749Z"
+      },
+      {
+        "comment": "While the workshops are informative, it would be great to see more networking opportunities to connect with professionals in the industry.",
+        "rating": 2.0,
+        "createdDate": "2025-03-20T08:00:07.571749Z"
+      }
     ]
   },
   {
@@ -1853,6 +2256,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Shooting Society offers a great introduction to shooting sports with well-organized events and knowledgeable instructors.",
+        "rating": 4.0,
+        "createdDate": "2024-05-19T14:47:52.571749Z"
+      },
+      {
+        "comment": "While the activities are thrilling, I wish there were more opportunities for beginners to get involved regularly.",
+        "rating": 3.0,
+        "createdDate": "2024-07-26T20:12:31.571749Z"
       }
     ]
   },
@@ -1916,6 +2332,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "Great platform for networking with fellow entrepreneurs and sharing business ideas.",
+        "rating": 3.0,
+        "createdDate": "2025-04-28T03:17:53.571749Z"
+      },
+      {
+        "comment": "The society has a lot of potential, but it would be nice to see more frequent events and resources for budding business owners.",
+        "rating": 5.0,
+        "createdDate": "2025-02-11T03:40:01.571749Z"
+      }
     ]
   },
   {
@@ -1977,6 +2406,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The Women's Investing Network offers a great platform to learn about sustainable investing and connect with professionals in the finance industry.",
+        "rating": 2.0,
+        "createdDate": "2024-07-23T03:32:41.571749Z"
+      },
+      {
+        "comment": "While the society provides valuable insights into finance, I wish there were more frequent events to engage with throughout the semester.",
+        "rating": 3.0,
+        "createdDate": "2024-12-26T00:56:22.571749Z"
       }
     ]
   },
@@ -2040,6 +2482,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Absolutely loved the Plant Swap event, it was a great way to meet fellow plant enthusiasts and exchange some unique plants!",
+        "rating": 1.0,
+        "createdDate": "2024-12-13T12:42:13.571749Z"
+      },
+      {
+        "comment": "The Botanical Garden Guided Tour was informative, but I wish there were more hands-on activities during the events.",
+        "rating": 5.0,
+        "createdDate": "2024-12-25T03:48:35.571749Z"
+      }
     ]
   },
   {
@@ -2102,6 +2557,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The events are creatively themed and offer an intriguing twist to the usual social gatherings, making each experience memorable.",
+        "rating": 5.0,
+        "createdDate": "2025-04-05T15:32:16.571749Z"
+      },
+      {
+        "comment": "While the mystery element is exciting, some events can be a bit disorganized, which can detract from the overall enjoyment.",
+        "rating": 1.0,
+        "createdDate": "2025-02-21T10:30:53.571749Z"
+      }
     ]
   },
   {
@@ -2158,6 +2626,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "MedTEC offers insightful discussions on cutting-edge technology in healthcare, which has been incredibly beneficial for my studies.",
+        "rating": 2.0,
+        "createdDate": "2024-10-04T03:32:25.571749Z"
+      },
+      {
+        "comment": "I appreciate the depth of content in events like the AI and Healthcare Webinar, but I wish there were more frequent updates on upcoming activities.",
+        "rating": 2.0,
+        "createdDate": "2024-12-15T02:55:26.571749Z"
       }
     ]
   },
@@ -2216,6 +2697,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "GirlCoded has been an amazing community where I feel truly welcomed and supported as a woman of color in tech. The events are always engaging and empowering!",
+        "rating": 5.0,
+        "createdDate": "2024-10-04T22:16:25.571749Z"
+      },
+      {
+        "comment": "While I appreciate the focus on creating a safe space, I wish there were more technical workshops alongside the social events to enhance our coding skills.",
+        "rating": 1.0,
+        "createdDate": "2024-05-06T10:46:32.571749Z"
+      }
     ]
   },
   {
@@ -2273,6 +2767,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Cultural Arts society provides a great platform for exploring diverse art forms, but I wish they had more events scheduled regularly.",
+        "rating": 1.0,
+        "createdDate": "2025-01-05T11:07:52.571749Z"
+      },
+      {
+        "comment": "I love the variety of workshops offered, especially the ones focusing on traditional crafts, though it would be nice to see more film-related events.",
+        "rating": 2.0,
+        "createdDate": "2024-10-18T14:50:28.571749Z"
+      }
     ]
   },
   {
@@ -2329,6 +2836,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Great society for staying updated on the latest trends in electrical engineering, but I wish they had more frequent events.",
+        "rating": 2.0,
+        "createdDate": "2024-10-30T07:17:25.571749Z"
+      },
+      {
+        "comment": "The focus on technology and innovation is impressive, but the lack of current events makes it hard to stay engaged.",
+        "rating": 1.0,
+        "createdDate": "2025-02-18T09:08:01.571749Z"
       }
     ]
   },
@@ -2400,6 +2920,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The Women Leaders in Finance Panel was incredibly inspiring and offered great insights into the industry.",
+        "rating": 1.0,
+        "createdDate": "2025-01-08T08:19:56.571749Z"
+      },
+      {
+        "comment": "I appreciate the effort to host online events, but it would be nice to have more in-person networking opportunities.",
+        "rating": 1.0,
+        "createdDate": "2025-02-06T15:16:00.571749Z"
+      }
     ]
   },
   {
@@ -2466,6 +2999,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "I've gained so much confidence in my public speaking abilities thanks to this society's supportive environment and well-structured activities.",
+        "rating": 3.0,
+        "createdDate": "2025-02-01T22:46:22.571749Z"
+      },
+      {
+        "comment": "While the events are engaging, I feel the society could benefit from more diverse activities to cater to different skill levels.",
+        "rating": 1.0,
+        "createdDate": "2024-05-06T20:12:54.571749Z"
+      }
     ]
   },
   {
@@ -2531,6 +3077,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Modern Languages society is a fantastic way to meet people who share a love for languages, and the events are always lively and engaging.",
+        "rating": 2.0,
+        "createdDate": "2025-03-15T08:38:58.571749Z"
+      },
+      {
+        "comment": "While the socials are fun, I wish there were more opportunities to actually learn new languages or improve existing skills.",
+        "rating": 2.0,
+        "createdDate": "2024-08-14T12:20:51.571749Z"
       }
     ]
   },
@@ -2602,6 +3161,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The A Cappella Society has been an amazing way to explore different musical styles and meet other passionate singers. The events are well-organized and always a blast!",
+        "rating": 5.0,
+        "createdDate": "2025-03-13T12:47:00.571749Z"
+      },
+      {
+        "comment": "While I love the creativity in arranging songs, I sometimes wish there were more opportunities for beginners to get involved without feeling overwhelmed by the experienced singers.",
+        "rating": 4.0,
+        "createdDate": "2024-09-07T13:32:35.571749Z"
+      }
     ]
   },
   {
@@ -2664,6 +3236,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Afropology Society has been a fantastic way to deepen my understanding of African Studies and Anthropology while meeting like-minded peers.",
+        "rating": 5.0,
+        "createdDate": "2024-12-19T03:44:38.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, they could benefit from more diverse topics and a wider range of speakers.",
+        "rating": 5.0,
+        "createdDate": "2024-08-30T14:57:27.571749Z"
+      }
     ]
   },
   {
@@ -2725,6 +3310,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "AlgoSoc has been a great way to connect with peers interested in algorithms and programming. The workshops are particularly helpful for understanding complex topics.",
+        "rating": 1.0,
+        "createdDate": "2024-10-18T07:53:42.571749Z"
+      },
+      {
+        "comment": "While the events are informative and fun, it would be great to see more beginner-friendly sessions for those new to programming.",
+        "rating": 4.0,
+        "createdDate": "2025-02-12T01:25:11.571749Z"
       }
     ]
   },
@@ -2800,6 +3398,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The society has a welcoming atmosphere, and the events are a great way to meet fellow anime enthusiasts.",
+        "rating": 5.0,
+        "createdDate": "2024-12-10T16:35:45.571749Z"
+      },
+      {
+        "comment": "I enjoyed the events, but I wish there were more online activities for those who can't attend in person.",
+        "rating": 2.0,
+        "createdDate": "2024-08-08T16:56:58.571749Z"
+      }
     ]
   },
   {
@@ -2866,6 +3477,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "ArtSoc provides a wonderful escape from the academic grind with its diverse sessions, but sometimes the events feel a bit too crowded.",
+        "rating": 1.0,
+        "createdDate": "2024-12-03T05:42:09.571749Z"
+      },
+      {
+        "comment": "I love the relaxed atmosphere and the chance to explore new art forms, though I wish there were more advanced sessions for experienced artists.",
+        "rating": 1.0,
+        "createdDate": "2024-10-06T01:24:44.571749Z"
+      }
     ]
   },
   {
@@ -2890,7 +3514,20 @@
       }
     ],
     "tags": ["Arts", "Academia", "Social/Mixer", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Article19 has an incredible passion for classical works, but it would be nice to see more modern adaptations as well.",
+        "rating": 4.0,
+        "createdDate": "2025-04-05T14:07:38.571749Z"
+      },
+      {
+        "comment": "Great place to meet fellow drama enthusiasts, though I sometimes feel the events could be better organized.",
+        "rating": 2.0,
+        "createdDate": "2024-09-12T07:03:29.571749Z"
+      }
+    ]
   },
   {
     "title": "Astronomical Society",
@@ -2910,7 +3547,20 @@
       }
     ],
     "tags": ["Academia", "Social/Mixer", "Technology", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "AstroSoc's events are always informative and a great way to meet people who share an interest in astronomy.",
+        "rating": 5.0,
+        "createdDate": "2024-05-28T11:42:26.571749Z"
+      },
+      {
+        "comment": "While I love the passion for space, I wish there were more hands-on activities or stargazing events to get more practical experience.",
+        "rating": 1.0,
+        "createdDate": "2024-05-21T14:12:12.571749Z"
+      }
+    ]
   },
   {
     "title": "Autism Society",
@@ -2972,6 +3622,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Autism Society has been a wonderful place for me to connect with others who understand my experiences. The events, when available, are always thoughtful and inclusive.",
+        "rating": 2.0,
+        "createdDate": "2024-09-09T09:07:57.571749Z"
+      },
+      {
+        "comment": "I appreciate the effort to create a safe and welcoming space for students with autism, but I wish there were more frequent events to help build a stronger community.",
+        "rating": 4.0,
+        "createdDate": "2024-06-28T11:53:42.571749Z"
+      }
     ]
   },
   {
@@ -2992,7 +3655,20 @@
       }
     ],
     "tags": ["Academia", "Social/Mixer", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The BACAS society offers fascinating discussions and insights into ancient history and archaeology, making it a great fit for history enthusiasts.",
+        "rating": 3.0,
+        "createdDate": "2024-10-16T19:09:24.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, it would be great to see more hands-on activities or field trips to complement the academic focus.",
+        "rating": 4.0,
+        "createdDate": "2025-03-23T18:19:17.571749Z"
+      }
+    ]
   },
   {
     "title": "Bad Film",
@@ -3057,6 +3733,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Absolutely love the quirky film selections and the laid-back vibe of the society. It's a great way to unwind and have a laugh with friends.",
+        "rating": 1.0,
+        "createdDate": "2024-06-24T10:50:53.571749Z"
+      },
+      {
+        "comment": "While the films are entertainingly bad, it would be nice to have more discussions or activities related to filmmaking or film critique.",
+        "rating": 3.0,
+        "createdDate": "2024-08-14T11:52:49.571749Z"
       }
     ]
   },
@@ -3123,6 +3812,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "BakeSoc events are always a highlight of my week! The community is welcoming, and I've learned so much about baking.",
+        "rating": 1.0,
+        "createdDate": "2024-07-17T11:12:21.571749Z"
+      },
+      {
+        "comment": "While the events are fun, I wish there were more opportunities for beginners to get hands-on experience.",
+        "rating": 5.0,
+        "createdDate": "2025-01-30T12:16:50.571749Z"
       }
     ]
   },
@@ -3193,6 +3895,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The variety of dance styles offered is fantastic, and the instructors are very supportive, making it a great place to learn and have fun.",
+        "rating": 3.0,
+        "createdDate": "2024-05-24T22:24:44.571749Z"
+      },
+      {
+        "comment": "While I love the social activities, I wish there were more beginner classes available during the weekends.",
+        "rating": 3.0,
+        "createdDate": "2025-01-17T21:02:56.571749Z"
       }
     ]
   },
@@ -3268,6 +3983,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The medieval re-enactment events are incredibly immersive and a great way to learn about history while having fun!",
+        "rating": 3.0,
+        "createdDate": "2024-08-17T11:36:14.571749Z"
+      },
+      {
+        "comment": "I enjoy the crafting workshops, but some of the events can be a bit overwhelming for newcomers.",
+        "rating": 4.0,
+        "createdDate": "2024-11-29T06:14:52.571749Z"
+      }
     ]
   },
   {
@@ -3334,6 +4062,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "BEDSoc offers a great mix of academic and social activities, perfect for English majors looking to engage with literature outside the classroom.",
+        "rating": 1.0,
+        "createdDate": "2025-02-14T21:44:38.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish they included more networking opportunities with alumni or professionals in the field.",
+        "rating": 4.0,
+        "createdDate": "2024-06-04T09:23:51.571749Z"
+      }
     ]
   },
   {
@@ -3396,6 +4137,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Beer Pong Society is a blast! The tournaments are well-organized, and it's a great way to meet people and have fun.",
+        "rating": 2.0,
+        "createdDate": "2024-11-11T14:39:01.571749Z"
+      },
+      {
+        "comment": "I enjoyed the social aspect, but I wish there were more diverse activities beyond just beer pong.",
+        "rating": 4.0,
+        "createdDate": "2025-04-13T11:43:42.571749Z"
+      }
     ]
   },
   {
@@ -3457,6 +4211,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Benchball is such a fun and inclusive sport! It's a great way to meet new people and stay active.",
+        "rating": 3.0,
+        "createdDate": "2025-01-09T08:46:36.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more opportunities for competitive play for those of us looking for a bit more challenge.",
+        "rating": 3.0,
+        "createdDate": "2025-01-21T04:56:36.571749Z"
       }
     ]
   },
@@ -3524,6 +4291,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Joining the Bhangra society has been a fantastic way to learn a new dance style and meet great people, but I wish they had more frequent events.",
+        "rating": 3.0,
+        "createdDate": "2024-11-10T00:53:09.571749Z"
+      },
+      {
+        "comment": "The Bhangra Beats Social Night was a highlight of my semester, though it would be great if they could offer more beginner-friendly sessions.",
+        "rating": 1.0,
+        "createdDate": "2024-09-05T03:00:12.571749Z"
+      }
     ]
   },
   {
@@ -3590,6 +4370,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "BioSoc offers a great mix of academic and social opportunities, but sometimes it feels overwhelming to keep up with all the events.",
+        "rating": 4.0,
+        "createdDate": "2024-07-04T09:32:29.571749Z"
+      },
+      {
+        "comment": "The society's focus on both career development and community building is fantastic, though I wish there were more activities specifically for first-year students.",
+        "rating": 4.0,
+        "createdDate": "2025-03-06T11:02:46.571749Z"
+      }
     ]
   },
   {
@@ -3651,6 +4444,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Book Club is a fantastic way to meet new people and discover great books, even if you don't always finish them in time for the meetings.",
+        "rating": 3.0,
+        "createdDate": "2024-05-13T16:42:54.571749Z"
+      },
+      {
+        "comment": "I love the relaxed atmosphere and diverse selection of books, but I wish the meetings were a bit more structured.",
+        "rating": 3.0,
+        "createdDate": "2024-06-03T14:35:00.571749Z"
       }
     ]
   },
@@ -3718,6 +4524,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Brumski & Board has been an amazing way to meet new friends and improve my skiing skills, plus the European trip was unforgettable!",
+        "rating": 5.0,
+        "createdDate": "2024-05-26T18:20:57.571749Z"
+      },
+      {
+        "comment": "The club offers great social events and training sessions, but it can be overwhelming for beginners due to the large number of members.",
+        "rating": 2.0,
+        "createdDate": "2025-05-01T10:46:10.571749Z"
+      }
     ]
   },
   {
@@ -3783,6 +4602,19 @@
         "duration": 60,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Brumsurf has been an incredible experience! The trips are well-organized, and it's amazing to surf with both beginners and experienced members.",
+        "rating": 4.0,
+        "createdDate": "2024-08-13T06:50:34.571749Z"
+      },
+      {
+        "comment": "While the social events are fantastic, I wish there were more opportunities for beginners to get personalized surfing lessons.",
+        "rating": 3.0,
+        "createdDate": "2024-06-15T17:55:20.571749Z"
       }
     ]
   },
@@ -3850,6 +4682,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Bubble Tea Society is a fantastic way to meet new people and enjoy delicious drinks; I always look forward to the mixers!",
+        "rating": 4.0,
+        "createdDate": "2024-06-03T23:43:38.571749Z"
+      },
+      {
+        "comment": "While the events are fun and creative, I wish they offered more variety in terms of activities or collaborations with other societies.",
+        "rating": 2.0,
+        "createdDate": "2025-01-20T23:52:31.571749Z"
+      }
     ]
   },
   {
@@ -3916,6 +4761,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "BUDS has been an amazing way to meet people who love dance as much as I do, and the events are always so well organized!",
+        "rating": 3.0,
+        "createdDate": "2024-08-30T06:59:36.571749Z"
+      },
+      {
+        "comment": "I enjoyed the workshops, but it would be great if there were more advanced classes available for experienced dancers.",
+        "rating": 3.0,
+        "createdDate": "2025-03-20T22:33:42.571749Z"
+      }
     ]
   },
   {
@@ -3977,6 +4835,19 @@
         "duration": 100,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The Business Society offers invaluable networking opportunities, but some events feel too crowded.",
+        "rating": 2.0,
+        "createdDate": "2024-12-23T21:31:46.571749Z"
+      },
+      {
+        "comment": "Great for anyone interested in business, though I wish there were more hands-on workshops.",
+        "rating": 1.0,
+        "createdDate": "2024-08-25T15:29:31.571749Z"
       }
     ]
   },
@@ -4044,6 +4915,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Informative sessions, especially the webinars, but I wish there were more in-person events.",
+        "rating": 1.0,
+        "createdDate": "2025-01-31T17:11:02.571749Z"
+      },
+      {
+        "comment": "Great content for those interested in nuclear and materials science, though I hope they update the event listings more frequently.",
+        "rating": 3.0,
+        "createdDate": "2025-04-02T08:11:06.571749Z"
+      }
     ]
   },
   {
@@ -4109,6 +4993,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Joining BUSAG was a fantastic decision; the events are well-organized and there's always something exciting to look forward to!",
+        "rating": 4.0,
+        "createdDate": "2024-12-16T15:29:21.571749Z"
+      },
+      {
+        "comment": "While I enjoy the activities, I wish there were more opportunities for beginners to learn about scouting and guiding basics.",
+        "rating": 1.0,
+        "createdDate": "2024-11-24T08:56:46.571749Z"
       }
     ]
   },
@@ -4176,6 +5073,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I love the Cheese Tasting Extravaganza! It's a great way to discover new cheeses and meet fellow cheese enthusiasts.",
+        "rating": 2.0,
+        "createdDate": "2025-03-20T02:29:43.571749Z"
+      },
+      {
+        "comment": "The society has some interesting event ideas, but it's disappointing that there haven't been any events lately.",
+        "rating": 3.0,
+        "createdDate": "2025-01-27T05:20:09.571749Z"
+      }
     ]
   },
   {
@@ -4241,6 +5151,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Great group for chess enthusiasts, but I wish transportation was provided for tournaments.",
+        "rating": 2.0,
+        "createdDate": "2024-07-30T09:51:05.571749Z"
+      },
+      {
+        "comment": "The workshops are insightful, though I found the membership fee a bit high for the activities offered.",
+        "rating": 2.0,
+        "createdDate": "2025-01-19T14:38:45.571749Z"
       }
     ]
   },
@@ -4312,6 +5235,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "CivSoc offers a great mix of professional networking and fun activities, making it an essential part of my university experience.",
+        "rating": 2.0,
+        "createdDate": "2025-01-11T08:43:20.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more opportunities for first-year students to get involved.",
+        "rating": 1.0,
+        "createdDate": "2024-05-23T10:16:25.571749Z"
+      }
     ]
   },
   {
@@ -4377,6 +5313,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I absolutely loved the Tropical Paradise Cocktails event! The atmosphere was fantastic, and I learned so much about mixing drinks. Can't wait for the next one!",
+        "rating": 1.0,
+        "createdDate": "2024-10-04T02:00:03.571749Z"
+      },
+      {
+        "comment": "The events are great fun, but I think they could improve by having more variety in the cocktail themes. Still, it's a great way to meet new people and learn something new.",
+        "rating": 5.0,
+        "createdDate": "2024-11-01T19:05:37.571749Z"
       }
     ]
   },
@@ -4444,6 +5393,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The society has been great for improving my understanding of commercial trends, but I wish they had more in-person events.",
+        "rating": 1.0,
+        "createdDate": "2024-08-28T12:18:15.571749Z"
+      },
+      {
+        "comment": "The workshops are insightful and well-organized, though I think they could benefit from inviting more industry professionals to speak.",
+        "rating": 4.0,
+        "createdDate": "2024-10-20T16:23:13.571749Z"
+      }
     ]
   },
   {
@@ -4468,7 +5430,20 @@
       }
     ],
     "tags": ["Arts", "Social/Mixer", "Wednesday", "Academia", "Offline", "Activities"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I love the Craft Society! It's the perfect way to unwind mid-week, and the variety of crafts keeps things interesting.",
+        "rating": 4.0,
+        "createdDate": "2024-10-25T15:48:08.571749Z"
+      },
+      {
+        "comment": "While I appreciate the effort, I wish the sessions were a bit longer or more frequent, especially since the atmosphere is so welcoming and relaxing.",
+        "rating": 3.0,
+        "createdDate": "2024-12-25T08:34:00.571749Z"
+      }
+    ]
   },
   {
     "title": "Criminology",
@@ -4534,6 +5509,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The guest lectures are incredibly insightful and a great supplement to my studies.",
+        "rating": 4.0,
+        "createdDate": "2025-04-03T05:53:22.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, it would be great to have more networking opportunities with professionals in the field.",
+        "rating": 2.0,
+        "createdDate": "2024-11-16T04:00:19.571749Z"
+      }
     ]
   },
   {
@@ -4554,7 +5542,20 @@
       }
     ],
     "tags": ["Technology", "Academia", "Social/Mixer", "Online", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The CSS events are a great way to meet fellow computer science enthusiasts and the tech talks are both informative and engaging.",
+        "rating": 3.0,
+        "createdDate": "2024-11-24T15:49:54.571749Z"
+      },
+      {
+        "comment": "While I appreciate the range of activities, I wish there were more hands-on workshops to better prepare us for industry challenges.",
+        "rating": 5.0,
+        "createdDate": "2025-04-16T08:29:58.571749Z"
+      }
+    ]
   },
   {
     "title": "Video Games Society",
@@ -4619,6 +5620,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Video Games Society has been a fantastic way to meet fellow gamers and enjoy a wide range of games together. The events are fun and inclusive, making it a highlight of my week.",
+        "rating": 4.0,
+        "createdDate": "2025-01-28T10:41:35.571749Z"
+      },
+      {
+        "comment": "While the society hosts great events, it would be even better if there were more opportunities for beginners to learn and play new games.",
+        "rating": 5.0,
+        "createdDate": "2024-12-13T22:17:32.571749Z"
       }
     ]
   },
@@ -4686,6 +5700,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "DCL is a fantastic way to unwind and meet new people; the dance classes are well-organized and lots of fun.",
+        "rating": 3.0,
+        "createdDate": "2024-12-21T15:13:14.571749Z"
+      },
+      {
+        "comment": "While the club is great for beginners, I wish there were more advanced classes and workshops for experienced dancers.",
+        "rating": 1.0,
+        "createdDate": "2024-06-27T11:41:27.571749Z"
+      }
     ]
   },
   {
@@ -4747,6 +5774,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The International Development Society hosts insightful events that really deepen my understanding of global issues.",
+        "rating": 5.0,
+        "createdDate": "2024-12-30T06:29:52.571749Z"
+      },
+      {
+        "comment": "While the topics discussed are important, I feel that the society could benefit from a more diverse range of activities to engage members.",
+        "rating": 5.0,
+        "createdDate": "2025-04-28T15:35:24.571749Z"
       }
     ]
   },
@@ -4818,6 +5858,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Doctor Who Society has been a fantastic way to meet fellow fans and enjoy themed events together. The watch parties are a highlight!",
+        "rating": 5.0,
+        "createdDate": "2024-07-09T14:09:42.571749Z"
+      },
+      {
+        "comment": "While the society has some great events, it would be nice to see more variety beyond the usual watch parties and trivia nights.",
+        "rating": 4.0,
+        "createdDate": "2024-12-10T13:54:47.571749Z"
+      }
     ]
   },
   {
@@ -4883,6 +5936,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "EconSoc has been a fantastic platform for networking and gaining insights into various economics careers, although some events could be better organized.",
+        "rating": 1.0,
+        "createdDate": "2025-04-16T05:28:44.571749Z"
+      },
+      {
+        "comment": "The society offers a great mix of academic and social events, but it would be nice to see more opportunities for first-year students to get involved.",
+        "rating": 2.0,
+        "createdDate": "2025-01-04T23:55:40.571749Z"
       }
     ]
   },
@@ -4950,6 +6016,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The ELAL society offers a great mix of academic and social events, which has helped me connect with my peers while deepening my understanding of linguistics.",
+        "rating": 3.0,
+        "createdDate": "2024-07-12T03:12:47.571749Z"
+      },
+      {
+        "comment": "While I appreciate the variety of events, I wish there were more focused academic discussions rather than just social mixers.",
+        "rating": 4.0,
+        "createdDate": "2024-06-04T10:11:37.571749Z"
+      }
     ]
   },
   {
@@ -5016,6 +6095,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "ELSA provides exceptional networking opportunities with professionals from the legal field, making it an invaluable resource for law students.",
+        "rating": 1.0,
+        "createdDate": "2024-09-12T15:25:37.571749Z"
+      },
+      {
+        "comment": "While ELSA offers great events, I wish there were more opportunities for hands-on legal practice and skill development.",
+        "rating": 4.0,
+        "createdDate": "2024-06-19T00:56:59.571749Z"
+      }
     ]
   },
   {
@@ -5081,6 +6173,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Enactus provides a great platform for students interested in social entrepreneurship, but sometimes the projects can feel overwhelming with academic commitments.",
+        "rating": 1.0,
+        "createdDate": "2024-10-19T07:29:02.571749Z"
+      },
+      {
+        "comment": "I love how Enactus combines learning with real-world impact; the workshops are particularly engaging and insightful!",
+        "rating": 5.0,
+        "createdDate": "2024-08-19T08:13:39.571749Z"
       }
     ]
   },
@@ -5152,6 +6257,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The society has a fantastic range of games and events, but I wish there were more opportunities for beginners to get involved in competitive play.",
+        "rating": 3.0,
+        "createdDate": "2025-02-02T20:49:50.571749Z"
+      },
+      {
+        "comment": "Great community and support for those looking to improve in esports, but sometimes the event schedule can be a bit hectic and hard to keep up with.",
+        "rating": 4.0,
+        "createdDate": "2025-03-30T01:29:48.571749Z"
+      }
     ]
   },
   {
@@ -5213,6 +6331,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Filmmaking Society has been an incredible outlet for creativity, and I've learned so much from the workshops!",
+        "rating": 1.0,
+        "createdDate": "2024-12-13T21:37:02.571749Z"
+      },
+      {
+        "comment": "While the events are engaging, I wish there were more opportunities for beginners to get involved in hands-on projects.",
+        "rating": 1.0,
+        "createdDate": "2024-11-21T03:02:08.571749Z"
       }
     ]
   },
@@ -5284,6 +6415,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Filmsoc offers a great variety of events that cater to all film lovers, from outdoor cinema nights to engaging virtual quizzes.",
+        "rating": 4.0,
+        "createdDate": "2025-02-26T17:43:07.571749Z"
+      },
+      {
+        "comment": "While I enjoyed the film showcase, I felt that the online events lacked the same interactive vibe as the in-person gatherings.",
+        "rating": 2.0,
+        "createdDate": "2024-08-07T02:55:10.571749Z"
+      }
     ]
   },
   {
@@ -5349,6 +6493,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I love the relaxed atmosphere and the chance to jam with others who appreciate folk music. It's a great mid-week break!",
+        "rating": 2.0,
+        "createdDate": "2024-06-06T12:23:20.571749Z"
+      },
+      {
+        "comment": "The society is welcoming and has a good vibe, but I wish there were more variety in the events beyond the weekly sessions.",
+        "rating": 3.0,
+        "createdDate": "2025-01-03T18:36:53.571749Z"
       }
     ]
   },
@@ -5424,6 +6581,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The society's events are a great way to unwind and meet fellow comedy enthusiasts, though it can be a bit niche if you're not into comedy.",
+        "rating": 4.0,
+        "createdDate": "2025-03-07T02:12:57.571749Z"
+      },
+      {
+        "comment": "I love the creativity and energy at the writer's meetings, but sometimes it feels like there's not enough time to cover everyone's ideas.",
+        "rating": 5.0,
+        "createdDate": "2025-02-17T20:06:18.571749Z"
+      }
     ]
   },
   {
@@ -5490,6 +6660,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Games Development Society has been a fantastic way to explore my passion for game design. The weekly meetings are both informative and fun, and the community is very welcoming!",
+        "rating": 2.0,
+        "createdDate": "2025-03-25T05:23:14.571749Z"
+      },
+      {
+        "comment": "I love the concept of this society, but I wish there were more structured learning sessions for beginners. Sometimes it feels like you need some prior knowledge to keep up.",
+        "rating": 1.0,
+        "createdDate": "2024-08-28T20:07:05.571749Z"
+      }
     ]
   },
   {
@@ -5555,6 +6738,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The German Society offers a fantastic way to practice language skills and learn about German culture through their diverse events.",
+        "rating": 4.0,
+        "createdDate": "2024-10-25T19:36:21.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and educational, it would be great to see more language-focused meetups for those looking to improve their German speaking abilities.",
+        "rating": 5.0,
+        "createdDate": "2024-07-26T01:34:04.571749Z"
       }
     ]
   },
@@ -5630,6 +6826,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Gilbert and Sullivan society is a fantastic place to meet like-minded people who share a love for quirky musical theatre. The productions are always a highlight of the term!",
+        "rating": 5.0,
+        "createdDate": "2024-06-28T08:32:36.571749Z"
+      },
+      {
+        "comment": "While the shows are a lot of fun and well-organized, it can be a bit challenging for newcomers to get involved in the principal roles without prior experience.",
+        "rating": 5.0,
+        "createdDate": "2024-08-24T22:29:38.571749Z"
+      }
     ]
   },
   {
@@ -5696,6 +6905,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "GMTG is a fantastic society for anyone who loves musical theatre, with a warm and inclusive atmosphere that makes everyone feel welcome.",
+        "rating": 4.0,
+        "createdDate": "2024-06-10T16:15:13.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized and entertaining, I wish there were more opportunities for beginners to get involved in performances.",
+        "rating": 4.0,
+        "createdDate": "2025-04-20T12:45:35.571749Z"
+      }
     ]
   },
   {
@@ -5752,6 +6974,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I attended the 'Mystery in the Botanical Gardens' event, and it was an incredible experience! The attention to detail and the immersive storyline kept me engaged throughout.",
+        "rating": 4.0,
+        "createdDate": "2024-12-27T10:28:54.571749Z"
+      },
+      {
+        "comment": "I was hoping for more diversity in the scenarios, as some events felt a bit repetitive. However, the community is welcoming and supportive, which makes it worthwhile.",
+        "rating": 4.0,
+        "createdDate": "2024-11-19T14:27:39.571749Z"
       }
     ]
   },
@@ -5819,6 +7054,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The society offers a great mix of fun and educational events, which makes learning about history enjoyable.",
+        "rating": 4.0,
+        "createdDate": "2025-01-22T13:49:44.571749Z"
+      },
+      {
+        "comment": "I love the enthusiasm of the members, but I wish there were more in-depth discussions or guest lectures to dive deeper into historical topics.",
+        "rating": 2.0,
+        "createdDate": "2024-05-15T06:49:04.571749Z"
+      }
     ]
   },
   {
@@ -5885,6 +7133,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Virtual Gallery Tour was incredibly insightful, but I wish there were more in-person events.",
+        "rating": 3.0,
+        "createdDate": "2024-06-27T18:40:39.571749Z"
+      },
+      {
+        "comment": "Emily does a great job managing the society's online presence, but some of the events could be better advertised.",
+        "rating": 3.0,
+        "createdDate": "2024-10-30T00:39:20.571749Z"
+      }
     ]
   },
   {
@@ -5947,6 +7208,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Hookers and Stitchers is a fantastic group for anyone looking to relax and create with yarn. I've learned so much and made great friends!",
+        "rating": 1.0,
+        "createdDate": "2024-12-21T07:19:03.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more beginner workshops to help those of us just starting to learn the craft.",
+        "rating": 4.0,
+        "createdDate": "2024-06-29T14:15:45.571749Z"
+      }
     ]
   },
   {
@@ -6003,6 +7277,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "I'm really hoping someone takes over and revives this society soon, as the past events like the BBQ and workshops sounded amazing!",
+        "rating": 2.0,
+        "createdDate": "2024-09-06T01:05:56.571749Z"
+      },
+      {
+        "comment": "It's a pity HSE went inactive last year, but it seems like a great opportunity for someone with a passion for environmental issues to step up and make a difference.",
+        "rating": 1.0,
+        "createdDate": "2024-12-10T05:05:13.571749Z"
       }
     ]
   },
@@ -6070,6 +7357,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Islamic Arts and Heritage Society provides fascinating insights into cultural history, but I wish there were more in-person events.",
+        "rating": 4.0,
+        "createdDate": "2025-04-06T00:38:33.571749Z"
+      },
+      {
+        "comment": "I really enjoyed the Islamic Calligraphy Workshop; it was both educational and creatively fulfilling!",
+        "rating": 5.0,
+        "createdDate": "2024-06-13T15:42:10.571749Z"
+      }
     ]
   },
   {
@@ -6135,6 +7435,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The International Film & Cuisine Society offers an amazing blend of cultural exploration through films and food; it's a great way to meet people with similar interests!",
+        "rating": 4.0,
+        "createdDate": "2024-07-17T08:32:31.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and diverse, it would be nice if there were more frequent gatherings to keep the engagement going.",
+        "rating": 1.0,
+        "createdDate": "2025-03-06T10:26:30.571749Z"
       }
     ]
   },
@@ -6202,6 +7515,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Infinity Stage Company offers a unique mix of creativity and charity, making every event feel meaningful and impactful.",
+        "rating": 5.0,
+        "createdDate": "2024-11-21T08:21:06.571749Z"
+      },
+      {
+        "comment": "While the performances are impressive, I wish there were more opportunities for beginners to get involved and learn the ropes.",
+        "rating": 3.0,
+        "createdDate": "2024-06-20T19:33:03.571749Z"
+      }
     ]
   },
   {
@@ -6267,6 +7593,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The society offers fantastic networking opportunities, especially through their online Q&A sessions with alumni.",
+        "rating": 5.0,
+        "createdDate": "2024-09-09T21:56:41.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more hands-on workshops throughout the semester.",
+        "rating": 5.0,
+        "createdDate": "2025-04-18T05:08:58.571749Z"
       }
     ]
   },
@@ -6334,6 +7673,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The jam sessions are a fantastic way to unwind and meet fellow music enthusiasts, but I wish they offered more beginner-friendly workshops.",
+        "rating": 4.0,
+        "createdDate": "2024-10-15T04:37:57.571749Z"
+      },
+      {
+        "comment": "I love the energy and passion at these events, but the social media updates could be more frequent to keep us better informed.",
+        "rating": 2.0,
+        "createdDate": "2024-11-04T23:50:17.571749Z"
+      }
     ]
   },
   {
@@ -6354,7 +7706,20 @@
       }
     ],
     "tags": ["Academia", "Social/Mixer", "Group Events", "Social Work", "Activities"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "KASE provides a fantastic platform for healthcare students to learn from each other and build valuable professional relationships.",
+        "rating": 3.0,
+        "createdDate": "2024-10-07T15:21:34.571749Z"
+      },
+      {
+        "comment": "While the educational events are insightful, I wish there were more opportunities for hands-on volunteering experiences.",
+        "rating": 2.0,
+        "createdDate": "2024-10-22T09:32:13.571749Z"
+      }
+    ]
   },
   {
     "title": "KCover",
@@ -6424,6 +7789,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "KCover is a fantastic society for anyone who loves Kpop and dance; the events are always well-organized and a lot of fun!",
+        "rating": 1.0,
+        "createdDate": "2025-03-24T21:08:12.571749Z"
+      },
+      {
+        "comment": "I enjoyed the dance workshops, but I wish there were more events focused on Kpop music appreciation rather than just dance.",
+        "rating": 2.0,
+        "createdDate": "2025-01-29T21:16:40.571749Z"
+      }
     ]
   },
   {
@@ -6489,6 +7867,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The kickboxing sessions are intense but rewarding, and the trainers are excellent at motivating everyone.",
+        "rating": 4.0,
+        "createdDate": "2024-07-31T06:31:14.571749Z"
+      },
+      {
+        "comment": "I enjoy the workouts, but I wish there were more time slots available for those with busy schedules.",
+        "rating": 2.0,
+        "createdDate": "2024-12-23T16:56:21.571749Z"
       }
     ]
   },
@@ -6556,6 +7947,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The LARP Society is fantastic for anyone who loves to dive into different characters and worlds; the community is welcoming and the events are always creative.",
+        "rating": 1.0,
+        "createdDate": "2024-08-20T18:28:01.571749Z"
+      },
+      {
+        "comment": "I enjoyed the concept, but sometimes the sessions felt a bit disorganized and I wish there were more structured roles for new members.",
+        "rating": 4.0,
+        "createdDate": "2024-09-11T04:31:04.571749Z"
+      }
     ]
   },
   {
@@ -6622,6 +8026,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The interdisciplinary focus of LANS Soc is fantastic, and the events really help bring together students from different fields.",
+        "rating": 4.0,
+        "createdDate": "2024-12-25T15:44:12.571749Z"
+      },
+      {
+        "comment": "I enjoyed the social events, but I wish there were more academic workshops throughout the semester.",
+        "rating": 3.0,
+        "createdDate": "2025-03-20T21:48:34.571749Z"
+      }
     ]
   },
   {
@@ -6683,6 +8100,19 @@
         "duration": 210,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "The Radcliffe Club offers fantastic networking opportunities with law firms, which is invaluable for students like me who aren't studying Law but are considering a legal career.",
+        "rating": 1.0,
+        "createdDate": "2025-01-22T20:31:49.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more in-person gatherings to connect with other members beyond the digital space.",
+        "rating": 3.0,
+        "createdDate": "2025-04-25T08:49:47.571749Z"
       }
     ]
   },
@@ -6750,6 +8180,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The Live Art Society offers unique and thought-provoking events, but sometimes the performances can be a bit too avant-garde for my taste.",
+        "rating": 4.0,
+        "createdDate": "2025-04-23T05:17:28.571749Z"
+      },
+      {
+        "comment": "I love how the society combines art with activism, creating a space for meaningful discussions and creative expression.",
+        "rating": 1.0,
+        "createdDate": "2024-06-25T12:02:00.571749Z"
+      }
     ]
   },
   {
@@ -6815,6 +8258,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "LUM Soc is a fantastic way to meet fellow music lovers and enjoy live performances, but it would be great if they hosted more events during weekdays.",
+        "rating": 4.0,
+        "createdDate": "2024-11-13T13:25:04.571749Z"
+      },
+      {
+        "comment": "The events are well-organized and offer a great chance to perform, but sometimes the venues can get a bit overcrowded.",
+        "rating": 4.0,
+        "createdDate": "2024-06-29T09:27:41.571749Z"
       }
     ]
   },
@@ -6886,6 +8342,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Mathsoc has been an excellent way to connect with other math enthusiasts and the events are always engaging and informative.",
+        "rating": 1.0,
+        "createdDate": "2025-02-15T10:08:28.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized, I wish there were more career-focused workshops throughout the semester.",
+        "rating": 1.0,
+        "createdDate": "2024-12-03T20:53:54.571749Z"
+      }
     ]
   },
   {
@@ -6951,6 +8420,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Meal Prep society has been a game-changer for my weekly routine, making it easy and fun to eat healthy on a student budget!",
+        "rating": 2.0,
+        "createdDate": "2024-10-27T08:42:49.571749Z"
+      },
+      {
+        "comment": "While I love the concept, I found some of the recipes a bit repetitive and would appreciate a wider variety.",
+        "rating": 2.0,
+        "createdDate": "2024-05-28T15:57:08.571749Z"
       }
     ]
   },
@@ -7018,6 +8500,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I love the variety of events, and the community is super welcoming to both hardcore fans and newcomers!",
+        "rating": 1.0,
+        "createdDate": "2024-05-13T19:33:21.571749Z"
+      },
+      {
+        "comment": "The meetups are fun, but I wish they had more events focused on lesser-known metal bands.",
+        "rating": 3.0,
+        "createdDate": "2025-01-29T23:09:29.571749Z"
+      }
     ]
   },
   {
@@ -7083,6 +8578,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Middle-earth society events are always a blast! I especially loved the movie marathon - it was great to watch the films with fellow fans.",
+        "rating": 4.0,
+        "createdDate": "2024-09-06T08:36:52.571749Z"
+      },
+      {
+        "comment": "I enjoy the activities, but I wish there were more in-person events. The online quizzes are fun, but meeting in person has a different vibe.",
+        "rating": 5.0,
+        "createdDate": "2024-12-13T02:28:39.571749Z"
       }
     ]
   },
@@ -7150,6 +8658,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The training sessions are intense and the coaches are incredibly knowledgeable, but I wish there were more beginner-focused classes.",
+        "rating": 5.0,
+        "createdDate": "2025-02-28T10:37:53.571749Z"
+      },
+      {
+        "comment": "Great atmosphere and excellent sparring opportunities, although sometimes the sessions can feel a bit overcrowded.",
+        "rating": 2.0,
+        "createdDate": "2024-07-13T20:17:15.571749Z"
+      }
     ]
   },
   {
@@ -7216,6 +8737,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Joining UBMC was the highlight of my university experience—great climbs and even better people!",
+        "rating": 5.0,
+        "createdDate": "2024-09-21T13:03:30.571749Z"
+      },
+      {
+        "comment": "The club is fantastic for climbing enthusiasts, but the gear could use an update for safety and performance.",
+        "rating": 1.0,
+        "createdDate": "2024-05-27T01:38:14.571749Z"
+      }
     ]
   },
   {
@@ -7281,6 +8815,19 @@
         "duration": 75,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Muay Thai sessions are a fantastic workout and the instructors do a great job accommodating all skill levels.",
+        "rating": 3.0,
+        "createdDate": "2025-03-28T19:29:23.571749Z"
+      },
+      {
+        "comment": "I enjoyed the fitness sessions but felt the sparring days could be better organized with more guidance for beginners.",
+        "rating": 4.0,
+        "createdDate": "2025-04-11T09:10:21.571749Z"
       }
     ]
   },
@@ -7352,6 +8899,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "NerdSoc has been a fantastic way to meet people who share my interests, and the events are always fun and engaging!",
+        "rating": 4.0,
+        "createdDate": "2025-04-13T01:51:16.571749Z"
+      },
+      {
+        "comment": "The society offers a great variety of activities, but it would be even better if there were more opportunities for in-person meetups.",
+        "rating": 2.0,
+        "createdDate": "2024-10-22T07:58:11.571749Z"
+      }
     ]
   },
   {
@@ -7418,6 +8978,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Nursing Society has been an excellent resource for networking and skill development, but I wish there were more hands-on workshops.",
+        "rating": 1.0,
+        "createdDate": "2024-11-08T13:21:55.571749Z"
+      },
+      {
+        "comment": "I love the social events organized by the Nursing Society; they provide a great balance between fun and professional growth for nursing students.",
+        "rating": 5.0,
+        "createdDate": "2025-01-31T07:45:04.571749Z"
+      }
     ]
   },
   {
@@ -7438,7 +9011,20 @@
       }
     ],
     "tags": ["Academia", "Technology", "Social/Mixer", "Online"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "oSTEM provides a welcoming space for LGBTQ+ students in STEM, and I've found their events to be both informative and inclusive.",
+        "rating": 4.0,
+        "createdDate": "2025-04-07T20:11:12.571749Z"
+      },
+      {
+        "comment": "While the society has a great mission, I think they could expand their event offerings to include more hands-on STEM activities to engage members further.",
+        "rating": 4.0,
+        "createdDate": "2024-07-02T02:23:57.571749Z"
+      }
+    ]
   },
   {
     "title": "Panto",
@@ -7503,6 +9089,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Joining the Panto society was a fantastic decision; the shows are a blast and the community is incredibly welcoming!",
+        "rating": 5.0,
+        "createdDate": "2025-01-10T08:46:27.571749Z"
+      },
+      {
+        "comment": "While the performances are enjoyable, the organization could be improved to ensure smoother rehearsals and events.",
+        "rating": 4.0,
+        "createdDate": "2024-08-25T00:35:33.571749Z"
       }
     ]
   },
@@ -7570,6 +9169,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Pharmaceutical Society has been a fantastic resource for networking and gaining insights into the field. The Pharmacy Ball was a highlight of the year!",
+        "rating": 3.0,
+        "createdDate": "2025-02-23T14:35:43.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more academic-focused activities and workshops to balance the social events.",
+        "rating": 1.0,
+        "createdDate": "2024-07-26T06:35:59.571749Z"
+      }
     ]
   },
   {
@@ -7635,6 +9247,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Philosophy Society offers great opportunities to engage with deep and thought-provoking discussions, truly enriching my academic experience.",
+        "rating": 2.0,
+        "createdDate": "2025-02-07T18:34:56.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, I wish there were more options for beginners who are new to philosophical concepts.",
+        "rating": 4.0,
+        "createdDate": "2024-10-19T04:00:23.571749Z"
       }
     ]
   },
@@ -7715,6 +9340,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Planning Society offers a fantastic mix of academic and social events, perfect for anyone interested in urban planning.",
+        "rating": 1.0,
+        "createdDate": "2025-03-02T19:33:19.571749Z"
+      },
+      {
+        "comment": "While the professional events are insightful, I wish there were more casual meetups to balance the academic focus.",
+        "rating": 1.0,
+        "createdDate": "2024-11-08T08:14:24.571749Z"
+      }
     ]
   },
   {
@@ -7735,7 +9373,20 @@
       }
     ],
     "tags": ["Gaming", "Social/Mixer", "Group Events", "Activities"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Poker Society is a fantastic way to unwind and meet new people who share a love for the game. The events are well-organized and welcoming to all skill levels.",
+        "rating": 3.0,
+        "createdDate": "2024-05-17T02:44:55.571749Z"
+      },
+      {
+        "comment": "While the games are enjoyable, I wish there were more coaching sessions for beginners to help them improve their skills faster.",
+        "rating": 2.0,
+        "createdDate": "2024-10-17T09:09:27.571749Z"
+      }
+    ]
   },
   {
     "title": "Pokemon",
@@ -7800,6 +9451,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "I love being a part of this society! The events are always fun and it's great to meet people who share my passion for Pokémon.",
+        "rating": 4.0,
+        "createdDate": "2024-09-23T15:11:34.571749Z"
+      },
+      {
+        "comment": "While I enjoy the Pokémon events, I wish there were more activities scheduled during weekdays as weekends are often busy for me.",
+        "rating": 5.0,
+        "createdDate": "2024-08-04T05:25:26.571749Z"
       }
     ]
   },
@@ -7867,6 +9531,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Joining the Pole Fitness society has been an incredible experience! The workshops are well-organized and have significantly improved my strength and flexibility.",
+        "rating": 4.0,
+        "createdDate": "2024-08-23T21:35:10.571749Z"
+      },
+      {
+        "comment": "While the classes are fun and the instructors are great, I wish there were more sessions available during the weekends for those with busy weekday schedules.",
+        "rating": 4.0,
+        "createdDate": "2025-04-05T10:04:47.571749Z"
+      }
     ]
   },
   {
@@ -7933,6 +9610,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The Politics Society provides a great platform for engaging discussions and debates. I've learned a lot from the panel discussions and workshops.",
+        "rating": 3.0,
+        "createdDate": "2024-11-01T19:45:37.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more opportunities for casual social interactions beyond the formal mixers.",
+        "rating": 4.0,
+        "createdDate": "2024-11-30T06:56:05.571749Z"
+      }
     ]
   },
   {
@@ -7994,6 +9684,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The coaching is fantastic, and I've improved my technique a lot, but the additional cost for the full year is a bit steep.",
+        "rating": 2.0,
+        "createdDate": "2024-07-28T18:36:59.571749Z"
+      },
+      {
+        "comment": "Great community and events, but it would be nice if they offered more flexible payment options for the membership fees.",
+        "rating": 1.0,
+        "createdDate": "2025-02-06T02:10:36.571749Z"
       }
     ]
   },
@@ -8061,6 +9764,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The PPE Society offers a great blend of academic support and social events, making it perfect for students who want to enhance their understanding of policy, politics, and economics while meeting new people.",
+        "rating": 3.0,
+        "createdDate": "2024-07-07T01:11:28.571749Z"
+      },
+      {
+        "comment": "While the academic sessions are helpful, I wish there were more networking opportunities with professionals in the field to better prepare us for future careers.",
+        "rating": 3.0,
+        "createdDate": "2024-12-31T22:08:50.571749Z"
+      }
     ]
   },
   {
@@ -8081,7 +9797,20 @@
       }
     ],
     "tags": ["Academia", "Sports", "Social/Mixer", "Activities", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The UoB Psychology Society offers a great blend of academic and social activities, making it perfect for networking and personal development.",
+        "rating": 4.0,
+        "createdDate": "2025-04-12T08:17:25.571749Z"
+      },
+      {
+        "comment": "While the society provides valuable career support and mental health training, I felt that the sporting events could have been more frequent.",
+        "rating": 5.0,
+        "createdDate": "2024-12-05T22:43:25.571749Z"
+      }
+    ]
   },
   {
     "title": "RailSoc",
@@ -8142,6 +9871,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "RailSoc is a fantastic society for rail enthusiasts! The behind-the-scenes tours are a unique experience you won't find anywhere else.",
+        "rating": 2.0,
+        "createdDate": "2024-09-05T03:59:48.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, they can sometimes be too infrequent. More regular meetups would be a great addition.",
+        "rating": 3.0,
+        "createdDate": "2024-10-19T22:23:21.571749Z"
       }
     ]
   },
@@ -8209,6 +9951,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The weekly socials are a blast and a great way to meet people who share a love for ale and cider.",
+        "rating": 3.0,
+        "createdDate": "2024-11-04T02:40:55.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there was more variety in the activities beyond just visiting local pubs.",
+        "rating": 5.0,
+        "createdDate": "2024-11-22T03:55:09.571749Z"
+      }
     ]
   },
   {
@@ -8274,6 +10029,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Sitcom Society has been a great way to meet people who share my love for comedy shows. The themed events are always a blast!",
+        "rating": 5.0,
+        "createdDate": "2025-02-04T13:14:55.571749Z"
+      },
+      {
+        "comment": "The society is fun, but I wish there was more variety in the sitcoms we watch. More recent shows could be included.",
+        "rating": 4.0,
+        "createdDate": "2024-11-16T16:08:20.571749Z"
       }
     ]
   },
@@ -8341,6 +10109,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Sober Socials has been a fantastic way to meet new people and enjoy fun activities without the pressure of drinking. The events are always well-organized and varied.",
+        "rating": 4.0,
+        "createdDate": "2024-09-08T15:47:14.571749Z"
+      },
+      {
+        "comment": "I like the concept, but I wish there were more events that catered to different interests as sometimes the activities can feel repetitive.",
+        "rating": 4.0,
+        "createdDate": "2024-07-23T06:49:12.571749Z"
+      }
     ]
   },
   {
@@ -8397,6 +10178,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Sports Clubs offer an amazing variety of activities and it's a great way to meet people with similar interests, but the membership fees can be a bit steep for students.",
+        "rating": 4.0,
+        "createdDate": "2024-09-21T13:43:46.571749Z"
+      },
+      {
+        "comment": "I love the energy and organization of the events, but sometimes the scheduling conflicts with my classes, which makes it hard to participate in everything I'd like to.",
+        "rating": 2.0,
+        "createdDate": "2024-12-01T22:57:08.571749Z"
       }
     ]
   },
@@ -8459,6 +10253,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "As a huge Star Wars fan, I love the creative events and the chance to meet others who share my passion.",
+        "rating": 1.0,
+        "createdDate": "2024-08-22T11:52:01.571749Z"
+      },
+      {
+        "comment": "The events are fun, but sometimes they feel a bit repetitive; it would be great to have more variety.",
+        "rating": 4.0,
+        "createdDate": "2024-07-07T09:33:12.571749Z"
       }
     ]
   },
@@ -8526,6 +10333,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Absolutely love the events! It's great to meet fellow Swifties and celebrate our favorite artist together.",
+        "rating": 2.0,
+        "createdDate": "2025-03-24T10:56:21.571749Z"
+      },
+      {
+        "comment": "The society is fun, but it would be nice to have more variety in the events beyond just Taylor Swift themes.",
+        "rating": 2.0,
+        "createdDate": "2024-05-14T10:06:03.571749Z"
+      }
     ]
   },
   {
@@ -8592,6 +10412,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Tea Society is a delightful way to unwind on Fridays, offering a cozy atmosphere and a chance to meet new friends over a cup of tea.",
+        "rating": 1.0,
+        "createdDate": "2024-05-22T02:23:11.571749Z"
+      },
+      {
+        "comment": "I love the variety of events, especially the International Tea Tasting, but it would be great if they could host events on different days too.",
+        "rating": 4.0,
+        "createdDate": "2025-02-21T00:09:16.571749Z"
+      }
     ]
   },
   {
@@ -8608,7 +10441,20 @@
       }
     ],
     "tags": ["Academia", "Technology", "Social/Mixer", "Online", "Activities"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Productivity Hub has been a game-changer for my study habits; their templates and tips are incredibly helpful!",
+        "rating": 1.0,
+        "createdDate": "2025-01-21T22:24:51.571749Z"
+      },
+      {
+        "comment": "While the resources are useful, I wish the events were more engaging and interactive.",
+        "rating": 2.0,
+        "createdDate": "2024-05-30T04:42:29.571749Z"
+      }
+    ]
   },
   {
     "title": "Tabletop Gaming",
@@ -8678,6 +10524,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Tabletop Gaming Society has been a great way to unwind after classes, and I've met some amazing people through their events.",
+        "rating": 3.0,
+        "createdDate": "2025-03-02T13:30:08.571749Z"
+      },
+      {
+        "comment": "While I enjoy the variety of games offered, it would be nice if the society organized more in-person meetups for local members.",
+        "rating": 3.0,
+        "createdDate": "2024-06-01T05:43:14.571749Z"
+      }
     ]
   },
   {
@@ -8739,6 +10598,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Amateur Radio society is a fantastic place to learn and share knowledge about radio technology, but I wish there were more in-person gatherings to balance the online interactions.",
+        "rating": 2.0,
+        "createdDate": "2024-09-10T00:04:24.571749Z"
+      },
+      {
+        "comment": "I love the enthusiasm of the members and the variety of events, especially the Spring Radio Workshop, which was both informative and enjoyable.",
+        "rating": 2.0,
+        "createdDate": "2024-06-28T03:56:15.571749Z"
       }
     ]
   },
@@ -8810,6 +10682,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The VR for Beginners workshop was incredibly informative and welcoming, especially for someone with no prior experience.",
+        "rating": 3.0,
+        "createdDate": "2025-03-30T07:34:07.571749Z"
+      },
+      {
+        "comment": "While the events are engaging, I wish there were more opportunities to explore advanced VR topics and research discussions.",
+        "rating": 1.0,
+        "createdDate": "2024-10-27T00:14:31.571749Z"
+      }
     ]
   },
   {
@@ -8872,6 +10757,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Commuter Students society has been a great way for me to meet other students who commute. I just wish there were more frequent events.",
+        "rating": 2.0,
+        "createdDate": "2024-06-05T15:46:09.571749Z"
+      },
+      {
+        "comment": "I appreciate the effort to include both online and offline events, but there hasn't been much happening recently. Looking forward to more activities soon!",
+        "rating": 2.0,
+        "createdDate": "2024-07-25T17:54:07.571749Z"
+      }
     ]
   },
   {
@@ -8888,7 +10786,20 @@
       }
     ],
     "tags": ["Sports", "Social/Mixer", "Activities", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Fitness and Wellbeing Society has been a great way to meet new people and stay active, but I wish the workouts had more variety.",
+        "rating": 4.0,
+        "createdDate": "2025-04-30T08:18:10.571749Z"
+      },
+      {
+        "comment": "I love the positive atmosphere and the focus on mental health, though I think it would be even better with more frequent events.",
+        "rating": 1.0,
+        "createdDate": "2025-01-01T05:08:08.571749Z"
+      }
+    ]
   },
   {
     "title": "Hide and Seek Society",
@@ -8908,7 +10819,20 @@
       }
     ],
     "tags": ["Sports", "Social/Mixer", "Group Events", "Activities"],
-    "events": []
+    "events": [],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The Hide and Seek Society events are a nostalgic trip back to childhood and a great way to relax and meet new people.",
+        "rating": 2.0,
+        "createdDate": "2024-09-15T21:48:52.571749Z"
+      },
+      {
+        "comment": "While the games are fun, it would be nice to have more structured events or a schedule posted in advance.",
+        "rating": 2.0,
+        "createdDate": "2024-09-10T08:21:22.571749Z"
+      }
+    ]
   },
   {
     "title": "Nursing Netball",
@@ -8974,6 +10898,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Joining Nursing Netball has been a great way to stay active and meet new friends on campus. I love the mix of competitive games and social events!",
+        "rating": 2.0,
+        "createdDate": "2024-12-31T16:09:59.571749Z"
+      },
+      {
+        "comment": "While the team spirit is fantastic, I wish there were more practice sessions to improve skills before tournaments.",
+        "rating": 5.0,
+        "createdDate": "2025-03-30T08:40:42.571749Z"
+      }
     ]
   },
   {
@@ -9035,6 +10972,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The events are always well-organized and it's a great place to meet like-minded people who are passionate about a plant-based lifestyle.",
+        "rating": 5.0,
+        "createdDate": "2025-02-16T07:48:06.571749Z"
+      },
+      {
+        "comment": "While the society is welcoming, I wish there were more frequent events or gatherings to keep the community more engaged.",
+        "rating": 2.0,
+        "createdDate": "2025-02-15T23:55:46.571749Z"
       }
     ]
   },
@@ -9106,6 +11056,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Watch This offers a unique platform for students to explore their creativity through original plays, but it can feel a bit overwhelming for newcomers.",
+        "rating": 3.0,
+        "createdDate": "2025-01-06T10:14:40.571749Z"
+      },
+      {
+        "comment": "The open-air theatre festival was a highlight of my year, though it would be great if they could hold more events throughout the semester.",
+        "rating": 4.0,
+        "createdDate": "2025-03-27T01:04:39.571749Z"
+      }
     ]
   },
   {
@@ -9171,6 +11134,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "Wayfarers Hiking Society has been a fantastic way to explore the beautiful landscapes around Birmingham while meeting people from different backgrounds.",
+        "rating": 4.0,
+        "createdDate": "2024-09-20T14:40:10.571749Z"
+      },
+      {
+        "comment": "I enjoy the hikes, but I wish there were more beginner-friendly events for those of us who are new to hiking.",
+        "rating": 2.0,
+        "createdDate": "2024-08-14T02:17:08.571749Z"
       }
     ]
   },
@@ -9238,6 +11214,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Writer's Bloc provides a fantastic creative outlet; the variety of events keeps it fresh and engaging.",
+        "rating": 5.0,
+        "createdDate": "2024-08-06T19:26:45.571749Z"
+      },
+      {
+        "comment": "While the open mic nights are enjoyable, the workshops could benefit from more structured guidance.",
+        "rating": 3.0,
+        "createdDate": "2024-11-27T20:39:27.571749Z"
+      }
     ]
   },
   {
@@ -9304,6 +11293,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Yoga Society offers a great mix of relaxation and physical activity; the Sunset Yoga in the Park event was truly refreshing.",
+        "rating": 2.0,
+        "createdDate": "2024-10-15T17:45:04.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized, I wish there were more sessions during the exam period to help manage stress.",
+        "rating": 5.0,
+        "createdDate": "2024-06-07T12:25:48.571749Z"
+      }
     ]
   },
   {
@@ -9360,6 +11362,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Great society for anyone looking to improve their Portuguese language skills, but I wish there were more frequent events.",
+        "rating": 1.0,
+        "createdDate": "2024-06-07T23:53:23.571749Z"
+      },
+      {
+        "comment": "The online events are well-organized and informative, but it would be nice to have some in-person gatherings as well.",
+        "rating": 4.0,
+        "createdDate": "2024-06-27T14:01:59.571749Z"
       }
     ]
   },
@@ -9423,6 +11438,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The Birmingham Marxist Society offers insightful discussions and a great community for those interested in Marxist theory. The events are well-organized and thought-provoking.",
+        "rating": 1.0,
+        "createdDate": "2024-11-25T20:55:14.571749Z"
+      },
+      {
+        "comment": "While the society has a strong ideological focus, it would be great to see more engagement with differing viewpoints to enrich the discussions.",
+        "rating": 2.0,
+        "createdDate": "2025-01-07T05:08:58.571749Z"
+      }
     ]
   },
   {
@@ -9484,6 +11512,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "I love being a part of Friends International! It's a great way to meet people from different cultures and learn new things.",
+        "rating": 4.0,
+        "createdDate": "2024-08-09T15:46:49.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more in-person gatherings to better connect with everyone.",
+        "rating": 5.0,
+        "createdDate": "2024-09-10T18:03:38.571749Z"
       }
     ]
   },
@@ -9555,6 +11596,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "SudSoc is a fantastic community that offers a welcoming space for anyone interested in learning more about Sudanese culture. The events are well-organized, and there's always something new to experience.",
+        "rating": 5.0,
+        "createdDate": "2024-07-12T02:45:57.571749Z"
+      },
+      {
+        "comment": "While I love the cultural aspects of SudSoc, I wish there were more frequent updates on upcoming events. The activities they do host are great, but better communication would enhance the overall experience.",
+        "rating": 5.0,
+        "createdDate": "2025-04-23T17:22:29.571749Z"
+      }
     ]
   },
   {
@@ -9617,6 +11671,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Singapore Society is a great way to connect with fellow Singaporeans and learn more about our culture while studying abroad.",
+        "rating": 1.0,
+        "createdDate": "2025-01-28T17:27:56.571749Z"
+      },
+      {
+        "comment": "While the society has some exciting event ideas, it would be great to see more frequent gatherings and activities throughout the year.",
+        "rating": 3.0,
+        "createdDate": "2024-10-11T09:23:38.571749Z"
+      }
     ]
   },
   {
@@ -9673,6 +11740,19 @@
         "duration": 300,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The North African Cultural Festival was a fantastic celebration of diverse traditions and was very well organized!",
+        "rating": 2.0,
+        "createdDate": "2024-12-22T23:52:11.571749Z"
+      },
+      {
+        "comment": "I was hoping for more frequent events; the society has great potential to engage more people regularly.",
+        "rating": 4.0,
+        "createdDate": "2024-12-04T22:39:29.571749Z"
       }
     ]
   },
@@ -9731,6 +11811,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The society provides an excellent platform for networking and empowerment, but it would be great to see more frequent events.",
+        "rating": 3.0,
+        "createdDate": "2024-06-05T09:36:14.571749Z"
+      },
+      {
+        "comment": "I appreciate the focus on women in healthcare, but the lack of current events makes it hard to stay engaged.",
+        "rating": 1.0,
+        "createdDate": "2024-06-10T00:21:34.571749Z"
+      }
     ]
   },
   {
@@ -9787,6 +11880,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Omani Society does a great job of showcasing the rich culture and traditions of Oman through its events.",
+        "rating": 2.0,
+        "createdDate": "2024-05-11T12:06:40.571749Z"
+      },
+      {
+        "comment": "I appreciate the effort, but I wish they would organize more frequent events to engage the community better.",
+        "rating": 3.0,
+        "createdDate": "2024-06-01T05:33:54.571749Z"
       }
     ]
   },
@@ -9850,6 +11956,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The LATAM society has been a great way to connect with my roots and meet other Latino students on campus. The events are always vibrant and full of life!",
+        "rating": 3.0,
+        "createdDate": "2024-10-19T21:57:52.571749Z"
+      },
+      {
+        "comment": "While the society offers a great cultural experience, I sometimes find the events to be a bit disorganized. Still, the community feeling makes it worth attending.",
+        "rating": 1.0,
+        "createdDate": "2025-01-18T03:01:02.571749Z"
+      }
     ]
   },
   {
@@ -9911,6 +12030,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The Green Party society is fantastic for anyone passionate about environmental issues and making a difference on campus. I've learned so much and met like-minded people.",
+        "rating": 3.0,
+        "createdDate": "2024-12-26T02:13:16.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized and align with important causes, sometimes the discussions can feel a bit too political and not inclusive of differing viewpoints.",
+        "rating": 5.0,
+        "createdDate": "2025-01-15T01:50:59.571749Z"
       }
     ]
   },
@@ -9978,6 +12110,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Bahá’í society offers a welcoming environment where people from all backgrounds can come together and explore shared values, which I find truly inspiring.",
+        "rating": 3.0,
+        "createdDate": "2025-02-20T07:47:20.571749Z"
+      },
+      {
+        "comment": "While the society promotes great values of unity and diversity, I wish there were more frequent events to engage with these ideas in practice.",
+        "rating": 2.0,
+        "createdDate": "2024-11-06T11:48:45.571749Z"
+      }
     ]
   },
   {
@@ -9989,7 +12134,20 @@
     "active": true,
     "socialMediaProfiles": [],
     "tags": ["Academia", "International", "Technology"],
-    "events": []
+    "events": [],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The society has a great potential to connect students with international engineering projects, but I wish they had more events planned.",
+        "rating": 3.0,
+        "createdDate": "2024-12-06T17:56:18.571749Z"
+      },
+      {
+        "comment": "It's a promising group for engineering students interested in global issues, though currently there are no activities to participate in.",
+        "rating": 1.0,
+        "createdDate": "2024-05-11T11:05:04.571749Z"
+      }
+    ]
   },
   {
     "title": "Kharis On Campus",
@@ -10046,6 +12204,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Kharis On Campus offers a welcoming environment where I've grown both spiritually and academically.",
+        "rating": 2.0,
+        "createdDate": "2024-08-22T15:56:28.571749Z"
+      },
+      {
+        "comment": "The events are uplifting, but I wish there were more opportunities for deeper academic discussions.",
+        "rating": 1.0,
+        "createdDate": "2025-04-16T08:15:14.571749Z"
+      }
     ]
   },
   {
@@ -10057,7 +12228,20 @@
     "active": true,
     "socialMediaProfiles": [],
     "tags": [],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Great group for testing new ideas and concepts, but not much happening in terms of regular activities.",
+        "rating": 3.0,
+        "createdDate": "2024-11-04T04:37:12.571749Z"
+      },
+      {
+        "comment": "The society serves its purpose well, though it could benefit from more engagement and structured events.",
+        "rating": 3.0,
+        "createdDate": "2024-09-06T18:37:23.571749Z"
+      }
+    ]
   },
   {
     "title": "Kazakh Society",
@@ -10118,6 +12302,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Kazakh Society is a fantastic way to connect with people from diverse backgrounds and learn about Kazakhstan's rich culture and traditions.",
+        "rating": 3.0,
+        "createdDate": "2025-03-15T00:57:47.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized and culturally enriching, I wish there were more language-focused activities to help improve my Kazakh skills.",
+        "rating": 3.0,
+        "createdDate": "2025-04-11T19:03:11.571749Z"
       }
     ]
   },
@@ -10185,6 +12382,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Model United Nations society offers insightful workshops and debates that are perfect for those interested in international relations.",
+        "rating": 2.0,
+        "createdDate": "2024-06-26T12:53:26.571749Z"
+      },
+      {
+        "comment": "While the events are intellectually stimulating, I wish there were more opportunities for beginners to get involved without feeling overwhelmed.",
+        "rating": 2.0,
+        "createdDate": "2025-04-17T14:41:10.571749Z"
+      }
     ]
   },
   {
@@ -10247,6 +12457,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The society offers insightful webinars, perfect for anyone interested in EU policies.",
+        "rating": 5.0,
+        "createdDate": "2025-01-19T23:21:28.571749Z"
+      },
+      {
+        "comment": "I wish there were more in-person events; the online ones are informative but lack engagement.",
+        "rating": 3.0,
+        "createdDate": "2024-12-05T23:17:28.571749Z"
+      }
     ]
   },
   {
@@ -10263,7 +12486,20 @@
       }
     ],
     "tags": ["International", "Online"],
-    "events": []
+    "events": [],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "This society provides an important platform for discussing and understanding the ongoing issues in Palestine.",
+        "rating": 3.0,
+        "createdDate": "2025-02-17T04:28:51.571749Z"
+      },
+      {
+        "comment": "While the cause is commendable, I wish there were more regular events to engage members.",
+        "rating": 4.0,
+        "createdDate": "2024-08-21T20:33:30.571749Z"
+      }
+    ]
   },
   {
     "title": "The 93% Club",
@@ -10279,7 +12515,20 @@
       }
     ],
     "tags": [],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The 93% Club is a great initiative for students from state school backgrounds, fostering a supportive community.",
+        "rating": 1.0,
+        "createdDate": "2024-09-21T01:22:04.571749Z"
+      },
+      {
+        "comment": "I appreciate the mission of The 93% Club, but it would be great to see more regular events and activities to engage members.",
+        "rating": 3.0,
+        "createdDate": "2024-05-16T16:50:07.571749Z"
+      }
+    ]
   },
   {
     "title": "Iraqi",
@@ -10335,6 +12584,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The society offers a great way to connect with other Iraqi students and share our culture, but I wish there were more frequent events.",
+        "rating": 3.0,
+        "createdDate": "2025-04-25T23:18:04.571749Z"
+      },
+      {
+        "comment": "I appreciate the focus on cultural activities, but it would be nice to see some collaborations with other international student groups.",
+        "rating": 2.0,
+        "createdDate": "2025-04-18T13:04:02.571749Z"
       }
     ]
   },
@@ -10398,6 +12660,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "CAREER",
+    "feedbacks": [
+      {
+        "comment": "Joining 180 Degrees Consulting has been an incredible opportunity to gain real-world experience in the consulting industry while making a positive impact.",
+        "rating": 4.0,
+        "createdDate": "2025-04-21T22:48:00.571749Z"
+      },
+      {
+        "comment": "Although the workshops are informative, I sometimes find the balance between workload and academic commitments challenging.",
+        "rating": 3.0,
+        "createdDate": "2024-09-29T13:40:26.571749Z"
+      }
     ]
   },
   {
@@ -10460,6 +12735,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Think Diversity has really opened my eyes to the importance of decolonisation in education, and their events are both informative and engaging.",
+        "rating": 3.0,
+        "createdDate": "2025-04-25T03:28:19.571749Z"
+      },
+      {
+        "comment": "While the mission of the society is admirable, I sometimes feel that the discussions can be a bit repetitive and would love to see more action-oriented initiatives.",
+        "rating": 1.0,
+        "createdDate": "2025-02-17T04:58:21.571749Z"
+      }
     ]
   },
   {
@@ -10476,7 +12764,20 @@
       }
     ],
     "tags": ["International"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Kurdish Society offers a great sense of community for those looking to connect with Kurdish culture and identity.",
+        "rating": 2.0,
+        "createdDate": "2024-09-03T13:50:59.571749Z"
+      },
+      {
+        "comment": "It's a bit disappointing that there aren't any events right now, but I'm hopeful they'll organize something engaging soon!",
+        "rating": 5.0,
+        "createdDate": "2024-09-05T06:31:29.571749Z"
+      }
+    ]
   },
   {
     "title": "InterGen",
@@ -10532,6 +12833,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "InterGen provides a wonderful platform for connecting people of all ages and backgrounds, fostering a deep sense of community.",
+        "rating": 3.0,
+        "createdDate": "2024-05-06T11:38:52.571749Z"
+      },
+      {
+        "comment": "While the idea of bridging generational gaps is fantastic, I wish there were more frequent events to keep the momentum going.",
+        "rating": 4.0,
+        "createdDate": "2024-05-09T02:49:35.571749Z"
       }
     ]
   },
@@ -10594,6 +12908,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Pasta Making Workshop was a blast, and it was great to meet so many people passionate about Italian culture!",
+        "rating": 2.0,
+        "createdDate": "2025-02-16T11:37:40.571749Z"
+      },
+      {
+        "comment": "I enjoyed the Italian Film Night, but I wish there were more opportunities to learn conversational Italian.",
+        "rating": 5.0,
+        "createdDate": "2025-01-08T19:18:20.571749Z"
       }
     ]
   },
@@ -10665,6 +12992,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The African & Caribbean Society does an amazing job at celebrating culture and diversity with their engaging events. It’s a great way to feel connected to your roots while meeting new people.",
+        "rating": 1.0,
+        "createdDate": "2024-08-19T03:20:31.571749Z"
+      },
+      {
+        "comment": "While the events are vibrant and well-organized, I wish there were more opportunities for deeper discussions on cultural issues and identity beyond just entertainment.",
+        "rating": 3.0,
+        "createdDate": "2025-03-14T04:46:10.571749Z"
+      }
     ]
   },
   {
@@ -10731,6 +13071,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Ahlulbayt Islamic Society has been a wonderful space for me to connect with others who share my faith and cultural background. The events are well-organized and very welcoming.",
+        "rating": 4.0,
+        "createdDate": "2024-11-01T20:06:57.571749Z"
+      },
+      {
+        "comment": "While the society provides a great supportive environment, I wish there were more academic-focused discussions alongside the cultural events.",
+        "rating": 2.0,
+        "createdDate": "2024-09-28T12:59:40.571749Z"
+      }
     ]
   },
   {
@@ -10787,6 +13140,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The society's events are enlightening and offer a great platform for interfaith dialogue, but I wish there were more frequent gatherings.",
+        "rating": 1.0,
+        "createdDate": "2024-08-12T04:57:29.571749Z"
+      },
+      {
+        "comment": "I appreciate the peaceful and inclusive message promoted by the group, but sometimes the discussions feel repetitive.",
+        "rating": 1.0,
+        "createdDate": "2025-04-16T18:34:52.571749Z"
       }
     ]
   },
@@ -10854,6 +13220,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The Amnesty International society is fantastic for those passionate about human rights, offering insightful events and a chance to make a real difference.",
+        "rating": 1.0,
+        "createdDate": "2024-10-26T21:35:39.571749Z"
+      },
+      {
+        "comment": "While their campaigns are important, I sometimes feel overwhelmed by the intensity of the topics discussed; more varied events might help balance things out.",
+        "rating": 3.0,
+        "createdDate": "2024-11-22T07:43:50.571749Z"
+      }
     ]
   },
   {
@@ -10920,6 +13299,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Student Christian Movement has been a welcoming space where I've deepened my faith and connected with others who share similar values.",
+        "rating": 1.0,
+        "createdDate": "2025-02-22T10:42:20.571749Z"
+      },
+      {
+        "comment": "While the community is inclusive and supportive, I wish there were more frequent activities to engage with throughout the semester.",
+        "rating": 1.0,
+        "createdDate": "2024-07-15T08:38:53.571749Z"
+      }
     ]
   },
   {
@@ -10982,6 +13374,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Arab Society offers a fantastic way to connect with fellow students who share a cultural background, and the events are always vibrant and welcoming.",
+        "rating": 2.0,
+        "createdDate": "2025-01-10T04:22:29.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more academic-related discussions or workshops to explore the rich history and contributions of the Arab world.",
+        "rating": 3.0,
+        "createdDate": "2024-11-08T13:03:39.571749Z"
+      }
     ]
   },
   {
@@ -11043,6 +13448,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The group has a welcoming atmosphere and is a great place to connect with like-minded individuals who share the same faith.",
+        "rating": 5.0,
+        "createdDate": "2024-11-06T13:12:04.571749Z"
+      },
+      {
+        "comment": "I appreciate the online events, but I wish there were more in-person gatherings to build stronger connections.",
+        "rating": 3.0,
+        "createdDate": "2024-11-30T08:24:22.571749Z"
       }
     ]
   },
@@ -11110,6 +13528,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Azerbaijani Society has been a wonderful way to connect with my heritage and meet others who share an interest in Azerbaijani culture.",
+        "rating": 4.0,
+        "createdDate": "2025-01-28T19:43:06.571749Z"
+      },
+      {
+        "comment": "While the events are culturally enriching, I wish there were more academic discussions or lectures to dive deeper into Azerbaijani history and politics.",
+        "rating": 5.0,
+        "createdDate": "2024-11-01T03:45:53.571749Z"
+      }
     ]
   },
   {
@@ -11130,7 +13561,20 @@
       }
     ],
     "tags": ["Campaigns", "Social Work", "Online"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Beat UoB provides an incredible platform to raise awareness about eating disorders and offers a supportive community for those passionate about the cause.",
+        "rating": 1.0,
+        "createdDate": "2024-06-06T08:25:10.571749Z"
+      },
+      {
+        "comment": "While the cause is noble, I wish there were more frequent in-person events to engage the members and create a stronger sense of community.",
+        "rating": 1.0,
+        "createdDate": "2024-08-06T03:33:05.571749Z"
+      }
+    ]
   },
   {
     "title": "Bengali",
@@ -11191,6 +13635,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Bengali society offers a great platform to connect with fellow students who share the same heritage and interests. The Cultural Cuisine Night was a highlight!",
+        "rating": 4.0,
+        "createdDate": "2024-12-20T10:59:59.571749Z"
+      },
+      {
+        "comment": "While the society provides excellent networking opportunities, I wish there were more academic-focused events throughout the year.",
+        "rating": 2.0,
+        "createdDate": "2024-11-04T10:23:31.571749Z"
       }
     ]
   },
@@ -11258,6 +13715,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Blood Donation Society does a fantastic job of raising awareness and making the donation process accessible and easy for students. Their events are well-organized and informative.",
+        "rating": 1.0,
+        "createdDate": "2025-04-09T05:46:30.571749Z"
+      },
+      {
+        "comment": "While the society's mission is admirable, it would be great to see more engaging activities that could attract a wider audience and encourage more students to participate.",
+        "rating": 5.0,
+        "createdDate": "2024-05-10T07:48:17.571749Z"
+      }
     ]
   },
   {
@@ -11324,6 +13794,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The society provides a respectful platform for discussing some very sensitive topics, but the debates can sometimes feel a bit one-sided.",
+        "rating": 5.0,
+        "createdDate": "2024-09-17T03:23:09.571749Z"
+      },
+      {
+        "comment": "I appreciate the welcoming atmosphere and the opportunity to engage with diverse perspectives, even if I don't always agree with the pro-life stance.",
+        "rating": 4.0,
+        "createdDate": "2024-07-19T07:29:38.571749Z"
+      }
     ]
   },
   {
@@ -11344,7 +13827,20 @@
       }
     ],
     "tags": ["Social Work", "Group Events", "Activities", "Academia"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Joining BUCV has been a rewarding experience. It's fulfilling to contribute to conservation efforts with a group of passionate individuals.",
+        "rating": 1.0,
+        "createdDate": "2024-08-24T23:53:37.571749Z"
+      },
+      {
+        "comment": "While the mission of BUCV is commendable, the events could be better organized to accommodate various skill levels.",
+        "rating": 1.0,
+        "createdDate": "2024-05-16T22:32:40.571749Z"
+      }
+    ]
   },
   {
     "title": "Buddhist Meditation",
@@ -11410,6 +13906,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The online meditation sessions are a great way to unwind after a busy day, but I wish there were more in-person events.",
+        "rating": 5.0,
+        "createdDate": "2024-05-14T16:11:23.571749Z"
+      },
+      {
+        "comment": "I love the sense of community here, but sometimes the outdoor sessions can be a bit too crowded for my taste.",
+        "rating": 5.0,
+        "createdDate": "2024-06-27T06:35:19.571749Z"
+      }
     ]
   },
   {
@@ -11438,7 +13947,20 @@
       }
     ],
     "tags": ["Entertainment", "Online", "Academia", "Technology"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Burn FM is a fantastic platform for students interested in media and broadcasting. The live shows are always engaging and diverse.",
+        "rating": 5.0,
+        "createdDate": "2024-10-10T16:07:00.571749Z"
+      },
+      {
+        "comment": "While the content is generally good, I wish there were more opportunities for new members to get involved and learn the ropes of radio broadcasting.",
+        "rating": 2.0,
+        "createdDate": "2024-09-29T07:30:52.571749Z"
+      }
+    ]
   },
   {
     "title": "Canadian Society",
@@ -11458,7 +13980,20 @@
       }
     ],
     "tags": ["International", "Social/Mixer", "Academia", "Atmosphere"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Canadian Society has been a fantastic way to connect with fellow Canadians and learn more about our culture while abroad. The events are well-organized and create a welcoming atmosphere.",
+        "rating": 1.0,
+        "createdDate": "2024-11-06T05:15:05.571749Z"
+      },
+      {
+        "comment": "I appreciate the effort to promote Canadian culture, but I wish there were more career-focused events to help with the transition after university.",
+        "rating": 4.0,
+        "createdDate": "2025-03-28T05:04:02.571749Z"
+      }
+    ]
   },
   {
     "title": "Catholic",
@@ -11524,6 +14059,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "CathSoc has been a welcoming space for me to explore my faith while meeting new people. The events are well-organized and inclusive.",
+        "rating": 4.0,
+        "createdDate": "2024-05-25T16:27:18.571749Z"
+      },
+      {
+        "comment": "While the discussions are insightful, I wish there were more diverse topics that cater to a wider audience beyond the Catholic community.",
+        "rating": 1.0,
+        "createdDate": "2024-09-05T08:56:40.571749Z"
+      }
     ]
   },
   {
@@ -11586,6 +14134,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Caribbean Union has been a great way to connect with others who share my background, but I wish there were more events that focus on different islands.",
+        "rating": 3.0,
+        "createdDate": "2025-02-01T22:55:47.571749Z"
+      },
+      {
+        "comment": "I love the welcoming atmosphere and the opportunity to learn about Caribbean cultures, but sometimes the events can feel a bit crowded.",
+        "rating": 1.0,
+        "createdDate": "2024-12-26T06:25:50.571749Z"
+      }
     ]
   },
   {
@@ -11642,6 +14203,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Chasing Zero has done an incredible job at raising awareness for HIV, and their events are both informative and engaging.",
+        "rating": 2.0,
+        "createdDate": "2024-10-03T22:40:58.571749Z"
+      },
+      {
+        "comment": "While the cause is noble, I found some of the events to be poorly organized and lacking in promotion.",
+        "rating": 4.0,
+        "createdDate": "2024-05-07T10:06:18.571749Z"
       }
     ]
   },
@@ -11705,6 +14279,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Chinese Students and Scholars Association does an amazing job at bringing Chinese culture to life at the university. Their events are well-organized and welcoming to everyone.",
+        "rating": 4.0,
+        "createdDate": "2024-06-10T17:21:06.571749Z"
+      },
+      {
+        "comment": "While I appreciate the cultural activities, I wish there were more opportunities for academic collaboration and networking within the society.",
+        "rating": 4.0,
+        "createdDate": "2024-07-07T00:26:50.571749Z"
+      }
     ]
   },
   {
@@ -11761,6 +14348,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "I really appreciate the warm and welcoming community at the Chinese Christians Fellowship. It's a great place to meet like-minded individuals and grow in faith together.",
+        "rating": 2.0,
+        "createdDate": "2024-11-02T21:45:33.571749Z"
+      },
+      {
+        "comment": "While the events are well organized, I found the online sessions could be more engaging. It would be nice to have more interactive elements during the Bible study nights.",
+        "rating": 2.0,
+        "createdDate": "2024-06-05T04:44:33.571749Z"
       }
     ]
   },
@@ -11832,6 +14432,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "SANDAM has been a lifeline for me, offering a sense of community and understanding that I couldn't find elsewhere on campus.",
+        "rating": 4.0,
+        "createdDate": "2025-05-01T03:48:00.571749Z"
+      },
+      {
+        "comment": "While the events are helpful and inclusive, I feel that sometimes the scheduling can be inconsistent, making it hard to plan ahead.",
+        "rating": 5.0,
+        "createdDate": "2024-07-03T04:24:28.571749Z"
+      }
     ]
   },
   {
@@ -11898,6 +14511,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The Debating Society offers a great platform to improve public speaking skills and engage in intellectual discussions.",
+        "rating": 5.0,
+        "createdDate": "2024-10-24T03:43:02.571749Z"
+      },
+      {
+        "comment": "While the events are well-organized, I wish there were more beginner-friendly sessions to help newcomers gain confidence.",
+        "rating": 2.0,
+        "createdDate": "2024-05-04T21:50:42.571749Z"
+      }
     ]
   },
   {
@@ -11954,6 +14580,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Deeper Life society offers a unique blend of activities that cater to personal growth and career development, making it a great choice for those seeking a holistic college experience.",
+        "rating": 4.0,
+        "createdDate": "2024-06-04T23:19:24.571749Z"
+      },
+      {
+        "comment": "While the events are enriching, I found the focus on spiritual aspects a bit overwhelming and would have appreciated more emphasis on academic and career workshops.",
+        "rating": 2.0,
+        "createdDate": "2024-05-28T03:12:24.571749Z"
       }
     ]
   },
@@ -12021,6 +14660,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The East African Cultural Night was an amazing experience, and it felt great to connect with others who share my background.",
+        "rating": 1.0,
+        "createdDate": "2025-02-16T18:04:06.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more opportunities to explore different aspects of East African culture in depth.",
+        "rating": 2.0,
+        "createdDate": "2024-11-06T23:10:48.571749Z"
+      }
     ]
   },
   {
@@ -12082,6 +14734,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Egyptian Society is a fantastic way to connect with others who share an interest in Egyptian culture. The events are well-organized and there's always something new to learn!",
+        "rating": 2.0,
+        "createdDate": "2024-07-30T06:10:05.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and informative, I wish there were more opportunities for in-person gatherings rather than just online meetups.",
+        "rating": 3.0,
+        "createdDate": "2024-08-10T02:41:51.571749Z"
       }
     ]
   },
@@ -12149,6 +14814,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Engineers Without Borders provided me with an incredible opportunity to apply my skills to real-world problems and make a tangible difference.",
+        "rating": 4.0,
+        "createdDate": "2024-05-09T09:21:50.571749Z"
+      },
+      {
+        "comment": "While the events are impactful and informative, I sometimes find the focus on international issues a bit overwhelming for students who are new to these topics.",
+        "rating": 1.0,
+        "createdDate": "2025-03-10T23:14:55.571749Z"
+      }
     ]
   },
   {
@@ -12215,6 +14893,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "Joining the Filipino society has been a wonderful way to connect with my cultural roots and meet like-minded individuals.",
+        "rating": 4.0,
+        "createdDate": "2025-01-25T21:28:19.571749Z"
+      },
+      {
+        "comment": "The events are enjoyable, but I hope they can include more diverse activities to cater to different interests within the community.",
+        "rating": 1.0,
+        "createdDate": "2024-11-07T09:31:15.571749Z"
+      }
     ]
   },
   {
@@ -12276,6 +14967,19 @@
         "duration": 60,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "First Love has a welcoming atmosphere and really helped me deepen my faith. I appreciate the diverse events they offer.",
+        "rating": 3.0,
+        "createdDate": "2025-03-23T06:21:28.571749Z"
+      },
+      {
+        "comment": "While the group is energetic and passionate, I wish there were more in-person events to build stronger connections with other members.",
+        "rating": 4.0,
+        "createdDate": "2025-01-01T23:22:46.571749Z"
       }
     ]
   },
@@ -12339,6 +15043,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Ghanaian society provides a wonderful platform to learn about and celebrate Ghanaian culture, but I wish they had more events throughout the year.",
+        "rating": 3.0,
+        "createdDate": "2024-08-01T20:53:42.571749Z"
+      },
+      {
+        "comment": "I had a fantastic time at the Ghanaian Cultural Showcase; it was vibrant and educational, offering a genuine sense of community.",
+        "rating": 1.0,
+        "createdDate": "2025-01-22T03:08:17.571749Z"
+      }
     ]
   },
   {
@@ -12359,7 +15076,20 @@
       }
     ],
     "tags": [],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Great place to connect with like-minded individuals seeking spiritual growth, but I wish they would organize some events soon.",
+        "rating": 2.0,
+        "createdDate": "2025-02-18T01:07:57.571749Z"
+      },
+      {
+        "comment": "The society seems promising, but without any events or activities, it's hard to stay engaged or recommend it to others.",
+        "rating": 4.0,
+        "createdDate": "2024-11-17T04:07:38.571749Z"
+      }
+    ]
   },
   {
     "title": "Guild TV",
@@ -12424,6 +15154,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "Guild TV has been a fantastic way to explore my passion for filmmaking without any prior experience required.",
+        "rating": 2.0,
+        "createdDate": "2024-11-03T14:01:25.571749Z"
+      },
+      {
+        "comment": "I love the creative opportunities, but I wish there were more advanced workshops for those who want to dive deeper into specific skills.",
+        "rating": 3.0,
+        "createdDate": "2025-02-27T03:24:51.571749Z"
       }
     ]
   },
@@ -12491,6 +15234,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Headucate has done a fantastic job raising awareness about mental health; their workshops are both informative and engaging.",
+        "rating": 1.0,
+        "createdDate": "2024-05-19T01:19:02.571749Z"
+      },
+      {
+        "comment": "While the mission is commendable, I wish there were more events focused on practical mental health strategies rather than just awareness.",
+        "rating": 4.0,
+        "createdDate": "2024-05-10T00:55:10.571749Z"
+      }
     ]
   },
   {
@@ -12552,6 +15308,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The society does incredible work for the homeless and creates a strong sense of community among its members.",
+        "rating": 4.0,
+        "createdDate": "2025-02-15T18:39:56.571749Z"
+      },
+      {
+        "comment": "While the cause is commendable, sometimes the events feel a bit disorganized and could use better planning.",
+        "rating": 3.0,
+        "createdDate": "2025-03-30T16:33:35.571749Z"
       }
     ]
   },
@@ -12619,6 +15388,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Bollywood Dance Workshop was an absolute blast! It's a great space to connect with fellow students and embrace our culture.",
+        "rating": 1.0,
+        "createdDate": "2025-04-07T20:20:49.571749Z"
+      },
+      {
+        "comment": "I enjoyed the Virtual Cooking Class, but I wish there were more offline events to meet people in person.",
+        "rating": 2.0,
+        "createdDate": "2024-11-16T13:32:53.571749Z"
+      }
     ]
   },
   {
@@ -12630,7 +15412,20 @@
     "active": true,
     "socialMediaProfiles": [],
     "tags": ["International", "Social/Mixer", "Atmosphere"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Hong Kong Cultural society has been a great space for me to connect with fellow students who share my background. The events are welcoming and help me feel at home.",
+        "rating": 4.0,
+        "createdDate": "2025-04-19T03:00:44.571749Z"
+      },
+      {
+        "comment": "While the society offers a wonderful community for Hong Kong students, I wish there were more activities that included insights into contemporary issues in Hong Kong as well.",
+        "rating": 5.0,
+        "createdDate": "2024-09-15T05:10:01.571749Z"
+      }
+    ]
   },
   {
     "title": "Hong Kong PASS",
@@ -12695,6 +15490,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Hong Kong PASS offers insightful forums that have really broadened my understanding of current affairs in Hong Kong.",
+        "rating": 5.0,
+        "createdDate": "2024-11-09T15:43:41.571749Z"
+      },
+      {
+        "comment": "While the events are engaging, I wish there were more opportunities for direct involvement in discussions.",
+        "rating": 2.0,
+        "createdDate": "2024-11-23T00:59:35.571749Z"
       }
     ]
   },
@@ -12762,6 +15570,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Indian Society events are a fantastic way to connect with my cultural roots and meet new people from similar backgrounds.",
+        "rating": 3.0,
+        "createdDate": "2024-06-06T02:51:48.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and lively, I wish there were more diverse activities beyond just the big parties and cricket.",
+        "rating": 3.0,
+        "createdDate": "2025-01-04T03:17:17.571749Z"
+      }
     ]
   },
   {
@@ -12828,6 +15649,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "INDOSOC is a wonderful platform to connect with Indonesian culture and meet fellow Indonesians at UoB. The events are lively and well-organized!",
+        "rating": 3.0,
+        "createdDate": "2024-08-05T14:05:53.571749Z"
+      },
+      {
+        "comment": "While the society offers great cultural exposure, I wish there were more frequent academic discussions and networking opportunities.",
+        "rating": 5.0,
+        "createdDate": "2025-01-19T13:58:09.571749Z"
+      }
     ]
   },
   {
@@ -12889,6 +15723,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Participating in InterVol was a truly enriching experience, allowing me to see the world while making a positive impact through sustainable projects.",
+        "rating": 2.0,
+        "createdDate": "2025-03-12T22:04:40.571749Z"
+      },
+      {
+        "comment": "While the volunteering trips were rewarding, the fundraising efforts felt a bit overwhelming at times; a more structured plan could help balance the workload.",
+        "rating": 5.0,
+        "createdDate": "2024-11-02T05:36:27.571749Z"
       }
     ]
   },
@@ -12956,6 +15803,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The ISOC has been a welcoming community where I've met so many amazing people and learned a lot about different cultures.",
+        "rating": 3.0,
+        "createdDate": "2024-08-10T20:13:57.571749Z"
+      },
+      {
+        "comment": "I appreciate the events they organize, but I wish there were more opportunities for non-Muslim students to get involved and learn.",
+        "rating": 4.0,
+        "createdDate": "2024-05-24T05:25:54.571749Z"
+      }
     ]
   },
   {
@@ -12972,7 +15832,20 @@
       }
     ],
     "tags": ["International", "Academia", "Social/Mixer"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Israel society offers a welcoming space for students interested in Israeli culture and discussions.",
+        "rating": 2.0,
+        "createdDate": "2024-10-30T01:24:42.571749Z"
+      },
+      {
+        "comment": "While the events are informative, I wish there were more social mixers to meet other members.",
+        "rating": 4.0,
+        "createdDate": "2024-11-08T18:35:50.571749Z"
+      }
+    ]
   },
   {
     "title": "Jain Society",
@@ -13037,6 +15910,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Jainism Cultural Evening was a wonderful experience to learn about Jain culture and meet like-minded people.",
+        "rating": 4.0,
+        "createdDate": "2024-09-23T22:16:07.571749Z"
+      },
+      {
+        "comment": "I enjoyed the events, but I wish there were more opportunities for deeper discussions on Jain philosophy.",
+        "rating": 2.0,
+        "createdDate": "2024-10-08T07:59:44.571749Z"
       }
     ]
   },
@@ -13104,6 +15990,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Japan Society has been an amazing place to meet people who share my interest in Japanese culture. The events are always well-organized and fun!",
+        "rating": 2.0,
+        "createdDate": "2024-12-29T12:27:32.571749Z"
+      },
+      {
+        "comment": "While I love the cultural events, I wish there were more opportunities to engage with Japanese language practice in a structured way.",
+        "rating": 1.0,
+        "createdDate": "2024-08-05T06:19:24.571749Z"
+      }
     ]
   },
   {
@@ -13169,6 +16068,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "Birmingham JSoc is truly a vibrant community, offering an amazing range of events that make every student feel included and welcomed.",
+        "rating": 3.0,
+        "createdDate": "2025-03-02T07:06:26.571749Z"
+      },
+      {
+        "comment": "While the events are diverse and enjoyable, I wish there were more opportunities for deeper educational engagement beyond social activities.",
+        "rating": 5.0,
+        "createdDate": "2025-02-12T17:19:16.571749Z"
       }
     ]
   },
@@ -13236,6 +16148,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Korean BBQ Picnic was a blast, and the society members are very welcoming and enthusiastic!",
+        "rating": 4.0,
+        "createdDate": "2024-08-23T22:20:38.571749Z"
+      },
+      {
+        "comment": "I enjoyed the K-Pop Dance Workshop, but I hope they can organize more events that cater to beginners in Korean culture.",
+        "rating": 3.0,
+        "createdDate": "2025-03-10T18:22:38.571749Z"
+      }
     ]
   },
   {
@@ -13298,6 +16223,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "BULS offers an amazing opportunity to meet like-minded individuals and engage in meaningful discussions about pressing societal issues.",
+        "rating": 4.0,
+        "createdDate": "2024-10-18T20:30:18.571749Z"
+      },
+      {
+        "comment": "While the society is active and hosts several events, I found that sometimes the focus on national politics overshadowed local student concerns.",
+        "rating": 5.0,
+        "createdDate": "2025-03-07T18:52:47.571749Z"
+      }
     ]
   },
   {
@@ -13359,6 +16297,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Levantine Society offers a wonderful platform for cultural exchange and learning about the rich traditions of the Levant region.",
+        "rating": 5.0,
+        "createdDate": "2025-02-26T11:06:54.571749Z"
+      },
+      {
+        "comment": "I enjoyed the events, but I wish they had more diverse activities that cater to a wider range of interests within the Levantine culture.",
+        "rating": 2.0,
+        "createdDate": "2025-02-10T19:23:29.571749Z"
       }
     ]
   },
@@ -13425,6 +16376,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The LGBTQ+ Association has been an incredible space for me to connect with others who share similar experiences, and the events are both fun and empowering.",
+        "rating": 3.0,
+        "createdDate": "2025-02-11T09:07:03.571749Z"
+      },
+      {
+        "comment": "While I appreciate the effort, I feel like the group could benefit from more diverse activities catering to all its members, especially those who can't attend in-person events.",
+        "rating": 1.0,
+        "createdDate": "2025-02-18T09:24:12.571749Z"
       }
     ]
   },
@@ -13496,6 +16460,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The UoB Linguist Magazine is a fantastic platform for students interested in languages and international cultures, offering a unique chance to improve language skills and engage with global issues.",
+        "rating": 5.0,
+        "createdDate": "2024-09-03T15:32:59.571749Z"
+      },
+      {
+        "comment": "While the magazine is a great resource for language enthusiasts, I wish there were more interactive events throughout the year to foster a stronger community among members.",
+        "rating": 5.0,
+        "createdDate": "2024-10-28T04:07:52.571749Z"
+      }
     ]
   },
   {
@@ -13516,7 +16493,20 @@
       }
     ],
     "tags": ["Academia", "Monday", "Social/Mixer"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The First Aid Society provides a fantastic opportunity to learn vital skills while meeting new people on campus.",
+        "rating": 3.0,
+        "createdDate": "2024-07-03T03:57:29.571749Z"
+      },
+      {
+        "comment": "The Monday evening meetings are convenient, but it would be great if there were more hands-on sessions included.",
+        "rating": 5.0,
+        "createdDate": "2025-03-24T01:08:50.571749Z"
+      }
+    ]
   },
   {
     "title": "Malayalee",
@@ -13578,6 +16568,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "Joining the Malayalee society has been a wonderful way to connect with my roots and meet others who share a love for our culture.",
+        "rating": 5.0,
+        "createdDate": "2024-11-12T05:24:35.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable, I wish there were more opportunities for deeper cultural discussions and learning.",
+        "rating": 4.0,
+        "createdDate": "2024-06-16T18:51:00.571749Z"
+      }
     ]
   },
   {
@@ -13598,7 +16601,20 @@
       }
     ],
     "tags": ["International", "Academia", "Social/Mixer", "Group Events"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Malaysian Society is a wonderful way to connect with fellow Malaysians and share our culture with others, making it feel like a home away from home.",
+        "rating": 4.0,
+        "createdDate": "2024-11-09T02:16:56.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and culturally enriching, I wish there were more opportunities for academic collaboration and networking with students from other societies.",
+        "rating": 1.0,
+        "createdDate": "2024-05-22T06:25:26.571749Z"
+      }
+    ]
   },
   {
     "title": "Navigators",
@@ -13618,7 +16634,20 @@
       }
     ],
     "tags": [],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Navigators society seems interesting, but it's hard to get involved with no events currently listed.",
+        "rating": 3.0,
+        "createdDate": "2024-09-05T03:58:23.571749Z"
+      },
+      {
+        "comment": "I'm curious about what the Navigators will offer in the future; hopefully, they announce some events soon.",
+        "rating": 5.0,
+        "createdDate": "2024-06-24T06:38:55.571749Z"
+      }
+    ]
   },
   {
     "title": "Nepalese",
@@ -13684,6 +16713,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Nepalese society offers a welcoming space to connect with my cultural roots and celebrate our traditions together.",
+        "rating": 2.0,
+        "createdDate": "2024-12-02T17:29:19.571749Z"
+      },
+      {
+        "comment": "I enjoyed the events, but I feel there could be more opportunities to learn about Nepalese culture for those not familiar with it.",
+        "rating": 4.0,
+        "createdDate": "2024-09-25T21:39:41.571749Z"
+      }
     ]
   },
   {
@@ -13700,7 +16742,20 @@
       }
     ],
     "tags": ["International", "Social/Mixer", "Group Events", "Online", "Offline", "Society Size"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "Great society for connecting with fellow Pakistanis and learning more about our culture, but could use more diverse events.",
+        "rating": 1.0,
+        "createdDate": "2025-03-06T08:28:24.571749Z"
+      },
+      {
+        "comment": "The society hosts some engaging mixers and online events, but sometimes it's unclear how they're different from other similar student unions.",
+        "rating": 3.0,
+        "createdDate": "2025-01-14T05:22:14.571749Z"
+      }
+    ]
   },
   {
     "title": "Pentecostal Christians",
@@ -13761,6 +16816,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "PENSA UoB has been an incredible space for spiritual growth and connecting with like-minded students on campus.",
+        "rating": 4.0,
+        "createdDate": "2025-01-16T14:08:04.571749Z"
+      },
+      {
+        "comment": "While the society does an amazing job with worship nights, I wish there were more opportunities for interfaith dialogue.",
+        "rating": 4.0,
+        "createdDate": "2025-04-14T03:11:19.571749Z"
       }
     ]
   },
@@ -13828,6 +16896,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "HOBBY",
+    "feedbacks": [
+      {
+        "comment": "The society has a great mix of events for both beginners and experienced photographers, but I wish there were more in-person meetups.",
+        "rating": 5.0,
+        "createdDate": "2025-01-13T16:51:53.571749Z"
+      },
+      {
+        "comment": "I enjoyed the online photo editing masterclass; it was informative, but the online format made it feel less interactive.",
+        "rating": 4.0,
+        "createdDate": "2024-07-28T19:09:09.571749Z"
+      }
     ]
   },
   {
@@ -13893,6 +16974,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Punjabi Society is an incredible way to connect with fellow students and celebrate our rich culture, but it would be great to see more frequent events.",
+        "rating": 1.0,
+        "createdDate": "2024-08-23T08:16:00.571749Z"
+      },
+      {
+        "comment": "I really enjoyed the Baisakhi Bash; the energy and organization were fantastic, though the Punjabi Movie Night could use better sound quality.",
+        "rating": 2.0,
+        "createdDate": "2024-10-25T20:00:52.571749Z"
       }
     ]
   },
@@ -13964,6 +17058,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "Redbrick offers a fantastic platform for students interested in journalism and media to gain hands-on experience and improve their writing skills.",
+        "rating": 4.0,
+        "createdDate": "2025-02-21T21:05:15.571749Z"
+      },
+      {
+        "comment": "While the events are insightful, I feel they could benefit from featuring a wider range of topics to engage a more diverse student audience.",
+        "rating": 3.0,
+        "createdDate": "2024-09-27T10:12:37.571749Z"
+      }
     ]
   },
   {
@@ -14026,6 +17133,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Russian Culture Night was an amazing way to connect with my heritage and meet others who speak the language.",
+        "rating": 4.0,
+        "createdDate": "2024-06-27T13:36:05.571749Z"
+      },
+      {
+        "comment": "I enjoyed the events but found that the online workshops could be better organized and more interactive.",
+        "rating": 3.0,
+        "createdDate": "2024-10-02T23:07:35.571749Z"
+      }
     ]
   },
   {
@@ -14087,6 +17207,19 @@
         "duration": 75,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Arabian Nights event was an incredible cultural experience, and I loved learning more about Saudi traditions.",
+        "rating": 5.0,
+        "createdDate": "2024-12-13T02:18:29.571749Z"
+      },
+      {
+        "comment": "While the virtual events are a nice touch, I wish there were more in-person gatherings to foster better connections.",
+        "rating": 2.0,
+        "createdDate": "2024-06-09T16:08:08.571749Z"
       }
     ]
   },
@@ -14154,6 +17287,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Sexpression provides an essential service with their interactive sessions, making learning about relationships and sexual health informative and engaging.",
+        "rating": 5.0,
+        "createdDate": "2025-03-04T05:18:08.571749Z"
+      },
+      {
+        "comment": "While the society's initiatives are commendable, it would be great to see more diverse event timings to accommodate different schedules.",
+        "rating": 5.0,
+        "createdDate": "2024-12-22T01:21:57.571749Z"
+      }
     ]
   },
   {
@@ -14219,6 +17365,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Sikh society has been an incredible platform for learning and connecting with others who share similar values. The events are well-organized and informative.",
+        "rating": 2.0,
+        "createdDate": "2024-09-10T17:20:38.571749Z"
+      },
+      {
+        "comment": "While the society does a great job of promoting Sikhism, I feel there could be more interactive events to engage non-Sikh participants in a more meaningful way.",
+        "rating": 2.0,
+        "createdDate": "2024-12-13T18:22:45.571749Z"
       }
     ]
   },
@@ -14286,6 +17445,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "SPORTS",
+    "feedbacks": [
+      {
+        "comment": "The Skateboarding society has been a fantastic way to meet new people and improve my skating skills, but I wish there were more events during the weekdays.",
+        "rating": 3.0,
+        "createdDate": "2024-06-01T13:51:41.571749Z"
+      },
+      {
+        "comment": "While the events are fun and well-organized, I think the society could improve by offering some beginner-friendly sessions for those new to skateboarding.",
+        "rating": 4.0,
+        "createdDate": "2024-05-19T12:11:06.571749Z"
+      }
     ]
   },
   {
@@ -14342,6 +17514,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Somali Culture Night was an incredible experience, showcasing vibrant traditions and fostering a strong sense of community.",
+        "rating": 5.0,
+        "createdDate": "2024-06-13T14:38:15.571749Z"
+      },
+      {
+        "comment": "While I enjoyed the Somali Cooking Class, I wish there were more interactive activities to engage participants.",
+        "rating": 4.0,
+        "createdDate": "2024-10-21T18:29:40.571749Z"
       }
     ]
   },
@@ -14404,6 +17589,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Sri Lankan New Year Celebration was a fantastic event that really brought the community together and showcased our culture beautifully.",
+        "rating": 2.0,
+        "createdDate": "2025-01-27T08:22:20.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and culturally enriching, I wish there were more opportunities for networking and connecting with other members outside of the main events.",
+        "rating": 4.0,
+        "createdDate": "2024-11-17T10:02:17.571749Z"
       }
     ]
   },
@@ -14471,6 +17669,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "STAR provides a supportive network and meaningful opportunities to connect with the refugee community, but sometimes the events feel a bit disorganized.",
+        "rating": 3.0,
+        "createdDate": "2025-04-24T17:59:50.571749Z"
+      },
+      {
+        "comment": "The language exchange events are fantastic for both learning and teaching, though I wish there were more frequent meetups.",
+        "rating": 5.0,
+        "createdDate": "2024-12-13T20:30:09.571749Z"
+      }
     ]
   },
   {
@@ -14537,6 +17748,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The International Food Festival was a great way to meet new people and learn about different cultures, but I wish there were more academic-focused events throughout the semester.",
+        "rating": 4.0,
+        "createdDate": "2024-08-29T00:31:07.571749Z"
+      },
+      {
+        "comment": "The Academic Exchange Forum was incredibly insightful, providing a platform for learning and networking, though the turnout could have been better.",
+        "rating": 3.0,
+        "createdDate": "2024-08-07T09:28:20.571749Z"
+      }
     ]
   },
   {
@@ -14598,6 +17822,19 @@
         "duration": 90,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The SPC has been a wonderful resource for connecting with other student parents. The events are well-organized and inclusive!",
+        "rating": 4.0,
+        "createdDate": "2025-02-27T00:40:18.571749Z"
+      },
+      {
+        "comment": "I love the support network, but it would be great if there were more evening events for those of us with daytime commitments.",
+        "rating": 5.0,
+        "createdDate": "2024-12-04T23:28:34.571749Z"
       }
     ]
   },
@@ -14665,6 +17902,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "ACADEMIC",
+    "feedbacks": [
+      {
+        "comment": "The BSL Level 1 course was incredibly informative and well-structured, making learning sign language both accessible and enjoyable.",
+        "rating": 5.0,
+        "createdDate": "2024-12-10T23:08:48.571749Z"
+      },
+      {
+        "comment": "While I appreciate the focus on D/deaf awareness, I found the pace of the classes a bit slow and would have liked more advanced topics covered.",
+        "rating": 3.0,
+        "createdDate": "2025-04-20T08:51:58.571749Z"
+      }
     ]
   },
   {
@@ -14731,6 +17981,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Tamil Society offers a fantastic opportunity to connect with fellow Tamil students and celebrate our culture, but sometimes the events feel a bit repetitive.",
+        "rating": 3.0,
+        "createdDate": "2024-06-14T03:21:17.571749Z"
+      },
+      {
+        "comment": "I love how welcoming the Tamil Society is, and their events like the cultural night really help me feel connected to my roots while studying abroad.",
+        "rating": 2.0,
+        "createdDate": "2024-11-13T11:45:12.571749Z"
+      }
     ]
   },
   {
@@ -14792,6 +18055,19 @@
         "duration": 180,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "A great place to meet fellow Turkish students and learn more about the culture.",
+        "rating": 1.0,
+        "createdDate": "2024-12-01T00:34:03.571749Z"
+      },
+      {
+        "comment": "While the events are interesting, it would be nice to see more in-person gatherings.",
+        "rating": 5.0,
+        "createdDate": "2025-02-17T07:42:09.571749Z"
       }
     ]
   },
@@ -14859,6 +18135,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Christian Union offers a welcoming environment and meaningful discussions, but I wish they had more events that cater to different schedules.",
+        "rating": 5.0,
+        "createdDate": "2025-04-13T21:31:55.571749Z"
+      },
+      {
+        "comment": "Great place to meet like-minded individuals and deepen your faith, though I sometimes feel the focus could be a bit more inclusive of varying perspectives.",
+        "rating": 2.0,
+        "createdDate": "2024-05-18T10:42:39.571749Z"
+      }
     ]
   },
   {
@@ -14921,6 +18210,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Ukrainian Society has been a great way to connect with fellow Ukrainians and learn more about our culture and history.",
+        "rating": 2.0,
+        "createdDate": "2025-01-23T19:22:40.571749Z"
+      },
+      {
+        "comment": "While I appreciate the effort to keep activities diverse, I wish there were more in-person events to foster a stronger community bond.",
+        "rating": 4.0,
+        "createdDate": "2024-09-20T20:21:59.571749Z"
+      }
     ]
   },
   {
@@ -14941,7 +18243,20 @@
       }
     ],
     "tags": ["Campaigns", "Social Work", "Online"],
-    "events": []
+    "events": [],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "The Breast Cancer Awareness Society does a great job raising awareness and organizing campaigns online, but I wish they had more in-person events.",
+        "rating": 1.0,
+        "createdDate": "2024-11-10T01:57:09.571749Z"
+      },
+      {
+        "comment": "I appreciate the inclusivity and the important cause, but sometimes the events feel a bit repetitive. More variety would be great!",
+        "rating": 4.0,
+        "createdDate": "2025-03-25T06:19:18.571749Z"
+      }
+    ]
   },
   {
     "title": "UNICEF on campus",
@@ -15006,6 +18321,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "Joining UNICEF on campus has been incredibly fulfilling, as it offers meaningful ways to contribute to global child welfare, though I sometimes wish there were more hands-on activities.",
+        "rating": 1.0,
+        "createdDate": "2024-10-01T17:50:58.571749Z"
+      },
+      {
+        "comment": "While the society's focus on important global issues is commendable, I found some events to be less engaging and would appreciate more interactive sessions.",
+        "rating": 1.0,
+        "createdDate": "2024-08-31T20:15:46.571749Z"
       }
     ]
   },
@@ -15073,6 +18401,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "ABACUS offers a fantastic blend of cultural experiences and activities, making it a great place to meet new people and learn about Asian traditions.",
+        "rating": 2.0,
+        "createdDate": "2024-07-17T14:09:02.571749Z"
+      },
+      {
+        "comment": "While the events are enjoyable and informative, it would be nice to see more variety in the activities to cater to different interests.",
+        "rating": 4.0,
+        "createdDate": "2025-02-25T03:25:33.571749Z"
+      }
     ]
   },
   {
@@ -15089,7 +18430,20 @@
       }
     ],
     "tags": ["International", "Social/Mixer", "Group Events", "Activities"],
-    "events": []
+    "events": [],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Uzbek Society is a fantastic place to learn about and engage with Uzbek culture, and the members are very welcoming.",
+        "rating": 5.0,
+        "createdDate": "2025-04-25T18:05:57.571749Z"
+      },
+      {
+        "comment": "While the events are informative and enjoyable, I wish there were more opportunities for deeper cultural exchanges and discussions.",
+        "rating": 5.0,
+        "createdDate": "2024-06-02T16:59:23.571749Z"
+      }
+    ]
   },
   {
     "title": "ValeFest",
@@ -15154,6 +18508,19 @@
         "duration": 150,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "OTHER",
+    "feedbacks": [
+      {
+        "comment": "ValeFest is a fantastic event with a vibrant atmosphere and a great mix of activities for everyone!",
+        "rating": 1.0,
+        "createdDate": "2024-10-09T02:47:13.571749Z"
+      },
+      {
+        "comment": "While ValeFest is fun and engaging, it would be nice to see more in-person events rather than just online ones.",
+        "rating": 2.0,
+        "createdDate": "2025-02-13T16:36:10.571749Z"
       }
     ]
   },
@@ -15221,6 +18588,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Vietnamese society is a fantastic place to connect with others who share an interest in Vietnamese culture, though I wish there were more in-person events.",
+        "rating": 1.0,
+        "createdDate": "2024-08-22T21:15:44.571749Z"
+      },
+      {
+        "comment": "I learned so much about Vietnamese traditions and made great friends, but some of the online events could be better organized.",
+        "rating": 3.0,
+        "createdDate": "2025-03-31T21:21:41.571749Z"
+      }
     ]
   },
   {
@@ -15286,6 +18666,19 @@
         "duration": 120,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Welsh Society is a fantastic way to connect with fellow Welsh students and celebrate our culture through fun events and socials.",
+        "rating": 4.0,
+        "createdDate": "2024-11-07T05:00:35.571749Z"
+      },
+      {
+        "comment": "While I love the passion and energy at the events, I wish there were more opportunities to engage with the Welsh language beyond the occasional workshop.",
+        "rating": 1.0,
+        "createdDate": "2025-04-18T14:23:50.571749Z"
       }
     ]
   },
@@ -15357,6 +18750,19 @@
         "ticketPrice": 0.0,
         "eventPosterPath": null
       }
+    ],
+    "category": "POLITICAL",
+    "feedbacks": [
+      {
+        "comment": "The networking events are fantastic, but I wish there were more opportunities to engage with local politicians directly.",
+        "rating": 4.0,
+        "createdDate": "2024-11-26T12:43:14.571749Z"
+      },
+      {
+        "comment": "Great initiative and the panel discussions have been very insightful, but the frequency of events could be improved.",
+        "rating": 1.0,
+        "createdDate": "2024-09-28T14:31:20.571749Z"
+      }
     ]
   },
   {
@@ -15422,6 +18828,19 @@
         "duration": 240,
         "ticketPrice": 0.0,
         "eventPosterPath": null
+      }
+    ],
+    "category": "IDENTITY",
+    "feedbacks": [
+      {
+        "comment": "The Intersectional Feminist Association provides an inclusive space that truly values diverse voices, making it a welcoming community for marginalized students.",
+        "rating": 2.0,
+        "createdDate": "2025-04-25T04:32:33.571749Z"
+      },
+      {
+        "comment": "While the events are engaging and thought-provoking, it would be great to see more collaboration with other student groups to broaden the reach and impact.",
+        "rating": 4.0,
+        "createdDate": "2025-04-05T18:48:19.571749Z"
       }
     ]
   }
