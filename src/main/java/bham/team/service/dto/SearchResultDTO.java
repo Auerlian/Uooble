@@ -57,7 +57,7 @@ public class SearchResultDTO {
         Long societyId,
         String societyTitle,
         String date,
-        Float rating
+        Float rating,
         BigDecimal duration,
         String price
     ) {
