@@ -1,6 +1,7 @@
 import { Component, NgZone, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { Observable, Subscription, filter, finalize, tap } from 'rxjs';
+import { Observable, Subscription, filter, finalize, of, tap } from 'rxjs';
+import { catchError, map, shareReplay } from 'rxjs/operators';
 import { HttpResponse } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import dayjs from 'dayjs/esm';
@@ -15,22 +16,27 @@ import { DataUtils } from 'app/core/util/data-util.service';
 import { SearchEngineService } from '../service/search-engine.service';
 import { ASC, DESC, SORT, ITEM_DELETED_EVENT } from 'app/config/navigation.constants';
 import { ITEMS_PER_PAGE, PAGE_HEADER, TOTAL_COUNT_RESPONSE_HEADER } from 'app/config/pagination.constants';
+import { RatingStarsComponent } from '../../../shared/rating-stars/rating-stars.component';
+import { ISocietyFeedback } from 'app/entities/society-feedback/society-feedback.model';
+import { HttpClient } from '@angular/common/http';
+
+interface Tag {
+  id: number;
+  label: string;
+}
+
+interface Society {
+  id: number;
+  name: string;
+  tags?: Tag[];
+}
 
 @Component({
   standalone: true,
   selector: 'jhi-search-engine',
   templateUrl: './search-engine.component.html',
   styleUrls: ['./search-engine.component.scss'],
-  imports: [
-    RouterModule,
-    FormsModule,
-    SharedModule,
-    SortDirective,
-    SortByDirective,
-    DurationPipe,
-    FormatMediumDatetimePipe,
-    FormatMediumDatePipe,
-  ],
+  imports: [RouterModule, FormsModule, SharedModule, FormatMediumDatePipe, RatingStarsComponent],
 })
 export class SearchEngineComponent implements OnInit {
   searchTerm = signal('');
@@ -55,6 +61,8 @@ export class SearchEngineComponent implements OnInit {
   });
 
   resultCount = computed(() => this.results().length);
+  feedbacks: ISocietyFeedback[] = [];
+  readonly ceil = Math.ceil;
 
   public readonly router = inject(Router);
   protected readonly searchEngineService = inject(SearchEngineService);
@@ -62,6 +70,10 @@ export class SearchEngineComponent implements OnInit {
   protected dataUtils = inject(DataUtils);
   protected modalService = inject(NgbModal);
   protected ngZone = inject(NgZone);
+
+  private tagCache = new Map<number, Observable<Tag[]>>();
+
+  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe(params => {
@@ -125,6 +137,19 @@ export class SearchEngineComponent implements OnInit {
       // 6. ALWAYS fetch results after processing URL parameters
       this.fetchResults();
     });
+  }
+
+  getTags(id: number): Observable<Tag[]> {
+    if (!this.tagCache.has(id)) {
+      const req$ = this.http.get<Society>(`/api/societies/${id}`).pipe(
+        map(soc => soc.tags ?? []),
+        shareReplay({ bufferSize: 1, refCount: false }),
+        catchError(() => of([])),
+      );
+
+      this.tagCache.set(id, req$);
+    }
+    return this.tagCache.get(id)!;
   }
 
   fetchResults(): void {
@@ -248,17 +273,44 @@ export class SearchEngineComponent implements OnInit {
     }
   }
 
-  byteSize(base64String: string): string {
-    return this.dataUtils.byteSize(base64String);
+  memberCountFor(r: SearchResultDTO): number {
+    return r.memberCount;
   }
 
-  openFile(base64String: string, contentType: string | null | undefined): void {
-    return this.dataUtils.openFile(base64String, contentType);
+  eventCountFor(r: SearchResultDTO): number {
+    return r.eventCount;
+  }
+
+  ownFeedbacks(id: number): ISocietyFeedback[] {
+    return this.feedbacks.filter(f => f.society?.id === id);
+  }
+
+  reviewCountFor(id: number): number {
+    return this.ownFeedbacks(id).length;
+  }
+
+  ratingAverageFor(id: number): number {
+    const arr = this.ownFeedbacks(id);
+    return arr.length ? arr.reduce((sum, f) => sum + (f.rating ?? 0), 0) / arr.length : 0;
+  }
+
+  trackByResult(_: number, r: SearchResultDTO): number | undefined {
+    return r.id;
   }
 
   // Helper to convert date string to Dayjs object for the pipe
   parseDate(dateString: string | null | undefined): dayjs.Dayjs | null {
     return dateString ? dayjs(dateString) : null;
+  }
+
+  toggleFavourite(result: SearchResultDTO): void {
+    result.isFaved = !result.isFaved;
+    this.searchEngineService.toggleFavourite(result.id, result.isFaved).subscribe({ error: () => (result.isFaved = !result.isFaved) });
+  }
+
+  toggleMembership(result: SearchResultDTO): void {
+    result.isMember = !result.isMember;
+    this.searchEngineService.toggleMembership(result.id).subscribe({ error: () => (result.isMember = !result.isMember) });
   }
 
   // --- Private Helper Methods ---

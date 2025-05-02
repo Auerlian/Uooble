@@ -35,7 +35,7 @@ export class TeamAdminComponent implements OnInit {
   searchTerm = '';
   currentTab = 'user';
 
-  fontSize: number = 16;
+  fontSize = 16;
 
   private router = inject(Router);
   private teamAdminService = inject(TeamAdminService);

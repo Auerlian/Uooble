@@ -40,8 +40,8 @@
 
 // Dark Theme with Neon Accents
 .dark-theme {
-  --t41-background-color: #121212; /* Deep dark background */
-  --t41-box-background: #1e1e1e; /* Dark boxes/cards */
+  --t41-background-color: #000000; /* Deep dark background */
+  --t41-box-background: #222222; /* Dark boxes/cards */
   --t41-inverted-background: #f5f5f5; /* Inverted elements */
   --t41-text-color: #e0e0e0; /* Soft light text */
   --t41-shadow-color: rgba(0, 0, 0, 0.5);
@@ -552,4 +552,16 @@ textarea,
 select {
   font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
   background: var(--t41-box-background) !important;
+}
+
+section,
+.contact-us {
+  background: var(--t41-box-background) !important;
+}
+
+button {
+  background: var(--t41-box-background);
+  &:hover {
+    background: var(--t41-box-background);
+  }
 }

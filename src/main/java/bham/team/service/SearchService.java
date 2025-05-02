@@ -1,6 +1,9 @@
 package bham.team.service;
 
+import static bham.team.domain.SocietyFeedback_.rating;
+
 import bham.team.domain.Event;
+import bham.team.domain.SocialMediaProfile;
 import bham.team.domain.Society;
 import bham.team.domain.Tag;
 import bham.team.repository.EventRepository;
@@ -404,38 +407,72 @@ public class SearchService {
         return events.stream().map(e -> mapEventToDTO(e, defaultScore)).collect(Collectors.toList());
     }
 
-    private SearchResultDTO mapSocietyToDTO(Society society, double score) {
+    /** Splits a raw keyword blob on commas or whitespace and caps the list size. */
+    private List<String> splitKeywords(String blob, int max) {
+        if (!StringUtils.hasText(blob)) {
+            return List.of();
+        }
+        return Arrays.stream(blob.split("[,\\s]+")).filter(StringUtils::hasText).limit(max).collect(Collectors.toList());
+    }
+
+    /* ---------- SOCIETY ---------- */
+    private SearchResultDTO mapSocietyToDTO(Society society, double score, Instant nextEventDate, boolean isMember, boolean isFaved) {
         return new SearchResultDTO(
             SearchResultType.SOCIETY,
             society.getId(),
             society.getTitle(),
-            society.getTagline(), // subtitle
+            society.getTagline(),
             score,
             society.getLogo(),
             society.getLogoContentType(),
+            society.getCategory(),
+            society.getActive(),
+            splitKeywords(society.getKeywords(), 3),
+            nextEventDate,
+            isMember,
+            isFaved,
             null,
             null,
             null,
+            society.getRatingAverage(),
             null,
             null
         );
     }
 
-    private SearchResultDTO mapEventToDTO(Event event, double score) {
+    private SearchResultDTO mapSocietyToDTO(Society society, double score) {
+        return mapSocietyToDTO(society, score, null, false, false);
+    }
+
+    /* ---------- EVENT ---------- */
+    private SearchResultDTO mapEventToDTO(Event event, double score, List<String> keywords, boolean isFaved) {
+        Society host = event.getSociety(); // may be null
+
         return new SearchResultDTO(
             SearchResultType.EVENT,
             event.getId(),
             event.getTitle(),
-            event.getLocation(), // subtitle
+            event.getLocation(),
             score,
             event.getEventPoster(),
             event.getEventPosterContentType(),
-            event.getSociety() != null ? event.getSociety().getId() : null,
-            event.getSociety() != null ? event.getSociety().getTitle() : null,
-            event.getDate() != null ? event.getDate().toString() : null, // Keep standard Instant toString()
+            host != null ? host.getCategory() : null,
+            host != null ? host.getActive() : null,
+            keywords,
+            null,
+            null,
+            isFaved,
+            host != null ? host.getId() : null,
+            host != null ? host.getTitle() : null,
+            event.getDate() != null ? event.getDate().toString() : null,
+            null,
             event.getDuration(),
             event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null
         );
+    }
+
+    private SearchResultDTO mapEventToDTO(Event event, double score) {
+        return mapEventToDTO(event, score, List.of(), false);
     }
 
     private Instant parseInstantSafe(String dateString) {
