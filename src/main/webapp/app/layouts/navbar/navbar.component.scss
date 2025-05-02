@@ -103,13 +103,21 @@ nav > div > h1.uooble-logo {
 }
 .search-icon {
   position: absolute;
-  left: 0.2rem;
+  left: 0;
   top: 50%;
   transform: translateY(-50%);
-  opacity: 0.5;
+  opacity: 1;
   pointer-events: none;
   background: none;
   border: none;
+
+  svg {
+    fill: var(--t41-text-color);
+  }
+
+  &:hover svg {
+    fill: var(--t41-blue);
+  }
 }
 
 /* --- Keyframes for Search Input Animation --- */
@@ -222,6 +230,7 @@ nav > div > h1.uooble-logo {
   transform: translateY(-50%) rotate(20deg) scale(1.1);
   /* Use theme variable for accent colour */
   color: var(--t41-blue, #4285f4);
+  fill: var(--t41-blue);
 }
 
 /* --- Button Styles (.btn-light) --- */
@@ -593,6 +602,7 @@ nav > div > h1.uooble-logo {
 .nav-button:hover > .profile-icon .profile-circle circle,
 .nav-button.active > .profile-icon .profile-circle circle {
   stroke-dashoffset: 0;
+  stroke: var(--t41-blue);
 }
 
 .navbar-center {
@@ -633,16 +643,6 @@ nav > div > h1.uooble-logo {
   border: 1px solid var(--t41-border-color, #ccc);
   border-radius: 20px;
   font-size: calc(0.9rem * var(--font-coef));
-}
-.search-icon {
-  position: absolute;
-  left: 0.2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.5;
-  pointer-events: none;
-  background: none;
-  border: none;
 }
 
 /* --- Keyframes for Search Input Animation --- */
@@ -753,8 +753,11 @@ nav > div > h1.uooble-logo {
 #mobile-nav-search-input:hover ~ .search-icon,
 #mobile-nav-search-input:focus ~ .search-icon {
   transform: translateY(-50%) rotate(20deg) scale(1.1);
-  /* Use theme variable for accent colour */
   color: var(--t41-blue, #4285f4);
+  fill: var(--t41-blue);
+  svg {
+    fill: var(--t41-blue);
+  }
 }
 
 /* --- Button Styles (.btn-light) --- */
@@ -791,7 +794,9 @@ nav > div > h1.uooble-logo {
 }
 .settings-btn:hover .icon svg {
   transform: rotate(120deg);
+  fill: var(--t41-blue);
 }
+
 .arrow {
   transform: translateX(-6px);
   transition: transform 0.3s ease;
@@ -837,6 +842,7 @@ nav > div > h1.uooble-logo {
   visibility: visible;
   transform: translateY(0);
   transition-delay: 0s;
+  border-color: var(--t41-blue);
 }
 .user-dropdown:not(hover) .user-menu {
   transition-delay: 0.2s;
@@ -858,6 +864,7 @@ nav > div > h1.uooble-logo {
 .user-menu .btn-light:hover:not(.user-dropdown-toggle).sign-out {
   background-color: var(--t41-red);
   color: var(--t41-background-color);
+  border-color: var(--t41-red);
   font-weight: bold;
 }
 
@@ -931,8 +938,7 @@ nav > div > h1.uooble-logo {
     overflow: hidden;
   }
   .mobile-nav__top .search-wrapper .search-icon {
-    margin-left: 0;
-    opacity: 0.7;
+    margin-left: 0.5rem;
     pointer-events: auto;
   }
   .mobile-nav__top .navbar-search input {
@@ -953,6 +959,16 @@ nav > div > h1.uooble-logo {
   }
   .mobile-nav__top .settings-btn:hover svg {
     transform: rotate(120deg);
+  }
+  .mobile-nav__top .quiz-btn {
+    background: none;
+    cursor: pointer;
+    border-radius: 0.6rem;
+    &:hover svg {
+      transform: rotate(360deg);
+      fill: var(--t41-blue);
+      transition: 0.6s all;
+    }
   }
 
   /* Fixed Bottom Bar */
@@ -978,7 +994,7 @@ nav > div > h1.uooble-logo {
     align-items: center;
     font-size: calc(0.75rem * var(--font-coef));
     /* Instead of a fixed colour, use a variable for text colour (fallback to #333) */
-    color: var(--t41-text-color, #333);
+    color: var(--t41-text-color);
     padding: 0.5rem 0;
     cursor: pointer;
   }
@@ -992,9 +1008,10 @@ nav > div > h1.uooble-logo {
   }
   .mobile-nav button:hover svg {
     transform: scale(1.1);
+    fill: var(--t41-blue);
   }
   .mobile-nav__bottom .nav-button.selected {
-    color: var(--t41-blue, #007bff);
+    color: var(--t41-blue);
     border-top: 2px solid var(--t41-blue, #007bff);
   }
   .mobile-nav__bottom .nav-button.selected svg {
@@ -1052,7 +1069,7 @@ nav > div > h1.uooble-logo {
   }
   .societies-line {
     position: absolute;
-    background-color: currentColor;
+    background-color: var(--t41-blue);
     height: 2px;
     width: 12px;
     opacity: 0;
@@ -1119,4 +1136,15 @@ nav > div > h1.uooble-logo {
 .dropdown-wrapper:hover > .profile-circle circle,
 .profile-circle:hover circle {
   stroke-dashoffset: 0;
+  stroke: var(--t41-blue);
+}
+
+.user-dropdown-toggle:hover ~ .dropdown-wrapper > .profile-default svg,
+.dropdown-wrapper:hover > .profile-default svg,
+.profile-default:hover svg {
+  fill: var(--t41-blue);
+}
+
+.nav-button.active .nav-label {
+  color: var(--t41-blue);
 }
