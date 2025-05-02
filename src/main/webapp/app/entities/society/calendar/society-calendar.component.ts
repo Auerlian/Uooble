@@ -54,6 +54,19 @@ export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
       this.updateCalendarTitle(dateInfo.view);
       this.changeDetector.markForCheck();
     },
+    events: (fetchInfo, successCallback, failureCallback) => {
+      const validEvents = this.events.filter(e => e.date != null);
+      const formatted = validEvents.map(e => {
+        const d = dayjs(e.date);
+        return {
+          id: String(e.id),
+          title: e.title ?? '',
+          start: d.toDate(),
+          end: e.duration != null ? d.add(e.duration, 'minute').toDate() : undefined,
+        };
+      });
+      successCallback(formatted);
+    },
   };
 
   @ViewChild('fc') private calendarComp!: FullCalendarComponent;
