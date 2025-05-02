@@ -12,11 +12,13 @@
 .question-title {
   font-size: calc(1.6rem * var(--font-coef));
   margin-bottom: 0.5rem;
+  color: var(--t41-text-color);
 }
 
 .question-description {
   font-size: calc(1rem * var(--font-coef));
-  color: #666;
+  color: var(--t41-text-color);
+  opacity: 0.7; // replaces hardcoded #666 for subtler tone
   max-width: 500px;
   margin: 0 auto;
 }
@@ -32,25 +34,26 @@
 
 .option-btn {
   padding: 0.75rem 1rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--t41-border-color);
   border-radius: 6px;
-  background-color: #f9f9f9;
+  background-color: var(--t41-box-background);
+  color: var(--t41-text-color);
   cursor: pointer;
   font-weight: 500;
   transition: all 0.2s ease;
 
   &.selected {
-    background-color: #007bff;
-    color: white;
-    border-color: #007bff;
+    background-color: var(--t41-blue);
+    color: var(--t41-box-background);
+    border-color: var(--t41-blue);
   }
 
   &:hover {
-    background-color: #eee;
+    background-color: var(--t41-background-hover);
   }
 
   &.selected:hover {
-    background-color: #3b9aff;
+    background-color: var(--t41-blue-dark);
   }
 
   &.full-width {

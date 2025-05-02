@@ -8,7 +8,7 @@
   letter-spacing: -6px;
   margin: 0 auto;
   margin-bottom: -8px !important;
-  width: auto;
+  width: fit-content;
 }
 
 p {
@@ -137,13 +137,23 @@ input.search-input:focus {
   box-shadow: 0 4px 8px var(--t41-shadow-color);
   transition:
     transform 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    border 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-5px);
   /* Make hover box-shadow reactive using a variable (fallback provided) */
   box-shadow: 0 6px 12px var(--t41-shadow-hover, rgba(0, 0, 0, 0.15));
+  &.events {
+    border: 2px solid var(--t41-orange);
+  }
+  &.societies {
+    border: 2px solid var(--t41-blue);
+  }
+  &.quiz {
+    border: 2px solid var(--t41-red);
+  }
 }
 
 /* Card Header */
@@ -160,7 +170,7 @@ input.search-input:focus {
 .card-body {
   position: relative;
   height: 130px;
-  background-color: var(--t41-background-color);
+  background-color: var(--t41-box-background);
   color: inherit;
   padding-top: 1rem;
 }
@@ -477,6 +487,7 @@ input.search-input:focus {
   background: none;
   border: none;
   position: absolute;
+  fill: var(--t41-text-color);
   top: 50%;
   transform: translateY(-50%);
   color: var(--t41-text-color);
@@ -491,7 +502,7 @@ input.search-input:focus {
 .search-input:hover ~ .search-icon,
 .search-input:focus ~ .search-icon {
   transform: translateY(-50%) rotate(20deg) scale(1.1);
-  color: var(--t41-blue);
+  fill: var(--t41-blue);
 }
 
 /* Also, search input receives a focus/hover outline */

@@ -14,6 +14,8 @@
   --t41-shadow-color: rgba(0, 0, 0, 0.1);
   --t41-border-color: #dadce0;
   --t41-background-hover: #eaeaea;
+  --t41-disabled-bg: #e0e0e0;
+  --t41-disabled-text: #888888;
 
   /* Accent Colors for Light Mode */
   --t41-blue: #2196f3;
@@ -44,6 +46,8 @@
   --t41-text-color: #e0e0e0; /* Soft light text */
   --t41-shadow-color: rgba(0, 0, 0, 0.5);
   --t41-border-color: #dadce0;
+  --t41-disabled-bg: #3a3a3a;
+  --t41-disabled-text: #999999;
 
   /* Neon Accent Colors */
   --t41-blue: #00e5ff; /* Bright neon blue */
@@ -75,6 +79,8 @@
   --t41-text-color: #ffff00; // Bright yellow text for high visibility
   --t41-shadow-color: rgba(255, 255, 0, 0.8); // Strong yellow-ish shadow
   --t41-border-color: #ffff00;
+  --t41-disabled-bg: #000000;
+  --t41-disabled-text: #ffff00;
 
   /* Accent Colors — All set to yellow for a unified look */
   --t41-blue: #ffff00;
@@ -208,7 +214,8 @@ a {
 // ========================================================
 // Base button style for .btn and <button>
 .btn,
-button {
+button,
+button.option-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -234,7 +241,8 @@ button {
     box-shadow: none;
     transform: translateY(-1px);
   }
-  &:active:not(.user-dropdown-toggle):not(.search-icon) {
+  &:active:not(.user-dropdown-toggle):not(.search-icon),
+  &.selected {
     transform: translateY(1px);
     box-shadow: none;
     background-color: var(--t41-blue-dark);
@@ -487,24 +495,6 @@ select {
   }
 }
 
-html.dark-theme .mobile-nav__bottom .nav-button svg,
-html.dark-theme .icon.profile-icon,
-html.dark-theme .profile-circle {
-  filter: invert(100%) brightness(200%) saturate(200%) !important;
-}
-
-html.high-contrast-theme .mobile-nav__bottom .nav-button svg,
-html.high-contrast-theme .icon.profile-icon,
-html.high-contrast-theme .profile-circle {
-  filter: invert(73%) sepia(82%) saturate(5947%) hue-rotate(33deg) brightness(150%) contrast(120%);
-}
-
-html.dark-theme .mobile-nav__bottom .nav-button.selected svg,
-html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
-.mobile-nav__bottom .nav-button.selected svg {
-  filter: drop-shadow(0 0 10px #ff00ff) drop-shadow(0 0 10px #ff00ff) !important;
-}
-
 .displayNone {
   display: none;
 }
@@ -519,8 +509,12 @@ html.high-contrast-theme .mobile-nav__bottom .nav-button.selected svg,
   top: 8px;
 }
 
+.mobile-nav {
+  fill: var(--t41-text-color);
+}
+
 .mobile-nav .active {
-  filter: invert(43%) sepia(83%) saturate(1645%) hue-rotate(201deg) brightness(98%) contrast(96%);
+  fill: var(--t41-blue);
 }
 
 .btn-light.active {
@@ -557,5 +551,5 @@ input,
 textarea,
 select {
   font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
-  background: var(--t41-background-color);
+  background: var(--t41-box-background) !important;
 }

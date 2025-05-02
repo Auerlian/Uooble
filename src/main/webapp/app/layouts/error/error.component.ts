@@ -15,20 +15,15 @@ declare const Runner: any;
   imports: [SharedModule, RouterLink, RouterLinkActive],
 })
 export default class ErrorComponent implements OnInit, AfterViewInit {
-  errorMessage = signal<string | undefined>(undefined);
   runner: any;
   // Get a reference to the start button from the template.
   startGameButton?: ElementRef<HTMLButtonElement>;
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   constructor(private navbarService: NavbarService) {}
+
   ngOnInit(): void {
     this.navbarService.hide();
-    this.route.data.subscribe(routeData => {
-      if (routeData.errorMessage) {
-        this.errorMessage.set(routeData.errorMessage);
-      }
-    });
   }
 
   ngAfterViewInit(): void {

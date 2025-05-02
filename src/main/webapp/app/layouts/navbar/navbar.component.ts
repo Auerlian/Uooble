@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, runInInjectionContext, signal, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject, signal, effect } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { Subject, of } from 'rxjs';
+import { catchError, filter, switchMap, takeUntil } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 
 import { TeamProUserService } from 'app/entities/team-pro-user/service/team-pro-user.service';
@@ -23,7 +24,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./navbar.component.scss'],
   imports: [RouterModule, SharedModule, FormsModule],
 })
-export default class NavbarComponent implements OnInit {
+export default class NavbarComponent implements OnInit, OnDestroy {
   searchQuery = '';
   currentUrl = '';
   inProduction?: boolean;
@@ -33,9 +34,11 @@ export default class NavbarComponent implements OnInit {
   account = inject(AccountService).trackCurrentAccount();
   entitiesNavbarItems: NavbarItem[] = [];
   visible$ = this.navbarService.visible$;
-  userId?: number | null;
+  userId: number | null | undefined = undefined;
+  isSystemUser = true;
   isAdmin = signal(false);
 
+  private readonly destroy$ = new Subject<void>();
   private readonly loginService = inject(LoginService);
   private readonly profileService = inject(ProfileService);
   private readonly router = inject(Router);
@@ -61,6 +64,7 @@ export default class NavbarComponent implements OnInit {
     private http: HttpClient,
     private teamProUserService: TeamProUserService,
     private navbarService: NavbarService,
+    private cdr: ChangeDetectorRef,
   ) {
     if (VERSION) {
       this.version = VERSION.toLowerCase().startsWith('v') ? VERSION : `v${VERSION}`;
@@ -74,21 +78,22 @@ export default class NavbarComponent implements OnInit {
       this.openAPIEnabled = profileInfo.openAPIEnabled;
     });
     this.currentUrl = this.router.url;
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        this.currentUrl = event.urlAfterRedirects;
-      }
-    });
-    this.teamProUserService.getCurrentUserTeamPro().subscribe({
-      next: res => {
-        const id = res.body?.id;
-        this.userId = id ?? -1;
-      },
-      error: err => {
-        console.warn('TeamProUser status error', err);
-        this.userId = -2;
-      },
-    });
+    this.router.events
+      .pipe(
+        filter(e => e instanceof NavigationEnd),
+        takeUntil(this.destroy$),
+      )
+      .subscribe(e => {
+        this.currentUrl = e.urlAfterRedirects;
+        this.refreshUserId();
+      });
+
+    this.refreshUserId();
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   submitSearch(): void {
@@ -165,7 +170,17 @@ export default class NavbarComponent implements OnInit {
     // Optionally implement logic to toggle the user menu manually if not relying solely on CSS.
   }
 
-  isSystemUser(): boolean {
-    return this.userId == null || this.userId === -1 || this.userId === -2;
+  private refreshUserId(): void {
+    this.teamProUserService
+      .getCurrentUserTeamPro()
+      .pipe(
+        switchMap(res => of(res.body?.id ?? -1)),
+        catchError(() => of(-2)),
+      )
+      .subscribe(id => {
+        this.userId = id;
+        this.isSystemUser = id === -1 || id === -2;
+        this.cdr.markForCheck();
+      });
   }
 }

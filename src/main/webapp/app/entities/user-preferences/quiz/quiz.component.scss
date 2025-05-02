@@ -11,30 +11,41 @@
 
 .question-list {
   max-width: 220px;
-  background: #fff;
+  background: var(--t41-box-background);
   padding: 1rem;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--t41-border-color);
 
   button {
     width: 100%;
     padding: 0.5rem 1rem;
     margin-bottom: 0.5rem;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 5px;
-    background: #f0f0f0;
+    background: var(--t41-background-color);
+    color: var(--t41-text-color);
     cursor: pointer;
     transition: background 0.2s;
 
     &.active {
-      background: #007bff;
-      color: white;
+      background: var(--t41-blue);
+      color: var(--t41-box-background);
     }
 
     &:hover {
-      background: #e0e0e0;
+      color: var(--t41-blue);
+      background: var(--t41-background-color);
+      border-color: var(--t41-blue);
+    }
+
+    &:disabled {
+      background-color: var(--t41-disabled-bg);
+      color: var(--t41-disabled-text);
+      border: none;
+      cursor: not-allowed;
     }
   }
+
   @media (max-width: 768px) {
     display: none;
   }
@@ -44,7 +55,7 @@
   flex: 1;
   overflow: hidden;
   position: relative;
-  border: 1px solid #ddd;
+  border: 1px solid var(--t41-border-color);
   border-radius: 8px;
 }
 
@@ -56,6 +67,7 @@
 .question-panel {
   flex-shrink: 0;
   padding: 1rem;
+  color: var(--t41-text-color);
 }
 
 .nav-buttons {
@@ -68,21 +80,14 @@
     padding: 0.6rem 1.2rem;
     border: none;
     border-radius: 6px;
-    background-color: #007bff;
-    color: white;
     cursor: pointer;
 
     &:disabled {
-      background-color: #ccc;
+      background-color: var(--t41-disabled-bg);
+      color: var(--t41-disabled-text);
       cursor: not-allowed;
     }
   }
-}
-
-.question-list button:disabled {
-  background-color: #f0f0f0;
-  color: #aaa;
-  cursor: not-allowed;
 }
 
 .nav-buttons {
@@ -95,13 +100,14 @@
     padding: 0.6rem 1.2rem;
     border: none;
     border-radius: 6px;
-    background-color: #007bff;
-    color: white;
+    background-color: var(--t41-blue);
+    color: var(--t41-box-background);
     font-weight: 500;
     cursor: pointer;
 
     &:disabled {
-      background-color: #ccc;
+      background-color: var(--t41-disabled-bg);
+      color: var(--t41-disabled-text);
       cursor: not-allowed;
     }
   }
@@ -118,7 +124,7 @@
 }
 
 .progress-bar-track {
-  background-color: #e0e0e0;
+  background-color: var(--t41-background-hover);
   border-radius: 5px;
   height: 8px;
   overflow: hidden;
@@ -127,12 +133,12 @@
 
 .progress-bar-fill {
   height: 100%;
-  background-color: #007bff;
+  background-color: var(--t41-blue);
   transition: width 0.3s ease;
 }
 
 .progress-bar-label {
   font-size: calc(0.9rem * var(--font-coef));
   text-align: center;
-  color: #555;
+  color: var(--t41-text-color);
 }
