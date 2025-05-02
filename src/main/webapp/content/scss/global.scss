@@ -551,5 +551,5 @@ input,
 textarea,
 select {
   font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
-  background: var(--t41-background-color);
+  background: var(--t41-box-background) !important;
 }

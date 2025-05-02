@@ -137,7 +137,8 @@ input.search-input:focus {
   box-shadow: 0 4px 8px var(--t41-shadow-color);
   transition:
     transform 0.3s ease,
-    box-shadow 0.3s ease;
+    box-shadow 0.3s ease,
+    border 0.3s ease;
 }
 
 .card:hover {
@@ -169,7 +170,7 @@ input.search-input:focus {
 .card-body {
   position: relative;
   height: 130px;
-  background-color: var(--t41-background-color);
+  background-color: var(--t41-box-background);
   color: inherit;
   padding-top: 1rem;
 }
