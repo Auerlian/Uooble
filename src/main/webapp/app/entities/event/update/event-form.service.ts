@@ -70,7 +70,7 @@ export class EventFormService {
         validators: [Validators.required],
       }),
       duration: new FormControl(eventRawValue.duration, {
-        validators: [Validators.required, Validators.min(1), Validators.max(24)],
+        validators: [Validators.required, Validators.min(1), Validators.max(24), this.multipleOfHalfValidator],
       }),
       ticketPrice: new FormControl(eventRawValue.ticketPrice, {
         validators: [Validators.required, Validators.min(0), this.maxTwoDecimalPlacesValidator],
@@ -128,5 +128,13 @@ export class EventFormService {
 
     const decimalPattern = /^\d+(\.\d{1,2})?$/;
     return decimalPattern.test(value.toString()) ? null : { maxTwoDecimals: true };
+  }
+
+  private multipleOfHalfValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value == null || value === '') {
+      return null;
+    }
+    return (value * 2) % 1 === 0 ? null : { notMultipleOfHalf: true };
   }
 }

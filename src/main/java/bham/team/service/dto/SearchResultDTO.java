@@ -1,5 +1,7 @@
 package bham.team.service.dto;
 
+import java.math.BigDecimal;
+
 public class SearchResultDTO {
 
     public enum SearchResultType {
@@ -21,7 +23,7 @@ public class SearchResultDTO {
 
     // Event-specific fields
     private String date; // ISO string
-    private Integer duration; // in minutes
+    private BigDecimal duration; // in minutes
     private String price; // string to support formatting from BigDecimal
 
     public SearchResultDTO() {}
@@ -37,7 +39,7 @@ public class SearchResultDTO {
         Long societyId,
         String societyTitle,
         String date,
-        Integer duration,
+        BigDecimal duration,
         String price
     ) {
         this.type = type;
@@ -96,7 +98,7 @@ public class SearchResultDTO {
         return date;
     }
 
-    public Integer getDuration() {
+    public BigDecimal getDuration() {
         return duration;
     }
 
