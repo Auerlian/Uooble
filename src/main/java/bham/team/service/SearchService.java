@@ -425,20 +425,18 @@ public class SearchService {
             score,
             society.getLogo(),
             society.getLogoContentType(),
-            /* enrichments */
             society.getCategory(),
             society.getActive(),
             splitKeywords(society.getKeywords(), 3),
             nextEventDate,
             isMember,
             isFaved,
-            /* event-only slots */
-            null, // societyId
-            null, // societyTitle
-            null, // date
-            null, // duration
             null,
-            society.getRatingAverage()
+            null,
+            null,
+            society.getRatingAverage(),
+            null,
+            null
         );
     }
 
@@ -461,15 +459,15 @@ public class SearchService {
             host != null ? host.getCategory() : null,
             host != null ? host.getActive() : null,
             keywords,
-            null, // nextEventDate  (n/a)
-            null, // isMember       (n/a)
+            null,
+            null,
             isFaved,
             host != null ? host.getId() : null,
             host != null ? host.getTitle() : null,
             event.getDate() != null ? event.getDate().toString() : null,
+            null,
             event.getDuration(),
-            event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null,
-            null
+            event.getTicketPrice() != null ? event.getTicketPrice().toPlainString() : null
         );
     }
 
