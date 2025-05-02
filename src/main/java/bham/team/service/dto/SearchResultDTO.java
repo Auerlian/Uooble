@@ -3,6 +3,7 @@ package bham.team.service.dto;
 import bham.team.domain.enumeration.SocietyCategory;
 import java.time.Instant;
 import java.util.List;
+import java.math.BigDecimal;
 
 public class SearchResultDTO {
 
@@ -28,7 +29,7 @@ public class SearchResultDTO {
 
     // Event-specific fields
     private String date; // ISO string
-    private Integer duration; // in minutes
+    private BigDecimal duration; // in minutes
     private String price; // string to support formatting from BigDecimal
 
     public SearchResultDTO() {}
@@ -56,9 +57,9 @@ public class SearchResultDTO {
         Long societyId,
         String societyTitle,
         String date,
-        Integer duration,
-        String price,
         Float rating
+        BigDecimal duration,
+        String price
     ) {
         this.type = type;
         this.id = id;
@@ -150,7 +151,7 @@ public class SearchResultDTO {
         return date;
     }
 
-    public Integer getDuration() {
+    public BigDecimal getDuration() {
         return duration;
     }
 

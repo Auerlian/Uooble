@@ -127,6 +127,19 @@ export class EventDetailComponent implements OnInit, OnDestroy {
     }
   }
 
+  formatDuration(eventDuration: number | null | undefined): string {
+    if (eventDuration == null) return '';
+
+    const hours = Math.floor(eventDuration);
+    const minutes = Math.round((eventDuration - hours) * 60);
+
+    if (minutes === 0) {
+      return `${hours}h`;
+    } else {
+      return `${hours}h ${minutes}m`;
+    }
+  }
+
   private updateCountdown(): void {
     const eventDate = this.event()?.date;
     if (!eventDate || !dayjs(eventDate).isValid()) {

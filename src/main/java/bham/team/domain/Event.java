@@ -43,8 +43,8 @@ public class Event implements Serializable {
     private Instant date;
 
     @NotNull
-    @Column(name = "duration", nullable = false)
-    private Integer duration;
+    @Column(name = "duration", precision = 10, scale = 2, nullable = false)
+    private BigDecimal duration;
 
     @Column(name = "ticket_price", precision = 21, scale = 2)
     private BigDecimal ticketPrice;
@@ -130,16 +130,16 @@ public class Event implements Serializable {
         this.date = date;
     }
 
-    public Integer getDuration() {
+    public BigDecimal getDuration() {
         return this.duration;
     }
 
-    public Event duration(Integer duration) {
+    public Event duration(BigDecimal duration) {
         this.setDuration(duration);
         return this;
     }
 
-    public void setDuration(Integer duration) {
+    public void setDuration(BigDecimal duration) {
         this.duration = duration;
     }
 

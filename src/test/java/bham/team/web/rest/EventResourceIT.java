@@ -49,8 +49,8 @@ class EventResourceIT {
     private static final Instant DEFAULT_DATE = Instant.ofEpochMilli(0L);
     private static final Instant UPDATED_DATE = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
-    private static final Integer DEFAULT_DURATION = 1;
-    private static final Integer UPDATED_DURATION = 2;
+    private static final BigDecimal DEFAULT_DURATION = new BigDecimal(1);
+    private static final BigDecimal UPDATED_DURATION = new BigDecimal(2);
 
     private static final BigDecimal DEFAULT_TICKET_PRICE = new BigDecimal(1);
     private static final BigDecimal UPDATED_TICKET_PRICE = new BigDecimal(2);
