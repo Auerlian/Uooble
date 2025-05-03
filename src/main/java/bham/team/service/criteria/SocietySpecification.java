@@ -35,8 +35,8 @@ public class SocietySpecification {
             // Explicitly cast to String.class for LIKE operation
             Predicate titleMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("title").as(String.class)), likePattern);
             Predicate taglineMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("tagline").as(String.class)), likePattern);
-            Predicate descriptionMatch = criteriaBuilder.like(root.get("description").as(String.class), likePattern); // No lower() for CLOB
-            Predicate keywordsMatch = criteriaBuilder.like(root.get("keywords").as(String.class), likePattern); // No lower() for CLOB
+            Predicate descriptionMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("description").as(String.class)), likePattern); // Apply lower()
+            Predicate keywordsMatch = criteriaBuilder.like(criteriaBuilder.lower(root.get("keywords").as(String.class)), likePattern); // Apply lower()
 
             return criteriaBuilder.or(titleMatch, taglineMatch, descriptionMatch, keywordsMatch);
         };

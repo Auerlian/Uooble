@@ -158,9 +158,13 @@ public class SearchService {
                 Specification<Society> societySpec = SocietySpecification.createSpecification(query, isQuizSearch ? tagIds : null);
                 List<Society> societyCandidates = societyRepository.findAll(societySpec);
                 log.debug("Fetched {} society candidates for text scoring.", societyCandidates.size());
+                if (log.isInfoEnabled()) {
+                    societyCandidates.forEach(s -> log.info("Candidate Society ID: {}, Title: {}", s.getId(), s.getTitle()));
+                }
                 societyDTOs = societyCandidates
                     .stream()
                     .map(s -> mapSocietyToDTO(s, computeSocietyScore(s, query))) // Calculate text score
+                    .peek(dto -> log.info("Society ID: {} Title: '{}' - Calculated Score: {}", dto.getId(), dto.getTitle(), dto.getScore()))
                     .filter(dto -> dto.getScore() >= MIN_SIMILARITY_THRESHOLD) // Filter by minimum score
                     .collect(Collectors.toList());
             }
