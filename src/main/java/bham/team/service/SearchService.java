@@ -162,8 +162,27 @@ public class SearchService {
                 String likePattern = "%" + query.toLowerCase() + "%";
                 List<Society> societyCandidates = societyRepository.searchSocietiesNatively(likePattern);
 
-                log.debug("Fetched {} society candidates using NATIVE query for text scoring.", societyCandidates.size());
-                if (log.isInfoEnabled()) {
+                log.debug("Fetched {} society candidates using NATIVE query.", societyCandidates.size());
+                // +++ Add Detailed Logging +++
+                if (log.isDebugEnabled()) {
+                    log.debug(
+                        "Raw Native Query Candidates (IDs): {}",
+                        societyCandidates.stream().map(Society::getId).collect(Collectors.toList())
+                    );
+                    societyCandidates.forEach(s ->
+                        log.debug(
+                            "  Native Candidate -> ID: {}, Title: '{}', Desc snippet: '{}'",
+                            s.getId(),
+                            s.getTitle(),
+                            s.getDescription() != null
+                                ? s.getDescription().substring(0, Math.min(s.getDescription().length(), 50)) + "..."
+                                : "N/A"
+                        )
+                    );
+                }
+                // --- End Detailed Logging ---
+
+                if (log.isInfoEnabled()) { // Keep original info log too
                     societyCandidates.forEach(s -> log.info("Candidate Society ID: {}, Title: {}", s.getId(), s.getTitle()));
                 }
                 societyDTOs = societyCandidates

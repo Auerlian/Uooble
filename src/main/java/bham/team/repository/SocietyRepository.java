@@ -58,10 +58,10 @@ public interface SocietyRepository
 
     @Query(
         value = "SELECT s.* FROM society s " +
-        "WHERE LOWER(s.title) LIKE :pattern OR " +
-        "LOWER(s.tagline) LIKE :pattern OR " +
-        "LOWER(s.description) LIKE :pattern OR " +
-        "LOWER(s.keywords) LIKE :pattern",
+        "WHERE s.title ILIKE :pattern OR " +
+        "s.tagline ILIKE :pattern OR " +
+        "s.description ILIKE :pattern OR " +
+        "s.keywords ILIKE :pattern",
         nativeQuery = true
     )
     List<Society> searchSocietiesNatively(@Param("pattern") String pattern);
