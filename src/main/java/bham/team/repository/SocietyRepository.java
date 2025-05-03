@@ -58,10 +58,10 @@ public interface SocietyRepository
 
     @Query(
         value = "SELECT s.* FROM society s " +
-        "WHERE s.title ILIKE :pattern OR " +
-        "s.tagline ILIKE :pattern OR " +
-        "s.description ILIKE :pattern OR " +
-        "s.keywords ILIKE :pattern",
+        "WHERE LOWER(COALESCE(s.title, '')) LIKE :pattern OR " +
+        "LOWER(COALESCE(s.tagline, '')) LIKE :pattern OR " +
+        "LOWER(REPLACE(COALESCE(s.description, ''), E'\\u00A0', ' ')) LIKE :pattern OR " +
+        "LOWER(COALESCE(s.keywords, '')) LIKE :pattern",
         nativeQuery = true
     )
     List<Society> searchSocietiesNatively(@Param("pattern") String pattern);

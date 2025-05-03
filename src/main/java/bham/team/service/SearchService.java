@@ -13,6 +13,7 @@ import bham.team.service.criteria.SocietySpecification;
 import bham.team.service.dto.SearchResultDTO;
 import bham.team.service.dto.SearchResultDTO.SearchResultType;
 import bham.team.service.util.SimilarityUtil;
+import java.text.Normalizer;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -159,7 +160,11 @@ public class SearchService {
                 // List<Society> societyCandidates = societyRepository.findAll(societySpec);
 
                 // *** Use Native Query for Text Search ***
-                String likePattern = "%" + query.toLowerCase() + "%";
+                String normalized = Normalizer.normalize(query, Normalizer.Form.NFKC)
+                    .replaceAll("\\s+", " ")
+                    .replaceAll("\\u00A0", " ")
+                    .toLowerCase();
+                String likePattern = "%" + normalized + "%";
                 List<Society> societyCandidates = societyRepository.searchSocietiesNatively(likePattern);
 
                 log.debug("Fetched {} society candidates using NATIVE query.", societyCandidates.size());
