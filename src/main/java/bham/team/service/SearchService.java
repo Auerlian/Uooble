@@ -155,9 +155,14 @@ public class SearchService {
             // Fetch Candidates from DB based on filter type AND potentially tags
             if ("society".equals(effectiveFilter) || "all".equals(effectiveFilter)) {
                 // Pass tagIds to specification even in text search for potential pre-filtering
-                Specification<Society> societySpec = SocietySpecification.createSpecification(query, isQuizSearch ? tagIds : null);
-                List<Society> societyCandidates = societyRepository.findAll(societySpec);
-                log.debug("Fetched {} society candidates for text scoring.", societyCandidates.size());
+                // Specification<Society> societySpec = SocietySpecification.createSpecification(query, isQuizSearch ? tagIds : null);
+                // List<Society> societyCandidates = societyRepository.findAll(societySpec);
+
+                // *** Use Native Query for Text Search ***
+                String likePattern = "%" + query.toLowerCase() + "%";
+                List<Society> societyCandidates = societyRepository.searchSocietiesNatively(likePattern);
+
+                log.debug("Fetched {} society candidates using NATIVE query for text scoring.", societyCandidates.size());
                 if (log.isInfoEnabled()) {
                     societyCandidates.forEach(s -> log.info("Candidate Society ID: {}, Title: {}", s.getId(), s.getTitle()));
                 }

@@ -55,4 +55,14 @@ public interface SocietyRepository
     List<Society> findByTag(@Param("tag") Tag tag);
 
     boolean existsByTitleIgnoreCase(String title);
+
+    @Query(
+        value = "SELECT s.* FROM society s " +
+        "WHERE LOWER(s.title) LIKE :pattern OR " +
+        "LOWER(s.tagline) LIKE :pattern OR " +
+        "LOWER(s.description) LIKE :pattern OR " +
+        "LOWER(s.keywords) LIKE :pattern",
+        nativeQuery = true
+    )
+    List<Society> searchSocietiesNatively(@Param("pattern") String pattern);
 }
