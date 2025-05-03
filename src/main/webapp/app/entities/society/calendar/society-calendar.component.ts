@@ -1,116 +1,106 @@
-// society-calendar.component.ts
 import {
   Component,
   ChangeDetectionStrategy,
   Input,
+  Output,
+  EventEmitter,
   ViewChild,
+  AfterViewInit,
   inject,
   ChangeDetectorRef,
-  OnChanges,
-  SimpleChanges,
-  AfterViewInit,
 } from '@angular/core';
 import { Router } from '@angular/router';
-
+import { CommonModule } from '@angular/common';
 import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
-import { CalendarOptions, EventClickArg, EventSourceInput, ViewApi } from '@fullcalendar/core';
+import { CalendarOptions, EventClickArg, ViewApi } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
+import isBetween from 'dayjs/plugin/isBetween';
+import utc from 'dayjs/plugin/utc';
 
 import { IEvent } from 'app/entities/event/event.model';
 import { ISociety } from '../society.model';
+
 import { FaIconComponent, FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+import { faChevronLeft, faChevronRight, faAngleDoubleLeft, faAngleDoubleRight } from '@fortawesome/free-solid-svg-icons';
+import { EventInput } from '@fullcalendar/core';
+
+dayjs.extend(utc);
+dayjs.extend(isBetween);
 
 @Component({
   standalone: true,
   selector: 'jhi-society-calendar',
   templateUrl: './society-calendar.component.html',
   styleUrls: ['./society-calendar.component.scss'],
-  imports: [FullCalendarModule, FaIconComponent],
+  imports: [CommonModule, FullCalendarModule, FaIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
-  activeView: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' = 'dayGridMonth';
+export class SocietyCalendarComponent implements AfterViewInit {
+  _events: IEvent[] = [];
 
-  @Input({ required: true }) events: IEvent[] = [];
+  @Input({ required: true })
+  set events(value: IEvent[]) {
+    this._events = [...value];
+    if (this.viewReady) {
+      const api = this.calendarComp.getApi();
+      api.refetchEvents();
+      this.updateEventCount(api.view);
+      this.adjustTimeWindow(api.view);
+    }
+  }
+  get events(): IEvent[] {
+    return this._events;
+  }
+
   @Input({ required: true }) society!: ISociety;
 
+  @Output() eventSelected = new EventEmitter<number>();
+
+  activeView: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay' = 'dayGridMonth';
   calendarTitle = '';
+  eventCountText = '';
+  noEventsInRange = false;
+
   readonly calendarOptions: CalendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
     headerToolbar: false,
     initialView: 'dayGridMonth',
     nowIndicator: true,
-    weekNumbers: false,
     dayMaxEventRows: 4,
     contentHeight: 'auto',
+
+    events: (_info, success) => success(this.toFullCalendarEvents(this._events)),
+
+    datesSet: ({ view }) => {
+      this.activeView = view.type as any;
+      this.updateCalendarTitle(view);
+      this.updateEventCount(view);
+      this.adjustTimeWindow(view);
+      this.cdr.markForCheck();
+    },
+
     eventClick: info => this.onEventClick(info),
-    datesSet: dateInfo => {
-      this.activeView = dateInfo.view.type as any;
-      this.updateCalendarTitle(dateInfo.view);
-      this.changeDetector.markForCheck();
-    },
-    events: (fetchInfo, successCallback, failureCallback) => {
-      const validEvents = this.events.filter(e => e.date != null);
-      const formatted = validEvents.map(e => {
-        const d = dayjs(e.date);
-        return {
-          id: String(e.id),
-          title: e.title ?? '',
-          start: d.toDate(),
-          end: e.duration != null ? d.add(e.duration, 'minute').toDate() : undefined,
-        };
-      });
-      successCallback(formatted);
-    },
   };
 
-  @ViewChild('fc') private calendarComp!: FullCalendarComponent;
-  private viewInitialized = false;
+  @ViewChild('fc', { static: true }) private calendarComp!: FullCalendarComponent;
+
+  private viewReady = false;
   private readonly router = inject(Router);
-  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   constructor(iconLib: FaIconLibrary) {
     iconLib.addIcons(faChevronLeft, faChevronRight);
   }
 
-  /** On input changes, refetch events so that eventSources getter runs again */
-  ngOnChanges(changes: SimpleChanges): void {
-    if (this.viewInitialized) {
-      this.calendarComp.getApi().refetchEvents();
-      this.changeDetector.markForCheck();
-    }
-  }
-
-  /** Once the calendar DOM/API is ready, immediately set the title */
   ngAfterViewInit(): void {
-    this.viewInitialized = true;
-    const api = this.calendarComp.getApi();
-    const initialView: ViewApi = api.view;
-    this.updateCalendarTitle(initialView);
-    this.changeDetector.markForCheck();
-  }
-
-  /** Always wrap incoming dates in dayjs so .toDate() & .add() exist */
-  get eventSources(): EventSourceInput[] {
-    const validEvents = this.events.filter(e => e.date != null);
-    return [
-      {
-        events: validEvents.map(e => {
-          const d = dayjs(e.date);
-          return {
-            id: String(e.id),
-            title: e.title ?? '',
-            start: d.toDate(),
-            end: e.duration != null ? d.add(e.duration, 'minute').toDate() : undefined,
-          };
-        }),
-      },
-    ];
+    this.viewReady = true;
+    /* Force‑render the initial title (datesSet has already run once). */
+    this.updateCalendarTitle(this.calendarComp.getApi().view);
+    this.cdr.detectChanges();
   }
 
   prev(): void {
@@ -121,46 +111,217 @@ export class SocietyCalendarComponent implements OnChanges, AfterViewInit {
     this.calendarComp.getApi().next();
   }
 
+  today(): void {
+    this.calendarComp.getApi().today();
+  }
+
   setCalendarView(view: 'dayGridMonth' | 'timeGridWeek' | 'timeGridDay'): void {
     this.calendarComp.getApi().changeView(view);
   }
 
-  private onEventClick(clickInfo: EventClickArg): void {
-    clickInfo.jsEvent.preventDefault();
-    if (clickInfo.event.id) {
-      this.router.navigate(['/event', clickInfo.event.id, 'view']);
+  prevEvent(): void {
+    this.goToAdjacentEvent(-1);
+  }
+
+  nextEvent(): void {
+    this.goToAdjacentEvent(1);
+  }
+
+  private onEventClick(info: EventClickArg): void {
+    info.jsEvent.preventDefault();
+    const id = Number(info.event.id);
+    if (id) {
+      this.eventSelected.emit(id);
+      this.router.navigate(['/event', id, 'view']);
     }
   }
 
-  private updateCalendarTitle(currentView: ViewApi): void {
-    const api = currentView.calendar;
-    const d = api.getDate();
-    const fmtDay = (date: Date, opts: Intl.DateTimeFormatOptions): string => date.toLocaleDateString(navigator.language, opts);
+  private toFullCalendarEvents(src: IEvent[]): EventInput[] {
+    return src
+      .filter(e => e.date)
+      .map(e => {
+        const startUtc = dayjs.utc(e.date as any);
+        return {
+          id: String(e.id),
+          title: e.title ?? '',
+          start: startUtc.toDate(),
+          end: e.duration ? startUtc.add(e.duration, 'hours').toDate() : undefined,
+        };
+      });
+  }
 
-    if (currentView.type === 'timeGridDay') {
-      this.calendarTitle = fmtDay(d, { dateStyle: 'full' });
-    } else if (currentView.type === 'timeGridWeek') {
-      const start = currentView.activeStart;
-      const end = new Date(currentView.activeEnd.getTime() - 86400000);
-      const fmt = (dt: Date): string => fmtDay(dt, { month: 'short', day: 'numeric' });
+  private updateEventCount(view: ViewApi): void {
+    const start = dayjs(view.activeStart);
+    const end = dayjs(view.activeEnd).subtract(1, 'millisecond');
 
-      if (start.getFullYear() !== end.getFullYear()) {
-        this.calendarTitle = `${fmtDay(start, { dateStyle: 'medium' })} – ` + fmtDay(end, { dateStyle: 'medium' });
-      } else if (start.getMonth() !== end.getMonth()) {
-        this.calendarTitle =
-          `${fmtDay(start, { month: 'long', day: 'numeric' })} – ` +
-          `${fmtDay(end, { month: 'long', day: 'numeric' })}, ${end.getFullYear()}`;
-      } else {
-        this.calendarTitle = `${fmt(start)} – ${this.ordinal(end.getDate())}, ` + fmtDay(end, { month: 'long', year: 'numeric' });
-      }
+    const count = this._events.filter(ev => {
+      if (!ev.date) return false;
+      const when = dayjs.utc(ev.date as any);
+      return when.isBetween(start, end, null, '[]'); // inclusive
+    }).length;
+
+    const unit =
+      view.type === 'dayGridMonth'
+        ? count === 1
+          ? 'event this month'
+          : 'events this month'
+        : view.type === 'timeGridWeek'
+          ? count === 1
+            ? 'event this week'
+            : 'events this week'
+          : count === 1
+            ? 'event today'
+            : 'events today'; // timeGridDay
+
+    this.eventCountText = `${count} ${unit}`;
+  }
+
+  private updateCalendarTitle(view: ViewApi): void {
+    const calDate = view.calendar.getDate();
+    const fmt = new Intl.DateTimeFormat(navigator.language, {
+      month: 'long',
+      year: 'numeric',
+    });
+
+    if (view.type === 'dayGridMonth') {
+      this.calendarTitle = fmt.format(calDate);
+      return;
+    }
+
+    if (view.type === 'timeGridDay') {
+      this.calendarTitle = new Intl.DateTimeFormat(navigator.language, {
+        dateStyle: 'full',
+      }).format(calDate);
+      return;
+    }
+
+    const start = view.activeStart;
+    const end = new Date(view.activeEnd.getTime() - 86_400_000);
+    const shortFmt = new Intl.DateTimeFormat(navigator.language, {
+      month: 'short',
+      day: 'numeric',
+    });
+    const longFmt = new Intl.DateTimeFormat(navigator.language, {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    });
+
+    const sameYear = start.getFullYear() === end.getFullYear();
+    const sameMonth = sameYear && start.getMonth() === end.getMonth();
+
+    if (sameMonth) {
+      this.calendarTitle = `${this.ordinal(start.getDate())} - ${this.ordinal(end.getDate())} ${fmt.format(start)}`;
+    } else if (sameYear) {
+      this.calendarTitle = `${shortFmt.format(start)} - ${shortFmt.format(end)} ${start.getFullYear()}`;
     } else {
-      this.calendarTitle = fmtDay(d, { month: 'long', year: 'numeric' });
+      this.calendarTitle = `${longFmt.format(start)} - ${longFmt.format(end)}`;
     }
   }
 
   private ordinal(n: number): string {
-    const s = ['th', 'st', 'nd', 'rd'];
-    const v = n % 100;
-    return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+    const rule = new Intl.PluralRules('en', { type: 'ordinal' }).select(n);
+    const suffix: Record<string, string> = { one: 'st', two: 'nd', few: 'rd', other: 'th' };
+    return `${n}${suffix[rule] ?? 'th'}`;
+  }
+
+  private goToAdjacentEvent(direction: -1 | 1): void {
+    if (this._events.length === 0) return;
+
+    const cal = this.calendarComp.getApi();
+    const anchor = dayjs.utc(cal.getDate());
+
+    const starts = this._events
+      .filter(e => e.date)
+      .map(e => dayjs.utc(e.date as any))
+      .sort((a, b) => a.valueOf() - b.valueOf());
+
+    const target = direction === 1 ? starts.find(d => d.isAfter(anchor)) : [...starts].reverse().find(d => d.isBefore(anchor));
+
+    if (target) {
+      cal.gotoDate(target.toDate());
+    }
+  }
+
+  private adjustTimeWindow(view: ViewApi): void {
+    // Only for timeGrid views
+    if (view.type !== 'timeGridDay' && view.type !== 'timeGridWeek') {
+      this.noEventsInRange = false;
+      return;
+    }
+
+    const viewStart = dayjs(view.activeStart);
+    const viewEnd = dayjs(view.activeEnd).subtract(1, 'millisecond');
+
+    /* ---------- 1) collect events that overlap the view ---------- */
+    const overlaps = this._events
+      .filter(e => e.date)
+      .map(e => {
+        const start = dayjs.utc(e.date as any);
+        const end = e.duration ? start.add(e.duration, 'hour') : start;
+
+        // keep only if they intersect
+        return start.isBefore(viewEnd) && end.isAfter(viewStart)
+          ? {
+              start: start.isBefore(viewStart) ? viewStart : start,
+              end: end.isAfter(viewEnd) ? viewEnd : end,
+            }
+          : null;
+      })
+      .filter(Boolean) as { start: Dayjs; end: Dayjs }[];
+
+    /* ---------- 2) no overlaps → overlay + default grid ---------- */
+    if (overlaps.length === 0) {
+      this.noEventsInRange = true;
+      this.resetTimeWindow();
+      return;
+    }
+
+    this.noEventsInRange = false;
+
+    /* ---------- 3) find earliest & latest *hours* inside the view ---------- */
+    let earliestHour = 24; // 0‑based
+    let latestHour = 0;
+
+    for (const { start, end } of overlaps) {
+      earliestHour = Math.min(earliestHour, start.hour());
+      // round *up* if any minutes/seconds
+      const endHour = end.minute() || end.second() ? end.hour() + 1 : end.hour();
+      latestHour = Math.max(latestHour, endHour);
+    }
+
+    // Add a 1‑hour buffer, clamp to 0‑24
+    earliestHour = Math.max(0, earliestHour - 1);
+    latestHour = Math.min(24, latestHour + 1);
+
+    // Safety – if the span still collapses (e.g. 00‑24 already) reset
+    if (latestHour <= earliestHour || (earliestHour === 0 && latestHour === 24)) {
+      this.resetTimeWindow();
+      return;
+    }
+
+    /* ---------- 4) apply to FullCalendar ---------- */
+    const pad = (n: number): string => n.toString().padStart(2, '0');
+    const minStr = `${pad(earliestHour)}:00:00`;
+    const maxStr = `${pad(latestHour)}:00:00`;
+
+    const api = this.calendarComp.getApi();
+    api.setOption('slotMinTime', minStr);
+    api.setOption('slotMaxTime', maxStr);
+    api.setOption('scrollTime', minStr);
+  }
+
+  private setTimeWindow(min: Dayjs, max: Dayjs): void {
+    const api = this.calendarComp.getApi();
+    api.setOption('slotMinTime', min.format('HH:mm:ss'));
+    api.setOption('slotMaxTime', max.format('HH:mm:ss'));
+    api.setOption('scrollTime', min.format('HH:mm:ss'));
+  }
+
+  private resetTimeWindow(): void {
+    const api = this.calendarComp.getApi();
+    api.setOption('slotMinTime', '00:00:00');
+    api.setOption('slotMaxTime', '24:00:00');
+    api.setOption('scrollTime', '00:00:00');
   }
 }

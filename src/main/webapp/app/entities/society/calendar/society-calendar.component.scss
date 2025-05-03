@@ -56,6 +56,10 @@
     color: var(--t41-text-color);
   }
 
+  .calendar-event-count {
+    margin: -20px 0 20px;
+  }
+
   full-calendar {
     border: 1px solid var(--t41-border);
     border-radius: 6px;
