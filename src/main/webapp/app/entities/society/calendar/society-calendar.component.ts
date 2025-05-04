@@ -10,7 +10,7 @@ import {
   ChangeDetectorRef,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { FullCalendarModule, FullCalendarComponent } from '@fullcalendar/angular';
 import { CalendarOptions, EventClickArg, ViewApi } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -19,17 +19,21 @@ import interactionPlugin from '@fullcalendar/interaction';
 
 import dayjs, { Dayjs } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore';
 import utc from 'dayjs/plugin/utc';
+import minMax from 'dayjs/plugin/minMax';
 
 import { IEvent } from 'app/entities/event/event.model';
 import { ISociety } from '../society.model';
 
 import { FaIconComponent, FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faChevronLeft, faChevronRight, faAngleDoubleLeft, faAngleDoubleRight } from '@fortawesome/free-solid-svg-icons';
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
 import { EventInput } from '@fullcalendar/core';
 
 dayjs.extend(utc);
 dayjs.extend(isBetween);
+dayjs.extend(isSameOrBefore);
+dayjs.extend(minMax);
 
 @Component({
   standalone: true,
@@ -67,6 +71,7 @@ export class SocietyCalendarComponent implements AfterViewInit {
 
   readonly calendarOptions: CalendarOptions = {
     plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+    timeZone: 'local',
     headerToolbar: false,
     initialView: 'dayGridMonth',
     nowIndicator: true,
@@ -98,8 +103,8 @@ export class SocietyCalendarComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.viewReady = true;
-    /* Force‑render the initial title (datesSet has already run once). */
     this.updateCalendarTitle(this.calendarComp.getApi().view);
+    this.updateEventCount(this.calendarComp.getApi().view);
     this.cdr.detectChanges();
   }
 
@@ -127,6 +132,10 @@ export class SocietyCalendarComponent implements AfterViewInit {
     this.goToAdjacentEvent(1);
   }
 
+  get hideGrid(): boolean {
+    return this.noEventsInRange && (this.activeView === 'timeGridDay' || this.activeView === 'timeGridWeek');
+  }
+
   private onEventClick(info: EventClickArg): void {
     info.jsEvent.preventDefault();
     const id = Number(info.event.id);
@@ -139,25 +148,24 @@ export class SocietyCalendarComponent implements AfterViewInit {
   private toFullCalendarEvents(src: IEvent[]): EventInput[] {
     return src
       .filter(e => e.date)
-      .map(e => {
-        const startUtc = dayjs.utc(e.date as any);
-        return {
+      .flatMap(e =>
+        this.splitIntoDaySegments({
           id: String(e.id),
           title: e.title ?? '',
-          start: startUtc.toDate(),
-          end: e.duration ? startUtc.add(e.duration, 'hours').toDate() : undefined,
-        };
-      });
+          date: e.date as any,
+          duration: e.duration!,
+        }),
+      );
   }
 
   private updateEventCount(view: ViewApi): void {
-    const start = dayjs(view.activeStart);
-    const end = dayjs(view.activeEnd).subtract(1, 'millisecond');
+    const vs = dayjs(view.activeStart);
+    const ve = dayjs(view.activeEnd);
 
     const count = this._events.filter(ev => {
       if (!ev.date) return false;
       const when = dayjs.utc(ev.date as any);
-      return when.isBetween(start, end, null, '[]'); // inclusive
+      return when.isBetween(vs, ve, null, '[]');
     }).length;
 
     const unit =
@@ -196,7 +204,7 @@ export class SocietyCalendarComponent implements AfterViewInit {
     }
 
     const start = view.activeStart;
-    const end = new Date(view.activeEnd.getTime() - 86_400_000);
+    const end = dayjs(view.activeEnd).subtract(1, 'day').toDate();
     const shortFmt = new Intl.DateTimeFormat(navigator.language, {
       month: 'short',
       day: 'numeric',
@@ -225,97 +233,93 @@ export class SocietyCalendarComponent implements AfterViewInit {
     return `${n}${suffix[rule] ?? 'th'}`;
   }
 
+  // Helpers to turn a minute-count into an HH:mm:ss string
+  private minutesToHHMMSS(mins: number): string {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return dayjs().hour(h).minute(m).second(0).format('HH:mm:ss');
+  }
+
   private goToAdjacentEvent(direction: -1 | 1): void {
-    if (this._events.length === 0) return;
+    if (!this._events.length) return;
 
-    const cal = this.calendarComp.getApi();
-    const anchor = dayjs.utc(cal.getDate());
+    const api = this.calendarComp.getApi();
+    const anchor = dayjs(api.getDate());
 
-    const starts = this._events
-      .filter(e => e.date)
-      .map(e => dayjs.utc(e.date as any))
-      .sort((a, b) => a.valueOf() - b.valueOf());
+    // sort by actual Date instead of “number[]”
+    const segs = this.toFullCalendarEvents(this._events).sort((a, b) => {
+      const aDate = a.start as Date;
+      const bDate = b.start as Date;
+      return aDate.getTime() - bDate.getTime();
+    });
 
-    const target = direction === 1 ? starts.find(d => d.isAfter(anchor)) : [...starts].reverse().find(d => d.isBefore(anchor));
+    const uniqueDates = Array.from(
+      new Map(
+        segs.map(ev => {
+          const dt = dayjs(ev.start as Date);
+          return [ev.id!, dt];
+        }),
+      ).values(),
+    );
+
+    const target = direction === 1 ? uniqueDates.find(d => d.isAfter(anchor)) : [...uniqueDates].reverse().find(d => d.isBefore(anchor));
 
     if (target) {
-      cal.gotoDate(target.toDate());
+      api.gotoDate(target.toDate());
+      if (this.activeView.startsWith('timeGrid')) {
+        api.setOption('scrollTime', target.format('HH:mm:ss'));
+      }
     }
   }
 
+  // ───── 2) adjustTimeWindow ─────
   private adjustTimeWindow(view: ViewApi): void {
-    // Only for timeGrid views
+    const api = this.calendarComp.getApi();
     if (view.type !== 'timeGridDay' && view.type !== 'timeGridWeek') {
       this.noEventsInRange = false;
+      this.resetTimeWindow();
       return;
     }
 
-    const viewStart = dayjs(view.activeStart);
-    const viewEnd = dayjs(view.activeEnd).subtract(1, 'millisecond');
+    const vs = dayjs(view.activeStart);
+    const ve = dayjs(view.activeEnd);
 
-    /* ---------- 1) collect events that overlap the view ---------- */
-    const overlaps = this._events
-      .filter(e => e.date)
-      .map(e => {
-        const start = dayjs.utc(e.date as any);
-        const end = e.duration ? start.add(e.duration, 'hour') : start;
+    // build spans from the *split* events
+    // Replace your “startParts/endParts” block with:
+    const spans: { start: Dayjs; end: Dayjs }[] = [];
+    for (const ev of this.toFullCalendarEvents(this._events)) {
+      const s = dayjs(ev.start as Date);
+      const e = dayjs(ev.end as Date);
+      if (!e.isAfter(vs) || !s.isBefore(ve)) continue;
+      spans.push({ start: dayjs.max(s, vs), end: dayjs.min(e, ve) });
+    }
 
-        // keep only if they intersect
-        return start.isBefore(viewEnd) && end.isAfter(viewStart)
-          ? {
-              start: start.isBefore(viewStart) ? viewStart : start,
-              end: end.isAfter(viewEnd) ? viewEnd : end,
-            }
-          : null;
-      })
-      .filter(Boolean) as { start: Dayjs; end: Dayjs }[];
-
-    /* ---------- 2) no overlaps → overlay + default grid ---------- */
-    if (overlaps.length === 0) {
+    if (spans.length === 0) {
       this.noEventsInRange = true;
       this.resetTimeWindow();
       return;
     }
-
     this.noEventsInRange = false;
 
-    /* ---------- 3) find earliest & latest *hours* inside the view ---------- */
-    let earliestHour = 24; // 0‑based
-    let latestHour = 0;
-
-    for (const { start, end } of overlaps) {
-      earliestHour = Math.min(earliestHour, start.hour());
-      // round *up* if any minutes/seconds
-      const endHour = end.minute() || end.second() ? end.hour() + 1 : end.hour();
-      latestHour = Math.max(latestHour, endHour);
+    let minM = 24 * 60,
+      maxM = 0;
+    for (const { start, end } of spans) {
+      const dayBegin = start.startOf('day');
+      minM = Math.min(minM, start.diff(dayBegin, 'minute'));
+      maxM = Math.max(maxM, end.diff(dayBegin, 'minute'));
     }
 
-    // Add a 1‑hour buffer, clamp to 0‑24
-    earliestHour = Math.max(0, earliestHour - 1);
-    latestHour = Math.min(24, latestHour + 1);
-
-    // Safety – if the span still collapses (e.g. 00‑24 already) reset
-    if (latestHour <= earliestHour || (earliestHour === 0 && latestHour === 24)) {
+    // buffer ±60, clamp to [0,1440]
+    minM = Math.max(0, minM - 60);
+    maxM = Math.min(24 * 60, maxM + 60);
+    if (maxM - minM < 60) {
       this.resetTimeWindow();
       return;
     }
 
-    /* ---------- 4) apply to FullCalendar ---------- */
-    const pad = (n: number): string => n.toString().padStart(2, '0');
-    const minStr = `${pad(earliestHour)}:00:00`;
-    const maxStr = `${pad(latestHour)}:00:00`;
-
-    const api = this.calendarComp.getApi();
-    api.setOption('slotMinTime', minStr);
-    api.setOption('slotMaxTime', maxStr);
-    api.setOption('scrollTime', minStr);
-  }
-
-  private setTimeWindow(min: Dayjs, max: Dayjs): void {
-    const api = this.calendarComp.getApi();
-    api.setOption('slotMinTime', min.format('HH:mm:ss'));
-    api.setOption('slotMaxTime', max.format('HH:mm:ss'));
-    api.setOption('scrollTime', min.format('HH:mm:ss'));
+    api.setOption('slotMinTime', this.minutesToHHMMSS(minM));
+    api.setOption('slotMaxTime', this.minutesToHHMMSS(maxM));
+    api.setOption('scrollTime', this.minutesToHHMMSS(minM));
   }
 
   private resetTimeWindow(): void {
@@ -323,5 +327,50 @@ export class SocietyCalendarComponent implements AfterViewInit {
     api.setOption('slotMinTime', '00:00:00');
     api.setOption('slotMaxTime', '24:00:00');
     api.setOption('scrollTime', '00:00:00');
+  }
+
+  /** Turn one event (start + duration hours) into an array of day-clipped segments. */
+  private splitIntoDaySegments(ev: { id: string; title: string; date: string; duration?: number }): EventInput[] {
+    const segments: EventInput[] = [];
+    const start = dayjs.utc(ev.date);
+    const end = ev.duration ? start.clone().add(ev.duration, 'hour') : start.clone();
+
+    // 1) Handle a zero-length event immediately:
+    if (!ev.duration || end.isSame(start)) {
+      return [
+        {
+          id: ev.id,
+          title: ev.title,
+          start: start.toDate(),
+          allDay: false,
+          extendedProps: { segmentKey: start.format('YYYY-MM-DD') },
+        },
+      ];
+    }
+
+    // 2) Slice it up day-by-day:
+    let cursor = start.clone();
+    while (cursor.isBefore(end)) {
+      const dayBegin = cursor.clone().startOf('day');
+      const dayEnd = dayBegin.clone().add(1, 'day');
+
+      const segStart = dayjs.max(cursor, dayBegin);
+      const segEnd = dayjs.min(end, dayEnd);
+
+      if (segEnd.isAfter(segStart)) {
+        segments.push({
+          id: ev.id,
+          title: ev.title,
+          start: segStart.toDate(),
+          end: segEnd.toDate(),
+          allDay: false,
+          extendedProps: { segmentKey: dayBegin.format('YYYY-MM-DD') },
+        });
+      }
+
+      cursor = dayEnd;
+    }
+
+    return segments;
   }
 }
