@@ -1,188 +1,245 @@
-/* team.component.scss */
+//————————————————————————————————————————————————
+// 1) Map your root colours once
+//————————————————————————————————————————————————
 
-/* Apply a reactive background to the page body */
-body {
-  background: var(--t41-background-color, #f5f5f5);
+$bg: var(--t41-background-color);
+$box-bg: var(--t41-box-background);
+$inverted-bg: var(--t41-inverted-background);
+$text-col: var(--t41-text-color);
+$shadow-col: var(--t41-shadow-color);
+$border-col: var(--t41-border-color);
+$hover-bg: var(--t41-background-hover);
+$disabled-bg: var(--t41-disabled-bg);
+$disabled-text: var(--t41-disabled-text);
+
+$blue: var(--t41-blue);
+$blue-dark: var(--t41-blue-dark);
+$red: var(--t41-red);
+$red-dark: var(--t41-red-dark);
+// …etc for other accents or brands if needed
+
+//————————————————————————————————————————————————
+// 2) Reusable placeholder for any “box” background
+//————————————————————————————————————————————————
+
+%box-style {
+  background: $box-bg;
 }
 
-/* Container for the team page */
+//————————————————————————————————————————————————
+// 3) Your refactored component styles
+//————————————————————————————————————————————————
+
+:host {
+  display: block;
+  background: $bg;
+  padding: 2rem 0;
+}
+
 .team-page-container {
+  @extend %box-style;
   max-width: 1200px;
-  margin: 0 auto 8rem;
-  padding: 2rem;
-  background: var(--t41-box-background, #ffffff);
+  margin: 0 auto;
   border-radius: 8px;
-  box-shadow: 0 2px 10px var(--t41-shadow-color, rgba(0, 0, 0, 0.1));
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 2rem;
+  box-shadow: 0 2px 10px $shadow-col;
   text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Logo in the team section */
-.uoble-logo {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  font-size: calc(2.5rem * var(--font-coef));
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-/* Make the coloured letters reactive to themes */
-.uoble-logo .color-blue {
-  color: var(--t41-blue, #4285f4);
-}
-.uoble-logo .color-red {
-  color: var(--t41-red, #ea4335);
-}
-.uoble-logo .color-yellow {
-  color: var(--t41-yellow, #fbbc05); /* Note: Define --t41-yellow in your global theme if needed */
-}
-.uoble-logo .color-green {
-  color: var(--t41-green, #34a853);
-}
-
-/* Team subtitle styling */
-.team-subtitle {
-  margin: 0;
-  font-size: calc(1.1rem * var(--font-coef));
-  color: var(--t41-subtitle-color, #666);
-  margin-bottom: 1.5rem;
-}
-
-/* Intro text styling */
 .team-intro {
   max-width: 800px;
   margin: 0 auto 2rem;
-  font-size: calc(1rem * var(--font-coef));
-  color: var(--t41-intro-text-color, #666);
+  color: $text-col;
   line-height: 1.4;
 }
 
-/* Grid container for team members */
+/* grid of up to 4 columns */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
 }
 
-/* Individual team member card */
-.team-member {
-  background-color: var(--t41-box-background, #ffffff);
-  border: 2px solid var(--t41-border-color, #e0e0e0);
-  border-radius: 12px;
-  padding: 1.5rem;
-  text-align: center;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-  cursor: pointer;
-}
-
-.team-member:hover {
-  transform: translateY(-6px);
-  animation: flicker2 2s infinite;
-}
-
-/* Flicker animation using reactive colours */
-@keyframes flicker2 {
-  0% {
-    box-shadow: 0 0 14px var(--flicker-color-1, #f44336);
-  }
-  10% {
-    box-shadow: 0 0 16px var(--flicker-color-2, #9c27b0);
-  }
-  20% {
-    box-shadow: 0 0 18px var(--flicker-color-3, #3f51b5);
-  }
-  30% {
-    box-shadow: 0 0 16px var(--flicker-color-4, #2196f3);
-  }
-  40% {
-    box-shadow: 0 0 10px var(--flicker-color-5, #00bcd4);
-  }
-  50% {
-    box-shadow: 0 0 16px var(--flicker-color-6, #009688);
-  }
-  60% {
-    box-shadow: 0 0 18px var(--flicker-color-7, #4caf50);
-  }
-  70% {
-    box-shadow: 0 0 16px var(--flicker-color-8, #ffeb3b);
-  }
-  80% {
-    box-shadow: 0 0 10px var(--flicker-color-9, #ff9800);
-  }
-  90% {
-    box-shadow: 0 0 18px var(--flicker-color-10, #e64a19);
-  }
-  100% {
-    box-shadow: 0 0 16px var(--flicker-color-11, #ea4335);
-  }
-}
-
-/* Member avatar styling */
-.member-avatar {
-  width: 90px;
-  height: 90px;
-  margin: 0 auto 1rem;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 3px solid var(--t41-blue, #4285f4);
-}
-
-.member-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Member name styling */
-.member-name {
-  margin: 0.5rem 0;
-  font-size: calc(1.3rem * var(--font-coef));
-  color: var(--t41-blue, #4285f4);
-  transition: color 0.3s ease;
-}
-
-/* Tag for the member's role */
-.role-tag {
-  font-size: calc(0.9rem * var(--font-coef));
-  color: var(--t41-role-tag-color, #666);
-}
-
-/* Member responsibilities and key areas */
-.member-responsibility,
-.member-key-areas {
-  font-size: calc(1rem * var(--font-coef));
-  color: var(--t41-resp-text-color, #555);
-  margin: 0.5rem 0;
-  line-height: 1.5;
-}
-
-/* Highlight strong text within key areas */
-.member-key-areas strong {
-  color: var(--t41-strong-text-color, #333);
-}
-
-/* List of member skills */
-.member-skills {
-  list-style-type: none;
-  padding: 0;
-  margin: 1rem 0 0;
+/* card container */
+.team-card {
+  @extend %box-style;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid $border-col;
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+
+  &:hover,
+  &:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px $shadow-col;
+  }
+
+  &:active {
+    transform: scale(0.97) !important;
+    box-shadow: none !important;
+  }
 }
 
-.member-skills li {
-  background: var(--t41-blue, #4285f4);
-  color: #ffffff;
-  padding: 0.5rem 1rem;
-  border-radius: 16px;
-  font-size: calc(0.9rem * var(--font-coef));
-  box-shadow: 0 2px 5px var(--t41-shadow-color, rgba(0, 0, 0, 0.1));
+/* fixed-size circular avatar */
+.card-avatar {
+  margin: 0;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-bottom-left-radius: 11px;
+  }
+}
+
+/* text to the right, left-aligned */
+.card-content {
+  flex: 1;
+  text-align: left;
+  padding-left: 1rem;
+}
+
+/* name + role styling */
+.card-name {
+  margin: 0;
+  font-size: 1.3rem;
+  color: $blue;
+}
+
+.card-role {
+  margin: 0.25rem 0 0;
+  color: $text-col;
+  font-weight: 500;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* (your modal styles can stay exactly as they were) */
+
+/* card container */
+.team-card {
+  @extend %box-style;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  padding-bottom: 0;
+  padding-left: 0;
+  border: 1px solid $border-col;
+  border-radius: 12px;
+  cursor: pointer;
   transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  outline: none;
+  background-color: var(--t41-background-color);
+
+  &:hover,
+  &:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px $shadow-col;
+    border-color: var(--t41-blue);
+  }
+
+  /* Optional: Ensure there's enough height to show the effect */
+  min-height: 180px;
+}
+
+/* fixed-size circular avatar */
+.card-avatar {
+  margin: 0;
+  /* push this flex item to the bottom of its container */
+  align-self: flex-end;
+
+  /* alternatively, you could use margin-top: auto; */
+  // margin-top: auto;
+
+  img {
+    width: 120px;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+    border-bottom-left-radius: 11px;
+  }
+}
+
+/* ← outside of any other selector */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: $box-bg; // or just #fff to sanity-check
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 4px 12px $shadow-col;
+  position: relative;
+  z-index: 1001;
+  color: $text-col;
+}
+
+:host ::ng-deep .modal {
+  display: flex !important;
+}
+
+.team-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.team-modal {
+  background: $box-bg;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 4px 12px $shadow-col;
+  position: relative;
+  z-index: 1001;
+  color: $text-col;
+}
+
+.modal-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* very high to sit above everything */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* ensures clicks work */
+}
+
+.dialog {
+  position: relative; // not fixed anymore!
+  max-width: 36rem;
+  width: 90%;
+  background: var(--t41-box-background);
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
