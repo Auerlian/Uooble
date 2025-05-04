@@ -1,5 +1,3 @@
-/* Re-uses the “calendar-card” styling from the original SCSS */
-
 .calendar-card {
   box-sizing: border-box;
   width: 100%;
@@ -19,16 +17,27 @@
 
   .calendar-header {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
 
-    .view-group {
-      margin-left: 1rem;
+    .nav-group,
+    .view-group,
+    .event-nav-group {
+      display: flex;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
     }
 
+    /* ensure buttons don’t overflow their container */
     button {
-      flex: 1;
-      padding: 0.5rem 1rem;
+      flex: 1 1 32%;
+      min-width: 2.5rem;
+      padding: 0.4rem 0.8rem;
+      margin: 0;
       border: 1px solid var(--t41-border);
       background: none;
       border-radius: 4px;
@@ -67,17 +76,95 @@
   }
 }
 
-/* Small-screen tweaks */
-@media (max-width: 768px) {
+/* Mobile‐first tweaks */
+@media (max-width: 576px) {
   .calendar-card {
     padding: 1rem;
 
+    .section-title {
+      font-size: 1.25rem;
+    }
+
     .calendar-header {
-      flex-wrap: wrap;
+      /* stack nav toggles into a two‐col grid */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
+      gap: 0.25rem;
+
+      .nav-group,
+      .view-group,
+      .event-nav-group {
+        flex: none;
+        justify-content: center;
+        grid-column: span 2;
+      }
+
+      /* hide text on very small buttons */
+      .view-group button {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+      }
+      .event-nav-group {
+        display: none; /* collapse event nav into calendar view swipe on mobile */
+      }
+    }
+
+    .calendar-title {
+      font-size: 1.4rem;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .calendar-card {
+    .calendar-header {
+      /* stack each group */
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      /* make each wrapper a full-width row */
+      .nav-group,
+      .view-group,
+      .event-nav-group {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      /* ensure buttons fill their group evenly */
+      button {
+        flex: 1;
+        min-width: 0; // let flex shrink below its content width if needed
+        margin: 0 0.25rem; // small gutter between buttons
+        padding: 0.5rem; // adjust for tappable area
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .calendar-card {
+    padding: 0.75rem; // give a little more real estate
+
+    .calendar-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      /* remove any manual widths */
+      .nav-group,
+      .view-group,
+      .event-nav-group {
+        margin-left: 0; // always clear the old offset
+        justify-content: space-between;
+        flex: 0 0 auto; // let its content size it
+      }
 
       button {
-        flex: 1 1 30%;
-        margin-bottom: 0.25rem;
+        flex: 1;
+        min-width: 0; // so they can shrink below their content width
+        margin: 0 0.25rem;
       }
     }
   }
