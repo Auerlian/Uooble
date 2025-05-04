@@ -142,13 +142,13 @@ export class EventDetailComponent implements OnInit, OnDestroy {
 
   private updateCountdown(): void {
     const eventDate = this.event()?.date;
-    if (!eventDate || !dayjs(eventDate).isValid()) {
+    if (!eventDate || !dayjs(eventDate.toDate()).isValid()) {
       this.countdown = null;
       return;
     }
 
     const now = dayjs();
-    const diff = dayjs(eventDate).diff(now);
+    const diff = dayjs(eventDate.toDate()).diff(now);
 
     if (diff <= 0) {
       this.countdown = 'Event is live or has ended';

@@ -1,49 +1,96 @@
 <!-- calendar wrapper card -->
-<section class="calendar-card" id="calendar-section">
-  <!-- heading -->
-  <h2 class="section-title">Society Calendar</h2>
-
+<section class="calendar-card" id="calendar-section" aria-labelledby="calendar-title">
+  <!-- heading-->
+  <h2 class="section-title" id="calendar-title">Society Calendar</h2>
   <!-- navigation -->
-  <div class="calendar-header">
+  <div class="calendar-header" role="group" aria-label="Calendar navigation">
     <!-- prev / next -->
-    <div class="btn-group nav-group">
-      <button class="btn btn-outline-secondary btn-sm" (click)="prev()">
-        <fa-icon [icon]="'chevron-left'"></fa-icon>
+    <div class="btn-group nav-group" role="group" aria-label="Change period">
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="prev()" aria-label="Show previous period">
+        <fa-icon [icon]="'chevron-left'" aria-hidden="true"></fa-icon>
       </button>
-      <button class="btn btn-outline-secondary btn-sm" (click)="next()">
-        <fa-icon [icon]="'chevron-right'"></fa-icon>
+
+      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="next()" aria-label="Show next period">
+        <fa-icon [icon]="'chevron-right'" aria-hidden="true"></fa-icon>
       </button>
     </div>
 
     <!-- view toggles -->
-    <div class="btn-group view-group">
+    <div class="btn-group view-group" role="group" aria-label="Calendar view mode">
       <button
+        type="button"
         class="btn btn-outline-secondary btn-sm"
         [class.active]="activeView === 'timeGridDay'"
+        [attr.aria-pressed]="activeView === 'timeGridDay'"
         (click)="setCalendarView('timeGridDay')"
+        aria-label="Switch to day view"
       >
         Day
       </button>
+
       <button
+        type="button"
         class="btn btn-outline-secondary btn-sm"
         [class.active]="activeView === 'timeGridWeek'"
+        [attr.aria-pressed]="activeView === 'timeGridWeek'"
         (click)="setCalendarView('timeGridWeek')"
+        aria-label="Switch to week view"
       >
         Week
       </button>
+
       <button
+        type="button"
         class="btn btn-outline-secondary btn-sm"
         [class.active]="activeView === 'dayGridMonth'"
+        [attr.aria-pressed]="activeView === 'dayGridMonth'"
         (click)="setCalendarView('dayGridMonth')"
+        aria-label="Switch to month view"
       >
         Month
       </button>
     </div>
+    <div class="btn-group event-nav-group" role="group" aria-label="Go to previous or next event">
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="_events.length === 0"
+        (click)="prevEvent()"
+        aria-label="Go to previous event"
+      >
+        Previous Event
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm"
+        [disabled]="_events.length === 0"
+        (click)="nextEvent()"
+        aria-label="Go to next event"
+      >
+        Next Event
+      </button>
+    </div>
   </div>
 
-  <!-- dynamic title -->
-  <div class="calendar-title">{{ calendarTitle }}</div>
+  <!-- dynamic title (live‑updated for assistive tech) -->
+  <div class="calendar-title" role="status" aria-live="polite" aria-atomic="true">
+    {{ calendarTitle }}
+  </div>
+  <div class="calendar-event-count" role="status" aria-live="polite" aria-atomic="true">
+    {{ eventCountText }}
+  </div>
 
   <!-- FullCalendar itself -->
-  <full-calendar #fc [options]="calendarOptions" [eventSources]="eventSources"></full-calendar>
+  <full-calendar
+    [style.display]="hideGrid ? 'none' : 'block'"
+    #fc
+    [options]="calendarOptions"
+    aria-label="Interactive society events calendar"
+  >
+  </full-calendar>
+
+  <div *ngIf="noEventsInRange" class="no-events-overlay" role="status" aria-live="polite" aria-atomic="true">
+    No events {{ activeView === 'timeGridDay' ? 'today' : 'this week' }}.
+  </div>
 </section>

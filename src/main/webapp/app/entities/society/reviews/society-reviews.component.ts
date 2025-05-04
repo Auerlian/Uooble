@@ -132,9 +132,17 @@ export class SocietyReviewsComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   /** Convert Dayjs or ISO string into native Date */
-  toNativeDate(d?: string | Date | Dayjs | null): Date | string | null {
-    if (!d) return null;
-    return typeof d === 'string' || d instanceof Date ? d : d.toDate();
+  toNativeDate(d: unknown): Date | null {
+    if (d == null) return null;
+
+    // Already a JS Date
+    if (d instanceof Date) return d;
+
+    // Dayjs instance → Date
+    if (dayjs.isDayjs(d)) return d.toDate();
+
+    // ISO string or epoch number → Date
+    return new Date(d as string | number);
   }
 
   /**
