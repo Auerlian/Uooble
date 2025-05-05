@@ -88,10 +88,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
   }
 
-  private handleSocietyResponse(response: { body: { id: number }[] | null }): void {
-    const societies = response.body ?? [];
+  private handleSocietyResponse(response: any): void {
+    const societies = response.body.content;
     if (societies.length > 0) {
       const randomSociety = societies[Math.floor(Math.random() * societies.length)];
+      // eslint-disable-next-line no-console
+      console.log('Random society:', randomSociety);
       this.router.navigate(['/society', randomSociety.id, 'view']);
     } else {
       console.warn('No societies available to navigate to.');
