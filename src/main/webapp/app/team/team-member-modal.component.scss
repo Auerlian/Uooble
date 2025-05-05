@@ -1,0 +1,108 @@
+/* darkened screen */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* dialog panel */
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto; /* centres it */
+  max-width: 36rem;
+  width: 90%;
+  background: var(--t41-box-background);
+  color: var(--t41-text-color);
+  border-radius: 8px;
+  padding: 2rem 2.5rem 2rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  border: none;
+  background: transparent;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+/* darkened screen */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* dialog panel */
+.dialog {
+  background: var(--t41-box-background);
+  color: var(--t41-text-color);
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  z-index: 1001;
+  max-width: 36rem;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  animation: fadeInUp 0.25s ease-out;
+}
+
+/* Optional: Add smooth entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+img {
+  width: 4.5rem;
+}
+
+.close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--t41-box-background);
+    border-color: var(--t41-blue);
+  }
+}

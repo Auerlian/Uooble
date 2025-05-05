@@ -516,3 +516,33 @@ input.search-input:focus {
 .container {
   background-color: var(--t41-background-color);
 }
+
+.pill-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--t41-red);
+  border: 1px solid var(--t41-red);
+  color: white;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 40px;
+  margin-top: -40px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.3s ease;
+
+  &:hover,
+  &:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px var(--t41-shadow-color);
+    background-color: var(--t41-box-background);
+    color: var(--t41-red);
+  }
+
+  &:active {
+    transform: scale(0.97) !important;
+    box-shadow: none !important;
+  }
+}
