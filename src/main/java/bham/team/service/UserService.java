@@ -2,10 +2,12 @@ package bham.team.service;
 
 import bham.team.config.Constants;
 import bham.team.domain.Authority;
+import bham.team.domain.SocietyMembership;
 import bham.team.domain.TeamProUser;
 import bham.team.domain.User;
 import bham.team.domain.enumeration.UserAuthorityType;
 import bham.team.repository.AuthorityRepository;
+import bham.team.repository.SocietyMembershipRepository;
 import bham.team.repository.TeamProUserRepository;
 import bham.team.repository.UserRepository;
 import bham.team.security.AuthoritiesConstants;
@@ -46,18 +48,22 @@ public class UserService {
 
     private final TeamProUserRepository teamProUserRepository;
 
+    private final SocietyMembershipRepository societyMembershipRepository;
+
     public UserService(
         UserRepository userRepository,
         PasswordEncoder passwordEncoder,
         AuthorityRepository authorityRepository,
         CacheManager cacheManager,
-        TeamProUserRepository teamProUserRepository // <--- 加上这个
+        TeamProUserRepository teamProUserRepository,
+        SocietyMembershipRepository societyMembershipRepository
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authorityRepository = authorityRepository;
         this.cacheManager = cacheManager;
-        this.teamProUserRepository = teamProUserRepository; // <---
+        this.teamProUserRepository = teamProUserRepository;
+        this.societyMembershipRepository = societyMembershipRepository;
     }
 
     public Optional<User> activateRegistration(String key) {
@@ -250,6 +256,23 @@ public class UserService {
         userRepository
             .findOneByLogin(login)
             .ifPresent(user -> {
+                // Find the associated TeamProUser
+                teamProUserRepository
+                    .findBySysuser(user)
+                    .ifPresent(teamProUser -> {
+                        // First, delete associated SocietyMemberships
+                        List<SocietyMembership> memberships = societyMembershipRepository.findByUserId(teamProUser.getId());
+                        if (!memberships.isEmpty()) {
+                            societyMembershipRepository.deleteAll(memberships);
+                            LOG.debug("Deleted {} SocietyMemberships for TeamProUser {}", memberships.size(), teamProUser.getUsername());
+                        }
+
+                        // Then, delete the TeamProUser
+                        teamProUserRepository.delete(teamProUser);
+                        LOG.debug("Deleted TeamProUser associated with User {}: {}", user.getLogin(), teamProUser);
+                    });
+
+                // Finally, delete the User
                 userRepository.delete(user);
                 this.clearUserCaches(user);
                 LOG.debug("Deleted User: {}", user);
