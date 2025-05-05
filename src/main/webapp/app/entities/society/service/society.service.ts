@@ -31,6 +31,10 @@ export class SocietyService {
     return this.http.put<ISociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, society, { observe: 'response' });
   }
 
+  getRandomSociety(): Observable<ISociety> {
+    return this.http.get<ISociety>(`${this.resourceUrl}/random`);
+  }
+
   partialUpdate(society: PartialUpdateSociety): Observable<EntityResponseType> {
     return this.http.patch<ISociety>(`${this.resourceUrl}/${this.getSocietyIdentifier(society)}`, society, { observe: 'response' });
   }

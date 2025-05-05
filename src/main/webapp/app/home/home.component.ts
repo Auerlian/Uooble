@@ -82,26 +82,14 @@ export class HomeComponent implements OnInit, OnDestroy {
    * Will navigate to a random society page
    */
   navigateToRandomSociety(): void {
-    this.societyService.query().subscribe({
-      next: this.handleSocietyResponse.bind(this),
-      error: this.handleSocietyError.bind(this),
+    this.societyService.getRandomSociety().subscribe({
+      next: randomSociety => {
+        this.router.navigate(['/society', randomSociety.id, 'view']);
+      },
+      error(err) {
+        console.error('Error fetching random society:', err);
+      },
     });
-  }
-
-  private handleSocietyResponse(response: any): void {
-    const societies = response.body.content;
-    if (societies.length > 0) {
-      const randomSociety = societies[Math.floor(Math.random() * societies.length)];
-      // eslint-disable-next-line no-console
-      console.log('Random society:', randomSociety);
-      this.router.navigate(['/society', randomSociety.id, 'view']);
-    } else {
-      console.warn('No societies available to navigate to.');
-    }
-  }
-
-  private handleSocietyError(err: any): void {
-    console.error('Error fetching societies:', err);
   }
 
   // Dynamically changes the search bar's border color.
