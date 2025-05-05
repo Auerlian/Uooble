@@ -79,13 +79,11 @@ export class TeamComponent {
     },
   ];
 
-  // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
   readonly selectedMember$ = new BehaviorSubject<TeamMember | null>(null);
 
   open(member: TeamMember): void {
-    window.location.href = 'http://localhost:9000/';
-    //this.selectedMember$.next(member);
-    //document.body.style.overflow = 'hidden';
+    this.selectedMember$.next(member);
+    document.body.style.overflow = 'hidden';
   }
 
   close(): void {

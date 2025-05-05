@@ -243,3 +243,32 @@ $red-dark: var(--t41-red-dark);
   padding: 2rem 2.5rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
+
+.pill-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--t41-red);
+  border: 1px solid var(--t41-red);
+  color: white;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 32px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.3s ease;
+
+  &:hover,
+  &:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px $shadow-col;
+    background-color: var(--t41-box-background);
+    color: var(--t41-red);
+  }
+
+  &:active {
+    transform: scale(0.97) !important;
+    box-shadow: none !important;
+  }
+}
