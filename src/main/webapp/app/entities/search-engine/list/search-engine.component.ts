@@ -114,27 +114,29 @@ export class SearchEngineComponent implements OnInit {
       const targetEndDate = endDateParam ?? null;
       // const targetPage = pageParamNumber; // No longer needed here
 
-      // 4. Check if the target state for non-page params differs from the current signal state
-      const queryChanged = this.searchTerm() !== targetQuery;
-      const filterChanged = this.currentFilter() !== targetFilter;
-      const sortChanged = this.currentSort() !== targetSort;
-      const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(targetTagIds);
-      const dateChanged = this.startDate() !== targetStartDate || this.endDate() !== targetEndDate;
-      const nonPageStateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
+      // 4. Always update signals to match the URL
+      // REMOVED: Change detection logic - we always update signals to match the URL
+      // const queryChanged = this.searchTerm() !== targetQuery;
+      // const filterChanged = this.currentFilter() !== targetFilter;
+      // const sortChanged = this.currentSort() !== targetSort;
+      // const quizChanged = JSON.stringify(this.quizTagIds()) !== JSON.stringify(targetTagIds);
+      // const dateChanged = this.startDate() !== targetStartDate || this.endDate() !== targetEndDate;
+      // const nonPageStateChanged = queryChanged || filterChanged || sortChanged || quizChanged || dateChanged;
 
-      // 5. Update non-page signals ONLY if they changed
-      if (nonPageStateChanged) {
-        this.searchTerm.set(targetQuery);
-        this.currentFilter.set(targetFilter);
-        this.currentSort.set(targetSort);
-        this.quizTagIds.set(targetTagIds);
-        this.startDate.set(targetStartDate);
-        this.endDate.set(targetEndDate);
-        // Page signal already updated in step 1
-        // Resetting page is handled by updateUrl in setFilter/setSort
-      }
+      // 5. Update signals
+      // REMOVED: Conditional block - always update signals
+      // if (nonPageStateChanged) {
+      this.searchTerm.set(targetQuery);
+      this.currentFilter.set(targetFilter);
+      this.currentSort.set(targetSort);
+      this.quizTagIds.set(targetTagIds);
+      this.startDate.set(targetStartDate);
+      this.endDate.set(targetEndDate);
+      // Page signal already updated in step 1
+      // Resetting page is handled by updateUrl in setFilter/setSort/clearDates
+      // }
 
-      // 6. ALWAYS fetch results after processing URL parameters
+      // 6. ALWAYS fetch results after processing URL parameters and updating signals
       this.fetchResults();
     });
   }
@@ -200,40 +202,41 @@ export class SearchEngineComponent implements OnInit {
   }
 
   setFilter(newFilter: 'all' | 'society' | 'event'): void {
-    if (this.quizTagIds().length > 0) return;
+    if (this.quizTagIds().length > 0) return; // Don't allow filter change if quiz results active
 
-    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
-
+    const updates: any = {};
     if (newFilter === 'all') {
-      queryParams.filterType = null;
+      updates.filterType = null; // Signal removal
     } else {
-      queryParams.filterType = newFilter;
+      updates.filterType = newFilter;
     }
 
-    if (newFilter === 'society' && queryParams.sortBy === 'date') {
-      delete queryParams.sortBy;
+    // If switching to society and sort is date, remove sort
+    if (newFilter === 'society' && this.currentSort() === 'date') {
+      updates.sortBy = null; // Signal removal
     }
 
+    // If switching away from event, remove dates
     if (newFilter !== 'event') {
-      delete queryParams.startDate;
-      delete queryParams.endDate;
+      updates.startDate = null;
+      updates.endDate = null;
     }
 
-    this.updateUrl(true, queryParams);
+    this.updateUrl(true, updates); // Reset page is true
   }
 
   setSort(newSort: 'similarity' | 'date'): void {
-    if (newSort === 'date' && this.currentFilter() === 'society') return;
+    // Prevent date sort for societies or quiz results
+    if (newSort === 'date' && (this.currentFilter() === 'society' || this.quizTagIds().length > 0)) return;
 
-    const queryParams: any = { ...this.activatedRoute.snapshot.queryParams };
-
+    const updates: any = {};
     if (newSort === 'similarity') {
-      delete queryParams.sortBy;
+      updates.sortBy = null; // Signal removal
     } else {
-      queryParams.sortBy = newSort;
+      updates.sortBy = newSort;
     }
 
-    this.updateUrl(true, queryParams);
+    this.updateUrl(true, updates); // Reset page is true
   }
 
   setStartDate(date: string | null): void {
@@ -255,8 +258,8 @@ export class SearchEngineComponent implements OnInit {
 
   loadPage(page: number): void {
     if (page !== this.page()) {
-      this.page.set(page);
-      this.updateUrl(false, {});
+      // We don't need to set the signal here, ngOnInit will handle it after navigation
+      this.updateUrl(false, { page }); // Pass page as an update
     }
   }
 
@@ -315,39 +318,48 @@ export class SearchEngineComponent implements OnInit {
 
   // --- Private Helper Methods ---
   private updateDateParams(newStartDate: string | null, newEndDate: string | null, resetPage: boolean): void {
-    const currentParams = this.activatedRoute.snapshot.queryParams;
-    const queryParams: any = { ...currentParams };
+    const updates: any = {};
+    updates.startDate = newStartDate; // Use null to signal removal
+    updates.endDate = newEndDate; // Use null to signal removal
 
-    if (newStartDate) {
-      queryParams.startDate = newStartDate;
-    } else {
-      delete queryParams.startDate;
-    }
-
-    if (newEndDate) {
-      queryParams.endDate = newEndDate;
-    } else {
-      delete queryParams.endDate;
-    }
-
-    if (resetPage) {
-      this.page.set(1);
-    }
-
-    this.updateUrl(resetPage, queryParams);
+    this.updateUrl(resetPage, updates);
   }
 
-  private updateUrl(resetPage: boolean, extraParams: any): void {
-    // Always include the current page signal value unless resetting
-    const finalQueryParams = {
-      ...extraParams,
-      page: resetPage ? 1 : this.page(), // Use 1 if resetting, else current page
-    };
+  private updateUrl(resetPage: boolean, updates: any): void {
+    const finalParams: any = {};
+    const baseParams = this.activatedRoute.snapshot.queryParams;
+    const combinedParams = { ...baseParams, ...updates };
+
+    // Handle page specifically
+    if (resetPage) {
+      combinedParams.page = 1;
+    } else if (!Object.prototype.hasOwnProperty.call(updates, 'page') && baseParams.page) {
+      combinedParams.page = baseParams.page;
+    } else if (!Object.prototype.hasOwnProperty.call(updates, 'page') && !baseParams.page) {
+      combinedParams.page = 1;
+    }
+
+    // Build the final parameter object, excluding any null or undefined values
+    for (const key in combinedParams) {
+      if (Object.prototype.hasOwnProperty.call(combinedParams, key)) {
+        const value = combinedParams[key];
+        if (value !== null && value !== undefined) {
+          finalParams[key] = value;
+        }
+      }
+    }
+
+    // Ensure page is at least 1 if it exists, or default to 1 if it ended up undefined
+    if (finalParams.page !== undefined && finalParams.page < 1) {
+      finalParams.page = 1;
+    } else if (finalParams.page === undefined) {
+      finalParams.page = 1; // Default to page 1 if missing
+    }
 
     this.router.navigate([], {
       relativeTo: this.activatedRoute,
-      queryParams: finalQueryParams,
-      queryParamsHandling: 'merge', // Merge with existing params (like search term, etc.)
+      queryParams: finalParams, // Corrected object-shorthand
+      onSameUrlNavigation: 'reload', // Ensure trailing comma if needed by prettier rules
     });
   }
 }
