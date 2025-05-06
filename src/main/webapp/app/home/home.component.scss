@@ -583,3 +583,10 @@ input.search-input:focus {
     color: var(--t41-green);
   }
 }
+
+/* Override Bootstrap's default opacity for disabled buttons
+   when this specific button is in its loading state.
+   This ensures the animated text remains vibrant. */
+.btn-light.loading {
+  opacity: 1;
+}
