@@ -11,6 +11,21 @@
   .back-button {
     margin-right: 1rem;
     cursor: pointer;
+
+    &:hover {
+      color: var(--t41-blue);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--t41-blue);
+      outline-offset: 2px;
+    }
+
+    span {
+      font-size: 1.5em;
+      line-height: 1;
+    }
   }
 
   nav {
