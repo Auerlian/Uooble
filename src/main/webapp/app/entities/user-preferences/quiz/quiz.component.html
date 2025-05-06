@@ -4,9 +4,13 @@
     <h3>Questions</h3>
     <button
       *ngFor="let q of questions; let i = index"
+      type="button"
       (click)="goToQuestion(i)"
       [disabled]="!canNavigateTo(i)"
+      [attr.tabindex]="canNavigateTo(i) ? 0 : -1"
       [class.active]="i === currentQuestionIndex"
+      (keydown.enter)="goToQuestion(i)"
+      (keydown.space)="goToQuestion(i)"
     >
       {{ q.title }}
     </button>
@@ -35,27 +39,44 @@
           (toggleOption)="onOptionToggled($event)"
           (enterPressed)="goToQuestion(currentQuestionIndex + 1)"
           [isLastQuestion]="i === questions.length - 1"
+          [isActive]="i === currentQuestionIndex"
         ></jhi-quiz-question>
       </div>
     </div>
 
     <!-- Nav Buttons -->
-    <!-- Nav Buttons -->
     <div class="nav-buttons">
-      <button *ngIf="currentQuestionIndex > 0" (click)="goToQuestion(currentQuestionIndex - 1)">Previous</button>
+      <button
+        *ngIf="currentQuestionIndex > 0"
+        type="button"
+        (click)="goToQuestion(currentQuestionIndex - 1)"
+        [attr.tabindex]="currentQuestionIndex > 0 ? 0 : -1"
+        (keydown.enter)="goToQuestion(currentQuestionIndex - 1)"
+        (keydown.space)="goToQuestion(currentQuestionIndex - 1)"
+      >
+        Previous
+      </button>
 
       <button
         *ngIf="currentQuestionIndex < questions.length - 1"
+        type="button"
         (click)="goToQuestion(currentQuestionIndex + 1)"
         [disabled]="!hasSelection(currentQuestionIndex)"
+        [attr.tabindex]="currentQuestionIndex < questions.length - 1 && hasSelection(currentQuestionIndex) ? 0 : -1"
+        (keydown.enter)="hasSelection(currentQuestionIndex) && goToQuestion(currentQuestionIndex + 1)"
+        (keydown.space)="hasSelection(currentQuestionIndex) && goToQuestion(currentQuestionIndex + 1)"
       >
         Next
       </button>
 
       <button
         *ngIf="currentQuestionIndex === questions.length - 1"
+        type="button"
         (click)="submitPreferences()"
         [disabled]="!hasSelection(currentQuestionIndex)"
+        [attr.tabindex]="currentQuestionIndex === questions.length - 1 && hasSelection(currentQuestionIndex) ? 0 : -1"
+        (keydown.enter)="hasSelection(currentQuestionIndex) && submitPreferences()"
+        (keydown.space)="hasSelection(currentQuestionIndex) && submitPreferences()"
       >
         Finish
       </button>

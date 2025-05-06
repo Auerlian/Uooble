@@ -15,6 +15,7 @@ export class QuizQuestionComponent {
   @Input() questionIndex!: number;
   @Input() selectedOptions!: Set<number>; // tag IDs
   @Input() isLastQuestion = false;
+  @Input() isActive = false;
   @Output() toggleOption = new EventEmitter<{ index: number; tag: ITag }>();
   @Output() next = new EventEmitter<void>();
   @Output() enterPressed = new EventEmitter<void>();

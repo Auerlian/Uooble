@@ -198,7 +198,7 @@
 <nav class="mobile-nav">
   <!-- Mobile Top Section: Search & Settings -->
   <div class="mobile-nav__top" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
-    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
+    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage('/home') }">
       <label for="mobile-nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
         <input
@@ -255,7 +255,7 @@
     <button
       *ngIf="isAdmin()"
       class="admin-btn"
-      [ngClass]="{ 'force-left': isActivePage(['/home', '/']) }"
+      [ngClass]="{ 'force-left': isActivePage('/home') }"
       routerLink="/team-admin"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
@@ -276,7 +276,7 @@
     <button
       class="settings-btn"
       aria-label="Settings"
-      [ngClass]="{ 'force-left': isActivePage(['/home', '/']), active: isActivePage(['/accessibility']) }"
+      [ngClass]="{ 'force-left': isActivePage('/home'), active: isActivePage(['/accessibility']) }"
       (click)="searchAndNavigateAcessibility()"
     >
       <svg width="24" height="24" viewBox="0 0 45.973 45.973" xmlns="http://www.w3.org/2000/svg">
