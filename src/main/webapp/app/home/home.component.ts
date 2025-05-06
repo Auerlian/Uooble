@@ -17,7 +17,7 @@ import { Account } from 'app/core/auth/account.model';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   searchTerm = ''; // added
-  isFeelingLuckyLoading = true; // Add this line
+  isFeelingLuckyLoading = false; // Add this line
   private readonly _accountSignal = signal<Account | null>(null);
   private readonly destroy$ = new Subject<void>();
 
