@@ -501,6 +501,14 @@
 
 .controls-container button:hover {
   background-color: var(--t41-background-hover);
+  border-color: var(--t41-blue); /* Add border color change on hover */
+}
+
+.controls-container button:focus-visible {
+  outline: 2px solid var(--t41-blue); /* Standard focus outline */
+  outline-offset: 1px;
+  border-color: var(--t41-blue); /* Match border color */
+  box-shadow: 0 0 0 3px var(--t41-focus-shadow-color, rgba(0, 123, 255, 0.25)); /* Optional glow */
 }
 
 .controls-container button.active {
@@ -520,4 +528,27 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.society-card h4,
+.event-card h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  /* Add theme variable for card title colour */
+  color: var(--t41-text-heading-color, #333);
+  font-size: 1.1em; /* Slightly larger */
+  font-weight: bold; /* Bold */
+}
+
+.society-card:focus-visible,
+.event-card:focus-visible {
+  outline: 2px solid var(--t41-blue, #007bff); /* Use theme color variable */
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--t41-focus-shadow-color, rgba(0, 123, 255, 0.25)); /* Optional softer glow */
+  border-radius: 4px; /* Match card border-radius if it exists */
+}
+
+.event-society,
+.event-date {
+  // ... existing code ...
 }

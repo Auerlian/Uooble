@@ -103,7 +103,16 @@
   <!-- Iterate over results() signal -->
   <ng-container *ngFor="let result of results()">
     <!-- Society Card -->
-    <div *ngIf="result.type === 'SOCIETY'" class="society-card soc-card" (click)="goToSociety(result.id)" title="Click to view society">
+    <div
+      *ngIf="result.type === 'SOCIETY'"
+      class="society-card soc-card"
+      (click)="goToSociety(result.id)"
+      title="Click to view society"
+      tabindex="0"
+      role="button"
+      (keydown.enter)="goToSociety(result.id)"
+      (keydown.space)="goToSociety(result.id)"
+    >
       <img
         *ngIf="result.image && result.imageContentType"
         [src]="'data:' + result.imageContentType + ';base64,' + result.image"
@@ -118,7 +127,16 @@
     </div>
 
     <!-- Event Card -->
-    <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
+    <div
+      *ngIf="result.type === 'EVENT'"
+      class="event-card"
+      (click)="goToEvent(result.id)"
+      title="Click to view event"
+      tabindex="0"
+      role="button"
+      (keydown.enter)="goToEvent(result.id)"
+      (keydown.space)="goToEvent(result.id)"
+    >
       <img
         *ngIf="result.image && result.imageContentType"
         [src]="'data:' + result.imageContentType + ';base64,' + result.image"
