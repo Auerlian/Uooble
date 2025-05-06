@@ -104,11 +104,36 @@
     color: var(--t41-box-background);
     font-weight: 500;
     cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+
+    &:hover:not(:disabled) {
+      background-color: var(--t41-blue-dark);
+      border-color: var(--t41-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible:not(:disabled) {
+      outline: none;
+      border-color: var(--t41-blue-dark);
+      box-shadow: 0 0 0 3px var(--t41-focus-shadow-color, rgba(0, 123, 255, 0.3));
+    }
+
+    &:focus-visible:disabled {
+      outline: none;
+      border: 3px solid var(--t41-disabled-text, #888);
+      box-shadow: none;
+      background-color: var(--t41-disabled-bg);
+      color: var(--t41-disabled-text);
+    }
 
     &:disabled {
       background-color: var(--t41-disabled-bg);
       color: var(--t41-disabled-text);
       cursor: not-allowed;
+      transform: none;
+      border: 3px solid transparent;
+      box-shadow: none;
     }
   }
 }

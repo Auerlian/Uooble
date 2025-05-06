@@ -41,4 +41,14 @@ export class QuizQuestionComponent {
       this.enterPressed.emit(); // 👉 向父组件发出 "下一题" 的事件
     }
   }
+
+  public focusFirstOption(): void {
+    setTimeout(() => {
+      const firstOptionButton = document.querySelector(
+        `jhi-quiz-question:nth-of-type(${this.questionIndex + 1}) .option-btn[tabindex='0']`,
+      ) as HTMLElement;
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      firstOptionButton?.focus();
+    }, 0);
+  }
 }

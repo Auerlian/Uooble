@@ -62,7 +62,7 @@
         type="button"
         (click)="goToQuestion(currentQuestionIndex + 1)"
         [disabled]="!hasSelection(currentQuestionIndex)"
-        [attr.tabindex]="currentQuestionIndex < questions.length - 1 && hasSelection(currentQuestionIndex) ? 0 : -1"
+        [attr.tabindex]="currentQuestionIndex < questions.length - 1 ? 0 : -1"
         (keydown.enter)="hasSelection(currentQuestionIndex) && goToQuestion(currentQuestionIndex + 1)"
         (keydown.space)="hasSelection(currentQuestionIndex) && goToQuestion(currentQuestionIndex + 1)"
       >
@@ -74,7 +74,7 @@
         type="button"
         (click)="submitPreferences()"
         [disabled]="!hasSelection(currentQuestionIndex)"
-        [attr.tabindex]="currentQuestionIndex === questions.length - 1 && hasSelection(currentQuestionIndex) ? 0 : -1"
+        [attr.tabindex]="currentQuestionIndex === questions.length - 1 ? 0 : -1"
         (keydown.enter)="hasSelection(currentQuestionIndex) && submitPreferences()"
         (keydown.space)="hasSelection(currentQuestionIndex) && submitPreferences()"
       >
