@@ -155,20 +155,22 @@
 
 <!-- Pagination Controls -->
 <!-- @if (results().length > 0 && totalPages() > 1) { Temporarily comment out condition -->
-<div class="pagination-container">
-  <!-- Use SCSS class for layout -->
-  <ngb-pagination
-    [collectionSize]="totalItems()"
-    [page]="page()"
-    [pageSize]="itemsPerPage()"
-    [maxSize]="5"
-    [rotate]="true"
-    [boundaryLinks]="true"
-    (pageChange)="loadPage($event)"
-  ></ngb-pagination>
-</div>
-<!-- Page X of Y Indicator -->
-<div class="page-indicator">
-  <span>Page {{ page() }} of {{ totalPages() }}</span>
-</div>
+<nav aria-label="Pagination navigation">
+  <div class="pagination-container">
+    <!-- Use SCSS class for layout -->
+    <ngb-pagination
+      [collectionSize]="totalItems()"
+      [page]="page()"
+      [pageSize]="itemsPerPage()"
+      [maxSize]="5"
+      [rotate]="true"
+      [boundaryLinks]="true"
+      (pageChange)="loadPage($event)"
+    ></ngb-pagination>
+  </div>
+  <!-- Page X of Y Indicator -->
+  <div class="page-indicator" role="status" aria-live="polite">
+    <span>Page {{ page() }} of {{ totalPages() }}</span>
+  </div>
+</nav>
 <!-- } Temporarily comment out condition -->
