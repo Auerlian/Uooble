@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { finalize, takeUntil } from 'rxjs/operators';
 import { FormsModule } from '@angular/forms';
 import SharedModule from 'app/shared/shared.module';
 import { AccountService } from 'app/core/auth/account.service';
@@ -17,6 +17,7 @@ import { Account } from 'app/core/auth/account.model';
 })
 export class HomeComponent implements OnInit, OnDestroy {
   searchTerm = ''; // added
+  isFeelingLuckyLoading = false; // Add this line
   private readonly _accountSignal = signal<Account | null>(null);
   private readonly destroy$ = new Subject<void>();
 
@@ -82,14 +83,23 @@ export class HomeComponent implements OnInit, OnDestroy {
    * Will navigate to a random society page
    */
   navigateToRandomSociety(): void {
-    this.societyService.getRandomSociety().subscribe({
-      next: randomSociety => {
-        this.router.navigate(['/society', randomSociety.id, 'view']);
-      },
-      error(err) {
-        console.error('Error fetching random society:', err);
-      },
-    });
+    this.isFeelingLuckyLoading = true; // Set loading to true
+    this.societyService
+      .getRandomSociety()
+      .pipe(
+        finalize(() => {
+          this.isFeelingLuckyLoading = false; // Set loading to false when done
+        }),
+      )
+      .subscribe({
+        next: randomSociety => {
+          this.router.navigate(['/society', randomSociety.id, 'view']);
+        },
+        error(err) {
+          console.error('Error fetching random society:', err);
+          // isFeelingLuckyLoading is set to false in finalize
+        },
+      });
   }
 
   // Dynamically changes the search bar's border color.

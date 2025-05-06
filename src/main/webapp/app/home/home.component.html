@@ -39,8 +39,29 @@
       class="btn btn-light"
       aria-label="I'm Feeling Lucky, performs a random search"
       (click)="navigateToRandomSociety()"
+      [disabled]="isFeelingLuckyLoading"
+      [class.loading]="isFeelingLuckyLoading"
     >
-      I'm Feeling Lucky
+      <span *ngIf="!isFeelingLuckyLoading">I'm Feeling Lucky</span>
+      <span *ngIf="isFeelingLuckyLoading" class="loading-text" aria-live="polite" aria-label="Loading random society">
+        <span class="char" style="--char-index: 0">I</span>
+        <span class="char" style="--char-index: 1">'</span>
+        <span class="char" style="--char-index: 2">m</span>
+        <span class="char" style="--char-index: 3">&nbsp;</span>
+        <span class="char" style="--char-index: 4">F</span>
+        <span class="char" style="--char-index: 5">e</span>
+        <span class="char" style="--char-index: 6">e</span>
+        <span class="char" style="--char-index: 7">l</span>
+        <span class="char" style="--char-index: 8">i</span>
+        <span class="char" style="--char-index: 9">n</span>
+        <span class="char" style="--char-index: 10">g</span>
+        <span class="char" style="--char-index: 11">&nbsp;</span>
+        <span class="char" style="--char-index: 12">L</span>
+        <span class="char" style="--char-index: 13">u</span>
+        <span class="char" style="--char-index: 14">c</span>
+        <span class="char" style="--char-index: 15">k</span>
+        <span class="char" style="--char-index: 16">y</span>
+      </span>
     </button>
   </div>
   <div>
