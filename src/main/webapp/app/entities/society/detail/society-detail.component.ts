@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { forkJoin, mapTo, Observable, of } from 'rxjs';
 import { switchMap, tap, map, finalize, shareReplay } from 'rxjs/operators';
+import { signal, computed } from '@angular/core';
 
 import { ISociety } from '../society.model';
 import { ISocietyFeedback } from '../../society-feedback/society-feedback.model';
@@ -55,21 +56,27 @@ export class SocietyDetailComponent implements OnChanges {
 
   isMember = false;
   membershipId: number | null = null;
-  isAdmin = false;
   isFavorite = false;
   userId = -1;
+  isAdmin = computed(() => this.globalAdminSignal() || this.societySpecificAdminSignal());
 
   // New: store admins list
   societyAdmins: ITeamProUser[] = [];
 
   pageId?: number;
   socialMediaProfiles: ISocialMediaProfile[] = [];
-  private globalAdmin = false;
   private readonly stickyThreshold = 210;
   private userId$ = this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
-    map(r => r.id),
+    map(r => {
+      this.userId = r.id;
+      return r.id;
+    }),
     shareReplay(1),
   );
+
+  // Signal-based admin status
+  private globalAdminSignal = signal(false);
+  private societySpecificAdminSignal = signal(false);
 
   constructor(
     private http: HttpClient,
@@ -84,11 +91,13 @@ export class SocietyDetailComponent implements OnChanges {
     private accountService: AccountService,
   ) {
     this.accountService.getAuthenticationState().subscribe(account => {
+      let hasGlobalAdminAuth = false;
       if (account?.authorities) {
-        this.globalAdmin = account.authorities.some((auth: any) =>
+        hasGlobalAdminAuth = account.authorities.some((auth: any) =>
           typeof auth === 'string' ? auth === 'ROLE_ADMIN' : auth.name === 'ROLE_ADMIN',
         );
       }
+      this.globalAdminSignal.set(hasGlobalAdminAuth);
     });
   }
 
@@ -96,42 +105,55 @@ export class SocietyDetailComponent implements OnChanges {
     // eslint-disable-next-line no-console
     console.log('SocietyDetailComponent: ngOnChanges triggered', changes);
 
-    // Set isAdmin immediately if user is a global admin
     // eslint-disable-next-line no-console
-    console.log('SocietyDetailComponent: Checking globalAdmin status:', this.globalAdmin);
-    if (this.globalAdmin) {
-      // eslint-disable-next-line no-console
-      console.log('SocietyDetailComponent: User is global admin, setting isAdmin = true upfront.');
-      this.isAdmin = true;
-    } else {
-      // Reset isAdmin if not global admin (will be set by forkJoin if they are society admin/owner)
-      this.isAdmin = false;
-    }
+    console.log('SocietyDetailComponent: Checking globalAdmin status (signal):', this.globalAdminSignal());
 
     // eslint-disable-next-line no-console
     console.log('SocietyDetailComponent: Checking society input:', this.society);
     if (!this.society?.id) {
       // eslint-disable-next-line no-console
       console.log('SocietyDetailComponent: Society input is invalid or has no ID, returning.');
+      // Reset society specific admin status if society is cleared
+      this.societySpecificAdminSignal.set(false);
       return;
     }
     const id = this.society.id;
     // eslint-disable-next-line no-console
     console.log(`SocietyDetailComponent: Proceeding with data loading for society ID: ${id}`);
 
-    // Always load these, isAdmin will be overridden later if globalAdmin is true
-    const member$ = this.loadMembershipStatus$(id);
-    const fav$ = this.userId$.pipe(switchMap(uid => this.loadFavoriteFlag$(uid, id)));
-    const admin$ = this.userId$.pipe(switchMap(uid => this.loadAdmins$(uid, id)));
+    // Observables to determine society-specific admin status
+    const memberAdminCheck$: Observable<boolean> = this.loadMembershipStatus$(id);
+    const listedAdminCheck$: Observable<boolean> = this.userId$.pipe(
+      switchMap(uid => {
+        if (uid === -1 || uid === -2) {
+          return of(false);
+        }
+        return this.loadAdmins$(uid, id);
+      }),
+    );
+    const fav$: Observable<void> = this.userId$.pipe(
+      switchMap(uid => {
+        if (uid === -1 || uid === -2) {
+          return of(undefined);
+        }
+        return this.loadFavoriteFlag$(uid, id);
+      }),
+    );
 
-    forkJoin([member$, fav$, admin$]).subscribe(() => {
+    forkJoin({
+      memberAdmin: memberAdminCheck$,
+      listedAdmin: listedAdminCheck$,
+      favLoaded: fav$,
+    }).subscribe(results => {
+      const isSocietyAdmin = results.memberAdmin || results.listedAdmin;
+      this.societySpecificAdminSignal.set(isSocietyAdmin);
+
       // eslint-disable-next-line no-console
       console.log('SocietyDetailComponent: Base data loaded (membership, fav, admins).');
-      // If NOT a global admin, isAdmin would have been set by member$ or admin$ observables
-      // If a global admin, isAdmin is already true and doesn't need changing here.
       // eslint-disable-next-line no-console
-      console.log(`SocietyDetailComponent: Final isAdmin status after checks: ${this.isAdmin}`);
-      this.cdr.markForCheck(); // Ensure change detection runs
+      console.log(`SocietyDetailComponent: SocietySpecificAdminSignal: ${this.societySpecificAdminSignal()}`);
+      // eslint-disable-next-line no-console
+      console.log(`SocietyDetailComponent: Final isAdmin computed signal status after checks: ${this.isAdmin()}`);
     });
 
     // eslint-disable-next-line no-console
@@ -203,7 +225,8 @@ export class SocietyDetailComponent implements OnChanges {
           next: res => {
             this.isMember = res.membership;
             this.membershipId = res.id;
-            this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+            const societyRankIsAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+            this.societySpecificAdminSignal.set(societyRankIsAdmin);
             this.cdr.markForCheck();
           },
           error: () => alert('Updating membership failed.'),
@@ -217,33 +240,37 @@ export class SocietyDetailComponent implements OnChanges {
     }
   }
 
-  private loadMembershipStatus$(socId: number): Observable<void> {
+  private loadMembershipStatus$(socId: number): Observable<boolean> {
     return this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${socId}`).pipe(
-      tap(res => {
+      map(res => {
         this.isMember = res.membership;
         this.membershipId = res.id ?? null;
-        this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
+        return !!res.societyrank && res.societyrank !== 'NORMAL';
       }),
-      map(() => void 0),
     );
   }
 
   private loadFavoriteFlag$(userId: number, socId: number): Observable<void> {
+    if (userId === -1 || userId === -2) {
+      this.isFavorite = false;
+      return of(undefined);
+    }
     return this.http.get<ISociety[]>(`/api/team-pro-users/${userId}/favorites`).pipe(
       tap(favs => (this.isFavorite = favs.some(f => f.id === socId))),
       map(() => void 0),
     );
   }
 
-  private loadAdmins$(userId: number, socId: number): Observable<void> {
+  private loadAdmins$(userId: number, socId: number): Observable<boolean> {
+    if (userId === -1 || userId === -2) {
+      this.societyAdmins = [];
+      return of(false);
+    }
     return this.societyService.getSocietyAdmins(socId).pipe(
-      tap(res => {
+      map(res => {
         this.societyAdmins = res.body ?? [];
-        if (this.societyAdmins.some(a => a.id === userId)) {
-          this.isAdmin = true;
-        }
+        return this.societyAdmins.some(a => a.id === userId);
       }),
-      map(() => void 0),
     );
   }
 
@@ -260,7 +287,7 @@ export class SocietyDetailComponent implements OnChanges {
 
   private checkAdminFromList(): void {
     if (this.userId !== -1 && this.societyAdmins.some(admin => admin.id === this.userId)) {
-      this.isAdmin = true;
+      this.societySpecificAdminSignal.set(true);
     }
   }
 
@@ -268,8 +295,7 @@ export class SocietyDetailComponent implements OnChanges {
     this.http.get<{ id?: number; membership: boolean; societyrank?: string }>(`/api/society-memberships/status/${id}`).subscribe(res => {
       this.isMember = res.membership;
       this.membershipId = res.id ?? null;
-      this.isAdmin = !!res.societyrank && res.societyrank !== 'NORMAL';
-      this.checkAdminFromList(); // Ensure list-based admin status
+      this.checkAdminFromList();
       this.cdr.markForCheck();
     });
   }
@@ -345,11 +371,12 @@ export class SocietyDetailComponent implements OnChanges {
     }
     return this.http.get<{ id: number }>('/api/team-pro-users/me').pipe(
       tap(res => (this.userId = res.id)),
-      map(() => void 0), // map back to void
+      map(() => void 0),
     );
   }
 
   private refreshFavoriteFlag(societyId: number): void {
+    if (this.userId === -1 || this.userId === -2) return;
     this.http.get<ISociety[]>(`/api/team-pro-users/${this.userId}/favorites`).subscribe(favs => {
       this.isFavorite = favs.some(f => f.id === societyId);
       this.cdr.markForCheck();
