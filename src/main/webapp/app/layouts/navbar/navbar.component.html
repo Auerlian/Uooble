@@ -198,7 +198,7 @@
 <nav class="mobile-nav">
   <!-- Mobile Top Section: Search & Settings -->
   <div class="mobile-nav__top" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
-    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage('/home') }">
+    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
       <label for="mobile-nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
         <input
