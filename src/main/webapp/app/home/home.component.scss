@@ -121,10 +121,17 @@ input.search-input:focus {
   font-size: calc(0.9rem * var(--font-coef));
   padding: 0.5rem 1rem;
   box-shadow: 0 4px 8px var(--t41-shadow-color);
+  transition: box-shadow 0.2s ease-in-out;
 }
 
 .btn-light:hover {
   background-color: var(--t41-background-color) !important;
+}
+
+.btn-light:focus-visible {
+  outline: 2px solid var(--t41-blue);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px var(--t41-focus-shadow-color, rgba(0, 123, 255, 0.25));
 }
 
 /* Card Styling */
