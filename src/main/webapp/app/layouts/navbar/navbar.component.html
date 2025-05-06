@@ -1,7 +1,7 @@
 <nav data-cy="navbar" class="navbar custom-navbar" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }" *ngIf="visible$ | async">
   <!-- Left Section: Logo (hidden on home page) -->
   <div class="navbar-left" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
-    <h1 class="uooble-logo" routerLink="/" aria-label="Uooble">
+    <h1 class="uooble-logo" routerLink="/" aria-label="Uooble" tabindex="0" (keydown.enter)="navigateToHome()">
       <span class="letter u">U</span>
       <span class="letter o1">o</span>
       <span class="letter o2">o</span>
@@ -73,8 +73,16 @@
     <!-- Conditionally show signed in vs. signed out elements -->
     <ng-container *ngIf="account() !== null; else signIn">
       <!-- Signed In: Show the user dropdown -->
-      <div class="user-dropdown">
-        <button class="user-dropdown-toggle btn-light" (click)="toggleUserMenu()">
+      <div class="user-dropdown" (focusout)="handleDropdownFocusOut($event)">
+        <button
+          class="user-dropdown-toggle btn-light"
+          (click)="toggleUserMenu()"
+          tabindex="0"
+          (keydown.space)="toggleUserMenuFromKeyboard($event)"
+          (keydown.enter)="toggleUserMenuFromKeyboard($event)"
+          aria-haspopup="true"
+          [attr.aria-expanded]="isUserMenuOpen()"
+        >
           <span class="icon profile-icon">
             <svg
               class="profile-default"
@@ -97,32 +105,59 @@
           </span>
           Options
         </button>
-        <div class="dropdown-wrapper">
-          <div class="user-menu">
+        <div
+          class="dropdown-wrapper"
+          [class.menu-open]="isUserMenuOpen()"
+          *ngIf="isUserMenuOpen()"
+          (keydown.escape)="closeUserMenuAndFocusButton()"
+        >
+          <div class="user-menu" role="menu">
             <button
               *ngIf="!isSystemUser"
               class="btn-light"
+              role="menuitem"
               aria-label="Profile"
               [ngClass]="{ active: isActivePage(['/profile']) }"
               [routerLink]="'/team-pro-user/' + userId + '/view'"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"
+              (keydown.enter)="triggerClickAndClose($event)"
+              (keydown.space)="triggerClickAndClose($event)"
             >
               Profile
             </button>
-            <button class="btn-light" routerLink="/gdpr-policy" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            <button
+              class="btn-light"
+              role="menuitem"
+              routerLink="/gdpr-policy"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              (keydown.enter)="triggerClickAndClose($event)"
+              (keydown.space)="triggerClickAndClose($event)"
+            >
               GDPR
             </button>
             <button
               *ngIf="isAdmin()"
               class="btn-light"
+              role="menuitem"
               routerLink="/team-admin"
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"
+              (keydown.enter)="triggerClickAndClose($event)"
+              (keydown.space)="triggerClickAndClose($event)"
             >
               Admin
             </button>
-            <button class="btn-light sign-out" (click)="logout()">Sign Out</button>
+            <button
+              class="btn-light sign-out"
+              role="menuitem"
+              (click)="triggerLogoutAndClose()"
+              (keydown.enter)="triggerLogoutAndClose()"
+              (keydown.space)="triggerLogoutAndClose()"
+            >
+              Sign Out
+            </button>
           </div>
           <svg class="profile-circle" width="18" height="17" viewBox="0 0 36 36" style="position: absolute; top: 11px; left: 16px">
             <circle cx="18" cy="18" r="16" stroke="#000" stroke-width="2" fill="none" stroke-dasharray="100" stroke-dashoffset="100" />
@@ -163,7 +198,7 @@
 <nav class="mobile-nav">
   <!-- Mobile Top Section: Search & Settings -->
   <div class="mobile-nav__top" [ngClass]="{ boxShadowNone: isActivePage(['/home', '/']) }">
-    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage(['/home', '/']) }">
+    <form class="navbar-search" role="search" (ngSubmit)="submitSearch()" [ngClass]="{ displayNone: isActivePage('/home') }">
       <label for="mobile-nav-search-input" class="visually-hidden">Search</label>
       <div class="search-wrapper">
         <input
@@ -220,7 +255,7 @@
     <button
       *ngIf="isAdmin()"
       class="admin-btn"
-      [ngClass]="{ 'force-left': isActivePage(['/home', '/']) }"
+      [ngClass]="{ 'force-left': isActivePage('/home') }"
       routerLink="/team-admin"
       routerLinkActive="active"
       [routerLinkActiveOptions]="{ exact: true }"
@@ -241,7 +276,7 @@
     <button
       class="settings-btn"
       aria-label="Settings"
-      [ngClass]="{ 'force-left': isActivePage(['/home', '/']), active: isActivePage(['/accessibility']) }"
+      [ngClass]="{ 'force-left': isActivePage('/home'), active: isActivePage(['/accessibility']) }"
       (click)="searchAndNavigateAcessibility()"
     >
       <svg width="24" height="24" viewBox="0 0 45.973 45.973" xmlns="http://www.w3.org/2000/svg">
@@ -308,8 +343,8 @@
     <button
       class="nav-button"
       aria-label="Societies"
-      [ngClass]="{ active: isActivePage(['/search-engine?filterType=societiy']) }"
-      [routerLink]="['/search-engine']"
+      [ngClass]="{ active: isActivePage(['/search-engine?filterType=society']) }"
+      routerLink="/search-engine"
       [queryParams]="{ filterType: 'society' }"
       routerLinkActive="active"
     >
@@ -348,7 +383,7 @@
       class="nav-button"
       aria-label="Events"
       [ngClass]="{ active: isActivePage(['/search-engine?filterType=event']) }"
-      [routerLink]="['/search-engine']"
+      routerLink="/search-engine"
       [queryParams]="{ filterType: 'event' }"
       routerLinkActive="active"
     >

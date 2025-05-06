@@ -67,10 +67,22 @@
   width: 100%;
   justify-self: center;
 }
-.option-btn:focus {
-  outline: 3px solid #007bff;
+
+/* Base focus style for keyboard users */
+.option-btn:focus-visible {
+  outline: 2px solid var(--t41-blue); /* Use theme variable */
   outline-offset: 2px;
-  background-color: #eef6ff;
+  /* Avoid changing background on focus unless needed */
+}
+
+/* Specific focus style when the button is ALSO selected */
+.option-btn.selected:focus-visible {
+  outline: 3px solid var(--t41-box-background); /* Contrasting outline (e.g., white/ivory) */
+  outline-offset: -4px; /* Inset the outline slightly inside the border */
+  /* Keep selected background/border, focus is indicated by the inner outline */
+  background-color: var(--t41-blue); /* Ensure background stays blue */
+  border-color: var(--t41-blue); /* Ensure border stays blue */
+  box-shadow: 0 0 8px var(--t41-blue); /* Optional subtle glow */
 }
 
 .option-btn.selected {

@@ -103,7 +103,16 @@
   <!-- Iterate over results() signal -->
   <ng-container *ngFor="let result of results()">
     <!-- Society Card -->
-    <div *ngIf="result.type === 'SOCIETY'" class="society-card soc-card" (click)="goToSociety(result.id)" title="Click to view society">
+    <div
+      *ngIf="result.type === 'SOCIETY'"
+      class="society-card soc-card"
+      (click)="goToSociety(result.id)"
+      title="Click to view society"
+      tabindex="0"
+      role="button"
+      (keydown.enter)="goToSociety(result.id)"
+      (keydown.space)="goToSociety(result.id)"
+    >
       <img
         *ngIf="result.image && result.imageContentType"
         [src]="'data:' + result.imageContentType + ';base64,' + result.image"
@@ -118,7 +127,16 @@
     </div>
 
     <!-- Event Card -->
-    <div *ngIf="result.type === 'EVENT'" class="event-card" (click)="goToEvent(result.id)" title="Click to view event">
+    <div
+      *ngIf="result.type === 'EVENT'"
+      class="event-card"
+      (click)="goToEvent(result.id)"
+      title="Click to view event"
+      tabindex="0"
+      role="button"
+      (keydown.enter)="goToEvent(result.id)"
+      (keydown.space)="goToEvent(result.id)"
+    >
       <img
         *ngIf="result.image && result.imageContentType"
         [src]="'data:' + result.imageContentType + ';base64,' + result.image"
@@ -137,20 +155,22 @@
 
 <!-- Pagination Controls -->
 <!-- @if (results().length > 0 && totalPages() > 1) { Temporarily comment out condition -->
-<div class="pagination-container">
-  <!-- Use SCSS class for layout -->
-  <ngb-pagination
-    [collectionSize]="totalItems()"
-    [page]="page()"
-    [pageSize]="itemsPerPage()"
-    [maxSize]="5"
-    [rotate]="true"
-    [boundaryLinks]="true"
-    (pageChange)="loadPage($event)"
-  ></ngb-pagination>
-</div>
-<!-- Page X of Y Indicator -->
-<div class="page-indicator">
-  <span>Page {{ page() }} of {{ totalPages() }}</span>
-</div>
+<nav aria-label="Pagination navigation">
+  <div class="pagination-container">
+    <!-- Use SCSS class for layout -->
+    <ngb-pagination
+      [collectionSize]="totalItems()"
+      [page]="page()"
+      [pageSize]="itemsPerPage()"
+      [maxSize]="5"
+      [rotate]="true"
+      [boundaryLinks]="true"
+      (pageChange)="loadPage($event)"
+    ></ngb-pagination>
+  </div>
+  <!-- Page X of Y Indicator -->
+  <div class="page-indicator" role="status" aria-live="polite">
+    <span>Page {{ page() }} of {{ totalPages() }}</span>
+  </div>
+</nav>
 <!-- } Temporarily comment out condition -->

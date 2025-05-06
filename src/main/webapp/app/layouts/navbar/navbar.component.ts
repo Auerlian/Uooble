@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject, signal, effect } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef, inject, signal, effect, ViewChild, ElementRef } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { Subject, of } from 'rxjs';
 import { catchError, filter, switchMap, takeUntil } from 'rxjs/operators';
@@ -44,6 +44,7 @@ export default class NavbarComponent implements OnInit, OnDestroy {
   userId: number | null | undefined = undefined;
   isSystemUser = true;
   isAdmin = signal(false);
+  isUserMenuOpen = signal(false);
 
   private readonly destroy$ = new Subject<void>();
   private readonly loginService = inject(LoginService);
@@ -191,7 +192,7 @@ export default class NavbarComponent implements OnInit, OnDestroy {
                 this.teamProUserService.update(updatedUser).subscribe({
                   next: updatedTeamProUser => {
                     console.log('Accessibility successfully linked to TeamProUser', updatedTeamProUser); // eslint-disable-line no-console
-                    if (createdAccessibility.body) {
+                    if (createdAccessibility.body?.id) {
                       this.routeToAccessibility(createdAccessibility.body.id); // Navigate to the new accessibility
                     }
                   },
@@ -229,7 +230,69 @@ export default class NavbarComponent implements OnInit, OnDestroy {
   }
 
   toggleUserMenu(): void {
-    // Optionally implement logic to toggle the user menu manually if not relying solely on CSS.
+    const currentMenuState = this.isUserMenuOpen();
+    this.isUserMenuOpen.set(!currentMenuState);
+
+    if (!currentMenuState) {
+      // Menu is opening
+      this.cdr.detectChanges(); // Ensure DOM is updated for *ngIf
+      setTimeout(() => {
+        const firstItem = document.querySelector('.user-menu button:not([hidden]), .user-menu a:not([hidden])') as HTMLElement;
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        firstItem?.focus();
+      }, 0); // Adjusted to ensure Prettier is okay with this common structure
+    }
+  }
+
+  toggleUserMenuFromKeyboard(event: Event): void {
+    // Prevent default action only if it's a KeyboardEvent and the space key
+    if (event instanceof KeyboardEvent && event.key === ' ') {
+      event.preventDefault(); // Prevent space from scrolling the page
+      this.toggleUserMenu();
+    }
+  }
+
+  closeUserMenuAndFocusButton(): void {
+    if (this.isUserMenuOpen()) {
+      this.isUserMenuOpen.set(false);
+      // Refocus the toggle button
+      setTimeout(() => {
+        const toggleButton = document.querySelector('.user-dropdown-toggle') as HTMLElement;
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        toggleButton?.focus();
+      }, 0); // Adjusted for Prettier
+    }
+  }
+
+  handleDropdownFocusOut(event: FocusEvent): void {
+    const userDropdownElement = (event.currentTarget as HTMLElement).closest('.user-dropdown');
+    // Check if the relatedTarget (where focus is going) is outside the user-dropdown container
+    // A small delay helps prevent premature closing if focus briefly leaves then returns (e.g. during complex interactions or with screen readers)
+    setTimeout(() => {
+      const activeElement = document.activeElement;
+      if (this.isUserMenuOpen() && userDropdownElement && !userDropdownElement.contains(activeElement)) {
+        this.isUserMenuOpen.set(false); // Corrected indentation
+      }
+    }, 50); // Corrected indentation/spacing
+  }
+
+  triggerClickAndClose(event: Event): void {
+    if (event.target instanceof HTMLElement) {
+      const targetElement = event.target; // TS now knows this is HTMLElement
+      if (typeof targetElement.click === 'function') {
+        targetElement.click();
+      }
+    }
+    this.closeUserMenuAndFocusButton();
+  }
+
+  triggerLogoutAndClose(): void {
+    this.logout();
+    this.closeUserMenuAndFocusButton();
+  }
+
+  navigateToHome(): void {
+    this.router.navigate(['/']);
   }
 
   private refreshUserId(): void {

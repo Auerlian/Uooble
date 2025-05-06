@@ -302,11 +302,22 @@ nav > div > h1.uooble-logo {
   visibility: hidden;
   transform: translateY(-10px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.3s ease,
+    /* Adjusted timing for quicker feel */ visibility 0.3s ease,
+    /* Ensure visibility transitions with opacity */ transform 0.3s ease;
   z-index: 999;
 }
-.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
+
+/* Show menu when .menu-open is present on the wrapper */
+.dropdown-wrapper.menu-open .user-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Remove old hover/focus selectors for visibility, but keep hover effects for items if desired */
+
+/* .user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
@@ -316,10 +327,13 @@ nav > div > h1.uooble-logo {
   visibility: visible;
   transform: translateY(0);
   transition-delay: 0s;
-}
-.user-dropdown:not(hover) .user-menu {
+} */
+
+/* Keep this if you want a slight delay before hiding on mouse out, but it might not be needed with *ngIf control */
+/* .user-dropdown:not(hover) .user-menu {
   transition-delay: 0.2s;
-}
+} */
+
 .user-menu button.btn-light {
   margin-top: 8px;
 }
@@ -828,11 +842,22 @@ nav > div > h1.uooble-logo {
   visibility: hidden;
   transform: translateY(-10px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.3s ease,
+    /* Adjusted timing for quicker feel */ visibility 0.3s ease,
+    /* Ensure visibility transitions with opacity */ transform 0.3s ease;
   z-index: 999;
 }
-.user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
+
+/* Show menu when .menu-open is present on the wrapper */
+.dropdown-wrapper.menu-open .user-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Remove old hover/focus selectors for visibility, but keep hover effects for items if desired */
+
+/* .user-dropdown-toggle:focus + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:active + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:hover + .dropdown-wrapper > .user-menu,
 .user-dropdown-toggle:focus-within + .dropdown-wrapper > .user-menu,
@@ -842,11 +867,13 @@ nav > div > h1.uooble-logo {
   visibility: visible;
   transform: translateY(0);
   transition-delay: 0s;
-  border-color: var(--t41-blue);
-}
-.user-dropdown:not(hover) .user-menu {
+} */
+
+/* Keep this if you want a slight delay before hiding on mouse out, but it might not be needed with *ngIf control */
+/* .user-dropdown:not(hover) .user-menu {
   transition-delay: 0.2s;
-}
+} */
+
 .user-menu button.btn-light {
   margin-top: 8px;
 }

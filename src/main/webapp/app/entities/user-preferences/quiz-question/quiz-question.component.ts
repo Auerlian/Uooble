@@ -15,6 +15,7 @@ export class QuizQuestionComponent {
   @Input() questionIndex!: number;
   @Input() selectedOptions!: Set<number>; // tag IDs
   @Input() isLastQuestion = false;
+  @Input() isActive = false;
   @Output() toggleOption = new EventEmitter<{ index: number; tag: ITag }>();
   @Output() next = new EventEmitter<void>();
   @Output() enterPressed = new EventEmitter<void>();
@@ -39,5 +40,15 @@ export class QuizQuestionComponent {
       event.preventDefault();
       this.enterPressed.emit(); // 👉 向父组件发出 "下一题" 的事件
     }
+  }
+
+  public focusFirstOption(): void {
+    setTimeout(() => {
+      const firstOptionButton = document.querySelector(
+        `jhi-quiz-question:nth-of-type(${this.questionIndex + 1}) .option-btn[tabindex='0']`,
+      ) as HTMLElement;
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      firstOptionButton?.focus();
+    }, 0);
   }
 }

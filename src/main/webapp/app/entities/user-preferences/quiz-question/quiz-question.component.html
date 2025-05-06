@@ -1,17 +1,23 @@
 <div class="question-container">
   <div class="text-center">
-    <h2 class="question-title">{{ question.title }}</h2>
-    <p class="question-description">{{ question.description }}</p>
+    <h2
+      class="question-title"
+      [id]="'question-title-' + questionIndex"
+      [attr.tabindex]="isActive ? 0 : -1"
+      [attr.aria-label]="question.title + '. ' + question.description"
+    >
+      {{ question.title }}
+    </h2>
+    <p class="question-description" [id]="'question-desc-' + questionIndex">{{ question.description }}</p>
   </div>
 
-  <div class="options-grid">
+  <div class="options-grid" role="group" [attr.aria-labelledby]="'question-title-' + questionIndex">
     <button
       *ngFor="let tag of question.options; let i = index"
       class="option-btn"
       [class.selected]="isSelected(tag)"
       [class.full-width]="isFullWidth(i)"
-      (keydown.enter)="isLastQuestion ? next.emit() : null"
-      tabindex="0"
+      [attr.tabindex]="isActive ? 0 : -1"
       role="button"
       [attr.aria-pressed]="isSelected(tag)"
       (click)="onToggle(tag)"

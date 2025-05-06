@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { ITag, UserPreferencesService } from 'app/entities/user-preferences/service/user-preferences.service';
 import { NewUserPreferences } from 'app/entities/user-preferences/user-preferences.model';
@@ -6,7 +6,7 @@ import { dayjs } from 'app/config/dayjs';
 import { QUIZ_QUESTIONS, QuizQuestionMetadata } from './quiz.constants';
 import { CommonModule } from '@angular/common';
 import { QuizQuestionComponent } from '../quiz-question/quiz-question.component';
-import { filter } from 'rxjs';
+import { filter, take } from 'rxjs';
 
 interface QuizQuestion extends QuizQuestionMetadata {
   options: ITag[];
@@ -25,9 +25,12 @@ export class QuizComponent implements OnInit {
   userResponses: Partial<Record<number, Set<number>>> = {};
   isMobile = false;
 
+  @ViewChildren(QuizQuestionComponent) questionComponents!: QueryList<QuizQuestionComponent>;
+
   constructor(
     private userPreferencesService: UserPreferencesService,
     private router: Router,
+    private ngZone: NgZone,
   ) {}
 
   ngOnInit(): void {
@@ -73,7 +76,21 @@ export class QuizComponent implements OnInit {
 
   goToQuestion = (index: number): void => {
     if (index >= 0 && index < this.questions.length) {
+      const previousIndex = this.currentQuestionIndex;
       this.currentQuestionIndex = index;
+
+      if (previousIndex !== index) {
+        this.ngZone.onStable
+          .pipe(
+            filter((stable: boolean) => stable),
+            take(1),
+          )
+          .subscribe(() => {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            const activeComponent = this.questionComponents?.find(comp => comp.questionIndex === this.currentQuestionIndex);
+            activeComponent?.focusFirstOption();
+          });
+      }
     }
   };
 
