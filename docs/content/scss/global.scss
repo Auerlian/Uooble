@@ -1,0 +1,571 @@
+// global.scss
+
+// ========================================================
+// 1. Theme Color Definitions
+// ========================================================
+
+// Default Light Theme
+:root {
+  /* Base Backgrounds & Text */
+  --t41-background-color: #fffbf6; /* Warm ivory background */
+  --t41-box-background: #ffffff; /* White for boxes/cards */
+  --t41-inverted-background: #2f343b; /* For inversions if needed */
+  --t41-text-color: #333333; /* Dark text for good contrast */
+  --t41-shadow-color: rgba(0, 0, 0, 0.1);
+  --t41-border-color: #dadce0;
+  --t41-background-hover: #eaeaea;
+  --t41-disabled-bg: #e0e0e0;
+  --t41-disabled-text: #888888;
+
+  /* Accent Colors for Light Mode */
+  --t41-blue: #2196f3;
+  --t41-blue-dark: #1976d2;
+  --t41-red: #f44336;
+  --t41-red-dark: #d32f2f;
+  --t41-green: #34a853;
+  --t41-green-dark: #2e7d32;
+  --t41-orange: #ff9800;
+  --t41-orange-dark: #f57c00;
+
+  /* Brand colours for light mode */
+  --brand-facebook: #1877f2;
+  --brand-instagram: #e1306c;
+  --brand-discord: #5865f2;
+  --brand-twitter: #1da1f2;
+  --brand-whatsapp: #25d366;
+  --brand-youtube: #ff0000;
+  --brand-website: #000000;
+  --brand-email: #d44638;
+}
+
+// Dark Theme with Neon Accents
+.dark-theme {
+  --t41-background-color: #000000; /* Deep dark background */
+  --t41-box-background: #222222; /* Dark boxes/cards */
+  --t41-inverted-background: #f5f5f5; /* Inverted elements */
+  --t41-text-color: #e0e0e0; /* Soft light text */
+  --t41-shadow-color: rgba(0, 0, 0, 0.5);
+  --t41-border-color: #dadce0;
+  --t41-disabled-bg: #3a3a3a;
+  --t41-disabled-text: #999999;
+
+  /* Neon Accent Colors */
+  --t41-blue: #00e5ff; /* Bright neon blue */
+  --t41-blue-dark: #00b8d4;
+  --t41-red: #ff1744; /* Vivid neon red */
+  --t41-red-dark: #d50000;
+  --t41-green: #00e676; /* Neon green */
+  --t41-green-dark: #00c853;
+  --t41-orange: #ff9100; /* Neon orange */
+  --t41-orange-dark: #ff6d00;
+
+  /* Tweak for dark mode: brighten / pastel-ify as needed */
+  --brand-facebook: #40a9ff;
+  --brand-instagram: #ff80ab;
+  --brand-discord: #7c8fff;
+  --brand-twitter: #6ecbff;
+  --brand-whatsapp: #70e280;
+  --brand-youtube: #ff4d4d;
+  --brand-website: #ffffff;
+  --brand-email: #ff6f61;
+}
+
+// High Contrast Theme
+.high-contrast-theme {
+  /* Base Backgrounds & Text */
+  --t41-background-color: #000000; // Pure black background
+  --t41-box-background: #000000; // Boxes, cards, and form backgrounds are black
+  --t41-inverted-background: #000000; // Inversions remain black
+  --t41-text-color: #ffff00; // Bright yellow text for high visibility
+  --t41-shadow-color: rgba(255, 255, 0, 0.8); // Strong yellow-ish shadow
+  --t41-border-color: #ffff00;
+  --t41-disabled-bg: #000000;
+  --t41-disabled-text: #ffff00;
+
+  /* Accent Colors — All set to yellow for a unified look */
+  --t41-blue: #ffff00;
+  --t41-blue-dark: #cccc00; // Slightly darker yellow for hover effects
+  --t41-red: #ffff00;
+  --t41-red-dark: #cccc00;
+  --t41-green: #ffff00;
+  --t41-green-dark: #cccc00;
+  --t41-orange: #ffff00;
+  --t41-orange-dark: #cccc00;
+
+  /* In high contrast, unify to your text color (bright yellow) */
+  --brand-facebook: var(--t41-text-color);
+  --brand-instagram: var(--t41-text-color);
+  --brand-discord: var(--t41-text-color);
+  --brand-twitter: var(--t41-text-color);
+  --brand-whatsapp: var(--t41-text-color);
+  --brand-youtube: var(--t41-text-color);
+  --brand-website: var(--t41-text-color);
+  --brand-email: var(--t41-text-color);
+}
+
+// ========================================================
+// 1.5. Font Size Variables
+// ========================================================
+// Font sizes will use a single font coefficient variable which all text will be multipled by
+
+:root {
+  --font-coef: 1; // Default font size
+}
+
+.small-font {
+  --font-coef: 0.8;
+}
+
+.large-font {
+  --font-coef: 1.2;
+}
+
+// ========================================================
+// 2. Imports
+// ========================================================
+@import 'bootstrap-variables';
+@import 'bootstrap/scss/functions';
+@import 'bootswatch/dist/materia/variables';
+@import 'bootstrap/scss/variables';
+// Optionally, import additional theme files if needed:
+// @import 'themes.scss';
+
+// ========================================================
+// 3. Base Reset & Global Styles
+// ========================================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  html {
+    padding-top: 60px !important;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--t41-background-color);
+  font-size: calc(var(--bs-body-font-size) * var(--font-coef));
+  color: var(--t41-text-color);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ========================================================
+// 4. Typography
+// ========================================================
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--t41-text-color);
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--t41-text-color);
+}
+
+a {
+  color: var(--t41-blue);
+  text-decoration: none;
+  transition: color 0.3s;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ========================================================
+// 5. Containers & Layout Utilities
+// ========================================================
+.container,
+.container-fluid {
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: 1200px;
+}
+
+/* Optional Hero Section */
+.hero {
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: calc(2.5rem * var(--font-coef));
+  margin-bottom: 1rem;
+}
+
+// ========================================================
+// 6. Buttons
+// ========================================================
+// Base button style for .btn and <button>
+.btn,
+button,
+button.option-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: calc(0.95rem * var(--font-coef));
+  font-weight: 500;
+  text-transform: none;
+  border-radius: 4px;
+  border: 1px solid #dadce0;
+  background-color: var(--t41-box-background);
+  color: var(--t41-text-color);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(.user-dropdown-toggle):not(.search-icon) {
+    background-color: var(--t41-background-color);
+    color: var(--t41-blue);
+    border-color: var(--t41-blue);
+    box-shadow: none;
+    transform: translateY(-1px);
+  }
+  &:active:not(.user-dropdown-toggle):not(.search-icon),
+  &.selected {
+    transform: translateY(1px);
+    box-shadow: none;
+    background-color: var(--t41-blue-dark);
+    color: var(--t41-background-color);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+// Accent Button Variants
+.btn-blue {
+  background-color: var(--t41-blue);
+  color: #fff;
+  border-color: var(--t41-blue);
+
+  &:hover {
+    background-color: var(--t41-blue-dark);
+    border-color: var(--t41-blue-dark);
+  }
+}
+
+.btn-red {
+  background-color: var(--t41-red);
+  color: #fff;
+  border-color: var(--t41-red);
+
+  &:hover {
+    background-color: var(--t41-red-dark);
+    border-color: var(--t41-red-dark);
+  }
+}
+
+.btn-green {
+  background-color: var(--t41-green);
+  color: #fff;
+  border-color: var(--t41-green);
+
+  &:hover {
+    background-color: var(--t41-green-dark);
+    border-color: var(--t41-green-dark);
+  }
+}
+
+.btn-orange {
+  background-color: var(--t41-orange);
+  color: #fff;
+  border-color: var(--t41-orange);
+
+  &:hover {
+    background-color: var(--t41-orange-dark);
+    border-color: var(--t41-orange-dark);
+  }
+}
+
+/* Light Variant Button */
+.btn-light,
+.btn-group button {
+  background-color: var(--t41-box-background);
+  color: var(--t41-text-color);
+  border-color: #dadce0;
+
+  &:hover:not(.user-dropdown-toggle) {
+    background-color: #eaeaea;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--t41-shadow-color);
+  }
+}
+
+// ========================================================
+// 7. Inputs & Forms
+// ========================================================
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: calc(1rem * var(--font-coef));
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 0.5rem;
+  color: var(--t41-text-color);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    border-color: var(--t41-blue);
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2);
+  }
+}
+
+/* Search Bar Styling */
+.search-bar {
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+
+  .search-input {
+    font-size: calc(1rem * var(--font-coef));
+    border-radius: 24px;
+    padding: 0.6rem 1.2rem 0.6rem 3rem; // leave room for icon
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+    background-color: var(--t41-box-background);
+    background-repeat: no-repeat;
+    background-position: 12px center;
+    background-size: 18px 18px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: calc(1.2rem * var(--font-coef));
+    color: #666;
+    pointer-events: none;
+    transition:
+      transform 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .search-input:hover ~ .search-icon,
+  .search-input:focus ~ .search-icon {
+    transform: translateY(-50%) rotate(20deg) scale(1.1);
+    color: var(--t41-blue);
+  }
+}
+
+// ========================================================
+// 8. Cards
+// ========================================================
+.card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--t41-box-background);
+  box-shadow: none;
+}
+
+/* Optional Card Hover Lift Utility */
+.card-lift {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: none;
+  }
+}
+
+// ========================================================
+// 9. Footer & Miscellaneous
+// ========================================================
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.125);
+  padding: 0.5rem 1rem;
+  color: var(--t41-text-color);
+  background-color: var(--t41-background-color);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// ========================================================
+// 10. High Contrast Enhancements
+// ========================================================
+.high-contrast-theme {
+  /* Force all primary typography to be bolder and larger for readability */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  label {
+    font-weight: 900;
+    color: var(--t41-text-color) !important;
+  }
+
+  /* Increase form control borders and font weight */
+  input,
+  textarea,
+  select {
+    border: 2px solid var(--t41-text-color);
+    font-weight: 900;
+    background-color: var(--t41-box-background);
+    color: var(--t41-text-color);
+  }
+
+  /* Buttons become bolder with thicker borders */
+  .btn,
+  button {
+    font-weight: 900;
+    border: 2px solid var(--t41-text-color);
+    background-color: var(--t41-box-background);
+    color: var(--t41-text-color);
+  }
+
+  /* Underline links by default for extra clarity */
+  a {
+    text-decoration: underline;
+  }
+
+  /* Optionally, add a focus outline using the bright yellow color */
+  :focus {
+    outline: 3px solid var(--t41-text-color);
+  }
+}
+
+@media (min-width: 768px) {
+  .container-fluid {
+    z-index: 100;
+    position: relative;
+  }
+
+  jhi-main > div:has(.navbar) {
+    z-index: 999;
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .jh-card {
+    margin-bottom: 120px;
+  }
+
+  body:has(div.footer),
+  body:has(div.login-grid) {
+    overflow: hidden !important;
+  }
+}
+
+.displayNone {
+  display: none;
+}
+
+.boxShadowNone {
+  box-shadow: none !important;
+}
+
+.force-left {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+}
+
+.mobile-nav {
+  fill: var(--t41-text-color);
+}
+
+.mobile-nav .active {
+  fill: var(--t41-blue);
+}
+
+.btn-light.active {
+  font-weight: bolder;
+  background-color: var(--t41-blue) !important;
+  color: var(--t41-background-color) !important;
+  border-color: var(--t41-blue) !important;
+}
+
+.btn-light:hover:not(.sign-out):not(.user-dropdown-toggle) {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-blue) !important;
+  border-color: var(--t41-blue) !important;
+}
+
+.btn-group button {
+  margin: 0 4px;
+}
+
+.btn-group .btn-edit:hover {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-green) !important;
+  border-color: var(--t41-green) !important;
+}
+
+.btn-group .btn-delete:hover,
+.btn-danger:hover {
+  background-color: var(--t41-background-color) !important;
+  color: var(--t41-red) !important;
+  border-color: var(--t41-red) !important;
+}
+
+input,
+textarea,
+select {
+  font-size: calc(16px * var(--font-coef)) !important; /* Prevents iOS from zooming in on focus */
+  background: var(--t41-box-background) !important;
+}
+
+section,
+.contact-us {
+  background: var(--t41-box-background) !important;
+}
+
+button {
+  background: var(--t41-box-background);
+  &:hover {
+    background: var(--t41-box-background);
+  }
+}
+
+.ribbon {
+  display: none !important;
+}
